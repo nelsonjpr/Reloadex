@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeFile } from './decodeReloaded.mjs';
+import { mergeGuideAreas } from './mergeGuideAreas.mjs';
 import { legendaries } from '../src/data/legendaries.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -515,6 +516,13 @@ for (const raw of [...rawWildIds, ...rawTradeIds]) {
   }
 }
 
+// La guía de obtención aporta zonas que el GML no registra como captura.
+const guideStats = mergeGuideAreas({
+  ids,
+  pokemonIndex: POKEMON,
+  guidePath: path.join(AREA_SCRIPTS, 'guia-obtencion.txt'),
+});
+
 // Ordena las listas finales y elimina duplicados de interfaces compartidas.
 for (const entry of Object.values(ids)) {
   const seenWild = new Set();
@@ -532,12 +540,13 @@ for (const entry of Object.values(ids)) {
 
 const output = {
   version: 2,
-  source: 'GML de Pokémon Reloaded (AparicionSalvajes, Intercambiador*, CreateNPC*, CreateDoors) + txt_menu/txt_places/txt_character + NameLugar',
+  source: 'GML de Pokémon Reloaded (AparicionSalvajes, Intercambiador*, CreateNPC*, CreateDoors) + txt_menu/txt_places/txt_character + NameLugar + Guía de Obtención',
   stats: {
     pokemon: Object.keys(ids).length,
     wildEntries: Object.values(ids).reduce((sum, e) => sum + e.wild.length, 0),
     trades: Object.values(ids).reduce((sum, e) => sum + e.trades.length, 0),
     zones: new Set(Object.values(ids).flatMap((e) => e.wild.map((w) => w.zone))).size,
+    guide: guideStats,
     modes: MODE_LABELS,
   },
   ids,

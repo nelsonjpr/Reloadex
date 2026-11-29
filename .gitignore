@@ -57,3 +57,6 @@ release/
 # Caché de Python
 __pycache__/
 *.pyc
+
+# Backups
+backups/

@@ -1,0 +1,145 @@
+           Guía de Obtención de cada Pokémon disponible en Pokémon Reloaded (donde se pueden capturar, en el caso de que aún no se implementen zonas para atraparlos, se pondrá cualquier otro método de obtención):
+
+1-Bulbasaur: Bosque Centauri, y puede salir aleatoriamente en X ubicación con la misión de los iniciales
+2-Ivysaur: Bosque Centauri
+3-Venusaur: Bosque Centauri
+4-Charmander: Criando a Charizard o aleatoriamente en X ubicación con la misión de los iniciales
+5-Charmeleon: Evolucionando a Charmander por nivel
+6-Charizard: Evolucionando a Charmeleon por nivel
+7-Squirtle: Costa Cetácea o aleatoriamente en X ubicación con la misión de los iniciales
+7.1- Squirtle con Gafas: Cambiar de ropa a un Squirtle en el Club de Pueblo Wezen
+8-Wartortle: Costa Cetácea
+9-Blastoise: Costa Cetácea
+10- Caterpie: Ruta 2, Bosque Spica, Parque Caloris, Templo Sigilyph y Bosque Cristalino
+11- Metapod: Ruta 2, Bosque Spica, Parque Caloris, Templo Sigilyph y Bosque Cristalino
+12- Butterfree: Parque Caloris (evento de captura), Templo Sigilyph y Bosque Cristalino
+12.1-Butterfree Rosa: Bosque Hechizo (zona rosada) y en Paraíso Floral los martes
+13- Weedle: Ruta 2, Bosque Spica, Parque Caloris, Campo Blazar y Bosque Cristalino
+14- Kakuna: Ruta 2, Bosque Spica, Parque Caloris, Campo Blazar y Bosque Cristalino
+15- Beedrill: Parque Caloris (evento de captura), Campo Blazar y Bosque Cristalino
+16- Pidgey: Ruta 1 (día), Ruta 3, Ruta 15, Ruta 21 (día), Isla Urano, Playa Lyra, Ruta 42 y Playa Géminis
+17- Pidgeotto: Ruta 3, Ruta 15, Ruta 21 (día), Isla Urano, Playa Lyra, Ruta 42 y Playa Géminis
+18- Pidgeot: Playa Lyra, Ruta 42 y Playa Géminis
+19- Rattata: Ruta 1, Ruta 3, Ruta 4, Cloaca Polar, Lab. Jungla, Torre Campana, Mansión Hollow (en todas las mencionadas, solamente de día), Ruta Andrómeda y Valle Supernova (en todo momento)
+19.1- Rattata Alola: Ruta 1, Ruta 3, Ruta 4, Cloaca Polar, Lab. Jungla, Torre Campana, Mansión Hollow (en todas las mencionadas, solamente de noche), Cueva Cetácea y Valle Supernova (en todo momento) 
+20- Raticate: Cloaca Polar, Lab. Jungla, Torre Campana, Mansión Hollow, Ruta 38 (en todas las mencionadas, solamente de día), Ruta Andrómeda y Valle Supernova (en todo momento)
+20.1- Raticate Alola: Cloaca Polar, Lab. Jungla, Torre Campana, Mansión Hollow, Ruta 38 (en todas las mencionadas, solamente de noche), Cueva Cetácea y Valle Supernova (en todo momento) 
+21- Spearow: Ruta 1, Ruta 4, Ruta 16, Ruta 21, Isla Urano, (en todas las mencionadas, solamente de noche), Carril Bicis y Río Cancri (en todo momento)
+22- Fearow: Ruta 16, Ruta 21, Isla Urano, (en todas las mencionadas, solamente de noche), Carril Bicis y Río Cancri (en todo momento)
+23- Ekans: Ruta 3, Ruta 4, Ruta 16, Bosque Siluam, Ruta 33 (noche), Cueva Neith (afuera), Costa Cetácea y Campo Blazar
+24- Arbok: Ruta 16, Bosque Siluam, Ruta 33 (noche), Cueva Neith (afuera), Costa Cetácea y Campo Blazar
+25- Pikachu: Isla Energía, Campo Magnetar y puede salir aleatoriamente en X ubicación con la misión de los iniciales
+25.1- Pikachu Coqueta y sus aspectos: Una vez capturadas todas las evoluciones y formas derivadas de Pikachu, Eevee y Riolu, hablar con la chica que lo tiene en el Club de Pueblo Wezen, y con ella se le cambia la ropa.
+26- Raichu: Campo Magnetar
+26.1- Raichu Alola: Campo Magnetar
+27- Sandshrew: Ruta 5, Cueva Astilla, Cueva Extravío, Desierto del Gaara, Cueva Neith (adentro), Ruinas Andrómeda y Desierto Escorpio
+27.1-Sandshrew Alola: Cueva Helada, Monte Piscis y Cueva Orión
+28- Sandslash: Cueva Rocosa, Cueva Extravío, Desierto del Gaara, Túnel Gaara, Cueva Neith (adentro), Cueva Magmática, Cueva Retaguardia (Centro), Ruinas Andrómeda y Desierto Escorpio
+28.1- Sandslash Alola: Cueva Retaguardia (Centro), Monte Piscis y Cueva Orión
+29-Nidoran H: Ruta 6, Zona Safari (Norte y Este), Ruta 38, Monte León y Campo Blazar
+30- Nidorina: Zona Safari (Norte y Este), Cueva Neith (afuera) Ruta 38, Monte León y Campo Blazar
+31- Nidoqueen: Monte León y Campo Blazar
+32- Nidoran M: Ruta 6, Zona Safari (Norte y Este), Ruta 38, Monte León y Campo Blazar
+33- Nidorino: Zona Safari (Norte y Este), Cueva Neith (afuera) Ruta 38, Monte León y Campo Blazar
+34- Nidoking: Monte León y Campo Blazar
+35- Clefairy: Cueva Moonlight, Monte León y Bosque Hechizo (zona verde)
+36- Clefable: Monte León y Bosque Hechizo (zona verde)
+37- Vulpix: Ruta 16, Ruta 18, Ruta Andrómeda, Ruinas Andrómeda y Monte Selenio
+37.1 - Vulpix Alola: Ruta 11, Ruta 13 y Monte Orión
+38- Ninetales: Cueva Retaguardia (Palacio), Ruta Andrómeda, Ruinas Andrómeda y Monte Selenio
+38.1- Ninetales Alola: Cueva Retaguardia (Palacio) y Monte Orión
+39- Jigglypuff: Ruta 8, Monte León y Bosque Hechizo (zona verde)
+40- Wigglytuff: Monte León y Bosque Hechizo (zona verde)
+41- Zubat: Playa Naos, Carril Bicis, Ruta 14, Playa Vega, Puerto Jungla, Ruta 26, Isla Flecha, Isla Urano, (en todas las anteriores, solamente de noche) Pozo Talo, Cueva Astilla, Torre Pokémon, Ruta 10, Cueva Helada, Cueva Extravío, Cueva Vendaval, Calle Victoria, Cueva Remolino, Mansión Hollow, Cueva Cetácea (en todo momento)
+42- Golbat: Carril Bicis, Ruta 14, Playa Vega, Puerto Jungla, Ruta 26, Isla Flecha, Ruta 28, Ruta 30 (en todas las anteriores, solamente de noche), Cueva Rocosa, Túnel Gaara, Cueva Vendaval, Calle Victoria, Cueva Chuzo, Cueva Neith (afuera), Cueva Oceánica, Cueva Remolino, Mansión Hollow, Cueva Cetácea (en todo momento)
+43- Oddish: Zona Safari (Norte), Ruta 20, Río Acuario,
+44- Gloom: Zona Safari (Norte), Ruta 20, Ruta 30 y Río Acuario
+45- Vileplume: Río Acuario
+46- Paras: Granja Mu-Mu, Ruta 9, Zona Safari (en la norte sale de día y en la este de noche), Ruta 20, Ruta 21, Parque Caloris (evento) y Bosque Nero,
+47- Parasect: Ruta 20, Ruta 21, Parque Caloris (evento) y Bosque Nero
+48- Venonat: Ruta 8, Zona Safari (Sur y Oeste), Parque Caloris (evento) y Bosque Nero
+49- Venomoth: Zona Safari (Sur y Oeste), Ruta 27, Ruta 28, Parque Caloris (evento), Santuario Terra y Bosque Nero
+50- Diglett: Túnel Yucca, Cueva Cetácea y Desierto Escorpio
+50.1- Diglett Alola: Túnel Yucca, Cueva Sextante y Cueva Magnetar
+51- Dugtrio: Túnel Yucca, Cueva Magmática, Cueva Cetácea y Desierto Escorpio
+51.1- Dugtrio Alola: Túnel Yucca, Cueva Magmática, Cueva Sextante y Cueva Magnetar
+52-Meowth: Granja Mu-mu, Ruta 9, Ciudad Polar, Ruta 12 y Templo Passimian
+52.1- Meowth Alola: Granja Mu-mu, Ruta 9, Ciudad Polar, Ruta 12 y Templo Passimian
+52.2- Meowth Galar: Zona Extravío, Ciudad Polar, Ruta 12, Templo Passimian y Templo Wailord
+53- Persian: Ciudad Polar, Ruta 12 y Templo Passimian
+53.5- Persian Alola: Ciudad Polar, Ruta 12 y Templo Passimian
+54- Psyduck: Pozo Talo, Zona Safari (Sur), Calle Victoria (Surf), Cueva Oceánica (surf), Playa Vida (arena), Playa Lyra (arena), Ruta 42 (arena), Bosque Centauri (arena), Cueva Elemental (surf)
+55- Golduck: Pozo Talo (Surf y Supercaña) Zona Safari (Sur), Calle Victoria (Surf), Cueva Oceánica (surf), Playa Vida (arena), Playa Lyra (arena), Ruta 42 (arena), Bosque Centauri (arena), Cueva Elemental (surf)
+56- Mankey: Ruta 4, Ruta 6, Bosque Fugaz, Playa Vida y Monte Selenio 
+57- Primeape: Ruta 27, Ruta 28, Bosque Fugaz, Cueva Roja, Cueva Retaguardia (Palacio), Playa Vida y Monte Selenio
+58- Growlithe: Granja Mu-mu, Ruta 9, Ciudad Polar (día), Ruta 12 (día), Torre Campana y Volcán Lamento (caminando y lava)
+58.1- Growlithe Hisui: Granja Mu-mu, Ruta 9, Cueva Ardiente, Torre Campana y Volcán Lamento (caminando y lava)
+59- Arcanine: Volcán Lamento  (caminando y lava)
+59.1- Arcanine Hisui: Volcán Lamento (caminando y lava)
+60- Poliwag: Ciudad Naos, Ciudad Sirio, Ruta 12 (agua), Cueva Moonlight (agua), Valle Llanos (surf), Cueva Cetácea (agua), Río Pegaso (agua), Pantano Seísmo (agua)
+61- Poliwhirl: : Ciudad Naos (Supercaña), Ciudad Sirio (Supercaña), Ruta 12 (agua excepto Caña Vieja), Cueva Moonlight (agua excepto Caña Vieja), Valle Llanos (surf), Cueva Cetácea (agua excepto Caña Vieja), Río Pegaso (agua excepto Caña Vieja), Pantano Seísmo (agua excepto Caña Vieja)
+62- Poliwrath: Valle Llanos (surf), Cueva Cetácea (Surf y Supercaña) Río Pegaso (Surf y Supercaña) y Pantano Seísmo (Surf y Supercaña)
+63- Abra: Ruta 2, Bosque Hechizo (zona verde) y Valle Supernova
+64- Kadabra: Bosque Tormenta, Bosque Hechizo (zona verde), Cueva Retaguardia (Supervivencia) y Valle Supernova
+65- Alakazam: Bosque Hechizo (zona verde) y Valle Supernova
+66- Machop: Ruta 3 (día), Ruta 4, Ruta 6, Cueva Moonlight, Calle Victoria, Cueva Elemental, Valle Espíritu
+67- Machoke: Cueva Moonlight, Calle Victoria, Cueva Oceánica, Cueva Roja, Cueva Retaguardia (Palacio) y Cueva Elemental
+68- Machamp: Cueva Elemental
+69- Bellsprout: Granja Mu-mu, Ruta 9, Ruta 20 y Costa Virgo
+70- Weepinbell: Ruta 20, Ruta 30, y Costa Virgo
+71- Victreebell: Costa Virgo
+72- Tentacool: Ruta 3 (agua), Ciudad Spica, Ruta 4 (agua), Ruta 6, Ruta 7, Isla Calor, Ruta 19 (Sur, solo surfeando), Pueblo Luna (Surf) Ciudad Antares (Surf), Ruta 21 (agua, salvo buceando), Pueblo Luz (agua), Ruta 22, Ruta 23, Isla Viento (afuera en el agua), Ruta 24 (agua, salvo buceando), Isla Sol, Puerto Jungla (agua), Ruta 26 (agua), Pueblo Wezen, Ruta 27 (agua), Ruta 35, Isla Venus (agua), Ruta 36, Isla Terra, Ruta 37, Isla Marte, Ruta 39, Ruta 40 (agua, salvo buceando), Cueva Remolino (Surf), Isla Halley (Surf), Ruta 41 (Surf), Playa Vida (Surf), Playa Brújula (Surf), Ruta 43 (Surf), Campo Blazar (agua), Playa Géminis (Surf), Ruta 44 (Surf), Costa Tauro (surf) y Desierto Escorpio (surf) 
+73- Tentacruel: Ruta 3 (agua), Ciudad Spica, Ruta 4 (agua), Ruta 6, Ruta 7, Isla Calor, Ruta 21 (agua, salvo buceando), Pueblo Luz (agua), Ruta 22, Ruta 23, Isla Viento (afuera en el agua), Ruta 24 (agua, salvo buceando), Isla Sol, Puerto Jungla (agua), Ruta 26 (agua), Pueblo Wezen, Ruta 27 (agua), Ruta 35, Isla Venus (agua), Ruta 36, Isla Terra, Ruta 37, Isla Marte, Ruta 39, Ruta 40 (agua, salvo buceando), Cueva Remolino (Surf), Isla Halley (Surf), Ruta 41 (Surf), Playa Vida (Surf), Playa Brújula (Surf), Ruta 43 (Surf), Campo Blazar (agua), Playa Géminis (Surf), Ruta 44 (Surf), Costa Tauro (surf) y Desierto Escorpio (surf)
+74- Geodude: Cueva Astilla, Túnel Yucca, Cueva Extravío, Ruta 18, Cueva Rocosa, Túnel Gaara, Cueva Caliente, Costa Cetácea, Cueva Cetácea y Volcán Lamento
+74.1- Geodude Alola: Cueva Astilla, Túnel Yucca, Cueva Extravío, Ruta 18, Cueva Rocosa, Túnel Gaara, Cueva Caliente, Cueva Cetácea y Cueva Magnetar
+75- Graveler: Ruta 18, Cueva Rocosa, Túnel Gaara, Cueva Caliente, Cueva Magmática, Costa Cetácea, Cueva Cetácea y Volcán Lamento
+75.1- Graveler Alola: Ruta 18, Cueva Rocosa, Túnel Gaara, Cueva Caliente, Cueva Magmática, Cueva Cetácea y Cueva Magnetar
+76- Golem: Cueva Retaguardia (Fábrica) Costa Cetácea, Cueva Cetácea y Volcán Lamento
+76.1- Golem Alola: Cueva Retaguardia (Fábrica), Cueva Cetácea y Cueva Magnetar
+77- Ponyta: Carril Bicis (día), Ruta 27, Ruta 28 y Desierto Escorpio
+77.1 Ponyta Galar: Carril Bicis (noche), Ruta 16, Bosque Místico (noche) y Bosque Hechizo (rosa)
+78- Rapidash: Ruta 27, Ruta 28 y Desierto Escorpio
+78.1 Rapidash Galar: Bosque Místico (noche) y Bosque Hechizo (rosa)
+79:- Slowpoke: Pozo Talo, Cueva Oceánica (surf), Playa Brújula (día, arena), Bosque Centauri (agua y en la arena de día), Playa Géminis (día, arena), Costa Virgo (surf), Campo Púlsar (surf), Bosque Hechizo (surf), Río Cancri (agua) y Monte Selenio (surf)
+79.1- Slowpoke Galar: Pozo Talo (caminando), Playa Vega (arena), Playa Brújula, Bosque Centauri, Playa Géminis (en las 3 últimas, arena de noche)
+80- Slowbro: Pozo Talo (surf y supercaña), Cueva Oceánica (surf), Playa Brújula (día, arena), Bosque Centauri (agua, excepto Caña Vieja, y en la arena de día), Playa Géminis (día, arena), Costa Virgo (surf), Campo Púlsar (surf), Bosque Hechizo (surf), Río Cancri (agua, excepto Caña Vieja) y Monte Selenio (surf)
+80.1- Slowbro Galar: Cueva Oceánica (caminando), Playa Brújula, Bosque Centauri, Playa Géminis (en las 3, arena de noche)
+81- Magnemite: Isla Energía, Cueva Metal y Cueva Magnetar
+82- Magneton: Isla Energía, Cueva Metal, Laboratorio Voltio, Cueva Oceánica y Cueva Magnetar
+83- Farfetch´d: Zona Safari (Sur, noche; Oeste, día) y Río Acuario
+83.1- Farfetch´d Galar: Zona Safari (Sur, día), Ruta 34 y Río Acuario
+84- Doduo: Zona Safari (Este), Carril Bicis, Ruta 27, Ruta 28 e Isla Urano
+85- Dodrio: Zona Safari (Este), Ruta 27 y Ruta 28
+86- Seel: Ruta 11 (cañas), Ruta 13 (cañas), Ruta 15 (cañas), Cueva Helada, Cueva Vendaval, Monte Piscis y Cueva Orión (agua)
+87- Dewgong: Ruta 11 (caña buena y super), Ruta 13 (caña buena y super), Ruta 15 (caña buena y super), Cueva Vendaval, Cueva Chuzo, Cueva Retaguardia (Palacio, surfeando) Monte Piscis (salvo caña vieja) y Cueva Orión (agua, salvo caña vieja)
+88- Grimer: Cloaca Polar, Cueva Neith, Cueva Sextante
+88.1- Grimer Alola:
+89- Muk:
+89.1- Muk Alola:
+90- Shellder:
+91- Cloyster:
+92- Gastly:
+93- Haunter: Cueva Retaguardia (Supervivencia)
+94- Gengar:
+95- Onix: Cueva Retaguardia (Supervivencia)
+95.1- Onix de Cristal:
+96- Drowzee:
+97- Hypno:
+98- Krabby:
+99- Kingler:
+100- Voltorb:
+100.1- Voltorb Hisui:
+101- Electrode:
+101.1- Electrode Hisui:
+102- Exeggcute:
+103- Exeggutor: Cueva Retaguardia (Zona)
+103.1- Exeggutor Alola: Cueva Retaguardia (Zona)
+104- Cubone: 
+105- Marowak: Cueva Retaguardia (Torneo), Volcán Lamento
+105.1- Marowak Alola: Cueva Retaguardia (Torneo), Volcán Lamento
+106- Hitmonlee:
+107- Hitmonchan:
+108- Lickitung: Cueva Retaguardia (Supervivencia)
+109- Koffing:
+110- Weezing: Cueva Retaguardia (Supervivencia) 
+110- Weezing Galar:

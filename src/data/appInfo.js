@@ -1,7 +1,7 @@
 // Versión pública mostrada en la interfaz de Reloadex.
 // Fuente de verdad: este archivo, package.json, android/app/build.gradle y el
 // manifest del último release. En cada cambio de versión hay que subir los cuatro.
-const SOURCE_VERSION = '1.1.5';
+const SOURCE_VERSION = '1.1.6';
 const LATEST_VERSION_KEY = 'reloadex.latestVersion';
 const VERSION_EVENT = 'reloadex:version';
 

@@ -4,7 +4,8 @@ import {
   ArrowLeft, BookOpen, ChevronDown, Compass, Filter, Flag,
   List, Map, Search, Sparkles, Sword, Trophy,
 } from 'lucide-react';
-import guideData from '../data/guide.json';
+import { loadData } from '../utils/dataLoader';
+import LoadingSpinner from './LoadingSpinner';
 import { safeBottom, safeTop } from '../utils/safeArea';
 
 // =============================================================
@@ -156,6 +157,23 @@ const SectionView = ({ section, chapter, domId }) => {
 };
 
 const GuiaView = ({ onBack, target = null }) => {
+  const [guideData, setGuideData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadData('guide').then(data => {
+      setGuideData(data);
+      setLoading(false);
+    }).catch(error => {
+      console.error('Error loading guide:', error);
+      setLoading(false);
+    });
+  }, []);
+
+  if (loading || !guideData) {
+    return <LoadingSpinner message="Cargando guía..." />;
+  }
+
   const chapters = guideData.chapters;
   const [region, setRegion] = useState(target ? 'Todo' : 'Star');
   const [phase, setPhase] = useState('Todo');

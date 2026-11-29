@@ -249,9 +249,6 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
               >
                 <ArrowLeft size={20} />
               </button>
-              <span className="pill bg-black/40 px-3.5 py-1.5 font-mono text-sm font-bold tabular-nums text-[#C0C0C0] ring-2 ring-white/20">
-                {formatId(id)}
-              </span>
               <img
                 src="/logo-ui.png?v=2"
                 alt="Reloadex"
@@ -452,15 +449,10 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                 {/* Descripción */}
                 <Card>
                   <SectionTitle icon={FileText} color={primary}>Ficha</SectionTitle>
-                  {pokemon.description ? (
-                    <p className="mt-4 text-sm leading-7 text-white/75 sm:text-[15px]">
-                      {pokemon.description}
-                    </p>
-                  ) : (
-                    <p className="mt-4 text-sm italic text-white/45">
-                      Esta ficha no tiene descripción en la Pokédex del juego.
-                    </p>
-                  )}
+                  <p className="mt-4 text-sm leading-7 text-white/75 sm:text-[15px]">
+                    <span className="font-mono font-bold tabular-nums text-[#C0C0C0]">{formatId(id)} </span>
+                    {pokemon.description || 'Esta ficha no tiene descripción en la Pokédex del juego.'}
+                  </p>
                 </Card>
 
                 {/* Datos físicos */}

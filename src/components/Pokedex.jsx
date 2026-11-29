@@ -1,13 +1,14 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, Filter, X, ChevronUp, ChevronLeft, ChevronRight as ChevronRightIcon,
   Sparkles, Heart, Volume2,
 } from 'lucide-react';
-import { pokemonData } from '../data/pokemonIndex';
+import { loadPokemonIndex } from '../utils/pokemonLoader';
+import LoadingSpinner from './LoadingSpinner';
 import {
   spriteUrl, spriteFallbacks, cryUrl, cryFallbacks,
-  formatId, typeColor, typeName, typeIcon,
+  typeColor, typeName, typeIcon,
 } from '../utils/sprites';
 import TypeFilter from './TypeFilter';
 import GenerationFilter from './GenerationFilter';
@@ -70,7 +71,7 @@ function PaginationControls({ safePage, totalPages, onPrev, onNext, pageSize, on
 
 // Índice precalculado una sola vez: evita ~6.000 toLowerCase() por pulsación
 // y hace que ordenar por nombre no use Intl.Collator en cada comparación.
-const SEARCH_INDEX = pokemonData.map((p) => {
+const buildSearchIndex = (data) => data.map((p) => {
   const name = (p.name || '').toLowerCase();
   return {
     id: String(p.id),
@@ -93,6 +94,20 @@ const loadFavorites = () => {
 };
 
 export default function Pokedex({ onBack, onSelect }) {
+  const [pokemonData, setPokemonData] = useState([]);
+  const SEARCH_INDEX = useMemo(() => buildSearchIndex(pokemonData), [pokemonData]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadPokemonIndex().then(data => {
+      setPokemonData(data);
+      setLoading(false);
+    }).catch(error => {
+      console.error('Error loading pokemon:', error);
+      setLoading(false);
+    });
+  }, []);
+
   const [searchTerm, setSearchTerm] = useState('');
   // La respuesta del input va primero; el filtrado pesado se aplaza.
   const deferredSearch = useDeferredValue(searchTerm);
@@ -128,7 +143,6 @@ export default function Pokedex({ onBack, onSelect }) {
 
   const filtered = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
-    const qNum = q.replace(/^#/, '');
     const indices = [];
     for (let i = 0; i < pokemonData.length; i += 1) {
       const p = pokemonData[i];
@@ -138,7 +152,7 @@ export default function Pokedex({ onBack, onSelect }) {
       if (favoritesOnly && !favorites.has(Number(p.id))) continue;
       if (q) {
         const s = SEARCH_INDEX[i];
-        if (!s.name.includes(q) && !s.id.includes(qNum) && !s.displayName.includes(q) && !s.baseFormName.includes(q)) continue;
+        if (!s.name.includes(q) && !s.displayName.includes(q) && !s.baseFormName.includes(q)) continue;
       }
       indices.push(i);
     }
@@ -156,7 +170,7 @@ export default function Pokedex({ onBack, onSelect }) {
       }
     });
     return indices.map((i) => pokemonData[i]);
-  }, [deferredSearch, selectedTypes, selectedGeneration, sort, formFilter, favoritesOnly, favorites]);
+  }, [pokemonData, SEARCH_INDEX, deferredSearch, selectedTypes, selectedGeneration, sort, formFilter, favoritesOnly, favorites]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(page, totalPages);
@@ -228,6 +242,10 @@ export default function Pokedex({ onBack, onSelect }) {
       return next;
     });
   };
+
+  if (loading) {
+    return <LoadingSpinner message="Cargando Pokédex..." />;
+  }
 
   return (
     <div className="min-h-screen app-screen safe-bottom">
@@ -427,7 +445,7 @@ function bst(p) {
   return (s.hp || 0) + (s.attack || 0) + (s.defense || 0) + (s.spAttack || 0) + (s.spDefense || 0) + (s.speed || 0);
 }
 
-function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
+const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
   const [shiny, setShiny] = useState(false);
   const [playing, setPlaying] = useState(false);
   const fallbackIndex = React.useRef(0);
@@ -488,10 +506,7 @@ function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-xs font-bold tracking-wider text-[#C0C0C0]">
-            {formatId(pokemon.id)}
-          </div>
-          <div className="mt-0.5 flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <h2 className="truncate text-lg font-semibold leading-tight tracking-[-0.03em] text-white drop-shadow-sm sm:text-xl">
               {pokemon.name}
             </h2>
@@ -560,7 +575,11 @@ function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
       </div>
     </div>
   );
-}
+}, (prevProps, nextProps) => {
+  // Solo re-renderiza si el ID del Pokémon o el estado de favorito cambió
+  return prevProps.pokemon.id === nextProps.pokemon.id && 
+         prevProps.isFavorite === nextProps.isFavorite;
+});
 
 function Sheet({ title, children, onClose, compact = false, wide = false }) {
   return (

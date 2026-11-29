@@ -119,4 +119,4 @@ const TypeFilter = ({ selectedTypes = [], onToggleType, onClear, onDone }) => {
   );
 };
 
-export default TypeFilter;
+export default React.memo(TypeFilter);

@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { preloadData } from './utils/dataLoader';
 import Home from './components/Home';
 
 // Las vistas pesadas se cargan solo cuando se abren. Así el arranque no debe
@@ -132,14 +133,33 @@ function App() {
   // Precalienta la Pokédex en idle: solo carga el índice ligero (~625 KB),
   // no el dataset completo que necesita la ficha.
   useEffect(() => {
-    const warm = () => { import('./components/Pokedex'); };
+    const warm = () => { 
+      import('./components/Pokedex');
+      // Precargar datos más comunes mientras está en Home
+      if (currentView === 'home') {
+        preloadData(['pokemonIndex']);
+      }
+    };
     if ('requestIdleCallback' in window) {
       const id = window.requestIdleCallback(warm, { timeout: 2500 });
       return () => window.cancelIdleCallback?.(id);
     }
     const timer = window.setTimeout(warm, 1200);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [currentView]);
+
+  // Precarga inteligente por vista
+  useEffect(() => {
+    const viewPreloads = {
+      'pokedex': ['pokemonIndex'],
+      'guia': ['guide'],
+    };
+    
+    const toPreload = viewPreloads[currentView];
+    if (toPreload) {
+      preloadData(toPreload);
+    }
+  }, [currentView]);
 
   const pushEntry = useCallback((entry) => {
     setEntries((prev) => [...prev, entry]);

@@ -15,7 +15,7 @@
 // =============================================================
 
 import reloadexData from './reloadex.json';
-import { pokemonData as officialData } from './pokemon.original.backup.js';
+// import { pokemonData as officialData } from './pokemon.original.backup.js';
 
 // La numeración de Reloadex es la de los sprites del juego. Las generaciones se
 // derivan de esa numeración para que TODAS las entradas (formas y IDs propios)
@@ -81,13 +81,14 @@ const gameNameKey = (value) => {
   return key.replace(/^\?u/, 'qu').replace(/^\?w/, 'qw');
 };
 
+// officialData ya no es necesario porque reloadex.json tiene tipos completos
 const officialByName = new Map();
 const officialById = new Map();
-for (const entry of officialData) {
-  const key = gameNameKey(entry.name);
-  if (key && !officialByName.has(key)) officialByName.set(key, entry.types || []);
-  officialById.set(Number(entry.id), entry);
-}
+// for (const entry of officialData) {
+//   const key = gameNameKey(entry.name);
+//   if (key && !officialByName.has(key)) officialByName.set(key, entry.types || []);
+//   officialById.set(Number(entry.id), entry);
+// }
 
 const baseIdOf = (p) => {
   if (p?.baseForm != null) return Number(p.baseForm);

@@ -56,4 +56,4 @@ const GenerationFilter = ({ selectedGeneration, onSelectGeneration }) => {
   );
 };
 
-export default GenerationFilter;
+export default React.memo(GenerationFilter);

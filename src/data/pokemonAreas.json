@@ -1,11 +1,18 @@
 {
   "version": 2,
-  "source": "GML de Pokémon Reloaded (AparicionSalvajes, Intercambiador*, CreateNPC*, CreateDoors) + txt_menu/txt_places/txt_character + NameLugar",
+  "source": "GML de Pokémon Reloaded (AparicionSalvajes, Intercambiador*, CreateNPC*, CreateDoors) + txt_menu/txt_places/txt_character + NameLugar + Guía de Obtención",
   "stats": {
     "pokemon": 1171,
-    "wildEntries": 9047,
+    "wildEntries": 9077,
     "trades": 12,
-    "zones": 194,
+    "zones": 200,
+    "guide": {
+      "entries": 118,
+      "addedZones": 21,
+      "addedNotes": 8,
+      "unresolved": 0,
+      "unresolvedNames": []
+    },
     "modes": {
       "1": "Caminando",
       "2": "Haciendo Surf",
@@ -37,7 +44,9 @@
         }
       ],
       "trades": [],
-      "notes": []
+      "notes": [
+        "puede salir aleatoriamente en X ubicación con la misión de los iniciales"
+      ]
     },
     "2": {
       "wild": [
@@ -139,7 +148,9 @@
         }
       ],
       "trades": [],
-      "notes": []
+      "notes": [
+        "Criando a Charizard aleatoriamente en X ubicación con la misión de los iniciales"
+      ]
     },
     "5": {
       "wild": [
@@ -201,7 +212,9 @@
         }
       ],
       "trades": [],
-      "notes": []
+      "notes": [
+        "Evolucionando a Charmander por nivel"
+      ]
     },
     "6": {
       "wild": [
@@ -263,7 +276,9 @@
         }
       ],
       "trades": [],
-      "notes": []
+      "notes": [
+        "Evolucionando a Charmeleon por nivel"
+      ]
     },
     "7": {
       "wild": [
@@ -283,7 +298,10 @@
         }
       ],
       "trades": [],
-      "notes": []
+      "notes": [
+        "aleatoriamente en X ubicación con la misión de los iniciales",
+        "Cambiar de ropa a un Squirtle en el Club de Pueblo Wezen"
+      ]
     },
     "8": {
       "wild": [
@@ -450,6 +468,14 @@
           "when": "Día y noche",
           "level": "59-82",
           "weight": 10
+        },
+        {
+          "zone": "Paraíso Floral",
+          "detail": "Los martes",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Parque Caloris",
@@ -1007,6 +1033,14 @@
           "weight": 120
         },
         {
+          "zone": "Torre Campana",
+          "detail": "",
+          "when": "Día",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Torre Iris",
           "detail": "Caminando",
           "when": "Día",
@@ -1109,6 +1143,14 @@
           "when": "Día y noche",
           "level": "57-80",
           "weight": 60
+        },
+        {
+          "zone": "Torre Campana",
+          "detail": "",
+          "when": "Día",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Torre Iris",
@@ -1311,6 +1353,14 @@
           "weight": 80
         },
         {
+          "zone": "Cueva Neith",
+          "detail": "Afuera",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Isla Venus",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -1373,6 +1423,14 @@
           "weight": 40
         },
         {
+          "zone": "Cueva Neith",
+          "detail": "Afuera",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Isla Venus",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -1426,10 +1484,21 @@
           "when": "Día y noche",
           "level": "2-20",
           "weight": 10
+        },
+        {
+          "zone": "Isla Energía",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         }
       ],
       "trades": [],
-      "notes": []
+      "notes": [
+        "puede salir aleatoriamente en X ubicación con la misión de los iniciales",
+        "Una vez capturadas todas las evoluciones formas derivadas de Pikachu Eevee Riolu hablar con la chica que lo tiene en el Club de Pueblo Wezen con ella se le cambia la ropa."
+      ]
     },
     "26": {
       "wild": [
@@ -1550,6 +1619,14 @@
     },
     "28": {
       "wild": [
+        {
+          "zone": "Cueva Extravío",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
         {
           "zone": "Cueva Magmática",
           "detail": "Caminando",
@@ -1696,6 +1773,14 @@
           "weight": 40
         },
         {
+          "zone": "Cueva Neith",
+          "detail": "Afuera",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Isla Venus",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -1838,6 +1923,14 @@
           "when": "Día y noche",
           "level": "59-82",
           "weight": 40
+        },
+        {
+          "zone": "Cueva Neith",
+          "detail": "Afuera",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Isla Venus",
@@ -2405,6 +2498,14 @@
           "weight": 100
         },
         {
+          "zone": "Cueva Neith",
+          "detail": "Afuera",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Cueva Oceánica",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -2637,6 +2738,14 @@
           "when": "Día y noche",
           "level": "56-79",
           "weight": 100
+        },
+        {
+          "zone": "Granja Mu-Mu",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Parque Caloris",
@@ -2888,6 +2997,14 @@
           "weight": 100
         },
         {
+          "zone": "Santuario Terra",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Zona Safari (Oeste)",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -3016,6 +3133,14 @@
           "when": "Día y noche",
           "level": "30-33",
           "weight": 30
+        },
+        {
+          "zone": "Granja Mu-Mu",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Paraíso Aether",
@@ -3523,6 +3648,14 @@
           "weight": 50
         },
         {
+          "zone": "Granja Mu-Mu",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Guarida Magma",
           "detail": "En la lava",
           "when": "Día y noche",
@@ -3542,6 +3675,14 @@
           "when": "Día y noche",
           "level": "15-18",
           "weight": 20
+        },
+        {
+          "zone": "Torre Campana",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Torre Iris",
@@ -4352,6 +4493,14 @@
           "weight": 80
         },
         {
+          "zone": "Granja Mu-Mu",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Ruta 20",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -4809,6 +4958,14 @@
           "when": "Día y noche",
           "level": "31-36",
           "weight": 150
+        },
+        {
+          "zone": "Pueblo Luz (agua)",
+          "detail": "Agua",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Pueblo Wezen",
@@ -5634,6 +5791,14 @@
           "when": "Día y noche",
           "level": "55-78",
           "weight": 100
+        },
+        {
+          "zone": "Pueblo Luz (agua)",
+          "detail": "Agua",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Pueblo Wezen",
@@ -6923,6 +7088,14 @@
           "weight": 170
         },
         {
+          "zone": "Isla Energía",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Paraíso Aether",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -6978,11 +7151,27 @@
           "weight": 80
         },
         {
+          "zone": "Isla Energía",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Lab. Voltio",
           "detail": "Caminando",
           "when": "Día y noche",
           "level": "59-69",
           "weight": 100
+        },
+        {
+          "zone": "Laboratorio Voltio",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Paraíso Aether",
@@ -50407,6 +50596,14 @@
           "weight": 10
         },
         {
+          "zone": "Paraíso Floral",
+          "detail": "Los martes",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Parque Caloris",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -51348,10 +51545,21 @@
           "when": "Día y noche",
           "level": "2-20",
           "weight": 10
+        },
+        {
+          "zone": "Isla Energía",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         }
       ],
       "trades": [],
-      "notes": []
+      "notes": [
+        "puede salir aleatoriamente en X ubicación con la misión de los iniciales",
+        "Una vez capturadas todas las evoluciones formas derivadas de Pikachu Eevee Riolu hablar con la chica que lo tiene en el Club de Pueblo Wezen con ella se le cambia la ropa."
+      ]
     },
     "898": {
       "wild": [
@@ -55516,6 +55724,14 @@
           "weight": 120
         },
         {
+          "zone": "Torre Campana",
+          "detail": "",
+          "when": "Día",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Torre Iris",
           "detail": "Caminando",
           "when": "Día",
@@ -55618,6 +55834,14 @@
           "when": "Día y noche",
           "level": "57-80",
           "weight": 60
+        },
+        {
+          "zone": "Torre Campana",
+          "detail": "",
+          "when": "Día",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Torre Iris",
@@ -55763,6 +55987,14 @@
     },
     "2003": {
       "wild": [
+        {
+          "zone": "Cueva Extravío",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
         {
           "zone": "Cueva Magmática",
           "detail": "Caminando",
@@ -56100,6 +56332,14 @@
           "when": "Día y noche",
           "level": "30-33",
           "weight": 30
+        },
+        {
+          "zone": "Granja Mu-Mu",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Paraíso Aether",
@@ -59938,6 +60178,14 @@
           "weight": 30
         },
         {
+          "zone": "Granja Mu-Mu",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Paraíso Aether",
           "detail": "Caminando",
           "when": "Día y noche",
@@ -62985,6 +63233,14 @@
           "weight": 50
         },
         {
+          "zone": "Granja Mu-Mu",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
+        },
+        {
           "zone": "Guarida Magma",
           "detail": "En la lava",
           "when": "Día y noche",
@@ -63004,6 +63260,14 @@
           "when": "Día y noche",
           "level": "15-18",
           "weight": 20
+        },
+        {
+          "zone": "Torre Campana",
+          "detail": "",
+          "when": "",
+          "level": "",
+          "weight": 0,
+          "source": "guia"
         },
         {
           "zone": "Torre Iris",

@@ -103,4 +103,7 @@ const PokemonCard = ({ pokemon, onClick }) => {
   );
 };
 
-export default PokemonCard;
+export default React.memo(PokemonCard, (prevProps, nextProps) => {
+  // Solo re-renderiza si el ID del Pokémon cambió
+  return prevProps.pokemon.id === nextProps.pokemon.id;
+});
