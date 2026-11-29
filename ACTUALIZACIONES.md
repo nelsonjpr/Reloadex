@@ -7,7 +7,7 @@ versión destino y las notas breves del manifest. Tiene dos botones:
 usar la app con normalidad y mantiene abajo el botón de actualización (el aviso no
 vuelve a aparecer en esa sesión). El número mostrado en la pantalla sale de `APP_VERSION`
 y se actualiza en cuanto el actualizador detecta el último release, sin quedar
-atrapado en una versión antigua del bundle. En el código fuente es **1.1.3**.
+atrapado en una versión antigua del bundle. En el código fuente es **1.1.4**.
 
 Tanto el botón inferior como **Actualizar ahora** del modal usan el mismo flujo:
 abren una tarjeta opaca sobre todo y la descarga empieza en el acto. La tarjeta muestra:
@@ -87,6 +87,12 @@ de que cargue la web): los `splash.png` ya solo llevan el fondo cyberpunk rojo/n
 y el splash del sistema (Android 12+) usa icono transparente. El logo queda únicamente
 en el centro de la animación roja del splash web (`index.html`), como estaba antes.
 Cambia el código nativo, por eso se publica un **APK completo** (`versionCode 15`).
+
+La v1.1.4 adelanta el logo del splash web: se generó `logo-splash.webp` (14 KB
+desde el PNG de 1,6 MB) y se **incrusta como data URI dentro de `index.html`**, así
+que no hay petición de red ni espera de decodificación; además el splash espera a
+que la imagen esté lista antes de desaparecer. Es actualización solo web
+(`nativeVersionCode 15`).
 
 ## Versiones y firma
 

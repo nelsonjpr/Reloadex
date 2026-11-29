@@ -19,11 +19,16 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 // y se funde cuando la app ya tiene contenido propio, sin bloquear el arranque.
 const splash = document.getElementById('app-splash')
 if (splash) {
-  window.setTimeout(() => {
+  // El logo va embebido como WebP en el HTML: esperamos a que se decodifique
+  // antes de fundir el splash para que nunca aparezca "CARGANDO..." sin logo.
+  const logo = splash.querySelector('img')
+  const logoReady = logo?.decode ? logo.decode().catch(() => {}) : Promise.resolve()
+  const minVisible = new Promise((resolve) => window.setTimeout(resolve, 420))
+  Promise.all([logoReady, minVisible]).then(() => {
     splash.style.transition = 'opacity 260ms ease'
     splash.style.opacity = '0'
     window.setTimeout(() => splash.remove(), 280)
-  }, 420)
+  })
 }
 
 // En la APK todo ya está dentro del paquete: registrar el service worker solo
