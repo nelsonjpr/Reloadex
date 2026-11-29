@@ -98,7 +98,7 @@ const run = (text, id, special = null, normal = null) => {
   return 0;
 };
 
-const numeroPokemonEspecial = (id) => {
+export const numeroPokemonEspecial = (id) => {
   if (!Number.isFinite(id) || id <= 0 || id > 500000) return 0;
   if (id > 200000) return numeroPokemonEspecial(id - 200000);
   if (id > 150000) return numeroPokemonEspecial(id - 150000);

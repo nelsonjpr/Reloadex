@@ -147,7 +147,7 @@ const QuestsView = ({ onBack, onOpenGuide }) => {
   const visibleQuests = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
 
   return (
-    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+24px)]">
+    <div className="min-h-screen app-screen safe-bottom">
       <div className="mx-auto max-w-6xl px-4 pb-8" style={safeTop(24)}>
         <header className="mb-6">
           <div className="flex items-center gap-3">

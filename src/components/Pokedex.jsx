@@ -11,7 +11,7 @@ import {
 } from '../utils/sprites';
 import TypeFilter from './TypeFilter';
 import GenerationFilter from './GenerationFilter';
-import { safeTop } from '../utils/safeArea';
+import { safeBottom, safeTop } from '../utils/safeArea';
 
 // =============================================================
 // Reloadex — Pokédex profesional (Pokémon Reloaded)
@@ -230,7 +230,7 @@ export default function Pokedex({ onBack, onSelect }) {
   };
 
   return (
-    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+24px)]">
+    <div className="min-h-screen app-screen safe-bottom">
       {/* Header sticky: capa superior, fondo sólido con glass para que nada se vea a través */}
       <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[var(--app-bg)] shadow-[0_16px_36px_-24px_rgba(3,10,26,0.95)]" style={safeTop(20)}>
         <div className="mx-auto max-w-3xl px-4 pb-4">
@@ -409,7 +409,10 @@ export default function Pokedex({ onBack, onSelect }) {
           <motion.button initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="fixed bottom-6 right-6 z-[60] h-[52px] w-[52px] rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center active:scale-90"
-            style={{ boxShadow: '0 14px 34px -12px rgba(56,189,248,0.75), inset 0 1px 0 rgba(255,255,255,0.25)' }}
+            style={{
+              bottom: 'calc(max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) + 24px)',
+              boxShadow: '0 14px 34px -12px rgba(56,189,248,0.75), inset 0 1px 0 rgba(255,255,255,0.25)',
+            }}
             aria-label="Subir">
             <ChevronUp size={26} />
           </motion.button>
@@ -562,9 +565,10 @@ function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
 function Sheet({ title, children, onClose, compact = false, wide = false }) {
   return (
     <motion.div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center"
+      style={safeBottom(12)}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <div className="absolute inset-0 bg-black/60" />
-      <motion.div className={`relative w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-h-[80vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-slate-900 border border-white/10 ${compact ? 'p-4' : 'p-5'}`}
+      <motion.div className={`cyber-panel relative w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-h-[80vh] overflow-y-auto ${compact ? 'p-4' : 'p-5'}`}
         initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }} onClick={(e) => e.stopPropagation()}>
         <div className={`flex items-center justify-between ${compact ? 'mb-3' : 'mb-4'}`}>
           <h3 className="font-bold">{title}</h3>

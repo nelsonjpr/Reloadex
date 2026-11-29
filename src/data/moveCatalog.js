@@ -3,6 +3,7 @@
 // y se resuelven a través de las tablas Ataque_MT / Ataque_Nivel del GML.
 import { moves } from './moves';
 import raw from './learnsets.json';
+import gameCatalog from './moveCatalog.json';
 import movePp from './movePp.json';
 import { learnsetMethods, moveItemName, tutorName } from './learnsets';
 import { objectLocations } from './objectLocations';
@@ -51,24 +52,24 @@ for (const tutor of raw.tutors || []) {
 
 const objectById = new Map(objectLocations.map((item) => [Number(item.id), item]));
 
-const buildEntry = (move) => {
+const buildEntry = (move, forcedInternalId = null) => {
   const id = String(move.id || '');
-  let internalMoveId = null;
-  let itemId = null;
-  let tutorIndex = null;
-  let kind = null;
+  let internalMoveId = forcedInternalId != null ? Number(forcedInternalId) : null;
+  let itemId = move.itemId ?? null;
+  let tutorIndex = move.tutorIndex ?? null;
+  let kind = move.kind ?? null;
 
-  if (/^DT\d+$/.test(id)) {
+  if (!internalMoveId && /^DT\d+$/.test(id)) {
     internalMoveId = Number(id.slice(2));
     kind = 'dt';
-  } else if (/^(MO|MT)\d+$/.test(id)) {
-    itemId = itemIdByLabel.get(id) ?? null;
+  } else if (!internalMoveId && /^(MO|MT)\d+$/.test(id)) {
+    itemId = itemIdByLabel.get(id) ?? itemId;
     internalMoveId = itemId != null ? moveIdByItemId.get(itemId) ?? null : null;
     kind = id.startsWith('MO') ? 'mo' : 'mt';
-  } else if (/^TM\d+$/.test(id)) {
+  } else if (!internalMoveId && /^TM\d+$/.test(id)) {
     const tutor = tutorByClave.get(clave(move.name));
     internalMoveId = tutor?.moveId ?? null;
-    tutorIndex = tutor?.index ?? null;
+    tutorIndex = tutor?.index ?? tutorIndex;
     kind = 'tutor';
   }
 
@@ -84,19 +85,47 @@ const buildEntry = (move) => {
     internalName: internalMoveId ? raw.moves[internalMoveId - 1] : '',
     gameDescription: internalMoveId ? raw.moveDesc[internalMoveId - 1] || '' : '',
     // Coste real de Reloaded (PP que gasta el movimiento), no los PP clásicos.
-    ppCost: internalMoveId ? movePp.costs[String(internalMoveId)] ?? null : null,
+    ppCost: move.ppCost ?? (internalMoveId ? movePp.costs[String(internalMoveId)] ?? null : null),
   };
 };
 
-const MOVE_INDEX = new Map();
-export const moveEntries = [];
+export const moveCategories = ['MO', 'MT', 'DT', 'TM_TUTOR', 'OTROS'];
+export const moveCategoryNames = {
+  MO: 'Máquinas Ocultas',
+  MT: 'Máquinas Técnicas',
+  DT: 'Discos Técnicos',
+  TM_TUTOR: 'Tutores',
+  OTROS: 'Otros movimientos',
+};
+
+// El catálogo generado cubre los 866 movimientos reales del juego. Los datos
+// curados solo aportan precisión/categoría cuando existen; nunca se inventan.
+const curatedByInternal = new Map();
 for (const [category, list] of Object.entries(moves)) {
   for (const move of list || []) {
     const entry = buildEntry({ ...move, categoryKey: category });
-    MOVE_INDEX.set(entry.id, entry);
-    moveEntries.push(entry);
+    if (entry.internalMoveId) curatedByInternal.set(entry.internalMoveId, entry);
   }
 }
+
+const MOVE_INDEX = new Map();
+export const moveEntries = [];
+for (const gameMove of gameCatalog.moves || []) {
+  const curated = curatedByInternal.get(gameMove.internalId);
+  const entry = buildEntry({
+    ...gameMove,
+    id: curated?.id || gameMove.id,
+    accuracy: curated?.accuracy ?? gameMove.accuracy,
+    category: curated?.category || gameMove.category,
+    description: curated?.description || gameMove.description,
+  }, gameMove.internalId);
+  MOVE_INDEX.set(entry.id, entry);
+  moveEntries.push(entry);
+}
+
+export const movesByCategory = Object.fromEntries(
+  moveCategories.map((category) => [category, moveEntries.filter((entry) => entry.categoryKey === category)]),
+);
 
 export const getMoveEntry = (moveOrId) => {
   const id = typeof moveOrId === 'string' ? moveOrId : moveOrId?.id;

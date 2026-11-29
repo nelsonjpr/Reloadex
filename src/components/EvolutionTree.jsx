@@ -264,17 +264,17 @@ function EvolutionNode({ node, onNavigate, compact = false, branchColor = null }
 function Connector({ method, color }) {
   const Icon = methodIcon(method);
   return (
-    <div className="relative flex h-12 w-[82px] shrink-0 items-center sm:w-[104px]">
+    <div className="relative flex h-14 w-[112px] shrink-0 items-center sm:w-[132px]">
       <span
         className="h-[2px] w-full rounded-full"
         style={{ background: color, boxShadow: `0 0 8px ${color}88` }}
       />
       <span
-        className="pill absolute left-1/2 top-1/2 flex max-w-[96px] -translate-x-1/2 -translate-y-1/2 items-center gap-1 border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white/85"
+        className="pill absolute left-1/2 top-1/2 flex w-[112px] -translate-x-1/2 -translate-y-1/2 items-center gap-1 border px-2 py-1 text-[9px] font-bold uppercase leading-[1.15] tracking-wide text-white/85 sm:w-[132px]"
         style={{ background: 'var(--surface-strong)', borderColor: `${color}66` }}
       >
-        <Icon size={10} style={{ color }} className="shrink-0" />
-        <span className="truncate">{displayMethod(method)}</span>
+        <Icon size={10} style={{ color }} className="shrink-0 self-center" />
+        <span className="min-w-0 whitespace-normal break-words text-center">{displayMethod(method)}</span>
       </span>
       <ChevronRight
         size={16}
@@ -290,22 +290,22 @@ function Connector({ method, color }) {
 function BranchConnector({ method, color }) {
   const Icon = methodIcon(method);
   return (
-    <div className="relative h-[100px] w-[112px] shrink-0">
+    <div className="relative h-[100px] w-[132px] shrink-0">
       <span
-        className="absolute left-0 h-[2px] w-[112px] rounded-full"
+        className="absolute left-0 h-[2px] w-[132px] rounded-full"
         style={{ top: 39, background: color, boxShadow: `0 0 8px ${color}88` }}
       />
       <ChevronRight
         size={14}
         className="absolute -translate-y-1/2"
-        style={{ top: 39, left: 105, color, filter: `drop-shadow(0 0 5px ${color}aa)` }}
+        style={{ top: 39, left: 125, color, filter: `drop-shadow(0 0 5px ${color}aa)` }}
       />
       <span
-        className="pill absolute flex max-w-[104px] -translate-x-1/2 -translate-y-1/2 items-center gap-1 border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white/85"
-        style={{ top: 39, left: 56, background: 'var(--surface)', borderColor: `${color}66` }}
+        className="pill absolute flex w-[116px] -translate-x-1/2 -translate-y-1/2 items-center gap-1 border px-2 py-1 text-[9px] font-bold uppercase leading-[1.15] tracking-wide text-white/85"
+        style={{ top: 39, left: 66, background: 'var(--surface)', borderColor: `${color}66` }}
       >
-        <Icon size={10} style={{ color }} className="shrink-0" />
-        <span className="truncate">{displayMethod(method)}</span>
+        <Icon size={10} style={{ color }} className="shrink-0 self-center" />
+        <span className="min-w-0 whitespace-normal break-words text-center">{displayMethod(method)}</span>
       </span>
     </div>
   );

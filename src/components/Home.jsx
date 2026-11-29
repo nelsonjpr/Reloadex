@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, Users, Zap, Sparkles, Crown, Map, MapPin, ScrollText, Smile, ChevronRight } from 'lucide-react';
+import { Search, Users, Zap, Sparkles, Crown, Map, MapPin, ScrollText, Smile, ChevronRight, Swords } from 'lucide-react';
 import { readDisplayVersion } from '../data/appInfo';
 import { safeTop } from '../utils/safeArea';
 import UpdateButton from './UpdateButton';
@@ -35,6 +35,7 @@ const Home = ({ onNavigate, onOpenPalette }) => {
       title: 'HERRAMIENTAS',
       items: [
         { id: 'team', title: 'EQUIPO', description: 'CONSTRUYE TU EQUIPO', icon: Users, color: '#C0C0C0' },
+        { id: 'comparador', title: 'COMPARADOR', description: 'DUELOS 1 VS 1', icon: Swords, color: '#DC143C' },
         { id: 'guia', title: 'GUÍA', description: 'RECORRIDO POR REGIONES', icon: Map, color: '#DC143C' },
         { id: 'misiones', title: 'MISIONES', description: '144 MISIONES ACTIVAS', icon: ScrollText, color: '#C0C0C0' },
       ],
@@ -208,17 +209,7 @@ const Home = ({ onNavigate, onOpenPalette }) => {
           </p>
           
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <span
-              className="pill version-badge"
-              style={{
-                background: '#dc143c',
-                color: '#fff',
-                borderColor: '#ff4d6d',
-                boxShadow: '0 0 16px rgba(220, 20, 60, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25)',
-              }}
-            >
-              v{displayVersion}
-            </span>
+            <span className="pill version-badge">v{displayVersion}</span>
             <UpdateButton onVersion={setDisplayVersion} />
           </div>
           

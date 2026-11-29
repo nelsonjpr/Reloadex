@@ -5,7 +5,7 @@ import {
   List, Map, Search, Sparkles, Sword, Trophy,
 } from 'lucide-react';
 import guideData from '../data/guide.json';
-import { safeTop } from '../utils/safeArea';
+import { safeBottom, safeTop } from '../utils/safeArea';
 
 // =============================================================
 // Reloadex — Guía / Historia de Pokémon Reloaded
@@ -216,7 +216,7 @@ const GuiaView = ({ onBack, target = null }) => {
   const phaseOptions = ['Todo', 'inicio', 'medalla', 'liga', 'misiones', 'final'];
 
   return (
-    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+28px)]">
+    <div className="min-h-screen app-screen safe-bottom">
       <div className="mx-auto max-w-7xl px-4 pb-6 sm:pb-8" style={safeTop(24)}>
         {/* Cabecera */}
         <header className="mb-6">
@@ -432,6 +432,7 @@ const GuiaView = ({ onBack, target = null }) => {
             exit={{ opacity: 0 }}
             onClick={() => setIndexOpen(false)}
             className="fixed inset-0 z-[75] flex items-end bg-black/70 lg:hidden"
+            style={safeBottom(12)}
           >
             <motion.div
               initial={{ y: 40, opacity: 0 }}

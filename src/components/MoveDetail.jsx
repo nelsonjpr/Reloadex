@@ -27,20 +27,19 @@ const MoveDetail = ({ move, onBack, onOpenPokemon }) => {
   const [method, setMethod] = useState(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  const type = TYPE_ES[entry?.type] || entry?.type || 'normal';
-  const color = TYPE_COLOR[type] || '#DC143C';
+  // Si el juego no aporta tipo, se omite: no se inventa uno por defecto.
+  const type = entry?.type ? (TYPE_ES[entry.type] || entry.type) : null;
+  const color = type ? TYPE_COLOR[type] || '#DC143C' : '#DC143C';
   const options = moveMethods.filter((item) => learners[item.key]?.length > 0);
   const activeMethod = method && learners[method]?.length ? method : options[0]?.key || null;
   const list = activeMethod ? learners[activeMethod] : [];
   const distinctName = entry?.internalName
     && entry.internalName.localeCompare(entry.name || '', 'es', { sensitivity: 'base' }) !== 0;
 
+  // Reloaded no expone precisión ni categoría por movimiento: se omiten.
   const stats = [
     entry?.power > 0 ? { label: 'Potencia', value: entry.power } : null,
-    entry?.accuracy != null ? { label: 'Precisión', value: `${entry.accuracy}%` } : null,
-    entry?.ppCost != null
-      ? { label: 'Coste PP', value: entry.ppCost > 0 ? entry.ppCost : '—' }
-      : null,
+    entry?.ppCost > 0 ? { label: 'Coste PP', value: entry.ppCost } : null,
   ].filter(Boolean);
 
   const changeMethod = (key) => {
@@ -49,7 +48,7 @@ const MoveDetail = ({ move, onBack, onOpenPokemon }) => {
   };
 
   return (
-    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+28px)]">
+    <div className="min-h-screen app-screen safe-bottom">
       <div className="mx-auto max-w-5xl px-4 pb-8" style={safeTop(24)}>
         <header className="mb-5 flex items-center gap-3">
           <button
@@ -65,7 +64,7 @@ const MoveDetail = ({ move, onBack, onOpenPokemon }) => {
               {entry?.name || move?.name || 'Movimiento'}
             </h1>
             <p className="mt-0.5 text-xs font-bold uppercase tracking-[0.14em] text-white/50">
-              {entry?.id} · {type} · {entry?.category}
+              {[entry?.id, type].filter(Boolean).join(' · ')}
             </p>
           </div>
         </header>
@@ -77,21 +76,22 @@ const MoveDetail = ({ move, onBack, onOpenPokemon }) => {
             '--card-shadow-hover': `0 26px 58px -22px ${color}aa, 0 16px 34px -16px rgba(3,8,20,0.9)`,
           }}
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="pill px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-950"
-              style={{ backgroundColor: color }}
-            >
-              {type}
-            </span>
-            <span className="pill bg-white/[0.07] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white/60 ring-1 ring-white/10">
-              {entry?.category}
-            </span>
-          </div>
+          {type && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="pill px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-950"
+                style={{ backgroundColor: color }}
+              >
+                {type}
+              </span>
+            </div>
+          )}
 
-          <p className="mt-4 text-[14px] leading-relaxed text-white/80">
-            {entry?.gameDescription || entry?.description}
-          </p>
+          {(entry?.gameDescription || entry?.description) && (
+            <p className="mt-4 text-[14px] leading-relaxed text-white/80">
+              {entry.gameDescription || entry.description}
+            </p>
+          )}
 
           {distinctName && (
             <p className="mt-2 text-[11px] text-white/45">

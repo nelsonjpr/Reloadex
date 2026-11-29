@@ -9,7 +9,7 @@ import { allItems } from '../data/allItems';
 import { typeColor, typeName, spriteUrl, spriteFallbacks } from '../utils/sprites';
 import { calculateStats, STAT_KEYS, STAT_LABELS, statsTotal } from '../utils/pokemonStats';
 import { loadTeams, saveTeams, createTeam, createSlot } from '../utils/teamStorage';
-import { safeTop } from '../utils/safeArea';
+import { safeBottom, safeTop } from '../utils/safeArea';
 
 const PAGE_SIZE = 24;
 const MAX_TEAMS = 12;
@@ -57,7 +57,7 @@ const Modal = ({ children, onClose }) => (
       exit={{ y: 20, opacity: 0, scale: 0.98 }}
       transition={{ type: 'spring', stiffness: 260, damping: 26 }}
       className="max-h-[93vh] w-full max-w-3xl overflow-y-auto rounded-t-[30px] border border-white/10 bg-[var(--surface-strong)] p-5 shadow-2xl sm:rounded-[30px] sm:p-6"
-      style={{ paddingBottom: 'calc(20px + env(safe-area-inset-bottom))' }}
+      style={safeBottom(20)}
     >
       {children}
     </motion.div>
@@ -245,7 +245,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   const pendingStats = pending ? calculateStats(pending.pokemon, pending.level) : null;
 
   return (
-    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+32px)]">
+    <div className="min-h-screen app-screen safe-bottom">
       <div className="mx-auto max-w-6xl px-4 pb-10" style={safeTop(24)}>
         <header className="mb-6">
           <div className="flex items-center gap-3">

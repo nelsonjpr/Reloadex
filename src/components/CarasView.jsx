@@ -75,7 +75,7 @@ const CarasView = ({ onBack }) => {
   const visible = results.slice(0, visibleCount);
 
   return (
-    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+28px)]">
+    <div className="min-h-screen app-screen safe-bottom">
       <div className="max-w-6xl mx-auto px-4 pb-8" style={safeTop(28)}>
         <div className="flex items-center gap-4 mb-6">
           <button

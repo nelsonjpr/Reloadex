@@ -16,9 +16,10 @@ const TeamBuilder = lazy(() => import('./components/TeamBuilder')
   .then((m) => ({ default: m.TeamBuilder })));
 const Pokedex = lazy(() => import('./components/Pokedex'));
 const CarasView = lazy(() => import('./components/CarasView'));
+const ComparatorView = lazy(() => import('./components/ComparatorView'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
-const VIEWS = ['home', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'legendaries', 'objetos', 'misiones', 'caras'];
+const VIEWS = ['home', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'legendaries', 'objetos', 'misiones', 'caras', 'comparador'];
 
 // Paleta de comandos: atajo para abrir cualquier vista escribiendo su nombre.
 const COMMANDS = [
@@ -35,6 +36,10 @@ const COMMANDS = [
   { id: 'legendaries', text: 'legendarios', label: 'Legendarios', description: 'Ubicaciones y capturas', aliases: ['legendarios', 'legendaries'] },
   { id: 'guia', text: 'guia', label: 'Guía', description: 'Recorrido por regiones', aliases: ['guia', 'guía', 'guide'] },
   { id: 'team', text: 'equipo', label: 'Equipo', description: 'Crea tu equipo perfecto', aliases: ['equipo', 'team'] },
+  {
+    id: 'comparador', text: 'comparador', label: 'Comparador',
+    description: 'Enfrenta dos Pokémon', aliases: ['comparador', 'comparar', 'compare', 'vs'],
+  },
 ];
 
 const normalizeCommand = (text) => String(text || '')
@@ -286,6 +291,13 @@ function App() {
     content = <QuestsView onBack={handleBack} onOpenGuide={openGuide} />;
   } else if (currentView === 'caras') {
     content = <CarasView onBack={handleBack} />;
+  } else if (currentView === 'comparador') {
+    content = (
+      <ComparatorView
+        onBack={handleBack}
+        onRegisterOverlayBack={registerOverlayBack}
+      />
+    );
   } else {
     content = <Pokedex onBack={handleBack} onSelect={openFromList} />;
   }

@@ -1,0 +1,1 @@
+var texto, parametro1, parametro2, textofinal; texto=argument0; parametro1=argument1; parametro2=argument2; textofinal=string_replace_all(texto,"$par1$",parametro1); textofinal=string_replace_all(textofinal,"$par2$",parametro2); return(textofinal); 

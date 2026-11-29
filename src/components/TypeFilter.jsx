@@ -66,7 +66,7 @@ const TypeFilter = ({ selectedTypes = [], onToggleType, onClear, onDone }) => {
                 disabled
                   ? 'cursor-not-allowed opacity-40'
                   : isSelected
-                    ? 'z-10 scale-[1.04] ring-2 ring-white ring-offset-2 ring-offset-slate-900'
+                    ? 'z-10 scale-[1.04] ring-2 ring-white ring-offset-2 ring-offset-[#080809]'
                     : 'hover:brightness-110'
               }`}
               style={{

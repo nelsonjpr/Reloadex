@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, MapPin, Search, Sparkles, X } from 'lucide-react';
 import { legendaries } from '../data/legendaries';
 import { spriteUrl, typeColor, typeName, typeIcon } from '../utils/sprites';
-import { safeTop } from '../utils/safeArea';
+import { safeBottom, safeTop } from '../utils/safeArea';
 
 const gradientFor = (types = []) => {
   const primary = typeColor(types[0]);
@@ -55,7 +55,7 @@ const LegendariesView = ({ onBack }) => {
   }, [selected]);
 
   return (
-    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+24px)]">
+    <div className="min-h-screen app-screen safe-bottom">
       <div className="mx-auto max-w-7xl px-4 pb-6 sm:pb-8" style={safeTop(24)}>
         <header className="mb-7">
           <div className="flex items-center gap-3">
@@ -156,6 +156,7 @@ const LegendariesView = ({ onBack }) => {
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
             className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-4"
+            style={safeBottom(12)}
           >
             <motion.div
               initial={{ opacity: 0, y: 28, scale: 0.98 }}

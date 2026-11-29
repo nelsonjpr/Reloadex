@@ -21,7 +21,7 @@ const GenerationFilter = ({ selectedGeneration, onSelectGeneration }) => {
       <motion.button
         whileTap={{ scale: 0.95 }}
         onClick={() => onSelectGeneration(null)}
-        className={`rounded-2xl p-4 transition-all ${!selectedGeneration ? 'ring-4 ring-white ring-offset-2 ring-offset-slate-900' : 'glass-effect hover:bg-white/10'}`}
+        className={`rounded-2xl p-4 transition-all ${!selectedGeneration ? 'ring-4 ring-[var(--crimson)] ring-offset-2 ring-offset-[#050505]' : 'glass-effect hover:bg-white/10'}`}
       >
         <div className="text-lg sm:text-xl font-bold mb-1 text-white/80">Todas</div>
         <div className="text-xs text-white/60">Sin filtro</div>
@@ -35,7 +35,7 @@ const GenerationFilter = ({ selectedGeneration, onSelectGeneration }) => {
             onClick={() => onSelectGeneration(gen.id)}
             className={`rounded-2xl p-4 transition-all ${
               isSelected
-                ? 'ring-4 ring-white ring-offset-2 ring-offset-slate-900'
+                ? 'ring-4 ring-[var(--crimson)] ring-offset-2 ring-offset-[#050505]'
                 : 'glass-effect hover:bg-white/10'
             }`}
           >

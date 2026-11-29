@@ -15,6 +15,7 @@ import { getAbility } from '../data/abilities';
 import { effectivenessGroups, formatMultiplier } from '../data/typeChart';
 import EvolutionTree, { normalizeLink } from './EvolutionTree';
 import { safeTop } from '../utils/safeArea';
+import { getFormGroup } from '../utils/formGroups';
 
 const PokemonMovesPanel = lazy(() => import('./PokemonMovesPanel'));
 
@@ -110,6 +111,21 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
     [typeKey, hasTypes],
   );
   const variants = Array.isArray(pokemon?.variants) ? pokemon.variants : [];
+  // Formas reales del juego: páginas de la Pokédex + variantes mega/gigamax.
+  // Se unifican por ID para no repetir la misma forma en dos sitios.
+  const allForms = useMemo(() => {
+    const byId = new Map();
+    for (const form of getFormGroup(id) || []) {
+      byId.set(Number(form.id), {
+        id: form.id, name: form.name, label: form.label, method: form.method,
+      });
+    }
+    for (const variant of variants) {
+      const key = Number(variant.id);
+      if (!byId.has(key)) byId.set(key, variant);
+    }
+    return [...byId.values()];
+  }, [id, variants]);
 
   // Si el panel de movimientos está abierto, el back físico lo cierra primero.
   useEffect(() => {
@@ -150,6 +166,25 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
     .filter(Boolean);
   const hasEvolutionLine = !!prevEvolution || evolutions.length > 0;
 
+  // Las megapiedras y objetos de forma vienen del GML en `evolutions`. Solo se
+  // usan para formas Mega: en Gigamax el método registrado es el propio nombre.
+  const formEvolutionMethods = new Map(
+    evolutions
+      .filter((e) => e.method && Number(e.id) >= 100000)
+      .map((e) => [Number(e.id), e.method]),
+  );
+  const formChangeLabel = (variant) => {
+    if (variant.form === 'base' || variant.label === 'Forma base') return null;
+    const realMethod = formEvolutionMethods.get(Number(variant.id));
+    if (variant.label === 'Mega evolución' && realMethod && realMethod !== variant.label) return realMethod;
+    if (variant.method) return variant.method;
+    const label = variant.label;
+    if (!label || label === 'Forma alternativa') return null;
+    // La etiqueta de una forma no es su condición de cambio (Landorus Tótem…).
+    if (String(label).toLowerCase() === String(variant.name).toLowerCase()) return null;
+    return label;
+  };
+
   const playSound = async () => {
     const urls = cryCandidates(pokemon).map((name) => `/cries/${name}`);
     for (const url of urls) {
@@ -185,7 +220,7 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
       initial={{ opacity: 0, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -16 }}
-      className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+24px)]"
+      className="min-h-screen app-screen safe-bottom"
     >
       <div className="mx-auto max-w-3xl sm:px-4 sm:pt-5">
         {/* Header con degradado del tipo principal y transición curva */}
@@ -583,7 +618,7 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                 <Card>
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <SectionTitle icon={Layers} color={primary}>Formas</SectionTitle>
-                    {variants.length > 0 && (
+                    {allForms.length > 0 && (
                       <button
                         onClick={() => setShowVariants((v) => !v)}
                         aria-expanded={showVariants}
@@ -599,7 +634,7 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                   </div>
 
                   <AnimatePresence initial={false}>
-                    {showVariants && variants.length > 0 && (
+                    {showVariants && allForms.length > 0 && (
                       <motion.div
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
@@ -607,7 +642,7 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                         className="overflow-hidden"
                       >
                         <div className="grid grid-cols-2 gap-2 pb-5 sm:grid-cols-3">
-                          {variants.map((variant) => (
+                          {allForms.map((variant) => (
                             <VariantCard
                               key={variant.id}
                               variant={variant}
@@ -620,6 +655,56 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                       </motion.div>
                     )}
                   </AnimatePresence>
+
+                  {/* Detalle siempre visible: todas las formas y cómo se obtiene
+                      cada una, usando solo el método registrado en el juego. */}
+                  {allForms.length > 0 && (
+                    <div className="mt-5 border-t border-white/10 pt-4">
+                      <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">
+                        <Layers size={14} style={{ color: primary }} />
+                        Todas las formas
+                      </div>
+                      <ul className="space-y-2">
+                        {allForms.map((variant) => {
+                          const active = Number(variant.id) === id;
+                          const change = formChangeLabel(variant);
+                          return (
+                            <li key={variant.id}>
+                              <button
+                                type="button"
+                                onClick={() => navigateTo(variant.id)}
+                                className="premium-card flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition active:scale-[0.99]"
+                                style={{
+                                  borderColor: active ? `${primary}bb` : 'rgba(255,255,255,0.12)',
+                                  background: active ? `${primary}26` : 'rgba(255,255,255,0.04)',
+                                }}
+                              >
+                                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
+                                  <SpriteImage id={variant.id} name={variant.name} className="h-9 w-9" small />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="block break-words text-sm font-semibold leading-tight text-white">
+                                    {variant.name}
+                                  </span>
+                                  {variant.label && variant.label !== variant.name && (
+                                    <span className="mt-0.5 block text-[11px] text-white/55">{variant.label}</span>
+                                  )}
+                                </span>
+                                {change && (
+                                  <span
+                                    className="pill shrink-0 border px-2 py-1 text-[10px] font-bold normal-case tracking-normal text-white/80"
+                                    style={{ background: `${primary}1f`, borderColor: `${primary}55` }}
+                                  >
+                                    {change}
+                                  </span>
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
                 </Card>
 
                 {/* Línea evolutiva */}
