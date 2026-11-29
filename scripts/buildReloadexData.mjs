@@ -10,13 +10,16 @@
  *      Carpeta de gritos (fuente actualizada por el usuario):
  *        D:\\reloaded\\Proyecto Reloaded The Last Beta 1.9.2.2 Full\\data\\audio\\grito
  *   2. Sprites/gritos ya empaquetados en la app: public/sprites/*, public/cries
- *   3. Datos base ya presentes en la app (src/data/pokemon.js) para nombre/tipos/stats,
+ *   3. Datos base ya presentes en la app (src/data/pokemon.js) para nombre/tipos,
  *      SIEMPRE marcados con su procedencia (no se disfraza de "verificado Reloaded").
+ *   4. Stats base reales extraídas del GML del EXE (`gameBaseStats.json`), que
+ *      prevalecen sobre cualquier ficha heredada, incluidas megas y formas.
  *
  * Honestidad de procedencia (no se inventa nada):
  *   - id / sprite / shiny / cry / baseForm / nombre / descripción / categoría / altura / peso:
  *     verificables en disco (textos del juego descifrados).
- *   - types/stats: heredados del dataset anterior; Reloaded no expone esa tabla en archivos legibles.
+ *   - stats: tablas `Stat*Pokemon` del GML incrustado en el EXE.
+ *   - types: heredados del dataset anterior; Reloaded no expone esa tabla en archivos legibles.
  *
  * Uso:
  *   node scripts/buildReloadexData.mjs
@@ -41,6 +44,7 @@ const CRIES_SOURCE = process.env.RELOADEX_CRIES_DATA
   || 'D:\\reloaded\\Proyecto Reloaded The Last Beta 1.9.2.2 Full\\data\\audio\\grito';
 const PUBLIC = path.join(PROJECT, 'public');
 const SRC_DATA = path.join(PROJECT, 'src', 'data');
+const GAME_BASE_STATS = JSON.parse(fs.readFileSync(path.join(SRC_DATA, 'gameBaseStats.json'), 'utf8')).stats;
 
 const OUT_JSON = path.join(SRC_DATA, 'reloadex.json');
 // Índice para la lista/team/árbol: sin descripciones, habilidades ni metadatos
@@ -603,21 +607,25 @@ for (const id of [...allIds].sort((a, b) => a - b)) {
   // No se inventa el tipo Normal para las criaturas exclusivas del juego.
   if (!types) types = [];
 
-  // stats (no están en los textos legibles del juego)
-  const statEntry = (byName?.stats ? byName : null) || (exReal?.stats ? exReal : null)
+  // stats: autoridad = tablas del GML del juego, ya calculadas por
+  // buildGameBaseStats.mjs. Las fichas heredadas solo se usan si el juego no
+  // define las seis stats para esa ID (no se inventa ningún valor).
+  const gameStats = GAME_BASE_STATS[String(id)] || GAME_BASE_STATS[id] || null;
+  const statEntry = gameStats || (byName?.stats ? byName : null) || (exReal?.stats ? exReal : null)
     || (baseTypeEntry?.stats ? baseTypeEntry : null)
     || (form !== 'base' && baseRealOK?.stats ? baseRealOK : null);
-  const s = statEntry?.stats || null;
+  const s = statEntry?.stats || statEntry || null;
   const statsObj = s ? {
     hp: num(s.hp, 0), attack: num(s.attack, 0), defense: num(s.defense, 0),
     spAttack: num(s.spAttack ?? s.specialAttack, 0), spDefense: num(s.spDefense ?? s.specialDefense, 0),
     speed: num(s.speed, 0),
   } : null;
-  const statsSource = statsObj
-    ? (byName?.stats ? 'official-name-matched'
-      : (nameMatchesLegacy && exReal?.stats ? 'official-base'
-        : (exReal?.stats ? 'inferred-slot' : 'inferred-base')))
-    : 'unknown';
+  const statsSource = gameStats ? 'game-gml'
+    : (statsObj
+      ? (byName?.stats ? 'official-name-matched'
+        : (nameMatchesLegacy && exReal?.stats ? 'official-base'
+          : (exReal?.stats ? 'inferred-slot' : 'inferred-base')))
+      : 'unknown');
 
   const abilityEntry = byName || (nameMatchesLegacy ? exReal : null) || null;
   const resolvedAbilities = abilitiesForGameId(id, name, baseForm, abilityEntry?.abilities);

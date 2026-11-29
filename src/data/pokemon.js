@@ -6,8 +6,11 @@
 //   - Dataset COMPLETO generado por scripts/buildReloadexData.mjs -> reloadex.json
 //   - Nombres, descripciones, categoría, altura y peso vienen de los textos reales
 //     del juego (descifrados en scripts/decodeReloaded.mjs).
-//   - Types/stats siguen siendo datos heredados; el juego no expone esa tabla en
-//     archivos legibles. Se marcan internamente, nunca se muestran en la interfaz.
+//   - Stats base: tablas reales del GML del EXE (`gameBaseStats.json`), aplicadas
+//     por `scripts/patchGameStats.mjs` y por `buildReloadexData.mjs`. Incluyen
+//     evoluciones, megas y formas; 66 IDs sin tabla propia usan la reducción
+//     `NumeroPokemonEspecial` del propio juego.
+//   - Types siguen siendo datos heredados; se marcan internamente, nunca se muestran.
 //   Re-generar con:  node scripts/buildReloadexData.mjs
 // =============================================================
 

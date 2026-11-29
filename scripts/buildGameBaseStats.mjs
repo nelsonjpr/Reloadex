@@ -41,14 +41,24 @@ const parseScript = (name) => {
       else if (src[end] === ')' && --depth === 0) break;
     }
     const condition = src.slice(ifIndex + 3, end);
+    // `ex(7521, argument0)` solo detecta el sufijo shiny (+1000). Las IDs del
+    // dataset son las de sprite normal, así que esa rama no se aplica aquí.
+    if (condition.includes('ex(')) {
+      pos = end + 1;
+      continue;
+    }
     let body = end + 1;
     while (/\s/.test(src[body] || '')) body += 1;
-    const assignment = src.slice(body).match(/^(base|argument0)=(-?\d+)/);
+    // Además de `argument0=N`, el GML usa `argument0-=100000/150000/200000`
+    // para reducir megas y formas a su ID base. Ignorar esos ajustes dejaba
+    // las stats de esas formas copiadas de la ficha heredada.
+    const assignment = src.slice(body).match(/^(base|argument0)\s*([-+]?=)\s*(-?\d+)/);
     if (assignment) {
       rules.push({
         type: assignment[1] === 'base' ? 'base' : 'alias',
+        op: assignment[2],
         test: compileCondition(condition),
-        value: Number(assignment[2]),
+        value: Number(assignment[3]),
       });
       pos = body + assignment[0].length;
     } else {
@@ -67,8 +77,15 @@ const baseFor = (key, id) => {
   let base = -1;
   for (const rule of rules[key]) {
     if (!rule.test(current)) continue;
-    if (rule.type === 'alias') current = rule.value;
-    if (rule.type === 'base') base = rule.value;
+    if (rule.type === 'base') {
+      base = rule.value;
+    } else if (rule.op === '=') {
+      current = rule.value;
+    } else if (rule.op === '-=') {
+      current -= rule.value;
+    } else if (rule.op === '+=') {
+      current += rule.value;
+    }
   }
   return base;
 };
@@ -80,22 +97,53 @@ const ids = [...new Set([
   ...Array.from({ length: 1000 }, (_, i) => i + 1),
 ])].filter((id) => Number.isFinite(id) && id > 0).sort((a, b) => a - b);
 
-const stats = {};
+// El propio juego reduce las IDs especiales con NumeroPokemonEspecial antes
+// de buscar stats (los bloques `argument0-=100000/150000/200000` del GML).
+// Solo se usa como respaldo cuando la tabla no trae las seis stats: por ejemplo
+// las 28 letras de Unown (601-628 -> 201) o los Gigamax tardíos.
+const specialIdFor = (id) => {
+  const v = Number(id);
+  if (!Number.isFinite(v)) return v;
+  if (v > 200000) return specialIdFor(v - 200000);
+  if (v > 150000) return specialIdFor(v - 150000);
+  if (v > 100000) return specialIdFor(v - 100000);
+  if (v >= 601 && v <= 628) return 201;
+  return v;
+};
+
+const raw = {};
+const complete = {};
 for (const id of ids) {
   const entry = {};
-  let complete = true;
+  complete[id] = true;
   for (const key of Object.keys(STAT_SCRIPTS)) {
     const value = baseFor(key, id);
-    if (value < 0) complete = false;
+    if (value < 0) complete[id] = false;
     entry[key] = value;
   }
-  if (complete) stats[id] = entry;
+  raw[id] = entry;
+}
+
+const stats = {};
+const fallbacks = {};
+for (const id of ids) {
+  let entry = raw[id];
+  if (!complete[id]) {
+    const mapped = specialIdFor(id);
+    if (mapped !== id && complete[mapped] && raw[mapped]) {
+      entry = { ...raw[mapped] };
+      fallbacks[id] = mapped;
+    } else {
+      continue;
+    }
+  }
+  stats[id] = entry;
 }
 
 const outFile = path.join(ROOT, 'src/data/gameBaseStats.json');
-fs.writeFileSync(outFile, `${JSON.stringify({ version: 1, source: 'GML Stat*Pokemon scripts', stats })}\n`);
+fs.writeFileSync(outFile, `${JSON.stringify({ version: 1, source: 'GML Stat*Pokemon scripts', stats, fallbacks })}\n`);
 console.log('[Reloadex] stats base del juego extraídas:', outFile);
-console.log('IDs completos:', Object.keys(stats).length, 'de', ids.length);
+console.log('IDs completos:', Object.keys(stats).length, 'de', ids.length, `(respaldos: ${Object.keys(fallbacks).length})`);
 for (const id of [1, 6, 25, 150, 809, 1000]) {
   if (stats[id]) console.log(id, JSON.stringify(stats[id]));
 }
