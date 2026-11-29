@@ -10,6 +10,14 @@ El contenido editable es **solo español** y la fuente de verdad pasa a ser la A
 
 ---
 
+## 🚀 Setup Rápido
+
+**¿Primera vez configurando Supabase?** → Ve a [`SETUP_SUPABASE.md`](./SETUP_SUPABASE.md) para una guía paso a paso de 10 minutos.
+
+**¿Quieres probar sin Supabase primero?** → Salta al apartado "Arrancar en modo local" abajo.
+
+---
+
 ## 1) Arrancar en modo local (sin Supabase)
 
 El modo local es el por defecto: el backend lee `Backend/data/*.json` (copia exacta del repo fuente) y los `PATCH` del admin escriben en `Backend/data/_overrides/*.json`.
@@ -46,7 +54,7 @@ Pulsa `/` o `Ctrl+K` en la app y escribe **administración**. Credenciales por d
 - Contraseña: `dev-admin`
 - Token de desarrollo: `dev-admin` (`DEV_ADMIN_*` en `.env`)
 
-El panel permite editar Pokémon (nombre, descripción, especie, altura, peso, tipos, los 6 stats base, etiquetas de forma y notas de captura), habilidades, movimientos, objetos y misiones. Tras guardar, el store del frontend se refresca y el cambio aparece en todas las vistas sin recargar.
+Al entrar, el panel ofrece **Modo edición**: la aplicación se ve igual que la Pokédex normal, pero cada campo editable lleva un lápiz. Desde la ficha de cualquier Pokémon puedes cambiar nombre, tipos, descripción, categoría, altura, peso, etiqueta de forma, los 6 stats base y la pestaña **Área** (zonas de captura, intercambios y notas). El botón «Panel» de la barra inferior abre la edición avanzada de habilidades, movimientos, objetos y misiones. Tras guardar, el store del frontend se refresca y el cambio aparece en todas las vistas sin recargar.
 
 ---
 
