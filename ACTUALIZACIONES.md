@@ -7,7 +7,7 @@ versión destino y las notas breves del manifest. Tiene dos botones:
 usar la app con normalidad y mantiene abajo el botón de actualización (el aviso no
 vuelve a aparecer en esa sesión). El número mostrado en la pantalla sale de `APP_VERSION`
 y se actualiza en cuanto el actualizador detecta el último release, sin quedar
-atrapado en una versión antigua del bundle. En el código fuente es **1.1.1**.
+atrapado en una versión antigua del bundle. En el código fuente es **1.1.2**.
 
 Tanto el botón inferior como **Actualizar ahora** del modal usan el mismo flujo:
 abren una tarjeta opaca sobre todo y la descarga empieza en el acto. La tarjeta muestra:
