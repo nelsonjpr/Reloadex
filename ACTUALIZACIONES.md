@@ -6,7 +6,7 @@ versión destino y las notas breves del manifest. Tiene dos botones:
 **Actualizar ahora** y **Actualizar más tarde**. El segundo cierra el aviso, deja
 usar la app con normalidad y mantiene abajo el botón de actualización (el aviso no
 vuelve a aparecer en esa sesión). El número mostrado abajo sale de `APP_VERSION` y
-del `versionName` del APK; ambos son **1.0.7** en el código fuente.
+del `versionName` del APK; ambos son **1.0.8** en el código fuente.
 
 Tanto el botón inferior como **Actualizar ahora** del modal usan el mismo flujo:
 abren una tarjeta opaca sobre todo y la descarga empieza en el acto. La tarjeta muestra:
@@ -64,23 +64,45 @@ el título **Actualización disponible**, la versión destino y hasta cinco lín
 llama al mismo `applyUpdate(result, onProgress)` de siempre, con su barra, MB y
 porcentaje reales.
 
+La v1.0.8 usa el **logo nuevo** como icono de Android: `assets/logo.png` se reemplazó
+por el `logo.png` actual y se regeneraron todos los `ic_launcher*` (legacy, round y
+adaptive) con `npm run icons:android`. La Pokédex estrena paginación superior con
+selector de tamaño de página, vuelve al inicio de la lista al cambiar de página y
+solo virtualiza las páginas grandes. Conserva el aviso automático de actualización,
+el scroll fluido y el buscador de 821 objetos.
+
 ## Versiones y firma
 
 La **v1.0** no tenía el actualizador; hubo que instalar manualmente la **v1.1**
-(`versionCode 2`) una vez. La versión pública vigente es la **v1.0.7**
-(`versionCode 9`, `versionName 1.0.7`), que se instala encima de la v1.0.6
-con la misma firma: añade el aviso automático de actualización y conserva el scroll
-fluido, el icono, el buscador de 821 objetos y todas las correcciones del actualizador.
+(`versionCode 2`) una vez. La versión pública vigente es la **v1.0.8**
+(`versionCode 10`, `versionName 1.0.8`), que se instala encima de la v1.0.7
+con la misma firma: estrena icono con el logo nuevo y paginación en la Pokédex, y
+conserva el aviso automático de actualización, el scroll fluido y el buscador de
+821 objetos.
 
 Reglas que no se pueden saltar:
 
 - Todo APK nuevo debe ir firmado con el **mismo `reloadex-release.jks`**. Si cambia la
   firma, Android rechaza la actualización ("la app no está instalada").
-- Subir `versionCode` en `android/app/build.gradle` en cada APK nuevo (ahora 9 = v1.0.7).
+- Subir `versionCode` en `android/app/build.gradle` en cada APK nuevo (ahora 10 = v1.0.8).
 - Si algún día publicas en Google Play, desactiva esta vía: la política de Play exige
   usar *Play In-App Updates* y prohíbe instalar APKs descargados a mano.
 
-## Publicar la v1.0.7
+## Publicar la v1.0.8
+
+```bash
+npm run build
+npm run update:bundle -- --version-code 10 --version-name 1.0.8 --tag v1.0.8 \
+  --native-version-code 10 \
+  --notes "Reloadex 1.0.8: icono nuevo con el logo actual y paginación en la Pokédex." --set-baseline
+npm run apk:release                # APK firmado con versionCode 10
+```
+
+Se suben tres assets a la GitHub Release **v1.0.8**: `Reloadex-v1.0.8.apk`,
+`update-manifest.json` y `web-delta-v1.0.8.zip`. La base de deltas se fija en v1.0.8
+porque el APK nuevo vuelve a cargar los assets del paquete, incluido el icono nuevo.
+
+## Publicar la v1.0.7 (histórico)
 
 ```bash
 npm run build
@@ -90,9 +112,8 @@ npm run update:bundle -- --version-code 9 --version-name 1.0.7 --tag v1.0.7 \
 npm run apk:release                # APK firmado con versionCode 9
 ```
 
-Se suben tres assets a la GitHub Release **v1.0.7**: `Reloadex-1.0.7.apk`,
-`update-manifest.json` y `web-delta-v1.0.7.zip`. La base de deltas se fija en v1.0.7
-porque también cambia el código web del actualizador (el modal automático).
+La release **v1.0.7** se publicó solo con `Reloadex-v1.0.7.apk`; el manifest y el
+delta se generan ahora desde la base v1.0.6 para la v1.0.8.
 
 ## Publicar la v1.0.6 (histórico)
 
@@ -168,8 +189,8 @@ Mantén el `versionCode` del APK y sube solo el del manifiesto:
 
 ```bash
 npm run build
-npm run update:bundle -- --version-code 10 --version-name 1.0.8 --tag v1.0.8 \
-  --native-version-code 9 \
+npm run update:bundle -- --version-code 11 --version-name 1.0.9 --tag v1.0.9 \
+  --native-version-code 10 \
   --notes $'Novedades:\n- Más Pokémon\n- Correcciones'
 ```
 
@@ -178,16 +199,16 @@ npm run update:bundle -- --version-code 10 --version-name 1.0.8 --tag v1.0.8 \
 Al instalarlo, Capacitor vuelve a usar los assets del paquete y la versión web se
 alinea automáticamente con la del APK.
 
-En ambos casos se genera `release/web-delta-v1.0.8.zip` con **únicamente los archivos
+En ambos casos se genera `release/web-delta-v1.0.9.zip` con **únicamente los archivos
 que cambiaron desde la base fijada**. Sube a la release:
 
 - `release/update-manifest.json`
-- `release/web-delta-v1.0.8.zip`
-- el APK (`Reloadex-1.0.8.apk`) solo si compilaste uno nuevo
+- `release/web-delta-v1.0.9.zip`
+- el APK (`Reloadex-v1.0.9.apk`) solo si compilaste uno nuevo
 
 **No vuelvas a pasar `--set-baseline`** en actualizaciones web posteriores: la base debe
 seguir siendo la última release publicada para que los deltas sean pequeños. La excepción
-es una release que también trae APK nuevo (como la v1.0.7), porque el WebView vuelve a
+es una release que también trae APK nuevo (como la v1.0.8), porque el WebView vuelve a
 cargar los assets del paquete y la base debe quedar alineada con él.
 
 ## Flujo dentro de la app
