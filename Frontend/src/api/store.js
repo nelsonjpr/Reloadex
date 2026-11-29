@@ -1,0 +1,75 @@
+// Store en memoria de los datasets servidos por la API.
+// Se hidrata por completo antes de montar React (ver main.jsx) para que los
+// módulos de src/data/ sigan exportando arrays/objetos síncronos exactamente
+// igual que con los imports estáticos: la UI no cambia ni una línea.
+
+import { fetchDataset } from './client';
+
+/** Lista cerrada de datasets que la app necesita para arrancar. */
+export const DATASET_NAMES = Object.freeze([
+  'reloadex',
+  'pokemonIndex',
+  'teamData',
+  'abilities',
+  'legendaries',
+  'moveCatalog',
+  'movePp',
+  'learnsets',
+  'objectLocations',
+  'itemGifts',
+  'pokemonAreas',
+  'quests',
+  'guide',
+  'faces',
+  'formGroups',
+  'equippableItems',
+]);
+
+const datasets = new Map();
+
+/** Lectura síncrona. Lanza si el dataset aún no se ha cargado. */
+export function getDataset(name) {
+  if (!datasets.has(name)) {
+    throw new Error(
+      `Dataset '${name}' no cargado. La app debe arrancar con loadDatasets().`
+    );
+  }
+  return datasets.get(name);
+}
+
+/** Solo uso interno / recarga selectiva tras una edición del admin. */
+export function hydrateDataset(name, document) {
+  datasets.set(name, document);
+}
+
+export function isDatasetLoaded(name) {
+  return datasets.has(name);
+}
+
+/**
+ * Carga todos los datasets en paralelo y los deja listos para getDataset().
+ * `onProgress(loaded, total, name)` permite mostrar avance en el splash.
+ */
+export async function loadDatasets(onProgress) {
+  const total = DATASET_NAMES.length;
+  let loaded = 0;
+  const entries = await Promise.all(
+    DATASET_NAMES.map(async (name) => {
+      const document = await fetchDataset(name);
+      loaded += 1;
+      onProgress?.(loaded, total, name);
+      return [name, document];
+    })
+  );
+  for (const [name, document] of entries) datasets.set(name, document);
+  return datasets;
+}
+
+/** Tras guardar un cambio del admin: refresca los datasets afectados. */
+export async function refreshDatasets(names) {
+  await Promise.all(
+    names.map(async (name) => {
+      if (datasets.has(name)) hydrateDataset(name, await fetchDataset(name));
+    })
+  );
+}

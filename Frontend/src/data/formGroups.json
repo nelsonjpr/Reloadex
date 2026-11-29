@@ -1,0 +1,3232 @@
+{
+  "7": [
+    {
+      "id": 7,
+      "name": "Squirtle",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2065,
+      "name": "Squirtle",
+      "label": null,
+      "method": null
+    }
+  ],
+  "12": [
+    {
+      "id": 12,
+      "name": "Butterfree",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 820,
+      "name": "Butterfree Rosa",
+      "label": "Butterfree Rosa",
+      "method": "Nv: 10 (Hembra) Con Varita Mágica"
+    }
+  ],
+  "19": [
+    {
+      "id": 19,
+      "name": "Rattata",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 998,
+      "name": "Rattata Alola",
+      "label": "Rattata Alola",
+      "method": null
+    }
+  ],
+  "20": [
+    {
+      "id": 20,
+      "name": "Raticate",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 999,
+      "name": "Raticate Alola",
+      "label": "Raticate Alola",
+      "method": "Nv: 20 (Noche)"
+    }
+  ],
+  "25": [
+    {
+      "id": 25,
+      "name": "Pikachu",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 891,
+      "name": "Pikachu",
+      "label": null,
+      "method": "Nv: 16"
+    },
+    {
+      "id": 893,
+      "name": "Pikachu",
+      "label": null,
+      "method": "Trajes Alternativos"
+    },
+    {
+      "id": 894,
+      "name": "Pikachu",
+      "label": null,
+      "method": "Trajes Alternativos"
+    },
+    {
+      "id": 895,
+      "name": "Pikachu",
+      "label": null,
+      "method": "Trajes Alternativos"
+    },
+    {
+      "id": 896,
+      "name": "Pikachu",
+      "label": null,
+      "method": "Trajes Alternativos"
+    },
+    {
+      "id": 897,
+      "name": "Pikachu",
+      "label": null,
+      "method": "Trajes Alternativos"
+    }
+  ],
+  "26": [
+    {
+      "id": 26,
+      "name": "Raichu",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2001,
+      "name": "Raichu Alola",
+      "label": "Raichu Alola",
+      "method": "Piedra Lunar"
+    }
+  ],
+  "27": [
+    {
+      "id": 27,
+      "name": "Sandshrew",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2002,
+      "name": "Sandshrew Alola",
+      "label": "Sandshrew Alola",
+      "method": null
+    }
+  ],
+  "28": [
+    {
+      "id": 28,
+      "name": "Sandslash",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2003,
+      "name": "Sandslash Alola",
+      "label": "Sandslash Alola",
+      "method": "Piedra Hielo"
+    }
+  ],
+  "37": [
+    {
+      "id": 37,
+      "name": "Vulpix",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2004,
+      "name": "Vulpix Alola",
+      "label": "Vulpix Alola",
+      "method": null
+    }
+  ],
+  "38": [
+    {
+      "id": 38,
+      "name": "Ninetales",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2005,
+      "name": "Ninetales Alola",
+      "label": "Ninetales Alola",
+      "method": "Piedra Hielo"
+    }
+  ],
+  "50": [
+    {
+      "id": 50,
+      "name": "Diglett",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2006,
+      "name": "Diglett Alola",
+      "label": "Diglett Alola",
+      "method": null
+    }
+  ],
+  "51": [
+    {
+      "id": 51,
+      "name": "Dugtrio",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2007,
+      "name": "Dugtrio Alola",
+      "label": "Dugtrio Alola",
+      "method": "Nv: 26"
+    }
+  ],
+  "52": [
+    {
+      "id": 52,
+      "name": "Meowth",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2008,
+      "name": "Meowth Alola",
+      "label": "Meowth Alola",
+      "method": null
+    },
+    {
+      "id": 2122,
+      "name": "Meowth Galar",
+      "label": "Meowth Galar",
+      "method": null
+    }
+  ],
+  "53": [
+    {
+      "id": 53,
+      "name": "Persian",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2009,
+      "name": "Persian Alola",
+      "label": "Persian Alola",
+      "method": "Nv: 28"
+    }
+  ],
+  "58": [
+    {
+      "id": 58,
+      "name": "Growlithe",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2258,
+      "name": "Growlithe Hisui",
+      "label": "Growlithe Hisui",
+      "method": null
+    }
+  ],
+  "59": [
+    {
+      "id": 59,
+      "name": "Arcanine",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2259,
+      "name": "Arcanine Hisui",
+      "label": "Arcanine Hisui",
+      "method": "Piedra Fuego"
+    }
+  ],
+  "74": [
+    {
+      "id": 74,
+      "name": "Geodude",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2010,
+      "name": "Geodude Alola",
+      "label": "Geodude Alola",
+      "method": null
+    }
+  ],
+  "75": [
+    {
+      "id": 75,
+      "name": "Graveler",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2011,
+      "name": "Graveler Alola",
+      "label": "Graveler Alola",
+      "method": "Nv: 25"
+    }
+  ],
+  "76": [
+    {
+      "id": 76,
+      "name": "Golem",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2012,
+      "name": "Golem Alola",
+      "label": "Golem Alola",
+      "method": "Nv: 42 Con Piedra Dura"
+    }
+  ],
+  "77": [
+    {
+      "id": 77,
+      "name": "Ponyta",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2130,
+      "name": "Ponyta Galar",
+      "label": "Ponyta Galar",
+      "method": null
+    }
+  ],
+  "78": [
+    {
+      "id": 78,
+      "name": "Rapidash",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2131,
+      "name": "Rapidash Galar",
+      "label": "Rapidash Galar",
+      "method": "Nv: 40"
+    }
+  ],
+  "79": [
+    {
+      "id": 79,
+      "name": "Slowpoke",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2239,
+      "name": "Slowpoke Galar",
+      "label": "Slowpoke Galar",
+      "method": null
+    }
+  ],
+  "80": [
+    {
+      "id": 80,
+      "name": "Slowbro",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2240,
+      "name": "Slowbro Galar",
+      "label": "Slowbro Galar",
+      "method": "Brazal Galanuez"
+    }
+  ],
+  "83": [
+    {
+      "id": 83,
+      "name": "Farfetch'd",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2126,
+      "name": "Farfetch'd Galar",
+      "label": "Farfetch'd Galar",
+      "method": null
+    }
+  ],
+  "88": [
+    {
+      "id": 88,
+      "name": "Grimer",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2013,
+      "name": "Grimer Alola",
+      "label": "Grimer Alola",
+      "method": null
+    }
+  ],
+  "89": [
+    {
+      "id": 89,
+      "name": "Muk",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2014,
+      "name": "Muk Alola",
+      "label": "Muk Alola",
+      "method": "Nv: 38"
+    }
+  ],
+  "95": [
+    {
+      "id": 95,
+      "name": "Onix",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 498,
+      "name": "Onix de Cristal",
+      "label": "Onix de Cristal",
+      "method": null
+    }
+  ],
+  "100": [
+    {
+      "id": 100,
+      "name": "Voltorb",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2268,
+      "name": "Voltorb Hisui",
+      "label": "Voltorb Hisui",
+      "method": null
+    }
+  ],
+  "101": [
+    {
+      "id": 101,
+      "name": "Electrode",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2269,
+      "name": "Electrode Hisui",
+      "label": "Electrode Hisui",
+      "method": "Piedra Hoja"
+    }
+  ],
+  "103": [
+    {
+      "id": 103,
+      "name": "Exeggutor",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2015,
+      "name": "Exeggutor Alola",
+      "label": "Exeggutor Alola",
+      "method": "Piedra Solar"
+    }
+  ],
+  "105": [
+    {
+      "id": 105,
+      "name": "Marowak",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2016,
+      "name": "Marowak Alola",
+      "label": "Marowak Alola",
+      "method": "Nv: 28 (Noche)"
+    }
+  ],
+  "110": [
+    {
+      "id": 110,
+      "name": "Weezing",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2132,
+      "name": "Weezing Galar",
+      "label": "Weezing Galar",
+      "method": "Nv: 35 Con Saquito Fragante"
+    }
+  ],
+  "122": [
+    {
+      "id": 122,
+      "name": "Mr. Mime",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2128,
+      "name": "Mr. Mime Galar",
+      "label": "Mr. Mime Galar",
+      "method": "Nv: 25 Con MO6 Golpe Roca"
+    }
+  ],
+  "128": [
+    {
+      "id": 128,
+      "name": "Tauros",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2393,
+      "name": "Tauros",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2394,
+      "name": "Tauros",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2395,
+      "name": "Tauros",
+      "label": null,
+      "method": null
+    }
+  ],
+  "143": [
+    {
+      "id": 143,
+      "name": "Snorlax",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2246,
+      "name": "Snow Snorlax",
+      "label": "Snow Snorlax",
+      "method": "Nv: 25"
+    }
+  ],
+  "144": [
+    {
+      "id": 144,
+      "name": "Articuno",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2232,
+      "name": "Articuno Galar",
+      "label": "Articuno Galar",
+      "method": null
+    }
+  ],
+  "145": [
+    {
+      "id": 145,
+      "name": "Zapdos",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2233,
+      "name": "Zapdos Galar",
+      "label": "Zapdos Galar",
+      "method": null
+    }
+  ],
+  "146": [
+    {
+      "id": 146,
+      "name": "Moltres",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2234,
+      "name": "Moltres Galar",
+      "label": "Moltres Galar",
+      "method": null
+    }
+  ],
+  "150": [
+    {
+      "id": 150,
+      "name": "Mewtwo",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 802,
+      "name": "Mewtwo Capa",
+      "label": "Mewtwo Capa",
+      "method": "Con Capa Antigua / Capa Antigua"
+    },
+    {
+      "id": 803,
+      "name": "Mewtwo Armadura",
+      "label": "Mewtwo Armadura",
+      "method": "Con Armadura Esp. / Armadura Esp."
+    },
+    {
+      "id": 2248,
+      "name": "Dark Mewtwo",
+      "label": "Dark Mewtwo",
+      "method": null
+    }
+  ],
+  "157": [
+    {
+      "id": 157,
+      "name": "Typhlosion",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2270,
+      "name": "Typhlosion Hisui",
+      "label": "Typhlosion Hisui",
+      "method": "Nv: 36"
+    }
+  ],
+  "172": [
+    {
+      "id": 172,
+      "name": "Pichu",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 899,
+      "name": "Pichu",
+      "label": null,
+      "method": null
+    }
+  ],
+  "185": [
+    {
+      "id": 185,
+      "name": "Sudowoodo",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2424,
+      "name": "Sudowoodo",
+      "label": null,
+      "method": "Nv: 25 Con Pepita"
+    }
+  ],
+  "194": [
+    {
+      "id": 194,
+      "name": "Wooper",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2392,
+      "name": "Wooper",
+      "label": null,
+      "method": null
+    }
+  ],
+  "199": [
+    {
+      "id": 199,
+      "name": "Slowking",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2241,
+      "name": "Sloking Galar",
+      "label": "Sloking Galar",
+      "method": "Corona Galanuez"
+    }
+  ],
+  "201": [
+    {
+      "id": 201,
+      "name": "Unown",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 602,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 603,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 604,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 605,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 606,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 607,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 608,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 609,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 610,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 611,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 612,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 613,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 614,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 615,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 616,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 617,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 618,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 619,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 620,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 621,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 622,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 623,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 624,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 625,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 626,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 627,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 628,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 601,
+      "name": "Unown",
+      "label": null,
+      "method": null
+    }
+  ],
+  "211": [
+    {
+      "id": 211,
+      "name": "Qwilfish",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2265,
+      "name": "Qwilfish Hisui",
+      "label": "Qwilfish Hisui",
+      "method": null
+    }
+  ],
+  "215": [
+    {
+      "id": 215,
+      "name": "Sneasel",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2263,
+      "name": "Sneasel Hisui",
+      "label": "Sneasel Hisui",
+      "method": null
+    }
+  ],
+  "222": [
+    {
+      "id": 222,
+      "name": "Corsola",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2124,
+      "name": "Corsola Galar",
+      "label": "Corsola Galar",
+      "method": null
+    }
+  ],
+  "248": [
+    {
+      "id": 248,
+      "name": "Tyranitar",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2247,
+      "name": "Black Tyranitar",
+      "label": "Black Tyranitar",
+      "method": null
+    }
+  ],
+  "249": [
+    {
+      "id": 249,
+      "name": "Lugia",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 821,
+      "name": "Lugia Dark",
+      "label": "Lugia Dark",
+      "method": "Con Prisma Oscuro / Con Tabla Prohibida / Prisma Oscuro"
+    }
+  ],
+  "263": [
+    {
+      "id": 263,
+      "name": "Zigzagoon",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2119,
+      "name": "Zigzagoon Galar",
+      "label": "Zigzagoon Galar",
+      "method": null
+    }
+  ],
+  "264": [
+    {
+      "id": 264,
+      "name": "Linoone",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2120,
+      "name": "Linoone Galar",
+      "label": "Linoone Galar",
+      "method": "Nv: 20"
+    }
+  ],
+  "351": [
+    {
+      "id": 351,
+      "name": "Castform",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 823,
+      "name": "Castform",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 824,
+      "name": "Castform",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 825,
+      "name": "Castform",
+      "label": null,
+      "method": null
+    }
+  ],
+  "382": [
+    {
+      "id": 382,
+      "name": "Kyogre",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 881,
+      "name": "Kyogre Primigenio",
+      "label": "Kyogre Primigenio",
+      "method": "Con Prisma Azul / Con Tabla Prohibida"
+    }
+  ],
+  "383": [
+    {
+      "id": 383,
+      "name": "Groudon",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 882,
+      "name": "Groudon Primigenio",
+      "label": "Groudon Primigenio",
+      "method": "Con Prisma Rojo / Con Tabla Prohibida"
+    }
+  ],
+  "386": [
+    {
+      "id": 386,
+      "name": "Deoxys",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 585,
+      "name": "Deoxys-A",
+      "label": "Deoxys-A",
+      "method": null
+    },
+    {
+      "id": 586,
+      "name": "Deoxys-D",
+      "label": "Deoxys-D",
+      "method": null
+    },
+    {
+      "id": 587,
+      "name": "Deoxys-V",
+      "label": "Deoxys-V",
+      "method": null
+    }
+  ],
+  "412": [
+    {
+      "id": 412,
+      "name": "Burmy",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 810,
+      "name": "Burmy",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 811,
+      "name": "Burmy",
+      "label": null,
+      "method": null
+    }
+  ],
+  "413": [
+    {
+      "id": 413,
+      "name": "Wormadam",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 812,
+      "name": "Wormadam Arena",
+      "label": "Wormadam Arena",
+      "method": null
+    },
+    {
+      "id": 813,
+      "name": "Wormadam Basura",
+      "label": "Wormadam Basura",
+      "method": null
+    }
+  ],
+  "421": [
+    {
+      "id": 421,
+      "name": "Cherrim",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 809,
+      "name": "Cherrim",
+      "label": null,
+      "method": "Nv: 25"
+    }
+  ],
+  "422": [
+    {
+      "id": 422,
+      "name": "Shellos",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 547,
+      "name": "Shellos",
+      "label": null,
+      "method": null
+    }
+  ],
+  "423": [
+    {
+      "id": 423,
+      "name": "Gastrodon",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 548,
+      "name": "Gastrodon",
+      "label": null,
+      "method": "Nv: 30"
+    }
+  ],
+  "449": [
+    {
+      "id": 449,
+      "name": "Hippopotas",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 549,
+      "name": "Hippopotas",
+      "label": null,
+      "method": null
+    }
+  ],
+  "450": [
+    {
+      "id": 450,
+      "name": "Hippowdon",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 550,
+      "name": "Hippowdon",
+      "label": null,
+      "method": "Nv: 34"
+    }
+  ],
+  "479": [
+    {
+      "id": 479,
+      "name": "Rotom",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 884,
+      "name": "Rotom",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 885,
+      "name": "Rotom",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 886,
+      "name": "Rotom",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 888,
+      "name": "Rotom",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 889,
+      "name": "Rotom",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 567,
+      "name": "Rotom Planta",
+      "label": "Rotom Planta",
+      "method": null
+    },
+    {
+      "id": 568,
+      "name": "Rotom Fuego",
+      "label": "Rotom Fuego",
+      "method": null
+    },
+    {
+      "id": 569,
+      "name": "Rotom Agua",
+      "label": "Rotom Agua",
+      "method": null
+    },
+    {
+      "id": 570,
+      "name": "Rotom Tierra",
+      "label": "Rotom Tierra",
+      "method": null
+    },
+    {
+      "id": 571,
+      "name": "Rotom Psíquico",
+      "label": "Rotom Psíquico",
+      "method": null
+    }
+  ],
+  "483": [
+    {
+      "id": 483,
+      "name": "Dialga",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2278,
+      "name": "Dialga Origen",
+      "label": "Dialga Origen",
+      "method": null
+    },
+    {
+      "id": 822,
+      "name": "Dialga Primario",
+      "label": "Dialga Primario",
+      "method": "Con Prisma Primario / Con Tabla Prohibida / Prisma Primario"
+    }
+  ],
+  "484": [
+    {
+      "id": 484,
+      "name": "Palkia",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2279,
+      "name": "Palkia Origen",
+      "label": "Palkia Origen",
+      "method": null
+    }
+  ],
+  "487": [
+    {
+      "id": 487,
+      "name": "Giratina",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 887,
+      "name": "Giratina Origen",
+      "label": "Giratina Origen",
+      "method": null
+    }
+  ],
+  "492": [
+    {
+      "id": 492,
+      "name": "Shaymin",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 892,
+      "name": "Shaymin Cielo",
+      "label": "Shaymin Cielo",
+      "method": null
+    }
+  ],
+  "493": [
+    {
+      "id": 493,
+      "name": "Arceus",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 701,
+      "name": "Arceus Fuego",
+      "label": "Arceus Fuego",
+      "method": "Con Tabla Fuego"
+    },
+    {
+      "id": 702,
+      "name": "Arceus Agua",
+      "label": "Arceus Agua",
+      "method": "Con Tabla Linfa"
+    },
+    {
+      "id": 703,
+      "name": "Arceus Planta",
+      "label": "Arceus Planta",
+      "method": "Con Tabla Pradal"
+    },
+    {
+      "id": 704,
+      "name": "Arceus Eléctrico",
+      "label": "Arceus Eléctrico",
+      "method": "Con Tabla Trueno"
+    },
+    {
+      "id": 705,
+      "name": "Arceus Roca",
+      "label": "Arceus Roca",
+      "method": "Con Tabla Pétrea"
+    },
+    {
+      "id": 706,
+      "name": "Arceus Lucha",
+      "label": "Arceus Lucha",
+      "method": "Con Tabla Fuerte"
+    },
+    {
+      "id": 707,
+      "name": "Arceus Tierra",
+      "label": "Arceus Tierra",
+      "method": "Con Tabla Terrax"
+    },
+    {
+      "id": 708,
+      "name": "Arceus Psíquico",
+      "label": "Arceus Psíquico",
+      "method": "Con Tabla Mental"
+    },
+    {
+      "id": 709,
+      "name": "Arceus Veneno",
+      "label": "Arceus Veneno",
+      "method": "Con Tabla Tóxica"
+    },
+    {
+      "id": 710,
+      "name": "Arceus Bicho",
+      "label": "Arceus Bicho",
+      "method": "Con Tabla Bicho"
+    },
+    {
+      "id": 711,
+      "name": "Arceus Hielo",
+      "label": "Arceus Hielo",
+      "method": "Con Tabla Helada"
+    },
+    {
+      "id": 712,
+      "name": "Arceus Siniestro",
+      "label": "Arceus Siniestro",
+      "method": "Con Tabla Oscura"
+    },
+    {
+      "id": 713,
+      "name": "Arceus Acero",
+      "label": "Arceus Acero",
+      "method": "Con Tabla Acero"
+    },
+    {
+      "id": 714,
+      "name": "Arceus Volador",
+      "label": "Arceus Volador",
+      "method": "Con Tabla Cielo"
+    },
+    {
+      "id": 715,
+      "name": "Arceus Fantasma",
+      "label": "Arceus Fantasma",
+      "method": "Con Tabla Terror"
+    },
+    {
+      "id": 716,
+      "name": "Arceus Dragón",
+      "label": "Arceus Dragón",
+      "method": "Con Tabla Draco"
+    },
+    {
+      "id": 807,
+      "name": "Arceus Hada",
+      "label": "Arceus Hada",
+      "method": "Con Tabla Duende"
+    },
+    {
+      "id": 717,
+      "name": "Arceus Descon.",
+      "label": "Arceus Descon.",
+      "method": "Con Tabla Prohibida"
+    },
+    {
+      "id": 700,
+      "name": "Arceus Normal",
+      "label": "Arceus Normal",
+      "method": "Sin objeto"
+    }
+  ],
+  "500": [
+    {
+      "id": 500,
+      "name": "Mewthree",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2249,
+      "name": "Dark Mewthree",
+      "label": "Dark Mewthree",
+      "method": "Nv: 80 Junto a Partícula Vital"
+    }
+  ],
+  "501": [
+    {
+      "id": 501,
+      "name": "Zorua",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2260,
+      "name": "Zorua Hisui",
+      "label": "Zorua Hisui",
+      "method": null
+    }
+  ],
+  "502": [
+    {
+      "id": 502,
+      "name": "Zoroark",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2261,
+      "name": "Zoroark Hisui",
+      "label": "Zoroark Hisui",
+      "method": "Nv: 30"
+    }
+  ],
+  "504": [
+    {
+      "id": 504,
+      "name": "Orphegasus",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2245,
+      "name": "Orphegasus Galar",
+      "label": "Orphegasus Galar",
+      "method": "Nv: 56"
+    }
+  ],
+  "526": [
+    {
+      "id": 526,
+      "name": "Samurott",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2271,
+      "name": "Samurott Hisui",
+      "label": "Samurott Hisui",
+      "method": "Nv: 36"
+    }
+  ],
+  "545": [
+    {
+      "id": 545,
+      "name": "Kyurem",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 739,
+      "name": "Kyurem Blanco",
+      "label": "Kyurem Blanco",
+      "method": null
+    },
+    {
+      "id": 740,
+      "name": "Kyurem Negro",
+      "label": "Kyurem Negro",
+      "method": null
+    }
+  ],
+  "546": [
+    {
+      "id": 546,
+      "name": "Keldeo",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 741,
+      "name": "Keldeo Brio",
+      "label": "Keldeo Brio",
+      "method": "Con Sable místico"
+    }
+  ],
+  "588": [
+    {
+      "id": 588,
+      "name": "Darumaka",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2133,
+      "name": "Darumaka Galar",
+      "label": "Darumaka Galar",
+      "method": null
+    }
+  ],
+  "589": [
+    {
+      "id": 589,
+      "name": "Darmanitan",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 808,
+      "name": "Darmanitan Daruma",
+      "label": "Darmanitan Daruma",
+      "method": "Con menos de la mitad de PS"
+    },
+    {
+      "id": 2134,
+      "name": "Darmanitan Galar",
+      "label": "Darmanitan Galar",
+      "method": "Con menos de la mitad de PS / Piedra Hielo"
+    },
+    {
+      "id": 2227,
+      "name": "Darmanitan",
+      "label": null,
+      "method": "Con menos de la mitad de PS"
+    }
+  ],
+  "592": [
+    {
+      "id": 592,
+      "name": "Deerling",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 814,
+      "name": "Deerling",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 815,
+      "name": "Deerling",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 816,
+      "name": "Deerling",
+      "label": null,
+      "method": null
+    }
+  ],
+  "593": [
+    {
+      "id": 593,
+      "name": "Sawsbuck",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 817,
+      "name": "Sawsbuck",
+      "label": null,
+      "method": "Nv: 34"
+    },
+    {
+      "id": 818,
+      "name": "Sawsbuck",
+      "label": null,
+      "method": "Nv: 34"
+    },
+    {
+      "id": 819,
+      "name": "Sawsbuck",
+      "label": null,
+      "method": "Nv: 34"
+    }
+  ],
+  "640": [
+    {
+      "id": 640,
+      "name": "Unfezant",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 722,
+      "name": "Unfezant",
+      "label": null,
+      "method": null
+    }
+  ],
+  "651": [
+    {
+      "id": 651,
+      "name": "Braviary",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2257,
+      "name": "Braviary Hisui",
+      "label": "Braviary Hisui",
+      "method": "Nv: 54"
+    }
+  ],
+  "658": [
+    {
+      "id": 658,
+      "name": "Frillish",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 660,
+      "name": "Frillish",
+      "label": null,
+      "method": null
+    }
+  ],
+  "659": [
+    {
+      "id": 659,
+      "name": "Jellicent",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 661,
+      "name": "Jellicent",
+      "label": null,
+      "method": "Nv: 40"
+    }
+  ],
+  "664": [
+    {
+      "id": 664,
+      "name": "Basculin",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 665,
+      "name": "Basculin",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2277,
+      "name": "Basculin Hisui",
+      "label": "Basculin Hisui",
+      "method": null
+    }
+  ],
+  "676": [
+    {
+      "id": 676,
+      "name": "Lilligant",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2273,
+      "name": "Lilligant Hisui",
+      "label": "Lilligant Hisui",
+      "method": "Piedra Marte"
+    }
+  ],
+  "678": [
+    {
+      "id": 678,
+      "name": "Yamask",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2135,
+      "name": "Yamask Galar",
+      "label": "Yamask Galar",
+      "method": null
+    }
+  ],
+  "723": [
+    {
+      "id": 723,
+      "name": "Stunfisk",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2137,
+      "name": "Stunfisk Galar",
+      "label": "Stunfisk Galar",
+      "method": null
+    }
+  ],
+  "729": [
+    {
+      "id": 729,
+      "name": "Tornadus",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 804,
+      "name": "Tornadus Tótem",
+      "label": "Tornadus Tótem",
+      "method": null
+    }
+  ],
+  "730": [
+    {
+      "id": 730,
+      "name": "Thundurus",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 805,
+      "name": "Thundurus Tótem",
+      "label": "Thundurus Tótem",
+      "method": null
+    }
+  ],
+  "731": [
+    {
+      "id": 731,
+      "name": "Landorus",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 806,
+      "name": "Landorus Tótem",
+      "label": "Landorus Tótem",
+      "method": null
+    }
+  ],
+  "732": [
+    {
+      "id": 732,
+      "name": "Meloetta",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 742,
+      "name": "Meloetta Danza",
+      "label": "Meloetta Danza",
+      "method": null
+    }
+  ],
+  "733": [
+    {
+      "id": 733,
+      "name": "Genesect",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 734,
+      "name": "Genesect",
+      "label": null,
+      "method": "Con HidroROM"
+    },
+    {
+      "id": 735,
+      "name": "Genesect",
+      "label": null,
+      "method": "Con PiroROM"
+    },
+    {
+      "id": 736,
+      "name": "Genesect",
+      "label": null,
+      "method": "Con FulgoROM"
+    },
+    {
+      "id": 737,
+      "name": "Genesect",
+      "label": null,
+      "method": "Con CrioROM"
+    }
+  ],
+  "753": [
+    {
+      "id": 753,
+      "name": "Greninja",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 997,
+      "name": "Greninja Ash",
+      "label": "Greninja Ash",
+      "method": "Con la medalla necesaria"
+    }
+  ],
+  "761": [
+    {
+      "id": 761,
+      "name": "Vivillon",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 838,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 839,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 840,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 841,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 842,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 843,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 844,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 845,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 846,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 847,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 848,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 849,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 850,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 851,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 852,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 853,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 854,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 855,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 856,
+      "name": "Vivillon",
+      "label": null,
+      "method": null
+    }
+  ],
+  "763": [
+    {
+      "id": 763,
+      "name": "Pyroar",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 857,
+      "name": "Pyroar",
+      "label": null,
+      "method": null
+    }
+  ],
+  "764": [
+    {
+      "id": 764,
+      "name": "Flabébé",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 858,
+      "name": "Flabébé",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 859,
+      "name": "Flabébé",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 860,
+      "name": "Flabébé",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 861,
+      "name": "Flabébé",
+      "label": null,
+      "method": null
+    }
+  ],
+  "765": [
+    {
+      "id": 765,
+      "name": "Floette",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 862,
+      "name": "Floette",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 863,
+      "name": "Floette",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 864,
+      "name": "Floette",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 865,
+      "name": "Floette",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 898,
+      "name": "Floette",
+      "label": null,
+      "method": null
+    }
+  ],
+  "766": [
+    {
+      "id": 766,
+      "name": "Florges",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 866,
+      "name": "Florges",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 867,
+      "name": "Florges",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 868,
+      "name": "Florges",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 869,
+      "name": "Florges",
+      "label": null,
+      "method": null
+    }
+  ],
+  "771": [
+    {
+      "id": 771,
+      "name": "Furfrou",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 870,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 871,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 872,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 873,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 874,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 875,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 876,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 877,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 878,
+      "name": "Furfrou",
+      "label": null,
+      "method": null
+    }
+  ],
+  "773": [
+    {
+      "id": 773,
+      "name": "Meowstic",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 879,
+      "name": "Meowstic",
+      "label": null,
+      "method": null
+    }
+  ],
+  "776": [
+    {
+      "id": 776,
+      "name": "Aegislash",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 880,
+      "name": "Aegislash Filo",
+      "label": "Aegislash Filo",
+      "method": null
+    }
+  ],
+  "799": [
+    {
+      "id": 799,
+      "name": "Sliggoo",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2275,
+      "name": "Sliggoo Hisui",
+      "label": "Sliggoo Hisui",
+      "method": "Nv: 40"
+    }
+  ],
+  "800": [
+    {
+      "id": 800,
+      "name": "Goodra",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2276,
+      "name": "Goodra Hisui",
+      "label": "Goodra Hisui",
+      "method": "Nv: 50 (Zona Lluvia)"
+    }
+  ],
+  "831": [
+    {
+      "id": 831,
+      "name": "Avalugg",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2274,
+      "name": "Avalugg Hisui",
+      "label": "Avalugg Hisui",
+      "method": "Nv: 37"
+    }
+  ],
+  "834": [
+    {
+      "id": 834,
+      "name": "Zygarde",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 995,
+      "name": "Zygarde 10%",
+      "label": "Zygarde 10%",
+      "method": "Nivel 1 o más"
+    },
+    {
+      "id": 2017,
+      "name": "Celula Zygarde",
+      "label": "Celula Zygarde",
+      "method": "Nivel 1 o más"
+    },
+    {
+      "id": 2018,
+      "name": "Núcleo Zygarde",
+      "label": "Núcleo Zygarde",
+      "method": "Nivel 1 o más"
+    },
+    {
+      "id": 996,
+      "name": "Zygarde 100%",
+      "label": "Zygarde 100%",
+      "method": "Nivel 1 o más"
+    }
+  ],
+  "836": [
+    {
+      "id": 836,
+      "name": "Hoopa",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 883,
+      "name": "Hoopa Desatado",
+      "label": "Hoopa Desatado",
+      "method": null
+    }
+  ],
+  "901": [
+    {
+      "id": 901,
+      "name": "Rowlet",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2066,
+      "name": "Rowlet",
+      "label": null,
+      "method": null
+    }
+  ],
+  "903": [
+    {
+      "id": 903,
+      "name": "Decidueye",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2272,
+      "name": "Decidueye Hisui",
+      "label": "Decidueye Hisui",
+      "method": null
+    }
+  ],
+  "920": [
+    {
+      "id": 920,
+      "name": "Oricorio",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 921,
+      "name": "Oricorio",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 922,
+      "name": "Oricorio",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 923,
+      "name": "Oricorio",
+      "label": null,
+      "method": null
+    }
+  ],
+  "927": [
+    {
+      "id": 927,
+      "name": "Lycanroc",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 928,
+      "name": "Lycanroc Nocturno",
+      "label": "Lycanroc Nocturno",
+      "method": "Nv: 25 (Noche)"
+    },
+    {
+      "id": 2036,
+      "name": "Lycanroc Crepuscular",
+      "label": "Lycanroc Crepuscular",
+      "method": "Nv: 25 (Atardecer)"
+    }
+  ],
+  "929": [
+    {
+      "id": 929,
+      "name": "Wishiwashi",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 930,
+      "name": "Wishiwashi Banco",
+      "label": "Wishiwashi Banco",
+      "method": "Con menos de un cuarto de PS / Nivel 20 o más"
+    }
+  ],
+  "957": [
+    {
+      "id": 957,
+      "name": "Silvally",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2019,
+      "name": "Silvally Acero",
+      "label": "Silvally Acero",
+      "method": "Con Tabla Acero"
+    },
+    {
+      "id": 2020,
+      "name": "Silvally Agua",
+      "label": "Silvally Agua",
+      "method": "Con Tabla Linfa"
+    },
+    {
+      "id": 2021,
+      "name": "Silvally Bicho",
+      "label": "Silvally Bicho",
+      "method": "Con Tabla Bicho"
+    },
+    {
+      "id": 2022,
+      "name": "Silvally Dragón",
+      "label": "Silvally Dragón",
+      "method": "Con Tabla Draco"
+    },
+    {
+      "id": 2023,
+      "name": "Silvally Eléctrico",
+      "label": "Silvally Eléctrico",
+      "method": "Con Tabla Trueno"
+    },
+    {
+      "id": 2024,
+      "name": "Silvally Fantasma",
+      "label": "Silvally Fantasma",
+      "method": "Con Tabla Terror"
+    },
+    {
+      "id": 2025,
+      "name": "Silvally Fuego",
+      "label": "Silvally Fuego",
+      "method": "Con Tabla Fuego"
+    },
+    {
+      "id": 2026,
+      "name": "Silvally Hada",
+      "label": "Silvally Hada",
+      "method": "Con Tabla Duende"
+    },
+    {
+      "id": 2027,
+      "name": "Silvally Hielo",
+      "label": "Silvally Hielo",
+      "method": "Con Tabla Helada"
+    },
+    {
+      "id": 2028,
+      "name": "Silvally Lucha",
+      "label": "Silvally Lucha",
+      "method": "Con Tabla Fuerte"
+    },
+    {
+      "id": 2029,
+      "name": "Silvally Planta",
+      "label": "Silvally Planta",
+      "method": "Con Tabla Pradal"
+    },
+    {
+      "id": 2030,
+      "name": "Silvally Psíquico",
+      "label": "Silvally Psíquico",
+      "method": "Con Tabla Mental"
+    },
+    {
+      "id": 2031,
+      "name": "Silvally Roca",
+      "label": "Silvally Roca",
+      "method": "Con Tabla Pétrea"
+    },
+    {
+      "id": 2032,
+      "name": "Silvally Siniestro",
+      "label": "Silvally Siniestro",
+      "method": "Con Tabla Oscura"
+    },
+    {
+      "id": 2033,
+      "name": "Silvally Tierra",
+      "label": "Silvally Tierra",
+      "method": "Con Tabla Terrax"
+    },
+    {
+      "id": 2034,
+      "name": "Silvally Veneno",
+      "label": "Silvally Veneno",
+      "method": "Con Tabla Tóxica"
+    },
+    {
+      "id": 2035,
+      "name": "Silvally Volador",
+      "label": "Silvally Volador",
+      "method": "Con Tabla Cielo"
+    }
+  ],
+  "958": [
+    {
+      "id": 958,
+      "name": "Minior",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 959,
+      "name": "Minior Núcleo",
+      "label": "Minior Núcleo",
+      "method": null
+    },
+    {
+      "id": 960,
+      "name": "Minior Núcleo",
+      "label": "Minior Núcleo",
+      "method": null
+    },
+    {
+      "id": 961,
+      "name": "Minior Núcleo",
+      "label": "Minior Núcleo",
+      "method": null
+    },
+    {
+      "id": 962,
+      "name": "Minior Núcleo",
+      "label": "Minior Núcleo",
+      "method": null
+    },
+    {
+      "id": 963,
+      "name": "Minior Núcleo",
+      "label": "Minior Núcleo",
+      "method": null
+    },
+    {
+      "id": 964,
+      "name": "Minior Núcleo",
+      "label": "Minior Núcleo",
+      "method": null
+    },
+    {
+      "id": 965,
+      "name": "Minior Núcleo",
+      "label": "Minior Núcleo",
+      "method": null
+    }
+  ],
+  "991": [
+    {
+      "id": 991,
+      "name": "Necrozma",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2051,
+      "name": "Necrozma Melena Crepuscular",
+      "label": "Necrozma Melena Crepuscular",
+      "method": "Con Necrosol"
+    },
+    {
+      "id": 2052,
+      "name": "Necrozma Alas del Alba",
+      "label": "Necrozma Alas del Alba",
+      "method": null
+    },
+    {
+      "id": 2053,
+      "name": "Ultra Necrozma",
+      "label": "Ultra Necrozma",
+      "method": null
+    }
+  ],
+  "992": [
+    {
+      "id": 992,
+      "name": "Magearna",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 993,
+      "name": "Magearna",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2039": [
+    {
+      "id": 2039,
+      "name": "Galocero",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2062,
+      "name": "Galocero",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2042": [
+    {
+      "id": 2042,
+      "name": "Oribonny",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2063,
+      "name": "Oribonny",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2045": [
+    {
+      "id": 2045,
+      "name": "Ornitaro",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2064,
+      "name": "Ornitaro",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2102": [
+    {
+      "id": 2102,
+      "name": "Cramorant",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2228,
+      "name": "Cramorant",
+      "label": null,
+      "method": "Con menos de la mitad de PS"
+    },
+    {
+      "id": 2229,
+      "name": "Cramorant",
+      "label": null,
+      "method": "Con menos de la mitad de PS"
+    }
+  ],
+  "2106": [
+    {
+      "id": 2106,
+      "name": "Toxtricity",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2230,
+      "name": "Toxtricity",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2139": [
+    {
+      "id": 2139,
+      "name": "Alcremie",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2165,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2166,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2167,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2168,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2169,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2170,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2171,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2172,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2173,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2174,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2175,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2176,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2177,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2178,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2179,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2180,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2181,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2182,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2183,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2184,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2185,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2186,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2187,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2188,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2189,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2190,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2191,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2192,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2193,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2194,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2195,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2196,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2197,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2198,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2199,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2200,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2201,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2202,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2203,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2204,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2205,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2206,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2207,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2208,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2209,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2210,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2211,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2212,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2213,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2214,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2215,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2216,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2217,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2218,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2219,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2220,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2221,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2222,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2223,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2224,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2225,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2226,
+      "name": "Alcremie",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2145": [
+    {
+      "id": 2145,
+      "name": "Eiscue",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2164,
+      "name": "Eiscue",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2146": [
+    {
+      "id": 2146,
+      "name": "Indeedee",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2231,
+      "name": "Indeedee",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2147": [
+    {
+      "id": 2147,
+      "name": "Morpeko",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2161,
+      "name": "Morpeko",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2158": [
+    {
+      "id": 2158,
+      "name": "Zacian",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2162,
+      "name": "Zacian",
+      "label": null,
+      "method": "Con Espada Oxidada / Con Tabla Prohibida / Con Tajo supremo"
+    }
+  ],
+  "2159": [
+    {
+      "id": 2159,
+      "name": "Zamazenta",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2163,
+      "name": "Zamazenta",
+      "label": null,
+      "method": "Con Escudo Oxidado / Con Tabla Prohibida / Con Embate supremo"
+    }
+  ],
+  "2236": [
+    {
+      "id": 2236,
+      "name": "Urshifu",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2237,
+      "name": "Urshifu",
+      "label": null,
+      "method": "Nv: 36 + Agua Mística"
+    }
+  ],
+  "2238": [
+    {
+      "id": 2238,
+      "name": "Calyrex",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2252,
+      "name": "Calyrex",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2253,
+      "name": "Calyrex",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2255": [
+    {
+      "id": 2255,
+      "name": "Basculegion",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2280,
+      "name": "Basculegion",
+      "label": null,
+      "method": "Nv: 30 (Macho) Daño de retroceso > 294"
+    }
+  ],
+  "2262": [
+    {
+      "id": 2262,
+      "name": "Ursaluna",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2422,
+      "name": "Ursaluna Carmesí",
+      "label": "Ursaluna Carmesí",
+      "method": "Nv: 42 en Laguna Roja Con Bloque Turba (Noche)"
+    }
+  ],
+  "2267": [
+    {
+      "id": 2267,
+      "name": "Enamorus",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2281,
+      "name": "Enamorus Tótem",
+      "label": "Enamorus Tótem",
+      "method": null
+    }
+  ],
+  "2294": [
+    {
+      "id": 2294,
+      "name": "Oinkologne",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2387,
+      "name": "Oinkologne",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2303": [
+    {
+      "id": 2303,
+      "name": "Maushold",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2400,
+      "name": "Maushold",
+      "label": null,
+      "method": "Nv: 25 (En combate)"
+    }
+  ],
+  "2309": [
+    {
+      "id": 2309,
+      "name": "Squawkabilly",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2388,
+      "name": "Squawkabilly",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2389,
+      "name": "Squawkabilly",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2390,
+      "name": "Squawkabilly",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2342": [
+    {
+      "id": 2342,
+      "name": "Palafin",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2391,
+      "name": "Palafin",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2356": [
+    {
+      "id": 2356,
+      "name": "Tatsugiri",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2398,
+      "name": "Tatsugiri",
+      "label": null,
+      "method": null
+    },
+    {
+      "id": 2399,
+      "name": "Tatsugiri",
+      "label": null,
+      "method": null
+    }
+  ],
+  "2360": [
+    {
+      "id": 2360,
+      "name": "Dudunsparce",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2396,
+      "name": "Dudunsparce",
+      "label": null,
+      "method": "Nv: 32 Con Feraligatrita"
+    }
+  ],
+  "2377": [
+    {
+      "id": 2377,
+      "name": "Gimmighoul",
+      "label": "Forma base",
+      "method": null
+    },
+    {
+      "id": 2397,
+      "name": "Gimmighoul",
+      "label": null,
+      "method": null
+    }
+  ]
+}

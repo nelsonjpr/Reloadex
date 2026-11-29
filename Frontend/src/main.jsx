@@ -1,0 +1,69 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { loadDatasets } from './api/store'
+// Solo el subset latin: cubre á/é/í/ó/ú/ñ y evita ~450 KB de devanagari y latin-ext.
+import '@fontsource/poppins/latin-400.css'
+import '@fontsource/poppins/latin-500.css'
+import '@fontsource/poppins/latin-600.css'
+import '@fontsource/poppins/latin-700.css'
+import '@fontsource/poppins/latin-800.css'
+import './index.css'
+
+// El splash inline cubre el primer frame y ahora también la carga de datos desde
+// la API. Los módulos de src/data/ leen del store de forma síncrona, así que la
+// app NO se importa hasta que todos los datasets están hidratados.
+const splash = document.getElementById('app-splash')
+const status = splash?.querySelector('span')
+
+const fadeSplash = () => {
+  if (!splash) return
+  splash.style.transition = 'opacity 260ms ease'
+  splash.style.opacity = '0'
+  window.setTimeout(() => splash.remove(), 280)
+}
+
+const showStartupError = (error) => {
+  console.error('No se pudo iniciar Reloadex:', error)
+  if (status) {
+    status.textContent = 'NO SE PUDO CARGAR LA API — COMPRUEBA VITE_API_URL'
+    status.style.color = '#ff6b6b'
+    status.style.fontSize = '0.8rem'
+  }
+}
+
+const logo = splash?.querySelector('img')
+const logoReady = logo?.decode ? logo.decode().catch(() => {}) : Promise.resolve()
+const minVisible = new Promise((resolve) => window.setTimeout(resolve, 420))
+
+const boot = Promise.all([
+  loadDatasets((loaded, total) => {
+    if (status) status.textContent = `CARGANDO DATOS... ${loaded}/${total}`
+  }),
+  logoReady,
+  minVisible,
+])
+
+boot
+  .then(async () => {
+    // Importación dinámica: evita evaluar los módulos de datos antes de hidratar.
+    const { default: App } = await import('./App.jsx')
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>,
+    )
+    fadeSplash()
+  })
+  .catch(showStartupError)
+
+// En la APK todo ya está dentro del paquete: registrar el service worker solo
+// añadiría copias de cada asset a CacheStorage. En PWA sí lo necesitamos.
+const cap = window.Capacitor
+const isNative = Boolean(cap && (cap.isNativePlatform?.() || cap.platform === 'android'))
+if ('serviceWorker' in navigator && !isNative) {
+  const register = () => navigator.serviceWorker.register('/sw.js').catch(() => { /* noop */ })
+  window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(register, { timeout: 3000 })
+    else window.setTimeout(register, 1500)
+  })
+}

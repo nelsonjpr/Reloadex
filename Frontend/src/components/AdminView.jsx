@@ -1,0 +1,325 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowLeft, Check, LogOut, Search, ShieldCheck } from 'lucide-react';
+import { safeTop } from '../utils/safeArea';
+import { getDataset, refreshDatasets } from '../api/store';
+import { adminFetch, getAdminSession, getStoredUser, login, logout } from '../api/auth';
+
+const TYPES = [
+  'normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison',
+  'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark',
+  'steel', 'fairy',
+];
+
+const splitList = (value) => String(value || '')
+  .split(/[,;]/)
+  .map((part) => part.trim())
+  .filter(Boolean);
+
+const ENTITIES = {
+  pokemon: {
+    label: 'Pokémon',
+    endpoint: 'pokemon',
+    list: () => getDataset('reloadex'),
+    idOf: (row) => row.id,
+    titleOf: (row) => `${row.displayName || row.name} · #${row.id}`,
+    refresh: ['reloadex', 'pokemonIndex', 'teamData', 'pokemonAreas'],
+    fields: [
+      { key: 'name', label: 'Nombre interno', from: (r) => r.name },
+      { key: 'display_name', label: 'Nombre mostrado', from: (r) => r.displayName },
+      { key: 'description', label: 'Descripción', type: 'textarea', from: (r) => r.description },
+      { key: 'species', label: 'Especie', from: (r) => r.species },
+      { key: 'height', label: 'Altura', type: 'number', from: (r) => r.height },
+      { key: 'weight', label: 'Peso', type: 'number', from: (r) => r.weight },
+      { key: 'types', label: `Tipos (${TYPES.join(', ')})`, from: (r) => (r.types || []).join(', '), to: splitList },
+      { key: 'stats.hp', label: 'PS base', type: 'number', from: (r) => r.stats?.hp },
+      { key: 'stats.attack', label: 'Ataque base', type: 'number', from: (r) => r.stats?.attack },
+      { key: 'stats.defense', label: 'Defensa base', type: 'number', from: (r) => r.stats?.defense },
+      { key: 'stats.sp_attack', label: 'Ataque especial base', type: 'number', from: (r) => r.stats?.spAttack },
+      { key: 'stats.sp_defense', label: 'Defensa especial base', type: 'number', from: (r) => r.stats?.spDefense },
+      { key: 'stats.speed', label: 'Velocidad base', type: 'number', from: (r) => r.stats?.speed },
+      { key: 'form_label', label: 'Etiqueta de forma', from: (r) => r.formLabel },
+      { key: 'form_name', label: 'Nombre de forma', from: (r) => r.formName },
+      { key: 'area_notes', label: 'Notas de captura (una por línea)', type: 'textarea', from: (r) => (r.notes || []).join('\n'), to: (v) => String(v || '').split('\n').map((s) => s.trim()).filter(Boolean) },
+    ],
+  },
+  abilities: {
+    label: 'Habilidades',
+    endpoint: 'abilities',
+    list: () => getDataset('abilities'),
+    idOf: (row) => row.id,
+    titleOf: (row) => `${row.name} · ${row.key}`,
+    refresh: ['abilities'],
+    fields: [
+      { key: 'name', label: 'Nombre', from: (r) => r.name },
+      { key: 'description', label: 'Descripción', type: 'textarea', from: (r) => r.description },
+      { key: 'sort_es', label: 'Orden en español', type: 'number', from: (r) => r.sortEs },
+    ],
+  },
+  moves: {
+    label: 'Movimientos',
+    endpoint: 'moves',
+    list: () => getDataset('moveCatalog').moves || [],
+    idOf: (row) => row.id,
+    titleOf: (row) => `${row.name} · ${row.id}`,
+    refresh: ['moveCatalog'],
+    fields: [
+      { key: 'name', label: 'Nombre', from: (r) => r.name },
+      { key: 'description', label: 'Descripción', type: 'textarea', from: (r) => r.description },
+      { key: 'power', label: 'Potencia', type: 'number', from: (r) => r.power },
+      { key: 'accuracy', label: 'Precisión', type: 'number', from: (r) => r.accuracy },
+      { key: 'pp_cost', label: 'PP', type: 'number', from: (r) => r.ppCost },
+      { key: 'category_key', label: 'Categoría (MO, MT, DT, TM_TUTOR, OTROS)', from: (r) => r.categoryKey },
+      { key: 'item_id', label: 'ID de objeto (MT/MO)', type: 'number', from: (r) => r.itemId },
+      { key: 'tutor_index', label: 'Índice de tutor', type: 'number', from: (r) => r.tutorIndex },
+    ],
+  },
+  items: {
+    label: 'Objetos',
+    endpoint: 'items',
+    list: () => getDataset('objectLocations').items || [],
+    idOf: (row) => row.id,
+    titleOf: (row) => `${row.name} · #${row.id}`,
+    refresh: ['objectLocations'],
+    fields: [
+      { key: 'name', label: 'Nombre', from: (r) => r.name },
+      { key: 'category', label: 'Categoría', from: (r) => r.category },
+    ],
+  },
+  quests: {
+    label: 'Misiones',
+    endpoint: 'quests',
+    list: () => getDataset('quests').quests || [],
+    idOf: (row) => row.id,
+    titleOf: (row) => `${row.title} · ${row.id}`,
+    refresh: ['quests'],
+    fields: [
+      { key: 'title', label: 'Título', from: (r) => r.title },
+      { key: 'description', label: 'Descripción', type: 'textarea', from: (r) => r.description },
+      { key: 'resolution', label: 'Resolución', type: 'textarea', from: (r) => r.resolution },
+      { key: 'group_label', label: 'Grupo', from: (r) => r.groupLabel },
+      { key: 'objectives', label: 'Objetivos (JSON)', type: 'textarea', from: (r) => JSON.stringify(r.objectives || []), to: (v) => JSON.parse(v || '[]') },
+    ],
+  },
+};
+
+const normalize = (value) => String(value || '')
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .trim();
+
+function Field({ field, value, onChange }) {
+  const id = `admin-${field.key}`;
+  const common = {
+    id,
+    value: value ?? '',
+    onChange: (event) => onChange(field.key, event.target.value),
+    className: field.type === 'textarea'
+      ? 'glass-effect w-full resize-y px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none'
+      : 'glass-effect w-full px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none',
+  };
+  return (
+    <div className="space-y-1">
+      <label htmlFor={id} className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">
+        {field.label}
+      </label>
+      {field.type === 'textarea'
+        ? <textarea {...common} rows={field.key === 'objectives' || field.key === 'area_notes' ? 4 : 3} />
+        : <input {...common} type={field.type === 'number' ? 'number' : 'text'} />}
+    </div>
+  );
+}
+
+export default function AdminView({ onBack }) {
+  const [session, setSession] = useState(null);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [entityKey, setEntityKey] = useState('pokemon');
+  const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState(null);
+  const [form, setForm] = useState({});
+  const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const entity = ENTITIES[entityKey];
+  const rows = useMemo(() => {
+    try { return entity.list(); } catch { return []; }
+  }, [entity]);
+
+  const results = useMemo(() => {
+    const q = normalize(query);
+    if (!q) return rows.slice(0, 30);
+    return rows.filter((row) => normalize(`${entity.idOf(row)} ${entity.titleOf(row)}`).includes(q)).slice(0, 30);
+  }, [rows, query, entity]);
+
+  const doLogin = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    setStatus('');
+    try {
+      await login(email, password);
+      const me = await getAdminSession();
+      setSession(me);
+      setStatus(`Sesión iniciada como ${me.id}.`);
+    } catch (error) {
+      setStatus(`Error: ${error.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const selectRow = (row) => {
+    setSelected(row);
+    const next = {};
+    for (const field of entity.fields) next[field.key] = field.from ? field.from(row) : row[field.key];
+    setForm(next);
+    setStatus('');
+  };
+
+  const changeEntity = (key) => {
+    setEntityKey(key);
+    setSelected(null);
+    setForm({});
+    setQuery('');
+    setStatus('');
+  };
+
+  const save = async (event) => {
+    event.preventDefault();
+    if (!selected) return;
+    setBusy(true);
+    setStatus('');
+    try {
+      const patch = {};
+      for (const field of entity.fields) {
+        if (!(field.key in form)) continue;
+        let value = form[field.key];
+        if (field.to) value = field.to(value);
+        else if (field.type === 'number') value = value === '' ? null : Number(value);
+        else if (value === '') value = null;
+        if (field.key.startsWith('stats.')) {
+          patch.stats = patch.stats || {};
+          patch.stats[field.key.slice(6)] = value;
+        } else {
+          patch[field.key] = value;
+        }
+      }
+      // Los campos vacíos se omiten para no borrar datos al guardar.
+      const clean = Object.fromEntries(
+        Object.entries(patch).filter(([, value]) => value !== null && value !== '')
+      );
+      if (clean.stats) {
+        clean.stats = Object.fromEntries(Object.entries(clean.stats).filter(([, v]) => v !== null));
+        if (!Object.keys(clean.stats).length) delete clean.stats;
+      }
+      await adminFetch(`/admin/${entity.endpoint}/${encodeURIComponent(entity.idOf(selected))}`, {
+        method: 'PATCH',
+        body: clean,
+      });
+      await refreshDatasets(entity.refresh);
+      const updated = entity.list().find((row) => String(entity.idOf(row)) === String(entity.idOf(selected)));
+      if (updated) selectRow(updated);
+      setStatus('Cambios guardados y reflejados en la app.');
+    } catch (error) {
+      setStatus(`Error al guardar: ${error.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const doLogout = () => {
+    logout();
+    setSession(null);
+    setSelected(null);
+    setStatus('');
+  };
+
+  return (
+    <div className="min-h-screen app-screen safe-bottom">
+      <div className="container mx-auto max-w-3xl px-4 pb-10" style={safeTop(24)}>
+        <div className="mb-5 grid grid-cols-[40px_1fr_40px] items-center gap-2">
+          <button type="button" onClick={onBack} className="glass-effect flex h-10 w-10 items-center justify-center text-white" aria-label="Volver">
+            <ArrowLeft size={18} />
+          </button>
+          <h1 className="text-center text-2xl font-bold tracking-[0.12em] text-white">Administración</h1>
+          <div className="flex h-10 w-10 items-center justify-center text-[#d8b4fe]">
+            <ShieldCheck size={20} />
+          </div>
+        </div>
+
+        {!session ? (
+          <form onSubmit={doLogin} className="glass-effect space-y-4 p-5">
+            <p className="text-sm text-white/70">Acceso protegido con contraseña. Solo usuarios con rol admin.</p>
+            <div className="space-y-1">
+              <label htmlFor="admin-email" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">Correo</label>
+              <input id="admin-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
+                className="glass-effect w-full px-3 py-2 text-sm text-white focus:outline-none" />
+            </div>
+            <div className="space-y-1">
+              <label htmlFor="admin-password" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">Contraseña</label>
+              <input id="admin-password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
+                className="glass-effect w-full px-3 py-2 text-sm text-white focus:outline-none" />
+            </div>
+            <button type="submit" disabled={busy} className="pill cyber-panel--interactive w-full !py-2 text-sm font-bold text-white disabled:opacity-50">
+              {busy ? 'Entrando…' : 'Entrar'}
+            </button>
+            {status && <p className="text-xs text-white/70">{status}</p>}
+          </form>
+        ) : (
+          <>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {Object.entries(ENTITIES).map(([key, value]) => (
+                  <button key={key} type="button" onClick={() => changeEntity(key)}
+                    className={`pill flex items-center gap-1.5 !px-3 !py-1.5 !tracking-normal text-xs ${entityKey === key ? '!text-[#facc15]' : 'text-white/60'}`}>
+                    {value.label}
+                  </button>
+                ))}
+              </div>
+              <button type="button" onClick={doLogout} className="glass-effect flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/70">
+                <LogOut size={14} /> Salir
+              </button>
+            </div>
+
+            <div className="mb-3 flex items-center gap-2">
+              <label className="glass-effect flex min-w-0 flex-1 items-center gap-2 px-3 py-2">
+                <Search size={16} className="shrink-0 text-white/50" aria-hidden="true" />
+                <input value={query} onChange={(e) => setQuery(e.target.value)}
+                  placeholder={`Buscar ${entity.label.toLowerCase()} por nombre o ID`}
+                  className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none" />
+              </label>
+            </div>
+
+            <div className="mb-4 grid max-h-52 gap-1.5 overflow-y-auto">
+              {results.map((row) => (
+                <button key={entity.idOf(row)} type="button" onClick={() => selectRow(row)}
+                  className={`glass-effect flex items-center justify-between px-3 py-2 text-left text-xs ${String(selected && entity.idOf(selected)) === String(entity.idOf(row)) ? '!text-[#facc15]' : 'text-white/85'}`}>
+                  <span className="truncate">{entity.titleOf(row)}</span>
+                  <span className="font-mono text-white/45">#{entity.idOf(row)}</span>
+                </button>
+              ))}
+              {!results.length && <p className="px-2 py-4 text-center text-xs text-white/50">Sin resultados.</p>}
+            </div>
+
+            {selected && (
+              <form onSubmit={save} className="space-y-4">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#d8b4fe]">
+                  Editando: {entity.titleOf(selected)}
+                </p>
+                {entity.fields.map((field) => (
+                  <Field key={field.key} field={field} value={form[field.key]}
+                    onChange={(key, value) => setForm((prev) => ({ ...prev, [key]: value }))} />
+                ))}
+                <button type="submit" disabled={busy} className="pill cyber-panel--interactive flex w-full items-center justify-center gap-2 !py-2 text-sm font-bold text-white disabled:opacity-50">
+                  <Check size={16} /> {busy ? 'Guardando…' : 'Guardar cambios'}
+                </button>
+              </form>
+            )}
+
+            {status && <p className={`mt-4 text-xs ${status.startsWith('Error') ? 'text-red-300' : 'text-emerald-300'}`}>{status}</p>}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

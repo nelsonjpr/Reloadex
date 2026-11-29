@@ -1,0 +1,57 @@
+// Cliente HTTP único del frontend. La URL se configura con VITE_API_URL.
+// La service role key de Supabase NUNCA llega aquí: el backend la guarda.
+
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+const VERSION = '/api/v1';
+
+export const apiBaseUrl = API_URL;
+
+/**
+ * Petición genérica a la API. Devuelve el JSON parseado o lanza un Error con
+ * el detalle del backend (formato { detail: '...' } de FastAPI).
+ */
+export async function apiRequest(path, options = {}) {
+  const { body, headers = {}, ...rest } = options;
+  const response = await fetch(`${API_URL}${VERSION}${path}`, {
+    ...rest,
+    headers: {
+      ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...headers,
+    },
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+  });
+
+  if (!response.ok) {
+    let detail = `Error ${response.status} en ${path}`;
+    try {
+      const error = await response.json();
+      if (error?.detail) detail = typeof error.detail === 'string' ? error.detail : JSON.stringify(error.detail);
+    } catch {
+      // Cuerpo no JSON: se conserva el mensaje genérico.
+    }
+    const failure = new Error(detail);
+    failure.status = response.status;
+    throw failure;
+  }
+
+  if (response.status === 204) return null;
+  return response.json();
+}
+
+/** Descarga un dataset completo (la fuente de verdad pasa a ser la API). */
+export function fetchDataset(name) {
+  return apiRequest(`/datasets/${encodeURIComponent(name)}`);
+}
+
+/** Healthcheck público, útil para diagnosticar la conexión desde ajustes. */
+export function fetchHealth() {
+  return fetch(`${API_URL}/api/health`).then((response) => {
+    if (!response.ok) throw new Error(`API no disponible (${response.status})`);
+    return response.json();
+  });
+}
+
+/** Cabecera Bearer para los endpoints de administración. */
+export function authHeaders(accessToken) {
+  return accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+}

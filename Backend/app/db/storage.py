@@ -1,0 +1,223 @@
+"""Adaptadores de almacenamiento: JSON local (desarrollo) y Supabase (producción).
+
+Ambos exponen la misma interfaz. FastAPI solo conoce esta interfaz, de modo que
+el cambio a Supabase no obliga a reescribir routers ni servicios.
+"""
+
+from __future__ import annotations
+
+import json
+import threading
+from pathlib import Path
+from typing import Any
+from urllib.parse import quote
+
+import httpx
+
+from app.core.config import Settings
+
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+OVERRIDES_DIR = DATA_DIR / "_overrides"
+
+# Columnas editables por entidad (lista cerrada v1, ver Docs/SCHEMA_SUPABASE.md).
+EDITABLE_COLUMNS: dict[str, tuple[str, ...]] = {
+    "pokemon": (
+        "name",
+        "display_name",
+        "description",
+        "species",
+        "height",
+        "weight",
+        "types",
+        "hp",
+        "attack",
+        "defense",
+        "sp_attack",
+        "sp_defense",
+        "speed",
+        "abilities",
+        "form_label",
+        "form_name",
+        "area_notes",
+    ),
+    "abilities": ("name", "description", "sort_es"),
+    "moves": (
+        "name",
+        "description",
+        "power",
+        "accuracy",
+        "pp_cost",
+        "category_key",
+        "item_id",
+        "tutor_index",
+    ),
+    "items": ("name", "category"),
+    "quests": ("title", "description", "objectives", "resolution", "group_label"),
+}
+
+DATASET_NAMES: tuple[str, ...] = (
+    "reloadex",
+    "pokemonIndex",
+    "teamData",
+    "abilities",
+    "legendaries",
+    "moveCatalog",
+    "movePp",
+    "learnsets",
+    "objectLocations",
+    "itemGifts",
+    "pokemonAreas",
+    "quests",
+    "guide",
+    "faces",
+    "formGroups",
+    "equippableItems",
+    "provenance",
+)
+
+EDITABLE_DATASETS: frozenset[str] = frozenset({"itemGifts", "guide", "pokemonAreas"})
+
+
+class StorageError(RuntimeError):
+    pass
+
+
+class LocalStorage:
+    """Modo desarrollo: documentos en Backend/data/*.json y overrides en _overrides/."""
+
+    mode = "local"
+
+    def __init__(self) -> None:
+        OVERRIDES_DIR.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
+
+    def list_dataset_names(self) -> list[str]:
+        return sorted(path.stem for path in DATA_DIR.glob("*.json") if not path.name.startswith("_"))
+
+    def get_document(self, name: str) -> Any:
+        path = DATA_DIR / f"{name}.json"
+        if not path.exists():
+            raise KeyError(name)
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def set_document(self, name: str, document: Any) -> None:
+        path = DATA_DIR / f"{name}.json"
+        with self._lock:
+            path.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _overrides_path(self, table: str) -> Path:
+        return OVERRIDES_DIR / f"{table}.json"
+
+    def list_entity_overrides(self, table: str) -> dict[str, dict[str, Any]]:
+        path = self._overrides_path(table)
+        if not path.exists():
+            return {}
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def get_entity_override(self, table: str, key: str) -> dict[str, Any] | None:
+        return self.list_entity_overrides(table).get(str(key))
+
+    def upsert_entity(self, table: str, key: str, patch: dict[str, Any]) -> dict[str, Any]:
+        with self._lock:
+            overrides = self.list_entity_overrides(table)
+            current = dict(overrides.get(str(key), {}))
+            current.update(patch)
+            overrides[str(key)] = current
+            self._overrides_path(table).write_text(
+                json.dumps(overrides, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+        return current
+
+    def get_profile(self, user_id: str) -> dict[str, Any] | None:
+        # En local el token de desarrollo ya implica rol admin (ver deps.py).
+        return None
+
+
+class SupabaseStorage:
+    """Producción: PostgREST sobre Supabase usando la service role key."""
+
+    mode = "supabase"
+
+    def __init__(self, settings: Settings) -> None:
+        if not settings.supabase_url or not settings.supabase_service_role_key:
+            raise StorageError(
+                "Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY para RELOADEX_STORAGE=supabase"
+            )
+        self._base = settings.supabase_url.rstrip("/")
+        key = settings.supabase_service_role_key
+        self._headers = {
+            "apikey": key,
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+        }
+
+    def _request(self, method: str, path: str, **kwargs: Any) -> httpx.Response:
+        headers = dict(self._headers)
+        headers.update(kwargs.pop("headers", {}))
+        try:
+            response = httpx.request(
+                method, f"{self._base}{path}", headers=headers, timeout=30.0, **kwargs
+            )
+        except httpx.HTTPError as exc:
+            raise StorageError(f"Error de red con Supabase: {exc}") from exc
+        if response.is_error:
+            raise StorageError(f"{method} {path}: {response.status_code} {response.text[:300]}")
+        return response
+
+    def list_dataset_names(self) -> list[str]:
+        rows = self._request("GET", "/rest/v1/datasets?select=name").json()
+        return [row["name"] for row in rows]
+
+    def get_document(self, name: str) -> Any:
+        rows = self._request(
+            "GET", f"/rest/v1/datasets?name=eq.{quote(name)}&select=document"
+        ).json()
+        if not rows:
+            raise KeyError(name)
+        return rows[0]["document"]
+
+    def set_document(self, name: str, document: Any) -> None:
+        self._request(
+            "PATCH",
+            f"/rest/v1/datasets?name=eq.{quote(name)}",
+            json={"document": document},
+            headers={"Prefer": "return=minimal"},
+        )
+
+    def _select_columns(self, table: str) -> str:
+        return "id," + ",".join(EDITABLE_COLUMNS[table])
+
+    def list_entity_overrides(self, table: str) -> dict[str, dict[str, Any]]:
+        rows = self._request("GET", f"/rest/v1/{table}?select={self._select_columns(table)}").json()
+        return {
+            str(row["id"]): {key: value for key, value in row.items() if value is not None}
+            for row in rows
+        }
+
+    def get_entity_override(self, table: str, key: str) -> dict[str, Any] | None:
+        rows = self._request(
+            "GET",
+            f"/rest/v1/{table}?id=eq.{quote(str(key))}&select={self._select_columns(table)}",
+        ).json()
+        if not rows:
+            return None
+        return {k: v for k, v in rows[0].items() if v is not None}
+
+    def upsert_entity(self, table: str, key: str, patch: dict[str, Any]) -> dict[str, Any]:
+        response = self._request(
+            "PATCH",
+            f"/rest/v1/{table}?id=eq.{quote(str(key))}",
+            json=patch,
+            headers={"Prefer": "return=representation"},
+        )
+        rows = response.json()
+        if not rows:
+            self._request("POST", f"/rest/v1/{table}", json={"id": key, **patch})
+            return {"id": key, **patch}
+        return rows[0]
+
+    def get_profile(self, user_id: str) -> dict[str, Any] | None:
+        rows = self._request(
+            "GET", f"/rest/v1/profiles?id=eq.{quote(str(user_id))}&select=role"
+        ).json()
+        return rows[0] if rows else None

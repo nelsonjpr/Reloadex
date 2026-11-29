@@ -1,0 +1,45 @@
+"""Healthcheck con conteos basicos de datos."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends
+
+from app.api.v1.deps import get_storage
+from app.services.overlays import build_dataset
+
+router = APIRouter(tags=["health"])
+
+COUNT_KEYS = (
+    ("reloadex", "pokemon"),
+    ("abilities", "abilities"),
+    ("moveCatalog", "moves"),
+    ("objectLocations", "items"),
+    ("quests", "quests"),
+    ("faces", "faces"),
+    ("guide", "guide"),
+)
+
+
+def health_payload(storage) -> dict:
+    counts: dict[str, int] = {}
+    for name, key in COUNT_KEYS:
+        try:
+            document = storage.get_document(name)
+            if isinstance(document, list):
+                counts[key] = len(document)
+            elif isinstance(document, dict):
+                value = document.get(key) if key != "guide" else document.get("chapters")
+                counts[key] = len(value) if isinstance(value, (list, dict)) else 0
+        except (KeyError, OSError):
+            counts[key] = -1
+    return {
+        "status": "ok",
+        "version": "1.0.0",
+        "storage": storage.mode,
+        "counts": counts,
+    }
+
+
+@router.get("/health")
+def health(storage=Depends(get_storage)) -> dict:
+    return health_payload(storage)

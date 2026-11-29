@@ -1,62 +1,35 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Dependencias y build
+node_modules/
+dist/
+release/
+*.tsbuildinfo
 
-# Dependencies and build output
-node_modules
-dist
-dist-ssr
-*.local
-
-# Environment / secrets
+# Secretos
 .env
 .env.*
 !.env.example
-opencode-mcp-config.json
+Backend/.env
+Frontend/.env.local
+# Firma de Android (secretos; se mantienen en local, nunca en Git)
+**/keystore.properties
+**/*.jks
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Ediciones locales del admin (modo desarrollo; la verdad es Supabase)
+Backend/data/_overrides/
+
+# Build de Android
+Frontend/android/**/build/
+Frontend/android/.gradle/
+Frontend/android/local.properties
+.gradle/
+.idea/
+
+# Sistema
 .DS_Store
 Thumbs.db
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Mobile (Capacitor / Android)
-android/local.properties
-android/.gradle/
-android/build/
-android/app/build/
-android/app/src/main/assets/public/
-android/captures/
-*.apk
-*.aab
-
-# Firma del APK (NUNCA versionar)
-android/keystore.properties
-android/app/*.keystore
-android/app/*.jks
-*.jks
-*.keystore
-
-# Espejo local de dependencias Gradle (solo para esta máquina)
-android/local-jars/
-
-# Artefactos generados para subir a GitHub Releases
-release/
-
-# Caché de Python
-__pycache__/
-*.pyc
-
-# Backups
-backups/
