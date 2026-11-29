@@ -6,7 +6,7 @@ versión destino y las notas breves del manifest. Tiene dos botones:
 **Actualizar ahora** y **Actualizar más tarde**. El segundo cierra el aviso, deja
 usar la app con normalidad y mantiene abajo el botón de actualización (el aviso no
 vuelve a aparecer en esa sesión). El número mostrado abajo sale de `APP_VERSION` y
-del `versionName` del APK; ambos son **1.0.8** en el código fuente.
+del `versionName` del APK; ambos son **1.0.9** en el código fuente.
 
 Tanto el botón inferior como **Actualizar ahora** del modal usan el mismo flujo:
 abren una tarjeta opaca sobre todo y la descarga empieza en el acto. La tarjeta muestra:
@@ -71,20 +71,22 @@ selector de tamaño de página, vuelve al inicio de la lista al cambiar de pági
 solo virtualiza las páginas grandes. Conserva el aviso automático de actualización,
 el scroll fluido y el buscador de 821 objetos.
 
+La v1.0.9 actualiza **datos del juego** (`reloadex.json`, stats e índices) desde los
+scripts/builds; no cambia el código nativo del APK. Por eso se publica como
+**actualización solo web**: el APK instalado sigue siendo el de v1.0.8 (`versionCode 10`)
+y la app descargará solo el delta web.
 ## Versiones y firma
 
 La **v1.0** no tenía el actualizador; hubo que instalar manualmente la **v1.1**
-(`versionCode 2`) una vez. La versión pública vigente es la **v1.0.8**
-(`versionCode 10`, `versionName 1.0.8`), que se instala encima de la v1.0.7
-con la misma firma: estrena icono con el logo nuevo y paginación en la Pokédex, y
-conserva el aviso automático de actualización, el scroll fluido y el buscador de
-821 objetos.
+(`versionCode 2`) una vez. La versión pública vigente del APK es la **v1.0.8**
+(`versionCode 10`, `versionName 1.0.8`) con misma firma. La v1.0.9 es una **actualización solo web**
+(los cambios de datos se aplican desde la app sin reinstalar el APK).
 
 Reglas que no se pueden saltar:
 
 - Todo APK nuevo debe ir firmado con el **mismo `reloadex-release.jks`**. Si cambia la
   firma, Android rechaza la actualización ("la app no está instalada").
-- Subir `versionCode` en `android/app/build.gradle` en cada APK nuevo (ahora 10 = v1.0.8).
+- Subir `versionCode` en `android/app/build.gradle` en cada APK nuevo.
 - Si algún día publicas en Google Play, desactiva esta vía: la política de Play exige
   usar *Play In-App Updates* y prohíbe instalar APKs descargados a mano.
 
