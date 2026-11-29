@@ -4,7 +4,7 @@ import {
   Volume2, Sparkles, ArrowLeft, ChevronDown, BookOpen, Heart,
   BarChart3, Layers, Ruler, Weight, Dna, Egg,
   ShieldCheck, ShieldAlert, FileText, Activity, MapPin, ArrowLeftRight, Info as InfoIcon,
-  Sun, Moon, Clock,
+  Sun, Moon, Clock, Pencil,
 } from 'lucide-react';
 import {
   typeColor, typeName, typeIcon, spriteUrl, spriteFallbacks,
@@ -17,7 +17,9 @@ import { effectivenessGroups, formatMultiplier } from '../data/typeChart';
 import EvolutionTree, { normalizeLink } from './EvolutionTree';
 import { safeTop } from '../utils/safeArea';
 import { getFormGroup } from '../utils/formGroups';
-import { getPokemonAreas } from '../data/pokemonAreas';
+import { getPokemonAreas, getPokemonAreaRaw } from '../data/pokemonAreas';
+import { isEditMode } from '../api/auth';
+import PokemonEditModal from './PokemonEditModal';
 
 const PokemonMovesPanel = lazy(() => import('./PokemonMovesPanel'));
 
@@ -85,7 +87,27 @@ const cryCandidates = (p) => {
 
 const canPlayCry = (p) => cryCandidates(p).some((name) => CRY_FILES.has(name));
 
-const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) => {
+const EditPencil = ({ onClick, label }) => (
+  <button
+    type="button"
+    onClick={(event) => { event.stopPropagation(); onClick(); }}
+    aria-label={label}
+    title={label}
+    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#d8b4fe]/50 bg-[#d8b4fe]/15 text-[#e9d5ff] transition hover:bg-[#d8b4fe]/30"
+  >
+    <Pencil size={13} />
+  </button>
+);
+
+const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegisterOverlayBack }) => {
+  const [localPatch, setLocalPatch] = useState({});
+  const pokemon = useMemo(
+    () => (incomingPokemon ? { ...incomingPokemon, ...localPatch } : incomingPokemon),
+    [incomingPokemon, localPatch],
+  );
+  const editMode = useMemo(() => isEditMode(), []);
+  const [editing, setEditing] = useState(null);
+  const [areaVersion, setAreaVersion] = useState(0);
   const [isShiny, setIsShiny] = useState(false);
   const [showVariants, setShowVariants] = useState(false);
   const [expandedAbility, setExpandedAbility] = useState(null);
@@ -96,11 +118,38 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
   const id = Number(pokemon?.id);
   const areaInfo = useMemo(
     () => getPokemonAreas(id, pokemon?.baseForm),
-    [id, pokemon?.baseForm],
+    [id, pokemon?.baseForm, areaVersion],
   );
+  const areaRaw = useMemo(
+    () => getPokemonAreaRaw(id, pokemon?.baseForm),
+    [id, pokemon?.baseForm, areaVersion],
+  );
+
+  const openEditor = (mode) => setEditing(mode);
+
+  const handleSaved = (patch, mode) => {
+    setLocalPatch((prev) => {
+      const next = { ...prev };
+      if (mode === 'nombre') { next.name = patch.name; next.displayName = patch.display_name; }
+      else if (mode === 'descripcion') next.description = patch.description;
+      else if (mode === 'fisicos') Object.assign(next, patch);
+      else if (mode === 'forma') next.formLabel = patch.form_label;
+      else if (mode === 'tipos') next.types = patch.types;
+      else if (mode === 'stats') {
+        const uiStats = { ...(pokemon.stats || {}) };
+        Object.entries(patch.stats || {}).forEach(([key, number]) => {
+          uiStats[key === 'sp_attack' ? 'spAttack' : key === 'sp_defense' ? 'spDefense' : key] = number;
+        });
+        next.stats = uiStats;
+      }
+      return next;
+    });
+    if (mode === 'area') setAreaVersion((version) => version + 1);
+  };
 
   // Cada Pokémon abre en la pestaña de ficha, sin arrastrar paneles abiertos.
   useEffect(() => {
+    setLocalPatch({});
     setActiveTab('ficha');
     setExpandedAbility(null);
     setShowMoves(false);
@@ -222,6 +271,7 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
   const hasBreeding = !!(pokemon.eggGroups?.length || pokemon.eggSteps || pokemon.growthRate);
 
   return (
+    <>
     <motion.div
       initial={{ opacity: 0, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
@@ -278,14 +328,18 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                 )}
               </div>
 
-              <h1 className="mt-2 text-[2rem] font-semibold leading-tight tracking-[-0.04em] text-white text-shadow sm:text-5xl">
-                {pokemon.name}
-              </h1>
+              <div className="mt-2 flex items-center justify-center gap-2">
+                <h1 className="text-[2rem] font-semibold leading-tight tracking-[-0.04em] text-white text-shadow sm:text-5xl">
+                  {pokemon.name}
+                </h1>
+                {editMode && <EditPencil onClick={() => openEditor('nombre')} label="Editar nombre" />}
+              </div>
 
               {(pokemon.form === 'mega' || pokemon.form === 'forme') && (
-                <span className="pill mt-1.5 bg-black/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/90 ring-1 ring-white/20">
+                <span className="pill mt-1.5 inline-flex items-center gap-2 bg-black/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/90 ring-1 ring-white/20">
                   {pokemon.formLabel || (pokemon.form === 'mega' ? 'Mega evolución' : 'Forma')}
                   {basePokemon ? ` · ${basePokemon.name}` : ''}
+                  {editMode && <EditPencil onClick={() => openEditor('forma')} label="Editar etiqueta de forma" />}
                 </span>
               )}
 
@@ -311,6 +365,7 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                     —
                   </span>
                 )}
+                {editMode && <EditPencil onClick={() => openEditor('tipos')} label="Editar tipos" />}
               </div>
 
               <div className="mt-4 flex flex-wrap justify-center gap-2.5">
@@ -448,7 +503,10 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
               >
                 {/* Descripción */}
                 <Card>
-                  <SectionTitle icon={FileText} color={primary}>Ficha</SectionTitle>
+                  <div className="flex items-center justify-between gap-2">
+                    <SectionTitle icon={FileText} color={primary}>Ficha</SectionTitle>
+                    {editMode && <EditPencil onClick={() => openEditor('descripcion')} label="Editar descripción" />}
+                  </div>
                   <p className="mt-4 text-sm leading-7 text-white/75 sm:text-[15px]">
                     <span className="font-mono font-bold tabular-nums text-[#C0C0C0]">{formatId(id)} </span>
                     {pokemon.description || 'Esta ficha no tiene descripción en la Pokédex del juego.'}
@@ -457,7 +515,10 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
 
                 {/* Datos físicos */}
                 <Card>
-                  <SectionTitle icon={Ruler} color={primary}>Datos físicos</SectionTitle>
+                  <div className="flex items-center justify-between gap-2">
+                    <SectionTitle icon={Ruler} color={primary}>Datos físicos</SectionTitle>
+                    {editMode && <EditPencil onClick={() => openEditor('fisicos')} label="Editar datos físicos" />}
+                  </div>
                   <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     <Info icon={Ruler} label="Altura" value={pokemon.height != null ? `${pokemon.height} m` : '—'} color={primary} />
                     <Info icon={Weight} label="Peso" value={pokemon.weight != null ? `${pokemon.weight} kg` : '—'} color={primary} />
@@ -756,7 +817,10 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                 {/* Estadísticas base */}
                 {hasStats && (
                   <Card>
-                    <SectionTitle icon={BarChart3} color={primary}>Estadísticas base</SectionTitle>
+                    <div className="flex items-center justify-between gap-2">
+                      <SectionTitle icon={BarChart3} color={primary}>Estadísticas base</SectionTitle>
+                      {editMode && <EditPencil onClick={() => openEditor('stats')} label="Editar estadísticas base" />}
+                    </div>
                     <div
                       className="mt-4 rounded-2xl border px-4 py-5 text-center"
                       style={{ background: `${primary}16`, borderColor: `${primary}44` }}
@@ -844,13 +908,24 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                 transition={{ duration: 0.18 }}
                 className="mt-4 flex flex-col gap-4 pb-6"
               >
-                <PokemonAreaPanel areaInfo={areaInfo} primary={primary} />
+                <PokemonAreaPanel areaInfo={areaInfo} primary={primary}
+                  editMode={editMode} onEditArea={() => openEditor('area')} />
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </div>
     </motion.div>
+    {editMode && editing && (
+      <PokemonEditModal
+        mode={editing}
+        pokemon={pokemon}
+        area={areaRaw}
+        onClose={() => setEditing(null)}
+        onSaved={handleSaved}
+      />
+    )}
+    </>
   );
 };
 
@@ -875,15 +950,21 @@ function MomentBadge({ when }) {
   );
 }
 
-function PokemonAreaPanel({ areaInfo, primary }) {
+function PokemonAreaPanel({ areaInfo, primary, editMode, onEditArea }) {
   const wild = Array.isArray(areaInfo?.wild) ? areaInfo.wild : [];
   const trades = Array.isArray(areaInfo?.trades) ? areaInfo.trades : [];
   const notes = Array.isArray(areaInfo?.notes) ? areaInfo.notes : [];
+  const pencil = editMode
+    ? <EditPencil onClick={onEditArea} label="Editar área" />
+    : null;
 
   if (!wild.length && !trades.length && !notes.length) {
     return (
       <Card>
-        <SectionTitle icon={MapPin} color={primary}>Área</SectionTitle>
+        <div className="flex items-center justify-between gap-2">
+          <SectionTitle icon={MapPin} color={primary}>Área</SectionTitle>
+          {pencil}
+        </div>
         <p className="mt-4 text-sm leading-7 text-white/60">
           No hay una zona de captura ni un intercambio disponible para esta entrada en los datos del juego.
         </p>
@@ -895,7 +976,10 @@ function PokemonAreaPanel({ areaInfo, primary }) {
     <>
       {wild.length > 0 && (
         <Card>
-          <SectionTitle icon={MapPin} color={primary}>Dónde capturarlo</SectionTitle>
+          <div className="flex items-center justify-between gap-2">
+            <SectionTitle icon={MapPin} color={primary}>Dónde capturarlo</SectionTitle>
+            {pencil}
+          </div>
           <div className="mt-4 flex flex-col gap-3">
             {wild.map((loc, i) => {
               const title = loc.zone || loc.detail || 'Zona del juego';
@@ -926,7 +1010,10 @@ function PokemonAreaPanel({ areaInfo, primary }) {
 
       {trades.length > 0 && (
         <Card>
-          <SectionTitle icon={ArrowLeftRight} color="#fbbf24">Intercambios</SectionTitle>
+          <div className="flex items-center justify-between gap-2">
+            <SectionTitle icon={ArrowLeftRight} color="#fbbf24">Intercambios</SectionTitle>
+            {pencil}
+          </div>
           <div className="mt-4 flex flex-col gap-3">
             {trades.map((trade, i) => (
               <div key={`trade-${i}`} className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.05] p-4">
@@ -960,7 +1047,10 @@ function PokemonAreaPanel({ areaInfo, primary }) {
 
       {notes.length > 0 && (
         <Card>
-          <SectionTitle icon={InfoIcon} color={primary}>Información de localización</SectionTitle>
+          <div className="flex items-center justify-between gap-2">
+            <SectionTitle icon={InfoIcon} color={primary}>Información de localización</SectionTitle>
+            {pencil}
+          </div>
           <ul className="mt-4 flex flex-col gap-3">
             {notes.map((note, i) => (
               <li key={`note-${i}`} className="flex gap-2.5 text-[13px] leading-6 text-white/70">

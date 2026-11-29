@@ -1,6 +1,8 @@
 import React, { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { LogOut, Pencil, ShieldCheck } from 'lucide-react';
 import { preloadData } from './utils/dataLoader';
+import { isEditMode, onEditModeChange, logout as adminLogout } from './api/auth';
 import Home from './components/Home';
 
 // Las vistas pesadas se cargan solo cuando se abren. Así el arranque no debe
@@ -131,6 +133,11 @@ function App() {
   const guideTarget = currentEntry.guideTarget || null;
   const overlayBackRef = useRef(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [editMode, setEditModeState] = useState(() => isEditMode());
+
+  useEffect(() => onEditModeChange((event) => {
+    setEditModeState(Boolean(event.detail));
+  }), []);
 
   useEffect(() => {
     try { localStorage.removeItem('reloadex.view'); } catch { /* noop */ }
@@ -341,7 +348,7 @@ function App() {
   } else if (currentView === 'tops') {
     content = <TopsView onBack={handleBack} />;
   } else if (currentView === 'admin') {
-    content = <AdminView onBack={handleBack} />;
+    content = <AdminView onBack={handleBack} onNavigate={navigate} />;
   } else {
     content = <Pokedex onBack={handleBack} onSelect={openFromList} />;
   }
@@ -349,6 +356,20 @@ function App() {
   return (
     <>
       <Suspense fallback={<Loading />}>{content}</Suspense>
+      {editMode && currentView !== 'admin' && (
+        <div className="fixed bottom-4 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#d8b4fe]/40 bg-[#1b1430]/90 px-3 py-2 text-xs text-white shadow-xl backdrop-blur">
+          <ShieldCheck size={15} className="text-[#d8b4fe]" />
+          <span className="flex items-center gap-1 font-semibold"><Pencil size={12} /> Modo edición</span>
+          <button type="button" onClick={() => navigate('admin')}
+            className="rounded-full bg-white/10 px-2.5 py-1 text-white/80 transition hover:bg-white/20">
+            Panel
+          </button>
+          <button type="button" onClick={adminLogout}
+            className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-white/80 transition hover:bg-white/20">
+            <LogOut size={12} /> Salir
+          </button>
+        </div>
+      )}
       <Suspense fallback={null}>
         {paletteOpen && (
           <CommandPalette

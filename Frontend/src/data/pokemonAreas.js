@@ -6,9 +6,6 @@
 // La app solo lee el JSON generado; nunca inventa ubicaciones.
 import { getDataset } from '../api/store';
 
-const raw = getDataset('pokemonAreas');
-
-const ENTRIES = raw?.ids || raw?.pokemon || {};
 const asArray = (value) => (Array.isArray(value) ? value : []);
 const text = (value) => (value == null ? '' : String(value).trim());
 
@@ -63,22 +60,38 @@ const normalizeEntry = (entry, source) => ({
   source: text(entry?.source) || text(source),
 });
 
-export const pokemonAreasSource = text(raw?.source);
-export const pokemonAreasStats = raw?.stats || {};
+export const pokemonAreasSource = text(getDataset('pokemonAreas')?.source);
+export const pokemonAreasStats = getDataset('pokemonAreas')?.stats || {};
 
 /**
  * Devuelve las ubicaciones reales de un ID de sprite. Las formas megas y
  * gigamax comparten los datos de su forma base cuando el juego no define una
  * captura propia.
  */
-export function getPokemonAreas(id, baseForm) {
+/** Resuelve la clave real del dataset de áreas (la forma base si comparte area). */
+export function resolvePokemonAreaKey(id, baseForm) {
+  const rawNow = getDataset('pokemonAreas');
+  const entries = rawNow?.ids || rawNow?.pokemon || {};
   const candidates = [id, baseForm, baseIdOf(id)]
     .filter((value) => value != null && Number.isFinite(Number(value)))
     .map(Number);
 
   for (const candidate of candidates) {
-    const entry = ENTRIES[String(candidate)];
-    if (entry) return normalizeEntry(entry, raw?.source);
+    if (entries[String(candidate)]) return String(candidate);
   }
   return null;
+}
+
+/** Entrada sin normalizar: la usa el editor para no perder campos al guardar. */
+export function getPokemonAreaRaw(id, baseForm) {
+  const rawNow = getDataset('pokemonAreas');
+  const key = resolvePokemonAreaKey(id, baseForm);
+  return key ? { key, entry: (rawNow?.ids || rawNow?.pokemon || {})[key] } : null;
+}
+
+export function getPokemonAreas(id, baseForm) {
+  const rawNow = getDataset('pokemonAreas');
+  const info = getPokemonAreaRaw(id, baseForm);
+  if (!info) return null;
+  return normalizeEntry(info.entry, rawNow?.source);
 }

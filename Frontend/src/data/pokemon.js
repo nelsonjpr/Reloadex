@@ -16,7 +16,7 @@
 
 import { getDataset } from '../api/store';
 
-const reloadexData = getDataset('reloadex');
+let reloadexData = getDataset('reloadex');
 // import { pokemonData as officialData } from './pokemon.original.backup.js';
 
 // La numeración de Reloadex es la de los sprites del juego. Las generaciones se
@@ -112,13 +112,31 @@ const typesFor = (p) => {
 };
 
 // IDs SIEMPRE numéricos. La generación/región se calcula para cada entrada.
-export const pokemonData = reloadexData.map((p) => ({
-  ...p,
-  id: Number(p.id),
-  types: typesFor(p),
-  generation: p.generation || generationForPokemon(p),
-  region: p.region || regionForPokemon(p),
-}));
+export const pokemonData = [];
+
+function rebuildPokemonData() {
+  reloadexData = getDataset('reloadex');
+  // Se sustituye el contenido del mismo array: quienes lo importaron siguen
+  // viendo los cambios del admin sin recargar la página.
+  pokemonData.splice(
+    0,
+    pokemonData.length,
+    ...reloadexData.map((p) => ({
+      ...p,
+      id: Number(p.id),
+      types: typesFor(p),
+      generation: p.generation || generationForPokemon(p),
+      region: p.region || regionForPokemon(p),
+    })),
+  );
+}
+
+rebuildPokemonData();
+
+/** Tras guardar una edición del admin, recoge el dataset ya refrescado. */
+export function syncPokemonData() {
+  rebuildPokemonData();
+}
 
 // Las constantes viven en typeMeta.js (sin datos) para no arrastrar este
 // módulo a la lista. Se re-exportan por compatibilidad con código antiguo.

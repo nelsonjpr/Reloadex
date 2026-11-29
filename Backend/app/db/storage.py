@@ -38,6 +38,7 @@ EDITABLE_COLUMNS: dict[str, tuple[str, ...]] = {
         "abilities",
         "form_label",
         "form_name",
+        "area",
         "area_notes",
     ),
     "abilities": ("name", "description", "sort_es"),

@@ -4,12 +4,23 @@
 // La ficha cargará el dataset completo (reloadex.json) cuando se abra.
 import { getDataset } from '../api/store';
 
-const rawIndex = getDataset('pokemonIndex');
+export const pokemonData = [];
 
-export const pokemonData = rawIndex.map((p) => ({
-  ...p,
-  id: Number(p.id),
-}));
+function rebuildIndex() {
+  const rawIndex = getDataset('pokemonIndex');
+  pokemonData.splice(
+    0,
+    pokemonData.length,
+    ...rawIndex.map((p) => ({ ...p, id: Number(p.id) })),
+  );
+}
+
+rebuildIndex();
+
+/** Mantiene la lista de la Pokédex al día tras una edición del admin. */
+export function syncPokemonIndex() {
+  rebuildIndex();
+}
 
 export const getPokemonById = (id) =>
   pokemonData.find((p) => p.id === Number(id)) || null;

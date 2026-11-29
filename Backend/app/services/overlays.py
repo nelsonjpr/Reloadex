@@ -74,8 +74,27 @@ def apply_dataset(
         pokemon = overrides.get("pokemon", {})
         for key, entry in (document.get("ids") or {}).items():
             override = pokemon.get(str(key))
-            if override and "area_notes" in override:
+            if not override:
+                continue
+            # El editor de la ficha guarda la pestaña Área completa (zonas,
+            # intercambios y notas) en la columna `area`. Se aplica sobre la
+            # entrada original para conservar campos que la UI no edita.
+            area = override.get("area") or {}
+            for field in ("wild", "trades", "notes"):
+                if field in area and area[field] is not None:
+                    entry[field] = area[field]
+            if "area_notes" in override:
                 entry["notes"] = override["area_notes"]
+        # Permite crear el área de un Pokémon que no tenía entrada en el dataset.
+        ids = document.setdefault("ids", {})
+        for key, override in pokemon.items():
+            if "area" in override and key not in ids:
+                area = override["area"] or {}
+                ids[key] = {
+                    "wild": area.get("wild") or [],
+                    "trades": area.get("trades") or [],
+                    "notes": area.get("notes") or [],
+                }
     elif name == "abilities" and isinstance(document, list):
         abilities = overrides.get("abilities", {})
         for row in document:

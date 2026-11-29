@@ -1,10 +1,10 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Check, LogOut, Search, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, Check, LogOut, Pencil, Search, ShieldCheck } from 'lucide-react';
 import { safeTop } from '../utils/safeArea';
 import { spriteUrl, typeName } from '../utils/sprites';
 import { typeTranslations } from '../data/typeMeta';
 import { getDataset, refreshDatasets } from '../api/store';
-import { adminFetch, getAdminSession, login, logout } from '../api/auth';
+import { adminFetch, getAdminSession, login, logout, setEditMode } from '../api/auth';
 
 const TYPES_ES = Object.entries(typeTranslations).map(([key, label]) => ({ key, label }));
 const TYPE_TO_KEY = Object.fromEntries(TYPES_ES.map(({ key, label }) => [label, key]));
@@ -131,8 +131,10 @@ function Field({ field, value, onChange }) {
   );
 }
 
-export default function AdminView({ onBack }) {
+export default function AdminView({ onBack, onNavigate }) {
   const [session, setSession] = useState(null);
+  const [checking, setChecking] = useState(true);
+  const [advanced, setAdvanced] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [entityKey, setEntityKey] = useState('pokemon');
@@ -141,6 +143,20 @@ export default function AdminView({ onBack }) {
   const [form, setForm] = useState({});
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+
+  // La sesión vive en sessionStorage: al volver al panel no hay que entrar dos veces.
+  useEffect(() => {
+    let alive = true;
+    getAdminSession()
+      .then((me) => {
+        if (!alive) return;
+        setSession(me);
+        if (me) setEditMode(true);
+      })
+      .catch(() => {})
+      .finally(() => { if (alive) setChecking(false); });
+    return () => { alive = false; };
+  }, []);
 
   const entity = ENTITIES[entityKey];
   const rows = useMemo(() => {
@@ -161,7 +177,8 @@ export default function AdminView({ onBack }) {
       await login(email, password);
       const me = await getAdminSession();
       setSession(me);
-      setStatus(`Sesión iniciada como ${me.id}.`);
+      setEditMode(true);
+      setStatus('');
     } catch (error) {
       setStatus(`Error: ${error.message}`);
     } finally {
@@ -230,8 +247,10 @@ export default function AdminView({ onBack }) {
 
   const doLogout = () => {
     logout();
+    setEditMode(false);
     setSession(null);
     setSelected(null);
+    setAdvanced(false);
     setStatus('');
   };
 
@@ -248,7 +267,9 @@ export default function AdminView({ onBack }) {
           </div>
         </div>
 
-        {!session ? (
+        {checking ? (
+          <p className="py-8 text-center text-xs text-white/50">Comprobando sesión…</p>
+        ) : !session ? (
           <form onSubmit={doLogin} className="glass-effect space-y-4 p-5">
             <p className="text-sm text-white/70">Acceso protegido con contraseña. Solo usuarios con rol admin.</p>
             <div className="space-y-1">
@@ -266,8 +287,36 @@ export default function AdminView({ onBack }) {
             </button>
             {status && <p className="text-xs text-white/70">{status}</p>}
           </form>
+        ) : !advanced ? (
+          <div className="glass-effect space-y-4 p-5">
+            <p className="text-sm font-bold text-white">Modo edición activo</p>
+            <p className="text-sm leading-6 text-white/70">
+              La aplicación se ve igual que siempre, pero con un lápiz junto a los campos que se pueden cambiar.
+              Entra en la Pokédex, abre cualquier Pokémon y edita su nombre, tipos, descripción, estadísticas o
+              la pestaña Área (zonas de captura, intercambios y notas).
+            </p>
+            <button type="button" onClick={() => onNavigate?.('pokedex')}
+              className="pill cyber-panel--interactive flex w-full items-center justify-center gap-2 !py-2 text-sm font-bold text-white">
+              <Pencil size={16} /> Abrir Pokédex y editar
+            </button>
+            <button type="button" onClick={() => setAdvanced(true)}
+              className="pill flex w-full items-center justify-center gap-2 !py-2 text-sm font-semibold text-white/70">
+              <Search size={16} /> Editar habilidades, movimientos, objetos y misiones
+            </button>
+            <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-4">
+              <p className="text-xs text-white/50">Sesión: {session.id}</p>
+              <button type="button" onClick={doLogout} className="flex items-center gap-1.5 text-xs text-white/70">
+                <LogOut size={14} /> Salir
+              </button>
+            </div>
+            {status && <p className="text-xs text-white/70">{status}</p>}
+          </div>
         ) : (
           <>
+            <button type="button" onClick={() => setAdvanced(false)}
+              className="mb-3 flex items-center gap-1.5 text-xs text-[#d8b4fe]">
+              <ArrowLeft size={14} /> Volver al modo fichas
+            </button>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1.5">
                 {Object.entries(ENTITIES).map(([key, value]) => (

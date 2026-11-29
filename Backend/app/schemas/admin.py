@@ -26,6 +26,38 @@ class StatsPatch(StrictModel):
     speed: int | None = Field(default=None, ge=0, le=999)
 
 
+class AreaWildPatch(StrictModel):
+    zone: str | None = Field(default=None, max_length=200)
+    detail: str | None = Field(default=None, max_length=200)
+    when: str | None = Field(default=None, max_length=200)
+    level: str | None = Field(default=None, max_length=80)
+    weight: int | None = Field(default=None, ge=0, le=1000)
+
+
+class AreaTradePatch(StrictModel):
+    npc: str | None = Field(default=None, max_length=200)
+    place: str | None = Field(default=None, max_length=200)
+    wants: str | None = Field(default=None, max_length=400)
+    gives: str | None = Field(default=None, max_length=400)
+    when: str | None = Field(default=None, max_length=200)
+    detail: str | None = Field(default=None, max_length=400)
+
+
+class AreaPatch(StrictModel):
+    """Contenido editable de la pestaña Área de la ficha del Pokémon."""
+
+    wild: list[AreaWildPatch] | None = Field(default=None, max_length=200)
+    trades: list[AreaTradePatch] | None = Field(default=None, max_length=100)
+    notes: list[str] | None = Field(default=None, max_length=100)
+
+    @field_validator("notes")
+    @classmethod
+    def check_area_notes(cls, values: list[str] | None) -> list[str] | None:
+        if values is None:
+            return None
+        return [str(value)[:1000] for value in values]
+
+
 class PokemonPatch(StrictModel):
     name: str | None = Field(default=None, min_length=1, max_length=120)
     display_name: str | None = Field(default=None, min_length=1, max_length=120)
@@ -38,6 +70,7 @@ class PokemonPatch(StrictModel):
     stats: StatsPatch | None = None
     form_label: str | None = Field(default=None, max_length=120)
     form_name: str | None = Field(default=None, max_length=120)
+    area: AreaPatch | None = None
     area_notes: list[str] | None = None
 
     @field_validator("types")

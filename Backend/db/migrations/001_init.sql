@@ -84,6 +84,7 @@ create table if not exists public.pokemon (
   base_form bigint,
   form_label text,
   form_name text,
+  area jsonb not null default '{}'::jsonb,
   generation text,
   region text,
   evolution_known boolean not null default false,
@@ -99,6 +100,9 @@ create table if not exists public.pokemon (
   constraint pokemon_types_cardinality check (cardinality(types) <= 2),
   constraint pokemon_description_length check (char_length(description) <= 4000)
 );
+
+-- Para bases ya migradas antes de esta version: anadir la columna de area.
+alter table public.pokemon add column if not exists area jsonb not null default '{}'::jsonb;
 
 create index if not exists pokemon_display_name_idx on public.pokemon (display_name);
 create index if not exists pokemon_types_idx on public.pokemon using gin (types);

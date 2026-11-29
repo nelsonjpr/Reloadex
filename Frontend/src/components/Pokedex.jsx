@@ -2,8 +2,9 @@ import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, Filter, X, ChevronUp, ChevronLeft, ChevronRight as ChevronRightIcon,
-  Sparkles, Heart, Volume2,
+  Sparkles, Heart, Volume2, Pencil,
 } from 'lucide-react';
+import { isEditMode } from '../api/auth';
 import { loadPokemonIndex } from '../utils/pokemonLoader';
 import LoadingSpinner from './LoadingSpinner';
 import {
@@ -446,6 +447,7 @@ function bst(p) {
 }
 
 const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
+  const editMode = isEditMode();
   const [shiny, setShiny] = useState(false);
   const [playing, setPlaying] = useState(false);
   const fallbackIndex = React.useRef(0);
@@ -510,6 +512,11 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
             <h2 className="truncate text-lg font-semibold leading-tight tracking-[-0.03em] text-white drop-shadow-sm sm:text-xl">
               {pokemon.name}
             </h2>
+            {editMode && (
+              <span title="Editar en la ficha" className="shrink-0 text-[#e9d5ff]/80">
+                <Pencil size={12} />
+              </span>
+            )}
             {(pokemon.form === 'mega' || pokemon.form === 'forme') && (
               <span className="pill shrink-0 bg-white/20 px-2 py-0.5 text-[9px] uppercase text-white ring-1 ring-white/25">
                 {pokemon.form === 'mega' ? 'Mega' : 'Forma'}

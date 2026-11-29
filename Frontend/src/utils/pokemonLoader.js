@@ -39,6 +39,12 @@ export async function getAllPokemon() {
   return pokemonIndex;
 }
 
+/** Tras una edición del admin se descarta la copia cacheada del índice. */
+export function resetPokemonIndexCache() {
+  pokemonIndex = null;
+  pokemonMap = null;
+}
+
 /**
  * Busca Pokémon por nombre o ID
  * @param {string} query

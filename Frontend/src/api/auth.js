@@ -5,6 +5,36 @@ import { apiRequest, authHeaders } from './client';
 
 const TOKEN_KEY = 'reloadex.admin.token';
 const USER_KEY = 'reloadex.admin.user';
+const EDIT_KEY = 'reloadex.admin.edit';
+
+const EDIT_EVENT = 'reloadex:editmode';
+
+/** El modo edición añade lápices a la UI normal; es solo durante la pestaña. */
+export function isEditMode() {
+  try {
+    return sessionStorage.getItem(EDIT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setEditMode(enabled) {
+  try {
+    if (enabled) sessionStorage.setItem(EDIT_KEY, '1');
+    else sessionStorage.removeItem(EDIT_KEY);
+  } catch {
+    // Almacenamiento bloqueado: el estado sigue vivo en memoria del módulo.
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(EDIT_EVENT, { detail: Boolean(enabled) }));
+  }
+}
+
+export function onEditModeChange(listener) {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener(EDIT_EVENT, listener);
+  return () => window.removeEventListener(EDIT_EVENT, listener);
+}
 
 export async function login(email, password) {
   const session = await apiRequest('/auth/login', {
@@ -36,8 +66,12 @@ export function logout() {
   try {
     sessionStorage.removeItem(TOKEN_KEY);
     sessionStorage.removeItem(USER_KEY);
+    sessionStorage.removeItem(EDIT_KEY);
   } catch {
     // Entornos con almacenamiento bloqueado: se ignora.
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(EDIT_EVENT, { detail: false }));
   }
 }
 
@@ -51,4 +85,31 @@ export function adminFetch(path, options = {}) {
     ...options,
     headers: { ...authHeaders(getToken()), ...(options.headers || {}) },
   });
+}
+
+/** Guarda un campo desde el lápiz de la ficha y sincroniza la UI completa. */
+export async function saveAdminEdit({ id, patch, datasets = [] }) {
+  await adminFetch(`/admin/pokemon/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: patch,
+  });
+  await refreshDatasetsAfterEdit(datasets);
+  return patch;
+}
+
+/** Tras un PATCH, refresca datasets y mantiene vivos los módulos de datos. */
+export async function refreshDatasetsAfterEdit(names) {
+  const { refreshDatasets } = await import('./store');
+  await refreshDatasets(names);
+  const [{ syncPokemonData }, { syncPokemonIndex }, { syncTeamData }, loader] =
+    await Promise.all([
+      import('../data/pokemon'),
+      import('../data/pokemonIndex'),
+      import('../data/teamData'),
+      import('../utils/pokemonLoader'),
+    ]);
+  syncPokemonData();
+  syncPokemonIndex();
+  syncTeamData();
+  loader.resetPokemonIndexCache();
 }

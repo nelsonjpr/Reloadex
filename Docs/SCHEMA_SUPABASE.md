@@ -47,7 +47,8 @@ Columnas editables (lista **cerrada v1**, español):
 | `stats.hp` … `stats.speed` | `hp`, `attack`, `defense`, `sp_attack`, `sp_defense`, `speed` | smallint | 0-999 |
 | `abilities` | `abilities` | jsonb | array de `{id,key,name,hidden}` |
 | `formLabel`, `formName` | `form_label`, `form_name` | text | ≤ 120 chars |
-| notas de captura | `area_notes` | jsonb | array de texto |
+| pestaña Área (zonas, intercambios y notas) | `area` | jsonb | `{wild[], trades[], notes[]}`; se aplica sobre la entrada `pokemonAreas.ids[clave]` |
+| notas de captura (compatibilidad) | `area_notes` | jsonb | array de texto |
 
 Columnas **de solo lectura** en v1 (se sirven desde `raw` o columnas internas): `id`, `form`, `baseForm`, `prevEvolution`, `evolutions[]`, `evolutionKnown`, `sprite` (paths), `generation`, `region`, `variants`, `megaEvolutions`, `nameSource`, `statsSource`, `typesSource`, `source`.
 **Fuera de v1**: reordenar evoluciones, subir sprites (requiere Storage), editar IDs.
