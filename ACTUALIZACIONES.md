@@ -7,7 +7,7 @@ versión destino y las notas breves del manifest. Tiene dos botones:
 usar la app con normalidad y mantiene abajo el botón de actualización (el aviso no
 vuelve a aparecer en esa sesión). El número mostrado en la pantalla sale de `APP_VERSION`
 y se actualiza en cuanto el actualizador detecta el último release, sin quedar
-atrapado en una versión antigua del bundle. En el código fuente es **1.1.2**.
+atrapado en una versión antigua del bundle. En el código fuente es **1.1.3**.
 
 Tanto el botón inferior como **Actualizar ahora** del modal usan el mismo flujo:
 abren una tarjeta opaca sobre todo y la descarga empieza en el acto. La tarjeta muestra:
@@ -81,6 +81,12 @@ La v1.1 reúne el nuevo inicio modular, la ficha de movimientos, la guía y misi
 actualizadas y el arreglo del número de versión en pantalla. Sigue siendo
 **actualización solo web**: el APK instalado continúa siendo el de v1.0.8
 (`versionCode 10`, `nativeVersionCode 10` en el manifest).
+
+La v1.1.3 quita el logo del **splash nativo** (el que sale al abrir la app antes
+de que cargue la web): los `splash.png` ya solo llevan el fondo cyberpunk rojo/negro
+y el splash del sistema (Android 12+) usa icono transparente. El logo queda únicamente
+en el centro de la animación roja del splash web (`index.html`), como estaba antes.
+Cambia el código nativo, por eso se publica un **APK completo** (`versionCode 15`).
 
 ## Versiones y firma
 
