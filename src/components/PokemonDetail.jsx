@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Volume2, Sparkles, ArrowLeft, ChevronDown, BookOpen, Heart,
   BarChart3, Layers, Ruler, Weight, Dna, Egg,
-  ShieldCheck, ShieldAlert, FileText, Activity,
+  ShieldCheck, ShieldAlert, FileText, Activity, MapPin, ArrowLeftRight, Info as InfoIcon,
+  Sun, Moon, Clock,
 } from 'lucide-react';
 import {
   typeColor, typeName, typeIcon, spriteUrl, spriteFallbacks,
@@ -16,6 +17,7 @@ import { effectivenessGroups, formatMultiplier } from '../data/typeChart';
 import EvolutionTree, { normalizeLink } from './EvolutionTree';
 import { safeTop } from '../utils/safeArea';
 import { getFormGroup } from '../utils/formGroups';
+import { getPokemonAreas } from '../data/pokemonAreas';
 
 const PokemonMovesPanel = lazy(() => import('./PokemonMovesPanel'));
 
@@ -92,6 +94,10 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
   const [activeTab, setActiveTab] = useState('ficha');
 
   const id = Number(pokemon?.id);
+  const areaInfo = useMemo(
+    () => getPokemonAreas(id, pokemon?.baseForm),
+    [id, pokemon?.baseForm],
+  );
 
   // Cada Pokémon abre en la pestaña de ficha, sin arrastrar paneles abiertos.
   useEffect(() => {
@@ -370,12 +376,12 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
           </svg>
         </motion.section>
 
-        {/* Pestañas: Ficha / Estadísticas. Mismo patrón para cualquier Pokémon. */}
+        {/* Pestañas: Ficha / Estadísticas / Área. Mismo patrón para cualquier Pokémon. */}
         <div className="relative z-20 -mt-4 px-4 sm:px-0">
           <div
             role="tablist"
             aria-label="Información del Pokémon"
-            className="glass-effect grid grid-cols-2 gap-1.5 rounded-2xl p-1.5"
+            className="glass-effect grid grid-cols-3 gap-1.5 rounded-2xl p-1.5"
           >
             <button
               id="tab-ficha"
@@ -411,10 +417,27 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
               <BarChart3 size={16} />
               Estadísticas
             </button>
+            <button
+              id="tab-area"
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'area'}
+              aria-controls="panel-area"
+              onClick={() => setActiveTab('area')}
+              className={`flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-3 text-[13px] font-semibold transition ${
+                activeTab === 'area' ? 'text-white' : 'text-white/50 hover:text-white/75'
+              }`}
+              style={activeTab === 'area'
+                ? { background: `${primary}33`, boxShadow: `inset 0 -2px 0 ${primary}` }
+                : undefined}
+            >
+              <MapPin size={16} />
+              Área
+            </button>
           </div>
 
           <AnimatePresence mode="wait" initial={false}>
-            {activeTab === 'ficha' ? (
+            {activeTab === 'ficha' && (
               <motion.div
                 key="ficha"
                 id="panel-ficha"
@@ -725,7 +748,8 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                   )
                 )}
               </motion.div>
-            ) : (
+            )}
+            {activeTab === 'stats' && (
               <motion.div
                 key="stats"
                 id="panel-stats"
@@ -816,6 +840,21 @@ const PokemonDetail = ({ pokemon, onClose, onNavigate, onRegisterOverlayBack }) 
                 )}
               </motion.div>
             )}
+            {activeTab === 'area' && (
+              <motion.div
+                key="area"
+                id="panel-area"
+                role="tabpanel"
+                aria-labelledby="tab-area"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.18 }}
+                className="mt-4 flex flex-col gap-4 pb-6"
+              >
+                <PokemonAreaPanel areaInfo={areaInfo} primary={primary} />
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
       </div>
@@ -828,6 +867,121 @@ const growthName = (rate) => ({
   slow: 'Lenta', medium: 'Media', 'medium-slow': 'Media lenta', fast: 'Rápida',
   erratic: 'Errática', fluctuating: 'Fluctuante',
 }[String(rate).toLowerCase()] || String(rate));
+
+function MomentBadge({ when }) {
+  const value = String(when || '').trim();
+  if (!value) return null;
+  const isNight = /noche/i.test(value);
+  const isDay = /d[ií]a/i.test(value);
+  return (
+    <span className="pill inline-flex items-center gap-1.5 border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-white/80">
+      {isDay && <Sun size={12} className="text-amber-300" />}
+      {isNight && <Moon size={12} className="text-indigo-300" />}
+      {!isDay && !isNight && <Clock size={12} className="text-white/60" />}
+      {value}
+    </span>
+  );
+}
+
+function PokemonAreaPanel({ areaInfo, primary }) {
+  const wild = Array.isArray(areaInfo?.wild) ? areaInfo.wild : [];
+  const trades = Array.isArray(areaInfo?.trades) ? areaInfo.trades : [];
+  const notes = Array.isArray(areaInfo?.notes) ? areaInfo.notes : [];
+
+  if (!wild.length && !trades.length && !notes.length) {
+    return (
+      <Card>
+        <SectionTitle icon={MapPin} color={primary}>Área</SectionTitle>
+        <p className="mt-4 text-sm leading-7 text-white/60">
+          No hay una zona de captura ni un intercambio disponible para esta entrada en los datos del juego.
+        </p>
+      </Card>
+    );
+  }
+
+  return (
+    <>
+      {wild.length > 0 && (
+        <Card>
+          <SectionTitle icon={MapPin} color={primary}>Dónde capturarlo</SectionTitle>
+          <div className="mt-4 flex flex-col gap-3">
+            {wild.map((loc, i) => {
+              const title = loc.zone || loc.detail || 'Zona del juego';
+              return (
+                <div
+                  key={`wild-${i}`}
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+                  style={{ borderLeft: `3px solid ${primary}` }}
+                >
+                  <p className="text-sm font-semibold tracking-[-0.01em] text-white">{title}</p>
+                  {loc.zone && loc.detail && (
+                    <p className="mt-1 text-xs leading-6 text-white/60">{loc.detail}</p>
+                  )}
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <MomentBadge when={loc.when} />
+                    {loc.level && (
+                      <span className="pill bg-black/35 px-2.5 py-1 text-[11px] font-semibold text-white/80 ring-1 ring-white/15">
+                        Nv. {loc.level}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+      )}
+
+      {trades.length > 0 && (
+        <Card>
+          <SectionTitle icon={ArrowLeftRight} color="#fbbf24">Intercambios</SectionTitle>
+          <div className="mt-4 flex flex-col gap-3">
+            {trades.map((trade, i) => (
+              <div key={`trade-${i}`} className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.05] p-4">
+                <p className="text-sm font-semibold text-white">{trade.npc || 'Intercambio con un NPC'}</p>
+                {trade.place && <p className="mt-1 text-xs text-white/60">{trade.place}</p>}
+                {(trade.wants || trade.gives) && (
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {trade.wants && (
+                      <div className="rounded-xl border border-white/10 bg-black/25 p-3">
+                        <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/45">Pide</div>
+                        <div className="mt-1 text-[13px] text-white/85">{trade.wants}</div>
+                      </div>
+                    )}
+                    {trade.gives && (
+                      <div className="rounded-xl border border-white/10 bg-black/25 p-3">
+                        <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/45">Recibes</div>
+                        <div className="mt-1 text-[13px] text-white/85">{trade.gives}</div>
+                      </div>
+                    )}
+                  </div>
+                )}
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <MomentBadge when={trade.when} />
+                </div>
+                {trade.detail && <p className="mt-2 text-xs leading-6 text-white/60">{trade.detail}</p>}
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {notes.length > 0 && (
+        <Card>
+          <SectionTitle icon={InfoIcon} color={primary}>Información de localización</SectionTitle>
+          <ul className="mt-4 flex flex-col gap-3">
+            {notes.map((note, i) => (
+              <li key={`note-${i}`} className="flex gap-2.5 text-[13px] leading-6 text-white/70">
+                <MapPin size={15} className="mt-1 shrink-0" style={{ color: primary }} />
+                <span>{note}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+    </>
+  );
+}
 
 function Card({ children, className = '' }) {
   return <div className={`app-card rounded-[20px] p-5 sm:p-6 ${className}`}>{children}</div>;
