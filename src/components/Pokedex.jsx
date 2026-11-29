@@ -26,6 +26,48 @@ const ROW_GAP = 12;
 const ROW_STRIDE = ROW_HEIGHT + ROW_GAP;
 const OVERSCAN = 4;
 
+function PaginationControls({ safePage, totalPages, onPrev, onNext, pageSize, onPageSize, showSize }) {
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          disabled={safePage <= 1}
+          onClick={onPrev}
+          aria-label="Página anterior"
+          className="h-10 w-10 rounded-2xl glass-effect flex items-center justify-center disabled:opacity-30 active:scale-95 transition"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <span className="text-sm tabular-nums text-white/70">Página {safePage} / {totalPages}</span>
+        <button
+          type="button"
+          disabled={safePage >= totalPages}
+          onClick={onNext}
+          aria-label="Página siguiente"
+          className="h-10 w-10 rounded-2xl glass-effect flex items-center justify-center disabled:opacity-30 active:scale-95 transition"
+        >
+          <ChevronRightIcon size={18} />
+        </button>
+      </div>
+      {showSize && (
+        <select
+          value={String(pageSize)}
+          onChange={(e) => onPageSize(Number(e.target.value))}
+          aria-label="Pokémon por página"
+          className="h-9 px-3 rounded-2xl text-xs glass-effect text-white focus:outline-none"
+        >
+          {PAGE_SIZES.map((n) => (
+            <option key={n} value={n} className="bg-[var(--surface)] text-white">
+              {n >= 1000000 ? 'Todos' : `${n} por página`}
+            </option>
+          ))}
+        </select>
+      )}
+    </div>
+  );
+}
+
 // Índice precalculado una sola vez: evita ~6.000 toLowerCase() por pulsación
 // y hace que ordenar por nombre no use Intl.Collator en cada comparación.
 const SEARCH_INDEX = pokemonData.map((p) => {
@@ -76,6 +118,7 @@ export default function Pokedex({ onBack, onSelect }) {
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const listRef = React.useRef(null);
   const scrollFrame = React.useRef(0);
+  const firstPageRender = React.useRef(true);
   const [range, setRange] = useState({ start: 0, end: 24 });
 
   const toggleType = (type) => {
@@ -127,19 +170,23 @@ export default function Pokedex({ onBack, onSelect }) {
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(page, totalPages);
   const pageItems = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
+  // Con 30 o 60 tarjetas el DOM es pequeño: se pintan todas en flujo normal y
+  // la paginación queda justo debajo de la última. La virtualización solo se
+  // usa en páginas grandes (120 o «Todos») para no montar 1.561 tarjetas.
+  const virtualized = pageItems.length > 60;
 
   // Recalcula qué filas tocan la pantalla. Se llama al hacer scroll, al rotar
   // el móvil y al cambiar de filtro/página; el DOM nunca pasa de ~20 tarjetas.
   const updateRange = React.useCallback(() => {
     const el = listRef.current;
-    if (!el) return;
+    if (!el || !virtualized) return;
     const listTop = el.getBoundingClientRect().top + window.scrollY;
     const first = Math.max(0, Math.floor((window.scrollY - listTop) / ROW_STRIDE));
     const count = Math.ceil(window.innerHeight / ROW_STRIDE) + OVERSCAN * 2;
     const start = Math.max(0, first - OVERSCAN);
     const end = Math.min(pageItems.length, start + count);
     setRange((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
-  }, [pageItems.length]);
+  }, [pageItems.length, virtualized]);
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -165,7 +212,22 @@ export default function Pokedex({ onBack, onSelect }) {
     };
   }, [updateRange]);
 
+  // Al cambiar de página se vuelve al principio de la lista: así el control
+  // superior es útil y no aparece uno en mitad de un scroll largo.
+  React.useEffect(() => {
+    if (firstPageRender.current) {
+      firstPageRender.current = false;
+      return;
+    }
+    const el = listRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 12;
+    window.scrollTo({ top, behavior: 'auto' });
+  }, [safePage]);
+
   const activeFilters = selectedTypes.length + (selectedGeneration ? 1 : 0) + (formFilter !== 'all' ? 1 : 0) + (favoritesOnly ? 1 : 0);
+  const startIndex = Math.min(range.start, Math.max(0, pageItems.length - 1));
+  const rendered = virtualized ? pageItems.slice(startIndex, Math.max(range.end, startIndex)) : pageItems;
 
   const toggleFavorite = (id) => {
     setFavorites((prev) => {
@@ -265,16 +327,38 @@ export default function Pokedex({ onBack, onSelect }) {
         </div>
       </header>
 
+      {/* Paginación superior: cambia de página sin bajar miles de píxeles */}
+      {filtered.length > pageSize && (
+        <div className="mx-auto max-w-3xl px-4 pt-4">
+          <PaginationControls
+            safePage={safePage}
+            totalPages={totalPages}
+            onPrev={() => setPage((p) => Math.max(1, p - 1))}
+            onNext={() => setPage((p) => Math.min(totalPages, p + 1))}
+            pageSize={pageSize}
+            onPageSize={setPageSize}
+            showSize={false}
+          />
+        </div>
+      )}
+
       {/* Lista: se separa del header sticky para que la primera tarjeta quede visible */}
       <main className="mx-auto max-w-3xl px-4 pt-5 pb-5 sm:pt-6 sm:pb-8">
-        <div ref={listRef} className="relative w-full pt-1" style={{ height: pageItems.length * ROW_STRIDE + 4 }}>
-          {pageItems.slice(
-            Math.min(range.start, Math.max(0, pageItems.length - 1)),
-            Math.max(range.end, Math.min(range.start, Math.max(0, pageItems.length - 1))),
-          ).map((pokemon, i) => {
-            const index = Math.min(range.start, Math.max(0, pageItems.length - 1)) + i;
+        <div
+          ref={listRef}
+          className="relative w-full pt-1"
+          style={virtualized ? { height: pageItems.length * ROW_STRIDE + 4 } : undefined}
+        >
+          {rendered.map((pokemon, i) => {
+            const index = virtualized ? startIndex + i : i;
             return (
-              <div key={pokemon.id} className="absolute inset-x-0" style={{ top: index * ROW_STRIDE + 4, height: ROW_HEIGHT }}>
+              <div
+                key={pokemon.id}
+                className={virtualized ? 'absolute inset-x-0' : 'w-full'}
+                style={virtualized
+                  ? { top: index * ROW_STRIDE + 4, height: ROW_HEIGHT }
+                  : { height: ROW_HEIGHT, marginBottom: index === pageItems.length - 1 ? 0 : ROW_GAP }}
+              >
                 <PokemonRow
                   pokemon={pokemon}
                   isFavorite={favorites.has(Number(pokemon.id))}
@@ -293,24 +377,18 @@ export default function Pokedex({ onBack, onSelect }) {
           </div>
         )}
 
-        {/* Paginación */}
+        {/* Paginación inferior: queda pegada a la última tarjeta */}
         {filtered.length > pageSize && (
-          <div className="mt-6 flex flex-col items-center gap-3">
-            <div className="flex items-center gap-3">
-              <button disabled={safePage <= 1} onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="h-10 w-10 rounded-2xl glass-effect flex items-center justify-center disabled:opacity-30 active:scale-95">
-                <ChevronLeft size={18} />
-              </button>
-              <span className="text-sm tabular-nums text-white/70">Página {safePage} / {totalPages}</span>
-              <button disabled={safePage >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="h-10 w-10 rounded-2xl glass-effect flex items-center justify-center disabled:opacity-30 active:scale-95">
-                <ChevronRightIcon size={18} />
-              </button>
-            </div>
-            <select value={String(pageSize)} onChange={(e) => setPageSize(Number(e.target.value))} aria-label="Por página"
-              className="h-9 px-3 rounded-2xl text-xs glass-effect text-white focus:outline-none">
-              {PAGE_SIZES.map((n) => <option key={n} value={n} className="bg-[var(--surface)] text-white">{n >= 1000000 ? 'Todos' : `${n} por página`}</option>)}
-            </select>
+          <div className="mt-6">
+            <PaginationControls
+              safePage={safePage}
+              totalPages={totalPages}
+              onPrev={() => setPage((p) => Math.max(1, p - 1))}
+              onNext={() => setPage((p) => Math.min(totalPages, p + 1))}
+              pageSize={pageSize}
+              onPageSize={setPageSize}
+              showSize
+            />
           </div>
         )}
 

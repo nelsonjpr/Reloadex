@@ -333,7 +333,7 @@ function BranchNode({ node, childMap, onNavigate, compact = false }) {
     );
   }
 
-  // Bifurcación: el padrecentrado a la izquierda, tronco vertical y una rama
+  // Bifurcación: el padre centrado a la izquierda, tronco vertical y una rama
   // horizontal por cada evolución apilada a la derecha. Sin líneas cruzadas.
   return (
     <div className={`flex ${compact ? 'items-start' : 'items-center'}`}>
