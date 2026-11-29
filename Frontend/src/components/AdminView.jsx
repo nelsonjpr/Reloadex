@@ -1,19 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Check, LogOut, Search, ShieldCheck } from 'lucide-react';
 import { safeTop } from '../utils/safeArea';
+import { spriteUrl, typeName } from '../utils/sprites';
+import { typeTranslations } from '../data/typeMeta';
 import { getDataset, refreshDatasets } from '../api/store';
-import { adminFetch, getAdminSession, getStoredUser, login, logout } from '../api/auth';
+import { adminFetch, getAdminSession, login, logout } from '../api/auth';
 
-const TYPES = [
-  'normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting', 'poison',
-  'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark',
-  'steel', 'fairy',
-];
+const TYPES_ES = Object.entries(typeTranslations).map(([key, label]) => ({ key, label }));
+const TYPE_TO_KEY = Object.fromEntries(TYPES_ES.map(({ key, label }) => [label, key]));
+const TYPE_LIST_ES = TYPES_ES.map(({ label }) => label).join(', ');
 
 const splitList = (value) => String(value || '')
   .split(/[,;]/)
   .map((part) => part.trim())
   .filter(Boolean);
+
+const typesToEs = (row) => (row.types || []).map((type) => typeName(type)).join(', ');
+const typesFromEs = (value) => splitList(value).map((label) => TYPE_TO_KEY[label] || label);
 
 const ENTITIES = {
   pokemon: {
@@ -30,16 +33,14 @@ const ENTITIES = {
       { key: 'species', label: 'Especie', from: (r) => r.species },
       { key: 'height', label: 'Altura', type: 'number', from: (r) => r.height },
       { key: 'weight', label: 'Peso', type: 'number', from: (r) => r.weight },
-      { key: 'types', label: `Tipos (${TYPES.join(', ')})`, from: (r) => (r.types || []).join(', '), to: splitList },
+      { key: 'types', label: `Tipos (${TYPE_LIST_ES})`, from: typesToEs, to: typesFromEs },
       { key: 'stats.hp', label: 'PS base', type: 'number', from: (r) => r.stats?.hp },
       { key: 'stats.attack', label: 'Ataque base', type: 'number', from: (r) => r.stats?.attack },
       { key: 'stats.defense', label: 'Defensa base', type: 'number', from: (r) => r.stats?.defense },
       { key: 'stats.sp_attack', label: 'Ataque especial base', type: 'number', from: (r) => r.stats?.spAttack },
       { key: 'stats.sp_defense', label: 'Defensa especial base', type: 'number', from: (r) => r.stats?.spDefense },
       { key: 'stats.speed', label: 'Velocidad base', type: 'number', from: (r) => r.stats?.speed },
-      { key: 'form_label', label: 'Etiqueta de forma', from: (r) => r.formLabel },
-      { key: 'form_name', label: 'Nombre de forma', from: (r) => r.formName },
-      { key: 'area_notes', label: 'Notas de captura (una por línea)', type: 'textarea', from: (r) => (r.notes || []).join('\n'), to: (v) => String(v || '').split('\n').map((s) => s.trim()).filter(Boolean) },
+      { key: 'form_label', label: 'Etiqueta de forma (texto que aparece en la ficha y el comparador)', from: (r) => r.formLabel },
     ],
   },
   abilities: {
@@ -124,7 +125,7 @@ function Field({ field, value, onChange }) {
         {field.label}
       </label>
       {field.type === 'textarea'
-        ? <textarea {...common} rows={field.key === 'objectives' || field.key === 'area_notes' ? 4 : 3} />
+        ? <textarea {...common} rows={field.key === 'objectives' ? 4 : 3} />
         : <input {...common} type={field.type === 'number' ? 'number' : 'text'} />}
     </div>
   );
@@ -148,8 +149,8 @@ export default function AdminView({ onBack }) {
 
   const results = useMemo(() => {
     const q = normalize(query);
-    if (!q) return rows.slice(0, 30);
-    return rows.filter((row) => normalize(`${entity.idOf(row)} ${entity.titleOf(row)}`).includes(q)).slice(0, 30);
+    if (!q) return rows;
+    return rows.filter((row) => normalize(`${entity.idOf(row)} ${entity.titleOf(row)}`).includes(q));
   }, [rows, query, entity]);
 
   const doLogin = async (event) => {
@@ -289,13 +290,21 @@ export default function AdminView({ onBack }) {
                   className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none" />
               </label>
             </div>
+            <p className="mb-2 text-[10px] uppercase tracking-[0.1em] text-white/40">
+              Mostrando {results.length} de {rows.length} {entity.label.toLowerCase()}
+            </p>
 
-            <div className="mb-4 grid max-h-52 gap-1.5 overflow-y-auto">
+            <div className="mb-4 grid max-h-72 gap-1.5 overflow-y-auto">
               {results.map((row) => (
                 <button key={entity.idOf(row)} type="button" onClick={() => selectRow(row)}
-                  className={`glass-effect flex items-center justify-between px-3 py-2 text-left text-xs ${String(selected && entity.idOf(selected)) === String(entity.idOf(row)) ? '!text-[#facc15]' : 'text-white/85'}`}>
-                  <span className="truncate">{entity.titleOf(row)}</span>
-                  <span className="font-mono text-white/45">#{entity.idOf(row)}</span>
+                  className={`glass-effect flex items-center justify-between gap-2 px-3 py-2 text-left text-xs ${String(selected && entity.idOf(selected)) === String(entity.idOf(row)) ? '!text-[#facc15]' : 'text-white/85'}`}>
+                  <span className="flex min-w-0 items-center gap-2">
+                    {entityKey === 'pokemon' && (
+                      <img src={spriteUrl(row.id)} alt="" className="h-7 w-7 shrink-0 object-contain" />
+                    )}
+                    <span className="truncate">{entity.titleOf(row)}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-white/45">#{entity.idOf(row)}</span>
                 </button>
               ))}
               {!results.length && <p className="px-2 py-4 text-center text-xs text-white/50">Sin resultados.</p>}
@@ -306,6 +315,17 @@ export default function AdminView({ onBack }) {
                 <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#d8b4fe]">
                   Editando: {entity.titleOf(selected)}
                 </p>
+                {entityKey === 'pokemon' && (
+                  <div className="glass-effect flex items-center gap-3 p-3">
+                    <img src={spriteUrl(selected.id)} alt="" className="h-12 w-12 shrink-0 object-contain" />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-white">{selected.displayName || selected.name}</p>
+                      <p className="mt-1 truncate text-[10px] uppercase tracking-[0.1em] text-white/50">
+                        {(selected.types || []).map(typeName).join(' · ')}
+                      </p>
+                    </div>
+                  </div>
+                )}
                 {entity.fields.map((field) => (
                   <Field key={field.key} field={field} value={form[field.key]}
                     onChange={(key, value) => setForm((prev) => ({ ...prev, [key]: value }))} />
