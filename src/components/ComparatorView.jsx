@@ -25,35 +25,58 @@ const SEARCH_INDEX = pokemonData.map((pokemon) => ({
   ].join(' ')),
 }));
 
-const PAGE_SIZE = 48;
+const PAGE_SIZE = 24;
 
-const Sprite = ({ pokemon, className = '' }) => {
-  const [src, setSrc] = useState(() => spriteUrl(pokemon?.id, false, pokemon?.sprite?.shinyFile));
-  useEffect(() => {
-    setSrc(spriteUrl(pokemon?.id, false, pokemon?.sprite?.shinyFile));
-  }, [pokemon?.id, pokemon?.sprite?.shinyFile]);
+// Un solo estado por sprite, sin useEffect: cuando cambia el Pokémon se
+// recalcula durante el render (patrón de estado derivado). Antes cada una de
+// las 48 imágenes provocaba un segundo render + effect al abrir el modal.
+const Sprite = React.memo(({ pokemon, className = '' }) => {
+  const id = pokemon?.id;
+  const shinyFile = pokemon?.sprite?.shinyFile;
+  const key = `${id}|${shinyFile || ''}`;
+  const initial = spriteUrl(id, false, shinyFile);
+  const [state, setState] = useState(() => ({ key, src: initial }));
+  if (state.key !== key) setState({ key, src: initial });
 
-  const fallbacks = useMemo(
-    () => spriteFallbacks(pokemon?.id, false, pokemon?.sprite?.shinyFile),
-    [pokemon?.id, pokemon?.sprite?.shinyFile],
-  );
+  const fallbacks = useMemo(() => spriteFallbacks(id, false, shinyFile), [id, shinyFile]);
 
   return (
     <img
-      src={src}
+      src={state.src}
       alt=""
       aria-hidden="true"
       loading="lazy"
+      decoding="async"
       className={className}
-      onError={() => setSrc((current) => {
-        const index = fallbacks.indexOf(current);
-        return index >= 0 && index + 1 < fallbacks.length ? fallbacks[index + 1] : current;
-      })}
+      onError={() => {
+        const index = fallbacks.indexOf(state.src);
+        const next = index >= 0 ? fallbacks[index + 1] : null;
+        if (next) setState({ key, src: next });
+      }}
     />
   );
-};
+});
 
 // ---------- Estado 2: selección ----------
+// Cada fila es memoizada: al escribir en el buscador solo se renderizan las
+// filas que entran o salen, no las 24 que ya estaban en pantalla.
+const SelectorItem = React.memo(({ pokemon, onPick }) => (
+  <button
+    type="button"
+    onClick={() => onPick(pokemon)}
+    className="glass-effect flex min-w-0 items-center gap-2 p-2 text-left transition hover:border-[var(--crimson)] active:scale-[0.98]"
+  >
+    <Sprite pokemon={pokemon} className="h-12 w-12 shrink-0 object-contain" />
+    <span className="min-w-0">
+      <span className="block truncate text-xs font-bold text-white">{pokemon.name}</span>
+      <span className="block truncate text-[10px] text-white/50">
+        {formatId(pokemon.id)}
+        {pokemon.formLabel ? ` · ${pokemon.formLabel}` : ''}
+      </span>
+    </span>
+  </button>
+));
+
 const Selector = ({ title, onPick, onClose }) => {
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -77,10 +100,10 @@ const Selector = ({ title, onPick, onClose }) => {
       onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <motion.div
-        initial={{ y: 28, opacity: 0, scale: 0.98 }}
-        animate={{ y: 0, opacity: 1, scale: 1 }}
-        exit={{ y: 20, opacity: 0, scale: 0.98 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+        initial={{ y: 12, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 8, opacity: 0 }}
+        transition={{ duration: 0.15, ease: 'easeOut' }}
         className="cyber-panel flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden p-4 sm:p-5"
       >
         <div className="mb-4 flex shrink-0 items-center justify-between gap-3">
@@ -106,6 +129,8 @@ const Selector = ({ title, onPick, onClose }) => {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Nombre o número del Pokémon…"
             aria-label="Buscar Pokémon"
+            autoComplete="off"
+            spellCheck={false}
             className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none"
           />
           {query && (
@@ -126,21 +151,7 @@ const Selector = ({ title, onPick, onClose }) => {
           ) : (
             <div className="grid grid-cols-2 gap-2">
               {shown.map((pokemon) => (
-                <button
-                  key={pokemon.id}
-                  type="button"
-                  onClick={() => onPick(pokemon)}
-                  className="glass-effect flex min-w-0 items-center gap-2 p-2 text-left transition hover:border-[var(--crimson)] active:scale-[0.98]"
-                >
-                  <Sprite pokemon={pokemon} className="h-12 w-12 shrink-0 object-contain" />
-                  <span className="min-w-0">
-                    <span className="block truncate text-xs font-bold text-white">{pokemon.name}</span>
-                    <span className="block truncate text-[10px] text-white/50">
-                      {formatId(pokemon.id)}
-                      {pokemon.formLabel ? ` · ${pokemon.formLabel}` : ''}
-                    </span>
-                  </span>
-                </button>
+                <SelectorItem key={pokemon.id} pokemon={pokemon} onPick={onPick} />
               ))}
             </div>
           )}
@@ -261,6 +272,23 @@ export default function ComparatorView({ onBack, onRegisterOverlayBack }) {
     setFirst(a);
     setSecond(b);
     setPhase('setup');
+  }, []);
+
+  // Precarga en segundo plano solo la primera página del selector. Así, al
+  // tocar «Añadir Pokémon», las primeras 24 imágenes ya están en caché.
+  useEffect(() => {
+    const warm = () => {
+      pokemonData.slice(0, PAGE_SIZE).forEach((p) => {
+        const image = new Image();
+        image.src = spriteUrl(p.id, false, p.sprite?.shinyFile);
+      });
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const handle = window.requestIdleCallback(warm, { timeout: 1200 });
+      return () => window.cancelIdleCallback?.(handle);
+    }
+    const handle = window.setTimeout(warm, 250);
+    return () => window.clearTimeout(handle);
   }, []);
 
   // El back físico cierra primero el selector, luego vuelve del resultado a la

@@ -17,9 +17,11 @@ const TeamBuilder = lazy(() => import('./components/TeamBuilder')
 const Pokedex = lazy(() => import('./components/Pokedex'));
 const CarasView = lazy(() => import('./components/CarasView'));
 const ComparatorView = lazy(() => import('./components/ComparatorView'));
+const TypeChartView = lazy(() => import('./components/TypeChartView'));
+const TopsView = lazy(() => import('./components/TopsView'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
-const VIEWS = ['home', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'legendaries', 'objetos', 'misiones', 'caras', 'comparador'];
+const VIEWS = ['home', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'legendaries', 'objetos', 'misiones', 'caras', 'comparador', 'typechart', 'tops'];
 
 // Paleta de comandos: atajo para abrir cualquier vista escribiendo su nombre.
 const COMMANDS = [
@@ -39,6 +41,16 @@ const COMMANDS = [
   {
     id: 'comparador', text: 'comparador', label: 'Comparador',
     description: 'Enfrenta dos Pokémon', aliases: ['comparador', 'comparar', 'compare', 'vs'],
+  },
+  {
+    id: 'typechart', text: 'tabla de tipos', label: 'Tabla de Tipos',
+    description: 'Efectividad de los 18 tipos',
+    aliases: ['tabla de tipos', 'tipos', 'tipo', 'efectividad', 'type chart', 'typechart'],
+  },
+  {
+    id: 'tops', text: 'tops', label: 'Tops',
+    description: 'Ranking de estadísticas base',
+    aliases: ['tops', 'top', 'ranking', 'mejores', 'estadisticas'],
   },
 ];
 
@@ -298,6 +310,10 @@ function App() {
         onRegisterOverlayBack={registerOverlayBack}
       />
     );
+  } else if (currentView === 'typechart') {
+    content = <TypeChartView onBack={handleBack} />;
+  } else if (currentView === 'tops') {
+    content = <TopsView onBack={handleBack} />;
   } else {
     content = <Pokedex onBack={handleBack} onSelect={openFromList} />;
   }

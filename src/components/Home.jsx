@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, Users, Zap, Sparkles, Crown, Map, MapPin, ScrollText, Smile, ChevronRight, Swords } from 'lucide-react';
+import { Search, Users, Zap, Sparkles, Crown, Map, MapPin, ScrollText, Smile, ChevronRight, Swords, Grid3x3, Trophy } from 'lucide-react';
 import { readDisplayVersion } from '../data/appInfo';
 import { safeTop } from '../utils/safeArea';
 import UpdateButton from './UpdateButton';
@@ -36,6 +36,7 @@ const Home = ({ onNavigate, onOpenPalette }) => {
       items: [
         { id: 'team', title: 'EQUIPO', description: 'CONSTRUYE TU EQUIPO', icon: Users, color: '#C0C0C0' },
         { id: 'comparador', title: 'COMPARADOR', description: 'DUELOS 1 VS 1', icon: Swords, color: '#DC143C' },
+        { id: 'typechart', title: 'TABLA DE TIPOS', description: 'EFECTIVIDAD 18 TIPOS', icon: Grid3x3, color: '#A855F7' },
         { id: 'guia', title: 'GUÍA', description: 'RECORRIDO POR REGIONES', icon: Map, color: '#DC143C' },
         { id: 'misiones', title: 'MISIONES', description: '144 MISIONES ACTIVAS', icon: ScrollText, color: '#C0C0C0' },
       ],
@@ -45,6 +46,7 @@ const Home = ({ onNavigate, onOpenPalette }) => {
       items: [
         { id: 'caras', title: 'PERSONAJES', description: '361 SPRITES FACIALES', icon: Smile, color: '#DC143C' },
         { id: 'legendaries', title: 'LEGENDARIOS', description: 'CAPTURAS ESPECIALES', icon: Crown, color: '#808080' },
+        { id: 'tops', title: 'TOPS', description: 'RANKING DE ESTADÍSTICAS', icon: Trophy, color: '#A855F7' },
       ],
     },
   ];
