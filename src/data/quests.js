@@ -1,6 +1,36 @@
 import raw from './quests.json';
 
-export const quests = Array.isArray(raw.quests) ? raw.quests : [];
+// Enlaces a la guía offline. La numeración Q de la wiki no coincide con los IDs
+// del juego, así que el emparejamiento se hace por título y se guarda de forma
+// explícita. Solo se enlazan misiones con un apartado real en la guía.
+const GUIDE_CROSSWALK = {
+  Q010: { chapterId: 'iceberg', sectionId: 'busqueda-de-paquetes' },
+  Q040: { chapterId: 'sinnoh-helio', sectionId: 'laboratorio-voltio' },
+  Q041: { chapterId: 'sinnoh-liga', sectionId: 'liga-pokemon-sinnoh' },
+  Q042: { chapterId: 'teselia', sectionId: 'reto-de-treto' },
+  Q055: { chapterId: 'islas-cometa', sectionId: 'q053-salvajes-llanos' },
+  Q056: { chapterId: 'islas-cometa', sectionId: 'q056-salvajes-nebulosa' },
+  Q057: { chapterId: 'islas-cometa', sectionId: 'q058-salvajes-supernova' },
+  Q058: { chapterId: 'islas-cometa', sectionId: 'q061-salvajes-espiritu' },
+  Q059: { chapterId: 'islas-cometa', sectionId: 'q052-pendientes-star' },
+  Q060: { chapterId: 'islas-cometa', sectionId: 'q055-vasijas-ancestrales' },
+  Q061: { chapterId: 'islas-cometa', sectionId: 'q057-pergaminos-secretos' },
+  Q062: { chapterId: 'islas-cometa', sectionId: 'q060-anillos-malditos' },
+  E013: { chapterId: 'fabula', sectionId: 'instituto-meteorologico' },
+  E015: { chapterId: 'psiquica', sectionId: 'biblioteca-antares' },
+  E025: { chapterId: 'kanto-tierra', sectionId: 'guarida-rocket' },
+  E034: { chapterId: 'hoenn-isla-magmatica', sectionId: 'isla-magmatica' },
+  E035: { chapterId: 'hoenn-mente', sectionId: 'guarida-aqua' },
+  E043: { chapterId: 'sinnoh-halley', sectionId: 'isla-halley' },
+  E051: { chapterId: 'teselia-frente', sectionId: 'blanco-veraz' },
+  E054: { chapterId: 'kalos', sectionId: 'pokemon-frontera' },
+  F001: { chapterId: 'secuoya', sectionId: 'pokemon-race' },
+};
+
+export const quests = (Array.isArray(raw.quests) ? raw.quests : []).map((quest) => ({
+  ...quest,
+  guide: GUIDE_CROSSWALK[quest.id] ? { ...GUIDE_CROSSWALK[quest.id] } : null,
+}));
 export const questStats = raw.stats || {};
 export const questGroups = raw.groups || [];
 

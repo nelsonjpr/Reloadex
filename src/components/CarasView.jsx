@@ -44,10 +44,7 @@ const FaceCard = memo(function FaceCard({ face }) {
         <span className="pill bg-rose-400/10 px-2 py-0.5 font-mono text-[11px] font-bold text-rose-200 ring-1 ring-rose-300/20">
           {numero}
         </span>
-        <span className="font-mono text-[10px] font-bold" style={{
-          color: '#C0C0C0',
-          textShadow: '0 0 5px rgba(192, 192, 192, 0.5)'
-        }}>#{face.id}</span>
+        <span className="font-mono text-[10px] font-bold text-[#C0C0C0]">#{face.id}</span>
       </div>
       <p className="mt-1 truncate text-[12px] font-semibold text-white/90" title={face.nombre}>
         {face.nombre}
@@ -78,7 +75,7 @@ const CarasView = ({ onBack }) => {
   const visible = results.slice(0, visibleCount);
 
   return (
-    <div className="min-h-screen bg-[var(--app-bg)] pb-[calc(env(safe-area-inset-bottom)+28px)]">
+    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+28px)]">
       <div className="max-w-6xl mx-auto px-4 pb-8" style={safeTop(28)}>
         <div className="flex items-center gap-4 mb-6">
           <button

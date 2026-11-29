@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft, BookOpen, ChevronDown, Compass, Filter, Flag,
@@ -113,14 +113,15 @@ const BlockView = ({ block }) => {
   return <p className="text-sm leading-relaxed text-white/80">{block.text}</p>;
 };
 
-const SectionView = ({ section, chapter }) => {
+const SectionView = ({ section, chapter, domId }) => {
   const kind = sectionKind(section, chapter);
   const meta = KIND[kind] || KIND.inicio;
   const isMilestone = kind === 'medalla' || kind === 'liga' || kind === 'final';
 
   return (
     <section
-      className={`relative rounded-2xl border p-4 sm:p-5 ${
+      id={domId}
+      className={`relative scroll-mt-4 rounded-2xl border p-4 sm:p-5 ${
         isMilestone
           ? 'border-white/[0.12] bg-[var(--surface)]'
           : 'border-white/[0.06] bg-[var(--surface-strong)]'
@@ -154,15 +155,14 @@ const SectionView = ({ section, chapter }) => {
   );
 };
 
-const GuiaView = ({ onBack }) => {
-  const [region, setRegion] = useState('Star');
+const GuiaView = ({ onBack, target = null }) => {
+  const chapters = guideData.chapters;
+  const [region, setRegion] = useState(target ? 'Todo' : 'Star');
   const [phase, setPhase] = useState('Todo');
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
-  const [open, setOpen] = useState('liga-star');
+  const [open, setOpen] = useState(target?.chapterId || 'liga-star');
   const [indexOpen, setIndexOpen] = useState(false);
-
-  const chapters = guideData.chapters;
   const index = useMemo(() => chapters.map((c) => ({ id: c.id, text: chapterText(c) })), []);
   const indexText = useMemo(
     () => new globalThis.Map(index.map((entry) => [entry.id, entry.text])),
@@ -182,22 +182,41 @@ const GuiaView = ({ onBack }) => {
     });
   }, [chapters, indexText, phase, deferredQuery, region]);
 
-  const jumpTo = (id) => {
+  const resolveSectionIndex = (chapterId, sectionId) => {
+    if (!sectionId) return 0;
+    const chapter = chapters.find((item) => item.id === chapterId);
+    const index = chapter ? chapter.sections.findIndex((section) => section.id === sectionId) : -1;
+    return index >= 0 ? index : 0;
+  };
+
+  const scrollToTarget = (chapterId, sectionId) => {
+    const sectionIndex = resolveSectionIndex(chapterId, sectionId);
+    const node = sectionId
+      ? document.getElementById(`seccion-${chapterId}-${sectionId}-${sectionIndex}`)
+      : document.getElementById(`capitulo-${chapterId}`);
+    node?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const jumpTo = (id, sectionId = null) => {
     setRegion('Todo');
     setPhase('Todo');
     setQuery('');
     setOpen(id);
     setIndexOpen(false);
-    window.setTimeout(() => {
-      document.getElementById(`capitulo-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 90);
+    window.setTimeout(() => scrollToTarget(id, sectionId), 90);
   };
+
+  useEffect(() => {
+    if (!target?.chapterId) return undefined;
+    const timer = window.setTimeout(() => scrollToTarget(target.chapterId, target.sectionId), 120);
+    return () => window.clearTimeout(timer);
+  }, [target]);
 
   const regionOptions = ['Todo', ...guideData.regions.map((r) => REGION_LABEL[r] || r)];
   const phaseOptions = ['Todo', 'inicio', 'medalla', 'liga', 'misiones', 'final'];
 
   return (
-    <div className="min-h-screen bg-[var(--app-bg)] pb-[calc(env(safe-area-inset-bottom)+28px)]">
+    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+28px)]">
       <div className="mx-auto max-w-7xl px-4 pb-6 sm:pb-8" style={safeTop(24)}>
         {/* Cabecera */}
         <header className="mb-6">
@@ -375,7 +394,12 @@ const GuiaView = ({ onBack }) => {
                   {isOpen && (
                     <div className="space-y-3 border-t border-white/[0.06] bg-[var(--surface-strong)] p-4 sm:p-5">
                       {chapter.sections.map((section, i) => (
-                        <SectionView key={`${section.id}-${i}`} section={section} chapter={chapter} />
+                        <SectionView
+                          key={`${section.id}-${i}`}
+                          domId={`seccion-${chapter.id}-${section.id}-${i}`}
+                          section={section}
+                          chapter={chapter}
+                        />
                       ))}
                     </div>
                   )}

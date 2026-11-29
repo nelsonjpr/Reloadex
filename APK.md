@@ -10,6 +10,9 @@ paginación superior en la Pokédex con selector de tamaño de página. Conserva
 los **821 objetos** buscables en el creador de equipos, las 361 caras, la paleta de comandos
 y el `nativeVersionCode`; consulta `ACTUALIZACIONES.md`.
 
+La **v1.1** es solo web (nuevo inicio, movimientos, guía, misiones y versión en pantalla
+sincronizada): no hay APK nuevo; el móvil sigue usando este mismo APK v1.0.8.
+
 La app se distribuye como **APK firmado** y funciona **100% offline desde el primer arranque**:
 dataset, guía, sprites, shiny, fuentes y gritos van dentro del paquete. No usa PokeAPI ni
 Google Fonts en runtime.

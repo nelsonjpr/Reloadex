@@ -245,7 +245,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   const pendingStats = pending ? calculateStats(pending.pokemon, pending.level) : null;
 
   return (
-    <div className="min-h-screen bg-[var(--app-bg)] pb-[calc(env(safe-area-inset-bottom)+32px)]">
+    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+32px)]">
       <div className="mx-auto max-w-6xl px-4 pb-10" style={safeTop(24)}>
         <header className="mb-6">
           <div className="flex items-center gap-3">
@@ -379,10 +379,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
                       />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[15px] font-semibold text-white">{pokemon.name}</p>
-                        <p className="font-mono text-[11px] font-bold" style={{
-                          color: '#C0C0C0',
-                          textShadow: '0 0 6px rgba(192, 192, 192, 0.5)'
-                        }}>
+                        <p className="font-mono text-[11px] font-bold text-[#C0C0C0]">
                           #{String(pokemon.id).padStart(4, '0')}
                         </p>
                         <div className="mt-1.5 flex flex-wrap gap-1">
@@ -551,10 +548,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
                   <span className="mt-1 w-full truncate text-center text-[11px] font-semibold text-white/90">
                     {pokemon.name}
                   </span>
-                  <span className="font-mono text-[9px] font-bold" style={{
-                    color: '#C0C0C0',
-                    textShadow: '0 0 5px rgba(192, 192, 192, 0.5)'
-                  }}>
+                  <span className="font-mono text-[9px] font-bold text-[#C0C0C0]">
                     #{String(pokemon.id).padStart(4, '0')}
                   </span>
                 </button>
@@ -607,10 +601,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
                 <h2 className="truncate text-xl font-semibold tracking-[-0.03em] text-white">
                   {pending.pokemon.name}
                 </h2>
-                <p className="font-mono text-[11px] font-bold" style={{
-                  color: '#C0C0C0',
-                  textShadow: '0 0 6px rgba(192, 192, 192, 0.5)'
-                }}>
+                <p className="font-mono text-[11px] font-bold text-[#C0C0C0]">
                   #{String(pending.pokemon.id).padStart(4, '0')} · Puesto {configSlot + 1}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1">

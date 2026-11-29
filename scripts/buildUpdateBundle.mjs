@@ -13,6 +13,10 @@ const root = path.resolve(import.meta.dirname, '..');
 const distDir = path.join(root, 'dist');
 const outDir = path.join(root, 'release');
 const baselinePath = path.join(root, 'tools', 'update-baseline.json');
+const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const initialBaseline = fs.existsSync(baselinePath)
+  ? JSON.parse(fs.readFileSync(baselinePath, 'utf8'))
+  : null;
 
 function parseArgs(argv) {
   const args = {};
@@ -28,8 +32,8 @@ function parseArgs(argv) {
 }
 
 const args = parseArgs(process.argv.slice(2));
-const versionCode = Number(args['version-code'] || 8);
-const versionName = args['version-name'] || '1.0.6';
+const versionCode = Number(args['version-code'] || (Number(initialBaseline?.versionCode) + 1) || 8);
+const versionName = args['version-name'] || packageJson.version;
 const nativeVersionCode = Number(args['native-version-code'] || versionCode);
 const tag = args.tag || `v${versionName}`;
 const notes = typeof args.notes === 'string' ? args.notes : '';

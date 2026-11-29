@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, Download, RefreshCw, X } from 'lucide-react';
 import { applyUpdate, checkForUpdate, getNativeInfo } from '../utils/updater';
+import { rememberLatestVersion } from '../data/appInfo';
 
 const LABELS = {
   checking: 'Comprobando…',
@@ -32,13 +33,19 @@ const writeDismissed = (key) => {
   try { sessionStorage.setItem(DISMISSED_KEY, key); } catch { /* noop */ }
 };
 
-const UpdateButton = () => {
+const UpdateButton = ({ onVersion }) => {
   const [state, setState] = useState('checking');
   const [info, setInfo] = useState(null);
   const [message, setMessage] = useState('');
   const [modal, setModal] = useState(null); // 'prompt' | 'progress'
   const [progress, setProgress] = useState({ downloaded: 0, total: 0 });
   const resultRef = useRef(null);
+
+  const publishVersion = (version) => {
+    if (!version) return;
+    rememberLatestVersion(version);
+    onVersion?.(version);
+  };
 
   // Ambos modales se montan con un portal sobre <body>: el footer usa
   // backdrop-filter y, sin portal, cualquier z-index queda atrapado en ese
@@ -62,6 +69,7 @@ const UpdateButton = () => {
       if (result?.reason === 'error') result = await checkForUpdate();
       if (!alive) return;
 
+      publishVersion(result?.versionName);
       resultRef.current = result;
       setState(result.available ? 'available' : 'uptodate');
       if (result.available && readDismissed() !== updateKey(result)) {
@@ -75,6 +83,7 @@ const UpdateButton = () => {
     setState('checking');
     setMessage('');
     const result = await checkForUpdate({ force: true });
+    publishVersion(result?.versionName);
     resultRef.current = result;
     setState(result.available ? 'available' : 'uptodate');
     if (result.available) {
@@ -119,6 +128,7 @@ const UpdateButton = () => {
         setState('error');
         return;
       }
+      publishVersion(result.versionName);
       setModal(null);
       setState('uptodate');
     } catch (error) {

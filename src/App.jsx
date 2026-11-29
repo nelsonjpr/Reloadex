@@ -5,6 +5,7 @@ import Home from './components/Home';
 // Las vistas pesadas se cargan solo cuando se abren. Así el arranque no debe
 // parsear los ~2,8 MB de datos (reloadex.json, guía, habilidades, movimientos).
 const PokemonDetail = lazy(() => import('./components/PokemonDetail'));
+const MoveDetail = lazy(() => import('./components/MoveDetail'));
 const MovesView = lazy(() => import('./components/MovesView'));
 const AbilitiesView = lazy(() => import('./components/AbilitiesView'));
 const LegendariesView = lazy(() => import('./components/LegendariesView'));
@@ -51,14 +52,14 @@ const resolveCommand = (text) => {
   })) || null;
 };
 
-const createEntry = (view, selectedPokemon = null) => ({ view, selectedPokemon });
+const createEntry = (view, selectedPokemon = null, extra = {}) => ({ view, selectedPokemon, ...extra });
 
 function Loading() {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--app-bg)]"
+      className="app-screen relative flex min-h-screen items-center justify-center overflow-hidden"
     >
       <div className="relative flex flex-col items-center gap-5">
         <motion.div
@@ -102,6 +103,8 @@ function App() {
   const currentEntry = entries[entries.length - 1];
   const currentView = currentEntry.view;
   const selectedPokemon = currentEntry.selectedPokemon;
+  const selectedMove = currentEntry.selectedMove || null;
+  const guideTarget = currentEntry.guideTarget || null;
   const overlayBackRef = useRef(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
@@ -220,8 +223,34 @@ function App() {
     pushEntry(createEntry('team', p));
   };
 
+  // Las misiones enlazan con un apartado concreto de la guía offline.
+  const openGuide = useCallback((target) => {
+    pushEntry(createEntry('guia', null, { guideTarget: target }));
+  }, [pushEntry]);
+
+  // Cada movimiento abre su propia ficha (descripción real, fuentes y aprendices).
+  const openMove = useCallback((move) => {
+    pushEntry(createEntry('moves', null, { selectedMove: move }));
+  }, [pushEntry]);
+
+  // Desde la ficha de un movimiento se puede abrir la ficha de un Pokémon.
+  const openPokemonFromMove = async (p) => {
+    const { pokemonData: fullData } = await import('./data/pokemon');
+    const full = fullData.find((x) => Number(x.id) === Number(p.id));
+    pushEntry(createEntry('pokedex', full || p));
+  };
+
   let content;
-  if (selectedPokemon && (currentView === 'pokedex' || currentView === 'team')) {
+  if (selectedMove) {
+    content = (
+      <MoveDetail
+        key={selectedMove.id}
+        move={selectedMove}
+        onBack={handleBack}
+        onOpenPokemon={openPokemonFromMove}
+      />
+    );
+  } else if (selectedPokemon && (currentView === 'pokedex' || currentView === 'team')) {
     content = (
       <AnimatePresence mode="wait">
         <PokemonDetail
@@ -244,17 +273,17 @@ function App() {
       />
     );
   } else if (currentView === 'moves') {
-    content = <MovesView onBack={handleBack} />;
+    content = <MovesView onBack={handleBack} onOpenMove={openMove} />;
   } else if (currentView === 'abilities') {
     content = <AbilitiesView onBack={handleBack} />;
   } else if (currentView === 'guia') {
-    content = <GuiaView onBack={handleBack} />;
+    content = <GuiaView onBack={handleBack} target={guideTarget} />;
   } else if (currentView === 'legendaries') {
     content = <LegendariesView onBack={handleBack} />;
   } else if (currentView === 'objetos') {
     content = <ObjectLocationsView onBack={handleBack} />;
   } else if (currentView === 'misiones') {
-    content = <QuestsView onBack={handleBack} />;
+    content = <QuestsView onBack={handleBack} onOpenGuide={openGuide} />;
   } else if (currentView === 'caras') {
     content = <CarasView onBack={handleBack} />;
   } else {

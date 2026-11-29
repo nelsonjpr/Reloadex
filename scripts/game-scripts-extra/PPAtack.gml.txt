@@ -1,0 +1,1 @@
+var AT, Theoric; AT=argument0; Theoric=ex(9885,AT); if(ex(10011,AT) && AT!=855){ var Real, Media; Real=ex(5372,AT); Media=floor((Theoric+Real)/2); return Media;} return(Theoric); 

@@ -55,7 +55,7 @@ const LegendariesView = ({ onBack }) => {
   }, [selected]);
 
   return (
-    <div className="min-h-screen bg-[var(--app-bg)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
+    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+24px)]">
       <div className="mx-auto max-w-7xl px-4 pb-6 sm:pb-8" style={safeTop(24)}>
         <header className="mb-7">
           <div className="flex items-center gap-3">

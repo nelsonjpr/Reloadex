@@ -1,5 +1,9 @@
 // Base de datos de movimientos de Pokémon Reloaded
 // Incluye MOs, MTs, DTs y Tutores
+//
+// OJO: el campo `pp` de esta tabla es el PP clásico de la Pokédex y NO se
+// muestra en la app. Reloaded usa un depósito de PP por Pokémon; el coste real
+// de cada movimiento está en `movePp.json` (generado desde el GML del juego).
 
 export const moves = {
   // MOs (Máquinas Ocultas)

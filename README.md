@@ -105,4 +105,4 @@ React 18 · Vite 5 · Tailwind CSS · Framer Motion · Lucide React · PWA/Servi
 
 ---
 
-**Versión:** 1.0 · **Pokémon Reloaded:** Beta 1.9.2.2
+**Versión:** 1.1 · **Pokémon Reloaded:** Beta 1.9.2.2

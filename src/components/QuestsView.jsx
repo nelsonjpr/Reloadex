@@ -1,6 +1,6 @@
 import React, { memo, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeft, CheckCircle2, ChevronDown, ListChecks, LockKeyhole,
+  ArrowLeft, BookOpen, ChevronDown, ListChecks, LockKeyhole,
   Search, ScrollText, Sparkles, Trophy, Users,
 } from 'lucide-react';
 import {
@@ -21,7 +21,7 @@ const KIND_INFO = {
 
 const GROUP_ICONS = { principales: ScrollText, elite: Users, frente: Trophy };
 
-const QuestCard = memo(function QuestCard({ quest }) {
+const QuestCard = memo(function QuestCard({ quest, onOpenGuide }) {
   const [open, setOpen] = useState(false);
   const objectives = quest.objectives || [];
   const visible = open ? objectives : objectives.slice(0, PREVIEW_OBJECTIVES);
@@ -92,14 +92,18 @@ const QuestCard = memo(function QuestCard({ quest }) {
             </div>
           )}
 
-          {quest.resolution && (
-            <div className="mt-3 flex items-start gap-2 rounded-2xl border border-emerald-300/15 bg-emerald-300/[0.05] px-3 py-2.5">
-              <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-emerald-200/80" />
-              <div className="min-w-0">
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-200/80">Resolución</p>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-white/65">{quest.resolution}</p>
-              </div>
-            </div>
+          {quest.guide && (
+            <button
+              type="button"
+              onClick={() => onOpenGuide(quest.guide)}
+              className="mt-3 flex w-full items-center justify-between gap-2 rounded-2xl border border-[var(--crimson-dark)] bg-[var(--crimson)]/[0.08] px-3 py-2.5 text-left transition hover:bg-[var(--crimson)]/[0.14] active:scale-[0.99]"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <BookOpen size={14} className="shrink-0 text-[var(--crimson)]" />
+                <span className="truncate text-[12px] font-semibold text-white/85">Ver en la guía</span>
+              </span>
+              <span className="shrink-0 text-[13px] text-[var(--crimson)]">›</span>
+            </button>
           )}
         </div>
       </div>
@@ -107,7 +111,7 @@ const QuestCard = memo(function QuestCard({ quest }) {
   );
 });
 
-const QuestsView = ({ onBack }) => {
+const QuestsView = ({ onBack, onOpenGuide }) => {
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
   const [group, setGroup] = useState('todos');
@@ -143,7 +147,7 @@ const QuestsView = ({ onBack }) => {
   const visibleQuests = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
 
   return (
-    <div className="min-h-screen bg-[var(--app-bg)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
+    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+24px)]">
       <div className="mx-auto max-w-6xl px-4 pb-8" style={safeTop(24)}>
         <header className="mb-6">
           <div className="flex items-center gap-3">
@@ -226,7 +230,7 @@ const QuestsView = ({ onBack }) => {
           <>
             <div className="grid grid-cols-1 gap-3 sm:gap-4">
               {visibleQuests.map((quest) => (
-                <QuestCard key={quest.id} quest={quest} />
+                <QuestCard key={quest.id} quest={quest} onOpenGuide={onOpenGuide} />
               ))}
             </div>
 

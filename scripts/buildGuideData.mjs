@@ -225,25 +225,151 @@ const chapterDefs = [
   { id: 'fabula', region: 'Star', part: 'Medallas de Star', title: 'Medalla Fábula', kind: 'medalla', pages: ['Guía de Pokémon Reloaded Medalla Fábula'] },
   { id: 'psiquica', region: 'Star', part: 'Medallas de Star', title: 'Medalla Psíquica', kind: 'medalla', pages: ['Guía de Pokémon Reloaded Medalla Psíquica'] },
   { id: 'liga-star', region: 'Star', part: 'Liga Star', title: 'Liga Star', kind: 'liga', pages: ['Guía de Pokémon Reloaded Liga Star'] },
-  { id: 'kanto', region: 'Kanto', part: 'Tras la Liga Star', title: 'Kanto: islas y medallas', kind: 'liga', pages: ['Pokémon Reloaded: Después de la Liga Star'] },
-  { id: 'johto', region: 'Johto', part: 'Tras la Liga Kanto', title: 'Johto: guardianes y alto mando', kind: 'liga', pages: ['Pokémon Reloaded: Después de la Liga Kanto'] },
-  { id: 'hoenn', region: 'Hoenn', part: 'Tras la Liga Johto', title: 'Hoenn: Team Magma y Team Aqua', kind: 'liga', pages: ['Pokémon Reloaded: Después de la Liga Johto'] },
-  { id: 'sinnoh', region: 'Sinnoh', part: 'Tras la Liga Hoenn', title: 'Sinnoh: Helio y el Trío del lago', kind: 'liga', pages: ['Pokémon Reloaded: Después de la Liga Hoenn'] },
-  { id: 'teselia', region: 'Teselia', part: 'Tras la Liga Sinnoh', title: 'Teselia: Frente de Batalla y N', kind: 'liga', pages: ['Pokémon Reloaded: Después de la Liga Sinnoh'] },
-  { id: 'kalos', region: 'Kalos', part: 'Tras la Liga Teselia', title: 'Kalos: Islas Cometa y Team Flare', kind: 'liga', pages: ['Pokémon Reloaded: Después de la Liga Teselia'] },
-  { id: 'alola', region: 'Alola', part: 'Tras la Liga Kalos', title: 'Alola: guardianes y Necrozma', kind: 'liga', pages: ['Pokémon Reloaded: Después de la Liga Kalos'] },
+  {
+    id: 'kanto', region: 'Kanto', part: 'Tras la Liga Star', title: 'Kanto: islas y medallas', kind: 'inicio',
+    pages: ['Pokémon Reloaded: Después de la Liga Star'],
+    groups: [
+      { id: 'kanto', title: 'Kanto: Barco Luz', kind: 'inicio', part: 'Tras la Liga Star', start: 'despues-de-la-liga-pokemon-star' },
+      { id: 'kanto-roca', title: 'Medalla Roca', kind: 'medalla', part: 'Medallas de Kanto', start: 'medalla-roca' },
+      { id: 'kanto-cascada', title: 'Medalla Cascada', kind: 'medalla', part: 'Medallas de Kanto', start: 'en-busca-del-buizel' },
+      { id: 'kanto-jungla', title: 'La Jungla y Cueva Paleo', kind: 'inicio', part: 'Medallas de Kanto', start: 'puerto-jungla' },
+      { id: 'kanto-trueno', title: 'Medalla Trueno', kind: 'medalla', part: 'Medallas de Kanto', start: 'medalla-trueno' },
+      { id: 'kanto-arcoiris', title: 'Medalla Arcoiris', kind: 'medalla', part: 'Medallas de Kanto', start: 'medalla-arcoiris' },
+      { id: 'kanto-alma', title: 'Medalla Alma', kind: 'medalla', part: 'Medallas de Kanto', start: 'medalla-alma' },
+      { id: 'kanto-pantano', title: 'Medalla Pantano', kind: 'medalla', part: 'Medallas de Kanto', start: 'medalla-pantano' },
+      { id: 'kanto-volcan', title: 'Medalla Volcán', kind: 'medalla', part: 'Medallas de Kanto', start: 'medalla-volcan' },
+      { id: 'kanto-tierra', title: 'Medalla Tierra', kind: 'medalla', part: 'Medallas de Kanto', start: 'medalla-tierra' },
+      { id: 'kanto-liga', title: 'Tras la Liga Kanto', kind: 'liga', part: 'Liga Kanto', start: 'que-hacer-despues-de-la-liga-kanto' },
+    ],
+  },
+  {
+    id: 'johto', region: 'Johto', part: 'Tras la Liga Kanto', title: 'Johto: islas y medallas', kind: 'inicio',
+    pages: ['Pokémon Reloaded: Después de la Liga Kanto'],
+    groups: [
+      { id: 'johto', title: 'Johto: Pueblo Alba', kind: 'inicio', part: 'Tras la Liga Kanto', start: 'pueblo-alba' },
+      { id: 'johto-cefiro', title: 'Medalla Céfiro', kind: 'medalla', part: 'Medallas de Johto', start: 'isla-urano' },
+      { id: 'johto-colmena', title: 'Medalla Colmena', kind: 'medalla', part: 'Medallas de Johto', start: 'isla-mercurio-medalla-colmena' },
+      { id: 'johto-planicie', title: 'Medalla Planicie', kind: 'medalla', part: 'Medallas de Johto', start: 'medalla-planicie' },
+      { id: 'johto-niebla', title: 'Medalla Niebla', kind: 'medalla', part: 'Medallas de Johto', start: 'cementerio-can-medalla-niebla' },
+      { id: 'johto-tormenta', title: 'Medalla Tormenta', kind: 'medalla', part: 'Medallas de Johto', start: 'medalla-tormenta' },
+      { id: 'johto-mineral', title: 'Medalla Mineral', kind: 'medalla', part: 'Medallas de Johto', start: 'ruta-36' },
+      { id: 'johto-glaciar', title: 'Team Rekiem y Medalla Glaciar', kind: 'medalla', part: 'Medallas de Johto', start: 'escuadron-elite-vs-team-rekiem' },
+      { id: 'johto-dragon', title: 'Medalla Dragón', kind: 'medalla', part: 'Medallas de Johto', start: 'pueblo-arcturus' },
+      { id: 'johto-liga', title: 'Liga Johto', kind: 'liga', part: 'Liga Johto', start: 'alto-mando-de-johto' },
+    ],
+  },
+  {
+    id: 'hoenn', region: 'Hoenn', part: 'Tras la Liga Johto', title: 'Hoenn: medallas y equipos', kind: 'inicio',
+    pages: ['Pokémon Reloaded: Después de la Liga Johto'],
+    groups: [
+      { id: 'hoenn-puno', title: 'Medalla Puño', kind: 'medalla', part: 'Medallas de Hoenn', start: 'lider-marcial' },
+      { id: 'hoenn-piedra', title: 'Medalla Piedra', kind: 'medalla', part: 'Medallas de Hoenn', start: 'isla-jupiter' },
+      { id: 'hoenn-dinamo', title: 'Medalla Dínamo', kind: 'medalla', part: 'Medallas de Hoenn', start: 'lider-erico' },
+      { id: 'hoenn-calor', title: 'Medalla Calor', kind: 'medalla', part: 'Medallas de Hoenn', start: 'lider-candela' },
+      { id: 'hoenn-isla-magmatica', title: 'Isla Magmática', kind: 'medalla', part: 'Medallas de Hoenn', start: 'isla-magmatica' },
+      { id: 'hoenn-alana', title: 'Líder Alana', kind: 'medalla', part: 'Medallas de Hoenn', start: 'lider-alana' },
+      { id: 'hoenn-mente', title: 'Medalla Mente', kind: 'medalla', part: 'Medallas de Hoenn', start: 'equipo-magma-y-equipo-aqua' },
+      { id: 'hoenn-lluvia', title: 'Medalla Lluvia', kind: 'medalla', part: 'Medallas de Hoenn', start: 'lider-galano' },
+      { id: 'hoenn-equilibrio', title: 'Medalla Equilibrio', kind: 'medalla', part: 'Medallas de Hoenn', start: 'lider-norman' },
+      { id: 'hoenn-liga', title: 'Liga Hoenn', kind: 'liga', part: 'Liga Hoenn', start: 'alto-mando-de-hoenn' },
+    ],
+  },
+  {
+    id: 'sinnoh', region: 'Sinnoh', part: 'Tras la Liga Hoenn', title: 'Sinnoh: medallas y Helio', kind: 'inicio',
+    pages: ['Pokémon Reloaded: Después de la Liga Hoenn'],
+    groups: [
+      { id: 'sinnoh', title: 'Sinnoh: inicio', kind: 'inicio', part: 'Tras la Liga Hoenn', start: 'liga-pokemon-de-sinnoh' },
+      { id: 'sinnoh-gardenia', title: 'Líder Gardenia', kind: 'medalla', part: 'Medallas de Sinnoh', start: 'lider-gardenia' },
+      { id: 'sinnoh-brega', title: 'Líder Brega', kind: 'medalla', part: 'Medallas de Sinnoh', start: 'lider-brega' },
+      { id: 'sinnoh-mina', title: 'Medalla Mina', kind: 'medalla', part: 'Medallas de Sinnoh', start: 'lider-aceron' },
+      { id: 'sinnoh-halley', title: 'Isla Halley', kind: 'medalla', part: 'Medallas de Sinnoh', start: 'isla-saturno' },
+      { id: 'sinnoh-pluton', title: 'Isla Plutón', kind: 'medalla', part: 'Medallas de Sinnoh', start: 'isla-pluton' },
+      { id: 'sinnoh-helio', title: 'Helio y Laboratorio Voltio', kind: 'medalla', part: 'Medallas de Sinnoh', start: 'isla-pluton-2da-visita' },
+      { id: 'sinnoh-liga', title: 'Liga Sinnoh', kind: 'liga', part: 'Liga Sinnoh', start: 'liga-pokemon-sinnoh' },
+    ],
+  },
+  {
+    id: 'teselia', region: 'Teselia', part: 'Tras la Liga Sinnoh', title: 'Teselia: medallas y Frente', kind: 'inicio',
+    pages: ['Pokémon Reloaded: Después de la Liga Sinnoh'],
+    groups: [
+      { id: 'teselia', title: 'Teselia: reto de Treto', kind: 'inicio', part: 'Tras la Liga Sinnoh', start: 'reto-de-treto' },
+      { id: 'teselia-frente', title: 'Frente de Batalla y Blanco Veraz', kind: 'medalla', part: 'Medallas de Teselia', start: 'llegar-al-frente-de-batalla' },
+      { id: 'teselia-primer-tramo', title: 'Medallas de Teselia: primer tramo', kind: 'medalla', part: 'Medallas de Teselia', start: 'medallas-de-teselia-primer-tramo' },
+      { id: 'teselia-negro-puro', title: 'Negro Puro', kind: 'medalla', part: 'Medallas de Teselia', start: 'negro-puro' },
+      { id: 'teselia-segundo-tramo', title: 'Medallas de Teselia: segundo tramo', kind: 'medalla', part: 'Medallas de Teselia', start: 'medallas-de-teselia-segundo-tramo' },
+      { id: 'teselia-asedio', title: 'Asedio en Ciudad Polar', kind: 'medalla', part: 'Medallas de Teselia', start: 'asedio-en-ciudad-polar' },
+      { id: 'teselia-liga', title: 'Liga Teselia', kind: 'liga', part: 'Liga Teselia', start: 'liga-teselia' },
+    ],
+  },
+  {
+    id: 'kalos', region: 'Kalos', part: 'Tras la Liga Teselia', title: 'Kalos: medallas y Team Flare', kind: 'inicio',
+    pages: ['Pokémon Reloaded: Después de la Liga Teselia'],
+    groups: [
+      { id: 'kalos', title: 'Kalos: Pokémon Frontera', kind: 'inicio', part: 'Tras la Liga Teselia', start: 'pokemon-frontera' },
+      { id: 'kalos-insecto', title: 'Medalla Insecto', kind: 'medalla', part: 'Medallas de Kalos', start: '1ra-medalla-de-kalos' },
+      { id: 'kalos-muro', title: 'Medalla Muro', kind: 'medalla', part: 'Medallas de Kalos', start: 'ida-a-islas-cometa' },
+      { id: 'kalos-lid', title: 'Medalla Lid', kind: 'medalla', part: 'Medallas de Kalos', start: 'experimento-del-team-skull' },
+      { id: 'kalos-hoja', title: 'Medalla Hoja', kind: 'medalla', part: 'Medallas de Kalos', start: 'playa-brujula' },
+      { id: 'kalos-quinta', title: 'Quinta Medalla de Kalos', kind: 'medalla', part: 'Medallas de Kalos', start: 'campo-pulsar' },
+      { id: 'kalos-hada', title: 'Medalla Hada', kind: 'medalla', part: 'Medallas de Kalos', start: 'campo-magnetar' },
+      { id: 'kalos-psique', title: 'Medalla Psique', kind: 'medalla', part: 'Medallas de Kalos', start: 'rio-pegaso' },
+      { id: 'kalos-fractal', title: 'Medalla Fractal', kind: 'medalla', part: 'Medallas de Kalos', start: 'team-flare-en-valle-de-llanos' },
+      { id: 'kalos-liga', title: 'Liga Kalos', kind: 'liga', part: 'Liga Kalos', start: 'liga-pokemon-de-kalos' },
+    ],
+  },
+  {
+    id: 'alola', region: 'Alola', part: 'Tras la Liga Kalos', title: 'Alola: pétalos y guardianes', kind: 'inicio',
+    pages: ['Pokémon Reloaded: Después de la Liga Kalos'],
+    groups: [
+      { id: 'alola', title: 'Alola: Guarida Flare', kind: 'inicio', part: 'Tras la Liga Kalos', start: 'necrozma-2da-aparicion' },
+      { id: 'alola-tercer-petalo', title: 'Tercer Pétalo de Alola', kind: 'medalla', part: 'Pétalos de Alola', start: 'llegada-a-isla-espiritu' },
+      { id: 'alola-cuarto-petalo', title: 'Cuarto Pétalo de Alola', kind: 'medalla', part: 'Pétalos de Alola', start: 'ida-a-valle-supernova' },
+      { id: 'alola-quinto-petalo', title: 'Quinto Pétalo de Alola', kind: 'medalla', part: 'Pétalos de Alola', start: 'cueva-magnetar' },
+      { id: 'alola-sexto-petalo', title: 'Sexto Pétalo de Alola', kind: 'medalla', part: 'Pétalos de Alola', start: 'rio-cancri' },
+      { id: 'alola-septimo-petalo', title: 'Séptimo Pétalo de Alola', kind: 'medalla', part: 'Pétalos de Alola', start: 'laguna-roja' },
+      { id: 'alola-octavo-petalo', title: 'Octavo Pétalo de Alola', kind: 'medalla', part: 'Pétalos de Alola', start: 'bosque-mental' },
+      { id: 'alola-liga', title: 'Liga Alola', kind: 'liga', part: 'Liga Alola', start: 'liga-pokemon' },
+    ],
+  },
   { id: 'final', region: 'Alola', part: 'Final de la Beta', title: 'Volcán Tormento y fin de la Beta', kind: 'final', pages: ['Pokémon Reloaded: Después de la Liga Alola'] },
   { id: 'islas-cometa', region: 'Islas Cometa', part: 'Misiones', title: 'Misiones de las Islas Cometa', kind: 'misiones', pages: ['Islas Cometa'] },
 ];
 
-const chapters = chapterDefs.map((def, index) => ({
-  ...def,
-  order: index,
-  sections: def.pages.flatMap((title) => {
+let nextOrder = 0;
+const chapters = chapterDefs.flatMap((def) => {
+  const parsed = def.pages.flatMap((title) => {
     const text = raw[title] || '';
     return parseWiki(def.leadHeading ? `== ${def.leadHeading} ==\n${text}` : text);
-  }),
-}));
+  });
+
+  if (!def.groups) {
+    return [{ ...def, sections: parsed, order: nextOrder++ }];
+  }
+
+  const starts = def.groups.map((group) => {
+    const index = parsed.findIndex((section) => section.id === group.start);
+    if (index < 0) {
+      throw new Error(`[Reloadex] Falta el apartado "${group.start}" en "${def.pages.join(', ')}"`);
+    }
+    return index;
+  });
+  for (let i = 1; i < starts.length; i += 1) {
+    if (starts[i] <= starts[i - 1]) {
+      throw new Error(`[Reloadex] Apartados desordenados en "${def.id}": ${def.groups[i].start}`);
+    }
+  }
+
+  return def.groups.map((group, i) => ({
+    id: group.id,
+    region: def.region,
+    part: group.part || def.part,
+    title: group.title,
+    kind: group.kind || def.kind,
+    pages: def.pages,
+    order: nextOrder++,
+    sections: parsed.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : undefined),
+  }));
+});
 
 const regions = [...new Set(chapters.map((c) => c.region))];
 const parts = [...new Set(chapters.map((c) => c.part))];

@@ -5,8 +5,9 @@ hay versión nueva, muestra enseguida un modal **Actualización disponible** con
 versión destino y las notas breves del manifest. Tiene dos botones:
 **Actualizar ahora** y **Actualizar más tarde**. El segundo cierra el aviso, deja
 usar la app con normalidad y mantiene abajo el botón de actualización (el aviso no
-vuelve a aparecer en esa sesión). El número mostrado abajo sale de `APP_VERSION` y
-del `versionName` del APK; ambos son **1.0.9** en el código fuente.
+vuelve a aparecer en esa sesión). El número mostrado en la pantalla sale de `APP_VERSION`
+y se actualiza en cuanto el actualizador detecta el último release, sin quedar
+atrapado en una versión antigua del bundle. En el código fuente es **1.1**.
 
 Tanto el botón inferior como **Actualizar ahora** del modal usan el mismo flujo:
 abren una tarjeta opaca sobre todo y la descarga empieza en el acto. La tarjeta muestra:
@@ -75,12 +76,18 @@ La v1.0.9 actualiza **datos del juego** (`reloadex.json`, stats e índices) desd
 scripts/builds; no cambia el código nativo del APK. Por eso se publica como
 **actualización solo web**: el APK instalado sigue siendo el de v1.0.8 (`versionCode 10`)
 y la app descargará solo el delta web.
+
+La v1.1 reúne el nuevo inicio modular, la ficha de movimientos, la guía y misiones
+actualizadas y el arreglo del número de versión en pantalla. Sigue siendo
+**actualización solo web**: el APK instalado continúa siendo el de v1.0.8
+(`versionCode 10`, `nativeVersionCode 10` en el manifest).
+
 ## Versiones y firma
 
 La **v1.0** no tenía el actualizador; hubo que instalar manualmente la **v1.1**
 (`versionCode 2`) una vez. La versión pública vigente del APK es la **v1.0.8**
-(`versionCode 10`, `versionName 1.0.8`) con misma firma. La v1.0.9 es una **actualización solo web**
-(los cambios de datos se aplican desde la app sin reinstalar el APK).
+(`versionCode 10`, `versionName 1.0.8`) con misma firma. La v1.0.9 y la **v1.1** son
+**actualizaciones solo web**: se aplican desde la app sin reinstalar el APK.
 
 Reglas que no se pueden saltar:
 
@@ -89,6 +96,21 @@ Reglas que no se pueden saltar:
 - Subir `versionCode` en `android/app/build.gradle` en cada APK nuevo.
 - Si algún día publicas en Google Play, desactiva esta vía: la política de Play exige
   usar *Play In-App Updates* y prohíbe instalar APKs descargados a mano.
+
+## Publicar la v1.1
+
+```bash
+npm run build
+# La baseline se toma del manifest v1.0.9 para que el delta sea desde la versión
+# que ya tiene el móvil; --set-baseline deja la base lista para la próxima.
+node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('release/update-manifest-v1.0.9.json'));fs.writeFileSync('tools/update-baseline.json',JSON.stringify({versionCode:m.versionCode,versionName:m.versionName,nativeVersionCode:m.nativeVersionCode,tag:m.tag,files:Object.fromEntries(m.files.map(f=>[f.path,f.sha256]))},null,2)+'\n')"
+npm run update:bundle -- --version-code 12 --version-name 1.1 --tag v1.1 \
+  --native-version-code 10 \
+  --notes "Reloadex 1.1: nuevo inicio, movimientos, guía y misiones al día; versión siempre correcta." --set-baseline
+```
+
+Se suben dos assets a la GitHub Release **v1.1**: `update-manifest.json` y
+`web-delta-v1.1.zip`. No hay APK nuevo porque no cambió el código nativo.
 
 ## Publicar la v1.0.8
 

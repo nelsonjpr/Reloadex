@@ -92,15 +92,6 @@ const loadFavorites = () => {
   }
 };
 
-const adjustColor = (hex, amount) => {
-  const value = String(hex || '').replace('#', '');
-  if (!/^[0-9a-f]{6}$/i.test(value)) return '#64748b';
-  const channel = (c) => Math.round(
-    amount < 0 ? c * (1 + amount) : c + (255 - c) * amount,
-  ).toString(16).padStart(2, '0');
-  return `#${channel(parseInt(value.slice(0, 2), 16))}${channel(parseInt(value.slice(2, 4), 16))}${channel(parseInt(value.slice(4, 6), 16))}`;
-};
-
 export default function Pokedex({ onBack, onSelect }) {
   const [searchTerm, setSearchTerm] = useState('');
   // La respuesta del input va primero; el filtrado pesado se aplaza.
@@ -239,7 +230,7 @@ export default function Pokedex({ onBack, onSelect }) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--app-bg)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
+    <div className="min-h-screen app-screen pb-[calc(env(safe-area-inset-bottom)+24px)]">
       {/* Header sticky: capa superior, fondo sólido con glass para que nada se vea a través */}
       <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[var(--app-bg)] shadow-[0_16px_36px_-24px_rgba(3,10,26,0.95)]" style={safeTop(20)}>
         <div className="mx-auto max-w-3xl px-4 pb-4">
@@ -438,10 +429,6 @@ function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
   const [playing, setPlaying] = useState(false);
   const fallbackIndex = React.useRef(0);
 
-  const base = typeColor(pokemon.types?.[0]);
-  const deep = adjustColor(base, -0.66);
-  const vivid = adjustColor(base, 0.04);
-  const light = adjustColor(base, 0.3);
   const imgSrc = spriteUrl(pokemon.id, shiny, pokemon.sprite?.shinyFile);
   const fallbacks = spriteFallbacks(pokemon.id, shiny, pokemon.sprite?.shinyFile);
   const hasCry = !!(pokemon.sprite?.cry || pokemon.sprite?.cryFile);
@@ -474,20 +461,7 @@ function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
   const stop = (e) => e.stopPropagation();
 
   return (
-    <div
-      className="premium-card group relative h-[124px] w-full overflow-hidden rounded-[28px] border border-white/[0.16]"
-      style={{
-        background: `linear-gradient(115deg, ${deep} 0%, ${vivid} 54%, ${light} 100%)`,
-        '--card-shadow': `0 18px 44px -22px ${deep}ee, 0 10px 28px -18px rgba(3, 8, 20, 0.85)`,
-        '--card-shadow-hover': `0 26px 58px -20px ${vivid}bb, 0 14px 32px -16px rgba(3, 8, 20, 0.9)`,
-      }}
-    >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-90"
-        style={{
-          backgroundImage: `radial-gradient(circle at 18% 12%, rgba(255,255,255,0.34), transparent 42%), linear-gradient(0deg, rgba(0,0,0,0.22), transparent 58%)`,
-        }}
-      />
+    <div className="premium-card group relative h-[124px] w-full overflow-hidden rounded-[28px] border border-white/[0.16]">
       <button
         type="button"
         onClick={onClick}
@@ -497,11 +471,7 @@ function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
 
       <div className="pointer-events-none relative z-20 flex items-center gap-3 p-3.5 sm:gap-4 sm:p-4">
         <div className="relative shrink-0">
-          <div
-            className="absolute -inset-2 rounded-full opacity-45 transition group-hover:opacity-70"
-            style={{ background: `radial-gradient(circle, ${light}aa, transparent 70%)` }}
-          />
-          <div className="relative flex h-20 w-20 items-center justify-center rounded-full border border-white/25 bg-gradient-to-br from-white/25 to-black/30 shadow-[inset_0_2px_6px_rgba(255,255,255,0.16),0_6px_14px_rgba(0,0,0,0.25)] sm:h-[88px] sm:w-[88px]">
+          <div className="relative flex h-20 w-20 items-center justify-center rounded-full border border-white/15 bg-[var(--surface-strong)] sm:h-[88px] sm:w-[88px]">
             <div className="absolute inset-[3px] rounded-full border border-white/15" />
             <img
               key={`${pokemon.id}-${shiny}`}
@@ -515,10 +485,7 @@ function PokemonRow({ pokemon, isFavorite, onToggleFavorite, onClick }) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-xs font-bold tracking-wider" style={{
-            color: '#C0C0C0',
-            textShadow: '0 0 8px rgba(192, 192, 192, 0.6), 0 1px 2px rgba(0, 0, 0, 0.8)'
-          }}>
+          <div className="font-mono text-xs font-bold tracking-wider text-[#C0C0C0]">
             {formatId(pokemon.id)}
           </div>
           <div className="mt-0.5 flex items-center gap-2">

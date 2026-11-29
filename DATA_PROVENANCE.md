@@ -49,6 +49,12 @@ Documento interno. **La interfaz no muestra esta información.**
   `src/data/learnsets.json` con niveles reales, objetos MT/MO, tutores, DTs y huevo;
   nombres y descripciones vienen de `txt_attack.dll` y `txt_attack_desc.dll`.
   `PokemonMovesPanel.jsx` los muestra por pestañas en la ficha de cada Pokémon.
+- **Coste de PP de los movimientos:** Reloaded no usa los PP clásicos por movimiento, sino un
+  depósito de PP por Pokémon (`PPMPokemon`, ID 9198) y un gasto por uso. `scripts/buildMovePp.mjs`
+  lee los GML `TheoricPPAtack` (9885), `VariablePowerAttack` (10011), `TheoricBaseAttack` (9884)
+  y `PP_ZAttack` (9196) extraídos del `gamedata`, aplica la regla de `PPAtack` (9197) para los
+  79 movimientos de potencia variable y genera `src/data/movePp.json`. Es lo que muestra
+  `MoveDetail.jsx` como «Coste PP»; los PP clásicos de `moves.js` no se usan en la interfaz.
 - **Guía/historia:** wikitext de la wiki oficial guardado en `scripts/wiki-cache.json` y
   convertido por `scripts/buildGuideData.mjs` en `src/data/guide.json` (sin peticiones en runtime).
 - **Localización de objetos:** scripts GML del `gamedata` (`CreateObjects` para los objetos del
