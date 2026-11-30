@@ -1,0 +1,65 @@
+// Caché de datasets para uso sin conexión.
+// Orden de preferencia al arrancar: API (datos editados) -> IndexedDB (última
+// versión vista) -> snapshot local incluido en el bundle de la APK/PWA.
+
+const DB_NAME = 'reloadex-offline';
+const STORE = 'datasets';
+const DB_VERSION = 1;
+
+let dbPromise = null;
+
+function openDb() {
+  if (typeof indexedDB === 'undefined') {
+    return Promise.reject(new Error('IndexedDB no disponible'));
+  }
+  if (!dbPromise) {
+    dbPromise = new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error('No se pudo abrir la caché'));
+      request.onblocked = () => reject(new Error('La caché está bloqueada'));
+    }).catch((error) => {
+      dbPromise = null;
+      throw error;
+    });
+  }
+  return dbPromise;
+}
+
+export async function readCachedDataset(name) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE, 'readonly');
+    const request = transaction.objectStore(STORE).get(name);
+    request.onsuccess = () => resolve(request.result?.document ?? null);
+    request.onerror = () => reject(request.error);
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+export async function writeCachedDataset(name, document) {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE, 'readwrite');
+    transaction.objectStore(STORE).put(
+      { name, document, updatedAt: Date.now() },
+      name,
+    );
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error || new Error('Escritura cancelada'));
+  });
+}
+
+/** Copia original generada por scripts/copyOfflineData.mjs en dist/datasets. */
+export async function readBundledDataset(name) {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  const url = `${base}/datasets/${encodeURIComponent(name)}.json`;
+  const response = await fetch(url, { cache: 'force-cache' });
+  if (!response.ok) throw new Error(`Snapshot local no disponible (${response.status})`);
+  return response.json();
+}

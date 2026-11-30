@@ -4,6 +4,11 @@
 // igual que con los imports estáticos: la UI no cambia ni una línea.
 
 import { fetchDataset } from './client';
+import {
+  readBundledDataset,
+  readCachedDataset,
+  writeCachedDataset,
+} from './datasetCache';
 
 /** Lista cerrada de datasets que la app necesita para arrancar. */
 export const DATASET_NAMES = Object.freeze([
@@ -47,6 +52,25 @@ export function isDatasetLoaded(name) {
 }
 
 /**
+ * Un dataset se sirve fresco desde la API; si no hay red, se usa la última
+ * copia guardada en el dispositivo y, como último recurso, el snapshot que
+ * viaja dentro de la APK/PWA. Así la Pokédex abre también sin internet.
+ */
+async function loadDataset(name) {
+  try {
+    const document = await fetchDataset(name);
+    try { await writeCachedDataset(name, document); } catch { /* caché opcional */ }
+    return document;
+  } catch (apiError) {
+    const cached = await readCachedDataset(name).catch(() => null);
+    if (cached !== null) return cached;
+    const bundled = await readBundledDataset(name).catch(() => null);
+    if (bundled !== null) return bundled;
+    throw apiError;
+  }
+}
+
+/**
  * Carga todos los datasets en paralelo y los deja listos para getDataset().
  * `onProgress(loaded, total, name)` permite mostrar avance en el splash.
  */
@@ -55,7 +79,7 @@ export async function loadDatasets(onProgress) {
   let loaded = 0;
   const entries = await Promise.all(
     DATASET_NAMES.map(async (name) => {
-      const document = await fetchDataset(name);
+      const document = await loadDataset(name);
       loaded += 1;
       onProgress?.(loaded, total, name);
       return [name, document];
@@ -69,7 +93,7 @@ export async function loadDatasets(onProgress) {
 export async function refreshDatasets(names) {
   await Promise.all(
     names.map(async (name) => {
-      if (datasets.has(name)) hydrateDataset(name, await fetchDataset(name));
+      if (datasets.has(name)) hydrateDataset(name, await loadDataset(name));
     })
   );
 }

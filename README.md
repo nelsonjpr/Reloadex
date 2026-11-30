@@ -118,6 +118,13 @@ VITE_API_URL=https://TU-API-FASTAPI
 
 y reconstruye antes de `cap sync`. La API debe estar en HTTPS y añadir el origen correspondiente a `API_CORS_ORIGINS`. En WebView nativa no se registra el service worker; en PWA sí, pero `public/sw.js` **no cachea** `/api/v1/*` para que los cambios del admin se vean siempre.
 
+### Datos del usuario y uso sin conexión
+
+- **Equipos y favoritos son locales por dispositivo**: en la APK se guardan con `@capacitor/preferences` (SharedPreferences nativo) y sobreviven a actualizaciones de la WebView; en navegador/PWA se usa `localStorage`. Nunca se envían a Supabase ni a Vercel.
+- Los 16 datasets que usa la app se descargan de la API y se guardan en **IndexedDB**. Sin internet se usa esa última copia; el admin sigue editable cuando vuelve la conexión.
+- `npm run build` copia los JSON canónicos de `Backend/data/` a `dist/datasets/` como instantánea de emergencia, así que la APK también puede arrancar **la primera vez sin red**.
+- El panel de administración necesita conexión: inicia sesión contra Supabase y aplica los PATCHes al backend.
+
 ---
 
 ## 4) Internet (Vercel)

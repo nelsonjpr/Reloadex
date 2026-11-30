@@ -5,6 +5,7 @@ import {
   Sparkles, Heart, Volume2, Pencil,
 } from 'lucide-react';
 import { isEditMode } from '../api/auth';
+import { loadFavorites, toggleFavoriteId, FAVORITES_EVENT } from '../utils/favoritesStorage';
 import { loadPokemonIndex } from '../utils/pokemonLoader';
 import LoadingSpinner from './LoadingSpinner';
 import {
@@ -19,7 +20,6 @@ import { safeBottom, safeTop } from '../utils/safeArea';
 // Reloadex — Pokédex profesional (Pokémon Reloaded)
 // =============================================================
 const PAGE_SIZES = [30, 60, 120, 1000000];
-const FAVORITES_KEY = 'reloadex:favorites';
 
 // Lista virtual: la tarjeta mide 124 px y hay 12 px de separación. Solo se
 // montan las filas visibles (±4 de margen), aunque «Todos» tenga 1.561 Pokémon.
@@ -84,16 +84,6 @@ const buildSearchIndex = (data) => data.map((p) => {
   };
 });
 
-const loadFavorites = () => {
-  try {
-    const raw = localStorage.getItem(FAVORITES_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed.map(Number) : []);
-  } catch {
-    return new Set();
-  }
-};
-
 export default function Pokedex({ onBack, onSelect }) {
   const [pokemonData, setPokemonData] = useState([]);
   const SEARCH_INDEX = useMemo(() => buildSearchIndex(pokemonData), [pokemonData]);
@@ -137,8 +127,12 @@ export default function Pokedex({ onBack, onSelect }) {
   };
 
   React.useEffect(() => {
-    try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); } catch { /* almacenamiento no disponible */ }
-  }, [favorites]);
+    const syncFavorites = (event) => {
+      if (Array.isArray(event.detail?.ids)) setFavorites(new Set(event.detail.ids));
+    };
+    window.addEventListener(FAVORITES_EVENT, syncFavorites);
+    return () => window.removeEventListener(FAVORITES_EVENT, syncFavorites);
+  }, []);
 
   React.useEffect(() => { setPage(1); }, [deferredSearch, selectedTypes, selectedGeneration, sort, formFilter, pageSize, favoritesOnly]);
 
@@ -236,12 +230,7 @@ export default function Pokedex({ onBack, onSelect }) {
   const rendered = virtualized ? pageItems.slice(startIndex, Math.max(range.end, startIndex)) : pageItems;
 
   const toggleFavorite = (id) => {
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    toggleFavoriteId(id);
   };
 
   if (loading) {

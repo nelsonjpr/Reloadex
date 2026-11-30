@@ -2,6 +2,8 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { loadDatasets } from './api/store'
 import { startVersionWatcher } from './api/live'
+import { hydrateFavorites } from './utils/favoritesStorage'
+import { hydrateTeams } from './utils/teamStorage'
 // Solo el subset latin: cubre á/é/í/ó/ú/ñ y evita ~450 KB de devanagari y latin-ext.
 import '@fontsource/poppins/latin-400.css'
 import '@fontsource/poppins/latin-500.css'
@@ -26,7 +28,7 @@ const fadeSplash = () => {
 const showStartupError = (error) => {
   console.error('No se pudo iniciar Reloadex:', error)
   if (status) {
-    status.textContent = 'NO SE PUDO CARGAR LA API — COMPRUEBA VITE_API_URL'
+    status.textContent = 'NO SE PUDO CARGAR — CONECTA UNA VEZ O REVISA LA API'
     status.style.color = '#ff6b6b'
     status.style.fontSize = '0.8rem'
   }
@@ -37,6 +39,8 @@ const logoReady = logo?.decode ? logo.decode().catch(() => {}) : Promise.resolve
 const minVisible = new Promise((resolve) => window.setTimeout(resolve, 420))
 
 const boot = Promise.all([
+  hydrateFavorites(),
+  hydrateTeams(),
   loadDatasets((loaded, total) => {
     if (status) status.textContent = `CARGANDO DATOS... ${loaded}/${total}`
   }),

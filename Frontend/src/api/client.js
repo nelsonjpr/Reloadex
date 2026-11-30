@@ -41,7 +41,14 @@ export async function apiRequest(path, options = {}) {
 
 /** Descarga un dataset completo (la fuente de verdad pasa a ser la API). */
 export function fetchDataset(name) {
-  return apiRequest(`/datasets/${encodeURIComponent(name)}`);
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeout = controller ? setTimeout(() => controller.abort(), 8000) : null;
+  return apiRequest(
+    `/datasets/${encodeURIComponent(name)}`,
+    controller ? { signal: controller.signal } : {},
+  ).finally(() => {
+    if (timeout) clearTimeout(timeout);
+  });
 }
 
 /** Healthcheck público, útil para diagnosticar la conexión desde ajustes. */

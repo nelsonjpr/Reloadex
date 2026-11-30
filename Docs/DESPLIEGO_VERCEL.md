@@ -71,6 +71,8 @@ npm run build
 npm run apk:release
 ```
 
+`npm run build` también copia `Backend/data/*.json` a `dist/datasets/`: son los snapshots que permiten abrir la Pokédex sin conexión. En la APK, equipos y favoritos se guardan con Capacitor Preferences (por dispositivo, sin nube) y los datasets se cachean en IndexedDB tras la primera carga con internet. El panel del admin sí requiere red para iniciar sesión y guardar.
+
 El keystore y las contraseñas de firma se quedan solo en local (ignorados por Git). No subirlos a Vercel.
 
 ---

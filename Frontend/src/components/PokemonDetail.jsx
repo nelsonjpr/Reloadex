@@ -19,6 +19,11 @@ import { safeTop } from '../utils/safeArea';
 import { getFormGroup } from '../utils/formGroups';
 import { getPokemonAreas, getPokemonAreaRaw } from '../data/pokemonAreas';
 import { isEditMode } from '../api/auth';
+import {
+  loadFavorites,
+  toggleFavoriteId,
+  FAVORITES_EVENT,
+} from '../utils/favoritesStorage';
 import PokemonEditModal from './PokemonEditModal';
 
 const PokemonMovesPanel = lazy(() => import('./PokemonMovesPanel'));
@@ -28,7 +33,6 @@ const PokemonMovesPanel = lazy(() => import('./PokemonMovesPanel'));
 // =============================================================
 const MAX_STAT = 255;
 const DARK_BASE = '#172033';
-const FAVORITES_KEY = 'reloadex:favorites';
 const STAT_ORDER = [
   ['hp', 'PS'], ['attack', 'Ataque'], ['defense', 'Defensa'],
   ['spAttack', 'At. Esp.'], ['spDefense', 'Def. Esp.'], ['speed', 'Velocidad'],
@@ -62,16 +66,6 @@ const readableText = (hex) => {
 const CRY_FILES = new Set(
   pokemonData.flatMap((p) => (p.sprite?.cryFile ? [String(p.sprite.cryFile)] : [])),
 );
-
-const loadFavoriteIds = () => {
-  try {
-    const raw = localStorage.getItem(FAVORITES_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed.map(Number) : []);
-  } catch {
-    return new Set();
-  }
-};
 
 const cryCandidates = (p) => {
   const id = Number(p?.id);
@@ -112,10 +106,25 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
   const [showVariants, setShowVariants] = useState(false);
   const [expandedAbility, setExpandedAbility] = useState(null);
   const [showMoves, setShowMoves] = useState(false);
-  const [isFavorite, setIsFavorite] = useState(() => loadFavoriteIds().has(Number(pokemon?.id)));
+  const [isFavorite, setIsFavorite] = useState(() => loadFavorites().has(Number(pokemon?.id)));
   const [activeTab, setActiveTab] = useState('ficha');
 
   const id = Number(pokemon?.id);
+
+  useEffect(() => {
+    setIsFavorite(loadFavorites().has(id));
+  }, [id]);
+
+  useEffect(() => {
+    const syncFavorites = (event) => {
+      if (Array.isArray(event.detail?.ids)) {
+        setIsFavorite(new Set(event.detail.ids).has(id));
+      }
+    };
+    window.addEventListener(FAVORITES_EVENT, syncFavorites);
+    return () => window.removeEventListener(FAVORITES_EVENT, syncFavorites);
+  }, [id]);
+
   const areaInfo = useMemo(
     () => getPokemonAreas(id, pokemon?.baseForm),
     [id, pokemon?.baseForm, areaVersion],
@@ -257,14 +266,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
   };
 
   const toggleFavorite = () => {
-    setIsFavorite((prev) => {
-      const next = !prev;
-      const favorites = loadFavoriteIds();
-      if (next) favorites.add(id);
-      else favorites.delete(id);
-      try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); } catch { /* almacenamiento no disponible */ }
-      return next;
-    });
+    toggleFavoriteId(id);
   };
 
   const abilities = Array.isArray(pokemon.abilities) ? pokemon.abilities : [];

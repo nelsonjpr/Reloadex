@@ -1,8 +1,14 @@
-// Persistencia de equipos. Se guarda en localStorage de la WebView: sobrevive
-// a actualizaciones de la APK y solo desaparece si se desinstala la app.
+// Persistencia de equipos por dispositivo. En la APK usa Capacitor Preferences
+// (SharedPreferences nativo: sobrevive a actualizaciones de la WebView y no
+// depende de la red). En navegador/PWA usa localStorage como fallback.
+
+import { getItem, removeItem, setItem } from './deviceStorage';
+
 const TEAMS_KEY = 'reloadex:teams:v1';
 const LEGACY_KEY = 'pokemonTeam';
 const SLOTS = 6;
+
+let current = null;
 
 const clampLevel = (value) => {
   const n = Number(value);
@@ -53,10 +59,10 @@ const defaultState = () => {
 };
 
 // Migra el formato antiguo: un array de hasta 6 IDs guardado en "pokemonTeam".
-const migrateLegacy = () => {
+const migrateLegacy = async () => {
+  const raw = await getItem(LEGACY_KEY);
+  if (!raw) return null;
   try {
-    const raw = localStorage.getItem(LEGACY_KEY);
-    if (!raw) return null;
     const ids = JSON.parse(raw);
     if (!Array.isArray(ids)) return null;
     const team = createTeam(1);
@@ -64,38 +70,45 @@ const migrateLegacy = () => {
       const id = Number(ids[i]);
       return id ? createSlot({ id }) : null;
     });
+    await removeItem(LEGACY_KEY);
     return { activeId: team.id, teams: [team] };
   } catch {
     return null;
   }
 };
 
-export const loadTeams = () => {
-  try {
-    const raw = localStorage.getItem(TEAMS_KEY);
-    if (raw) {
+/** Lectura síncrona: el estado se hidrata en el boot, antes de montar React. */
+export const loadTeams = () => current || defaultState();
+
+/** Actualiza la memoria y persiste en el dispositivo sin bloquear la UI. */
+export const saveTeams = (state) => {
+  current = state;
+  void setItem(TEAMS_KEY, JSON.stringify({
+    version: 1,
+    activeId: state.activeId,
+    teams: state.teams,
+  }));
+  return true;
+};
+
+/** Se llama en el boot, antes de importar App.jsx. */
+export async function hydrateTeams() {
+  const raw = await getItem(TEAMS_KEY);
+  if (raw) {
+    try {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.teams) && parsed.teams.length) {
         const teams = parsed.teams.map(normalizeTeam);
-        const activeId = teams.some((t) => t.id === parsed.activeId) ? parsed.activeId : teams[0].id;
-        return { activeId, teams };
+        const activeId = teams.some((t) => t.id === parsed.activeId)
+          ? parsed.activeId
+          : teams[0].id;
+        current = { activeId, teams };
+        return current;
       }
+    } catch {
+      // Datos corruptos: se intenta recuperar el formato anterior.
     }
-  } catch {
-    // Datos corruptos: se intenta recuperar el formato anterior.
   }
-  return migrateLegacy() || defaultState();
-};
-
-export const saveTeams = (state) => {
-  try {
-    localStorage.setItem(TEAMS_KEY, JSON.stringify({
-      version: 1,
-      activeId: state.activeId,
-      teams: state.teams,
-    }));
-    return true;
-  } catch {
-    return false;
-  }
-};
+  current = (await migrateLegacy()) || defaultState();
+  return current;
+}
