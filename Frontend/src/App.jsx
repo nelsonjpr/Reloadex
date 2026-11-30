@@ -262,6 +262,7 @@ function App() {
     return true;
   }, [navigate]);
 
+  const openPalette = useCallback(() => setPaletteOpen(true), []);
   const closePalette = useCallback(() => setPaletteOpen(false), []);
 
   // La lista usa el índice ligero; al abrir una ficha se hidrata con el
@@ -326,7 +327,7 @@ function App() {
       </AnimatePresence>
     );
   } else if (currentView === 'home') {
-    content = <Home onNavigate={navigate} onOpenPalette={() => setPaletteOpen(true)} />;
+    content = <Home onNavigate={navigate} onOpenPalette={openPalette} />;
   } else if (currentView === 'team') {
     content = (
       <TeamBuilder

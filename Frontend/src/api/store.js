@@ -60,8 +60,10 @@ async function loadDataset(name, options = {}) {
   try {
     const document = await fetchDataset(name, options);
     // Los borradores del admin no deben ensuciar la caché offline de los usuarios.
+    // La escritura es best-effort: si IndexedDB se queda colgada, el arranque
+    // no debe esperar a que termine para mostrar la interfaz.
     if (!options.draft) {
-      try { await writeCachedDataset(name, document); } catch { /* caché opcional */ }
+      void writeCachedDataset(name, document).catch(() => { /* caché opcional */ });
     }
     return document;
   } catch (apiError) {
@@ -84,6 +86,25 @@ export async function loadDatasets(onProgress, options = {}) {
   const entries = await Promise.all(
     DATASET_NAMES.map(async (name) => {
       const document = await loadDataset(name, options);
+      loaded += 1;
+      onProgress?.(loaded, total, name);
+      return [name, document];
+    })
+  );
+  for (const [name, document] of entries) datasets.set(name, document);
+  return datasets;
+}
+
+/**
+ * Fallback de arranque: carga solo los snapshots incluidos en la APK/PWA.
+ * No toca la API ni IndexedDB, así que nunca se queda esperando red o caché.
+ */
+export async function loadBundledDatasets(onProgress) {
+  const total = DATASET_NAMES.length;
+  let loaded = 0;
+  const entries = await Promise.all(
+    DATASET_NAMES.map(async (name) => {
+      const document = await readBundledDataset(name);
       loaded += 1;
       onProgress?.(loaded, total, name);
       return [name, document];

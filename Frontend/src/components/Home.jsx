@@ -13,33 +13,74 @@ const Home = ({ onNavigate, onOpenPalette }) => {
   // El número de versión se toma del último release detectado por el
   // actualizador, no solo del bundle con el que se compiló la pantalla.
   const [displayVersion, setDisplayVersion] = useState(readDisplayVersion);
+  const logoRef = useRef(null);
   const longPressRef = useRef(null);
+  const startPointRef = useRef(null);
   useEffect(() => {
     const syncVersion = (event) => setDisplayVersion(event.detail || readDisplayVersion());
     window.addEventListener('reloadex:version', syncVersion);
     return () => window.removeEventListener('reloadex:version', syncVersion);
   }, []);
 
-  // En móvil no hay tecla "/": mantener pulsado el logo abre la paleta de comandos.
-  useEffect(() => () => {
-    if (longPressRef.current) clearTimeout(longPressRef.current);
-  }, []);
+  // En móvil no hay tecla "/": mantener pulsado el logo abre la paleta.
+  // Usamos listeners nativos no pasivos porque el WebView de Android cancela
+  // los pointer events al detectar su propio menú contextual de imagen.
+  useEffect(() => {
+    const element = logoRef.current;
+    if (!element || typeof onOpenPalette !== 'function') return undefined;
 
-  const startLongPress = () => {
-    if (typeof onOpenPalette !== 'function') return;
-    if (longPressRef.current) clearTimeout(longPressRef.current);
-    longPressRef.current = setTimeout(() => {
-      longPressRef.current = null;
-      onOpenPalette();
-    }, 900);
-  };
+    const cancel = () => {
+      if (longPressRef.current) {
+        clearTimeout(longPressRef.current);
+        longPressRef.current = null;
+      }
+      startPointRef.current = null;
+    };
 
-  const cancelLongPress = () => {
-    if (longPressRef.current) {
-      clearTimeout(longPressRef.current);
-      longPressRef.current = null;
-    }
-  };
+    const pointOf = (event) => event.touches?.[0] || event;
+
+    const begin = (event) => {
+      if (event.cancelable) event.preventDefault();
+      const point = pointOf(event);
+      startPointRef.current = { x: point.clientX, y: point.clientY };
+      if (longPressRef.current) clearTimeout(longPressRef.current);
+      longPressRef.current = setTimeout(() => {
+        longPressRef.current = null;
+        startPointRef.current = null;
+        onOpenPalette();
+      }, 900);
+    };
+
+    const move = (event) => {
+      const start = startPointRef.current;
+      if (!start) return;
+      const point = pointOf(event);
+      if (Math.hypot(point.clientX - start.x, point.clientY - start.y) > 12) cancel();
+    };
+
+    const preventContext = (event) => event.preventDefault();
+
+    element.addEventListener('touchstart', begin, { passive: false });
+    element.addEventListener('touchmove', move, { passive: false });
+    element.addEventListener('touchend', cancel);
+    element.addEventListener('touchcancel', cancel);
+    element.addEventListener('mousedown', begin);
+    element.addEventListener('mouseup', cancel);
+    element.addEventListener('mouseleave', cancel);
+    element.addEventListener('contextmenu', preventContext);
+
+    return () => {
+      cancel();
+      element.removeEventListener('touchstart', begin);
+      element.removeEventListener('touchmove', move);
+      element.removeEventListener('touchend', cancel);
+      element.removeEventListener('touchcancel', cancel);
+      element.removeEventListener('mousedown', begin);
+      element.removeEventListener('mouseup', cancel);
+      element.removeEventListener('mouseleave', cancel);
+      element.removeEventListener('contextmenu', preventContext);
+    };
+  }, [onOpenPalette]);
 
   // Dashboard compacto: cada bloque tiene su propia cuadrícula para que el
   // menú completo quepa casi entero en una sola pantalla.
@@ -92,14 +133,15 @@ const Home = ({ onNavigate, onOpenPalette }) => {
             {/* Logo + Título */}
             <div className="flex items-center justify-center gap-4 mb-4 sm:mb-6">
               <div
+                ref={logoRef}
                 className="relative tech-corner"
-                onPointerDown={startLongPress}
-                onPointerUp={cancelLongPress}
-                onPointerLeave={cancelLongPress}
-                onPointerCancel={cancelLongPress}
-                onContextMenu={(event) => event.preventDefault()}
                 title="Mantén pulsado para abrir comandos"
-                style={{ touchAction: 'manipulation' }}
+                style={{
+                  touchAction: 'none',
+                  userSelect: 'none',
+                  WebkitUserSelect: 'none',
+                  WebkitTouchCallout: 'none',
+                }}
               >
                 <img
                   src="/logo-ui.png?v=2"

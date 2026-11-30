@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { loadDatasets } from './api/store'
+import { loadBundledDatasets, loadDatasets } from './api/store'
 import { startVersionWatcher } from './api/live'
 import { hydrateFavorites } from './utils/favoritesStorage'
 import { hydrateTeams } from './utils/teamStorage'
@@ -53,12 +53,33 @@ const withBootTimeout = (promise, ms, fallback) => {
   })
 }
 
+const reportProgress = (loaded, total) => {
+  if (status) status.textContent = `CARGANDO DATOS... ${loaded}/${total}`
+}
+
+// Si la API tarda o la caché local se bloquea, entramos con los snapshots que
+// ya viajan dentro de la APK/PWA. El splash no debe quedarse en "Cargando".
+const bootDatasets = async () => {
+  const fromApi = await withBootTimeout(
+    loadDatasets(reportProgress).then(() => true),
+    6000,
+    false,
+  )
+  if (fromApi) return
+
+  console.warn('Datasets remotos lentos; usando copia local incluida en la app')
+  const bundled = await withBootTimeout(
+    loadBundledDatasets(reportProgress).then(() => true),
+    8000,
+    false,
+  )
+  if (!bundled) throw new Error('No se pudieron cargar los datos locales')
+}
+
 const boot = Promise.all([
   withBootTimeout(hydrateFavorites(), 1200, null),
   withBootTimeout(hydrateTeams(), 1200, null),
-  loadDatasets((loaded, total) => {
-    if (status) status.textContent = `CARGANDO DATOS... ${loaded}/${total}`
-  }),
+  bootDatasets(),
   withBootTimeout(logoReady, 1200, null),
   minVisible,
 ])
