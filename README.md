@@ -48,11 +48,13 @@ Si el frontend está en otro puerto, ajusta `API_CORS_ORIGINS` en `Backend/.env`
 
 ### Admin en modo local
 
-Pulsa `/` o `Ctrl+K` en la app y escribe **administración**. Credenciales por defecto (solo desarrollo):
+Pulsa `/` o `Ctrl+K` en la app y escribe **administración**. Si usas `RELOADEX_STORAGE=local`, define tus propias credenciales en `Backend/.env`:
 
-- Correo: `admin@local`
-- Contraseña: `dev-admin`
-- Token de desarrollo: `dev-admin` (`DEV_ADMIN_*` en `.env`)
+- `DEV_ADMIN_EMAIL`
+- `DEV_ADMIN_PASSWORD`
+- `DEV_ADMIN_TOKEN` (genera uno propio, por ejemplo con `python -c "import secrets; print(secrets.token_urlsafe(24))"`)
+
+No hay valores por defecto: sin ellos el login responde `503`. En producción se usa Supabase y estas variables no se aplican.
 
 Al entrar, el panel ofrece **Modo edición**: la aplicación se ve igual que la Pokédex normal, pero cada campo editable lleva un lápiz. Desde la ficha de cualquier Pokémon puedes cambiar nombre, tipos, descripción, categoría, altura, peso, etiqueta de forma, los 6 stats base y la pestaña **Área** (zonas de captura, intercambios y notas). El botón «Panel» de la barra inferior abre la edición avanzada de habilidades, movimientos, objetos y misiones. Tras guardar, el store del frontend se refresca y el cambio aparece en todas las vistas sin recargar.
 

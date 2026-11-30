@@ -36,6 +36,11 @@ async def require_admin(
     token = authorization.split(" ", 1)[1].strip()
 
     if storage.mode == "local":
+        if not settings.dev_admin_token:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="DEV_ADMIN_TOKEN no configurado; define DEV_ADMIN_* en .env o usa RELOADEX_STORAGE=supabase",
+            )
         if token == settings.dev_admin_token:
             return {"sub": "dev", "role": "admin", "email": "dev@local"}
         raise HTTPException(

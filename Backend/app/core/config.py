@@ -40,10 +40,11 @@ class Settings(BaseSettings):
         default="http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173",
         alias="API_CORS_ORIGINS",
     )
-    # Token de desarrollo para probar el admin sin Supabase. No usar en producción.
-    dev_admin_token: str = Field(default="dev-admin", alias="DEV_ADMIN_TOKEN")
-    dev_admin_email: str = Field(default="admin@local", alias="DEV_ADMIN_EMAIL")
-    dev_admin_password: str = Field(default="dev-admin", alias="DEV_ADMIN_PASSWORD")
+    # Modo local: sin valores por defecto. Si se usa RELOADEX_STORAGE=local hay
+    # que definir DEV_ADMIN_* en .env; en producción se usa siempre Supabase.
+    dev_admin_token: str = Field(default="", alias="DEV_ADMIN_TOKEN")
+    dev_admin_email: str = Field(default="", alias="DEV_ADMIN_EMAIL")
+    dev_admin_password: str = Field(default="", alias="DEV_ADMIN_PASSWORD")
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
     @property

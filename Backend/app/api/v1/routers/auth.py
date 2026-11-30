@@ -32,6 +32,11 @@ def login(
     settings: Settings = Depends(get_settings),
 ) -> dict:
     if storage.mode == "local":
+        if not (settings.dev_admin_email and settings.dev_admin_password and settings.dev_admin_token):
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Credenciales de desarrollo no configuradas (DEV_ADMIN_EMAIL/PASSWORD/TOKEN)",
+            )
         if request.email.lower() != settings.dev_admin_email.lower() or request.password != settings.dev_admin_password:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
