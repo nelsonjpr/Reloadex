@@ -9,6 +9,16 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+# Capacitor Android sirve la WebView desde http://localhost (y según la plataforma
+# también desde https://localhost o capacitor://localhost). Se añaden siempre para
+# que el panel admin pueda llamar a la API de producción desde la APK.
+NATIVE_APP_ORIGINS = (
+    "http://localhost",
+    "https://localhost",
+    "capacitor://localhost",
+)
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -38,7 +48,11 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins(self) -> list[str]:
-        return [origin.strip() for origin in self.api_cors_origins.split(",") if origin.strip()]
+        configured = [origin.strip() for origin in self.api_cors_origins.split(",") if origin.strip()]
+        # Capacitor sirve la WebView de la APK desde http://localhost. Sin estos
+        # orígenes el login admin falla con "Failed to fetch" aunque haya red,
+        # porque el navegador bloquea la petición antes de llegar al backend.
+        return list(dict.fromkeys([*configured, *NATIVE_APP_ORIGINS]))
 
 
 @lru_cache(maxsize=1)
