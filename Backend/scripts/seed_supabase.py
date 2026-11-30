@@ -51,6 +51,21 @@ def load(name: str) -> Any:
     return json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
 
 
+def _evolution_id(value: Any) -> int | None:
+    """El dataset trae prevEvolution como objeto; la columna SQL guarda su id."""
+    if value is None:
+        return None
+    if isinstance(value, dict):
+        value = value.get("id")
+    elif isinstance(value, list) and value:
+        first = value[0]
+        value = first.get("id") if isinstance(first, dict) else first
+    try:
+        return int(value) if value is not None and value != "" else None
+    except (TypeError, ValueError):
+        return None
+
+
 def pokemon_rows() -> list[dict[str, Any]]:
     rows = []
     for raw in load("reloadex"):
@@ -78,7 +93,7 @@ def pokemon_rows() -> list[dict[str, Any]]:
             "generation": raw.get("generation"),
             "region": raw.get("region"),
             "evolution_known": bool(raw.get("evolutionKnown")),
-            "prev_evolution": raw.get("prevEvolution"),
+            "prev_evolution": _evolution_id(raw.get("prevEvolution")),
             "evolutions": raw.get("evolutions") or [],
             "sprite": raw.get("sprite") or {},
             "area_notes": [],
@@ -93,17 +108,25 @@ def pokemon_rows() -> list[dict[str, Any]]:
 
 
 def ability_rows() -> list[dict[str, Any]]:
-    return [
-        {
-            "id": int(raw["id"]),
-            "key": raw["key"],
-            "name": raw["name"],
-            "description": raw.get("description"),
-            "sort_es": raw.get("sortEs"),
-            "raw": raw,
-        }
-        for raw in load("abilities")
-    ]
+    rows: list[dict[str, Any]] = []
+    used_keys: set[str] = set()
+    for raw in load("abilities"):
+        key = str(raw["key"])
+        # El dataset tiene dos "As One" con ids distintos; la columna es unique.
+        if key in used_keys:
+            key = f"{key}-{raw['id']}"
+        used_keys.add(key)
+        rows.append(
+            {
+                "id": int(raw["id"]),
+                "key": key,
+                "name": raw["name"],
+                "description": raw.get("description"),
+                "sort_es": raw.get("sortEs"),
+                "raw": raw,
+            }
+        )
+    return rows
 
 
 def move_rows() -> list[dict[str, Any]]:
