@@ -147,18 +147,36 @@ def apply_dataset(
     return document
 
 
-def build_dataset(name: str, storage: Any) -> Any:
+def build_dataset(name: str, storage: Any, pending: bool = False) -> Any:
     document = storage.get_document(name)
+    pending_rows = storage.list_pending_changes() if pending else {}
+    if pending:
+        # El panel admin necesita ver sus cambios todavía no publicados. Los
+        # documentos editados directamente (dataset) sustituyen al original;
+        # el resto se mezcla encima de la versión publicada.
+        patch = pending_rows.get("datasets", {}).get(name, {})
+        if "document" in patch:
+            document = patch["document"]
     overrides = {
         table: storage.list_entity_overrides(table)
         for table in DATASET_TABLES.get(name, ())
     }
+    for table, rows in pending_rows.items():
+        if table not in overrides:
+            continue
+        for key, patch in rows.items():
+            overrides[table][key] = {**overrides[table].get(key, {}), **patch}
     return apply_dataset(name, document, overrides)
 
 
-def build_pokemon_record(pokemon_id: str, storage: Any) -> dict[str, Any] | None:
+def build_pokemon_record(
+    pokemon_id: str, storage: Any, pending: bool = False
+) -> dict[str, Any] | None:
     document = storage.get_document("reloadex")
     overrides = storage.list_entity_overrides("pokemon")
+    if pending:
+        for key, patch in storage.list_pending_changes().get("pokemon", {}).items():
+            overrides[key] = {**overrides.get(key, {}), **patch}
     for row in document:
         if str(row.get("id")) == str(pokemon_id):
             return apply_to_pokemon_row(dict(row), overrides)

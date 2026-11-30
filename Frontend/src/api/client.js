@@ -40,15 +40,21 @@ export async function apiRequest(path, options = {}) {
 }
 
 /** Descarga un dataset completo (la fuente de verdad pasa a ser la API). */
-export function fetchDataset(name) {
+export function fetchDataset(name, options = {}) {
+  const { draft = false, headers = {} } = options;
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timeout = controller ? setTimeout(() => controller.abort(), 8000) : null;
   return apiRequest(
-    `/datasets/${encodeURIComponent(name)}`,
-    controller ? { signal: controller.signal } : {},
+    `${draft ? '/admin' : ''}/datasets/${encodeURIComponent(name)}`,
+    { ...(controller ? { signal: controller.signal } : {}), headers },
   ).finally(() => {
     if (timeout) clearTimeout(timeout);
   });
+}
+
+/** Última versión publicada, con descripción, para avisar en las apps. */
+export function fetchLatestRelease() {
+  return apiRequest('/meta/release');
 }
 
 /** Healthcheck público, útil para diagnosticar la conexión desde ajustes. */

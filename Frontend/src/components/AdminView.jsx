@@ -1,14 +1,30 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Check, LogOut, Pencil, Search, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Check, LogOut, Pencil, Search, ShieldCheck, Trash2, Upload } from 'lucide-react';
 import { safeTop } from '../utils/safeArea';
 import { spriteUrl, typeName } from '../utils/sprites';
 import { typeTranslations } from '../data/typeMeta';
-import { getDataset, refreshDatasets } from '../api/store';
-import { adminFetch, getAdminSession, login, logout, setEditMode } from '../api/auth';
+import { getDataset } from '../api/store';
+import {
+  adminFetch,
+  enterAdminMode,
+  getAdminSession,
+  login,
+  logout,
+  refreshDatasetsAfterEdit,
+} from '../api/auth';
 
 const TYPES_ES = Object.entries(typeTranslations).map(([key, label]) => ({ key, label }));
 const TYPE_TO_KEY = Object.fromEntries(TYPES_ES.map(({ key, label }) => [label, key]));
 const TYPE_LIST_ES = TYPES_ES.map(({ label }) => label).join(', ');
+
+const TABLE_LABELS = {
+  pokemon: 'Pokémon',
+  abilities: 'Habilidad',
+  moves: 'Movimiento',
+  items: 'Objeto',
+  quests: 'Misión',
+  datasets: 'Dataset',
+};
 
 const splitList = (value) => String(value || '')
   .split(/[,;]/)
@@ -131,6 +147,51 @@ function Field({ field, value, onChange }) {
   );
 }
 
+function PublishPanel({ pending, version, description, busy, onVersion, onDescription, onPublish, onDiscard }) {
+  const count = Number(pending?.count || 0);
+  return (
+    <form onSubmit={onPublish} className="glass-effect space-y-3 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#d8b4fe]">Publicación</p>
+        <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-white/70">
+          {count} {count === 1 ? 'cambio pendiente' : 'cambios pendientes'}
+        </span>
+      </div>
+      <p className="text-xs leading-5 text-white/60">
+        Los cambios se guardan en el servidor, pero no aparecen en la app ni en la APK hasta que los subas.
+      </p>
+      <div className="grid gap-3 sm:grid-cols-[140px_1fr]">
+        <div className="space-y-1">
+          <label htmlFor="admin-version" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">Versión</label>
+          <input id="admin-version" value={version} onChange={(e) => onVersion(e.target.value)}
+            placeholder={pending?.suggested_version || '1.0.1'}
+            className="glass-effect w-full px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none" />
+          <p className="text-[10px] text-white/40">Sugerida: {pending?.suggested_version || '—'}</p>
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="admin-description" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">Descripción (opcional)</label>
+          <textarea id="admin-description" rows={2} value={description} onChange={(e) => onDescription(e.target.value)}
+            placeholder="Qué incluye esta versión"
+            className="glass-effect w-full resize-y px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none" />
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button type="submit" disabled={busy || !version.trim()}
+          className="pill cyber-panel--interactive flex flex-1 items-center justify-center gap-2 !py-2 text-sm font-bold text-white disabled:opacity-50">
+          <Upload size={16} /> {busy ? 'Subiendo…' : 'Subir cambios'}
+        </button>
+        <button type="button" onClick={onDiscard} disabled={busy || count === 0}
+          className="glass-effect flex items-center justify-center gap-2 px-4 py-2 text-xs text-white/70 disabled:opacity-40">
+          <Trash2 size={14} /> Descartar cambios
+        </button>
+      </div>
+      {pending?.version && (
+        <p className="text-[10px] text-white/40">Publicada actualmente: v{pending.version}</p>
+      )}
+    </form>
+  );
+}
+
 export default function AdminView({ onBack, onNavigate }) {
   const [session, setSession] = useState(null);
   const [checking, setChecking] = useState(true);
@@ -143,15 +204,28 @@ export default function AdminView({ onBack, onNavigate }) {
   const [form, setForm] = useState({});
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(null);
+  const [version, setVersion] = useState('');
+  const [description, setDescription] = useState('');
+
+  const loadPending = async () => {
+    const data = await adminFetch('/admin/pending');
+    setPending(data);
+    setVersion((current) => current || data.suggested_version || data.version);
+    return data;
+  };
 
   // La sesión vive en sessionStorage: al volver al panel no hay que entrar dos veces.
   useEffect(() => {
     let alive = true;
     getAdminSession()
-      .then((me) => {
+      .then(async (me) => {
         if (!alive) return;
         setSession(me);
-        if (me) setEditMode(true);
+        if (me) {
+          await enterAdminMode();
+          await loadPending();
+        }
       })
       .catch(() => {})
       .finally(() => { if (alive) setChecking(false); });
@@ -177,7 +251,8 @@ export default function AdminView({ onBack, onNavigate }) {
       await login(email, password);
       const me = await getAdminSession();
       setSession(me);
-      setEditMode(true);
+      await enterAdminMode();
+      await loadPending();
       setStatus('');
     } catch (error) {
       setStatus(`Error: ${error.message}`);
@@ -234,10 +309,11 @@ export default function AdminView({ onBack, onNavigate }) {
         method: 'PATCH',
         body: clean,
       });
-      await refreshDatasets(entity.refresh);
+      await refreshDatasetsAfterEdit(entity.refresh, { draft: true });
+      await loadPending();
       const updated = entity.list().find((row) => String(entity.idOf(row)) === String(entity.idOf(selected)));
       if (updated) selectRow(updated);
-      setStatus('Cambios guardados y reflejados en la app.');
+      setStatus('Cambio guardado como pendiente. Súbelo desde el panel.');
     } catch (error) {
       setStatus(`Error al guardar: ${error.message}`);
     } finally {
@@ -245,13 +321,58 @@ export default function AdminView({ onBack, onNavigate }) {
     }
   };
 
+  const publish = async (event) => {
+    event?.preventDefault();
+    setBusy(true);
+    setStatus('');
+    try {
+      const result = await adminFetch('/admin/publish', {
+        method: 'POST',
+        body: {
+          version: (version || pending?.suggested_version || '').trim(),
+          description: description || null,
+        },
+      });
+      setDescription('');
+      setVersion('');
+      await loadPending();
+      await refreshDatasetsAfterEdit(undefined, { draft: true });
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('reloadex:content-updated', {
+          detail: { version: result.release?.version, release: result.release },
+        }));
+      }
+      setStatus(`Versión ${result.release?.version || ''} publicada.`);
+    } catch (error) {
+      setStatus(`Error al publicar: ${error.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const discard = async () => {
+    setBusy(true);
+    setStatus('');
+    try {
+      await adminFetch('/admin/pending', { method: 'DELETE' });
+      setVersion('');
+      await loadPending();
+      await refreshDatasetsAfterEdit(undefined, { draft: true });
+      setStatus('Cambios pendientes descartados.');
+    } catch (error) {
+      setStatus(`Error al descartar: ${error.message}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const doLogout = () => {
     logout();
-    setEditMode(false);
     setSession(null);
     setSelected(null);
     setAdvanced(false);
     setStatus('');
+    setPending(null);
   };
 
   return (
@@ -295,6 +416,11 @@ export default function AdminView({ onBack, onNavigate }) {
               Entra en la Pokédex, abre cualquier Pokémon y edita su nombre, tipos, descripción, estadísticas o
               la pestaña Área (zonas de captura, intercambios y notas).
             </p>
+            <PublishPanel
+              pending={pending} version={version} description={description} busy={busy}
+              onVersion={setVersion} onDescription={setDescription}
+              onPublish={publish} onDiscard={discard}
+            />
             <button type="button" onClick={() => onNavigate?.('pokedex')}
               className="pill cyber-panel--interactive flex w-full items-center justify-center gap-2 !py-2 text-sm font-bold text-white">
               <Pencil size={16} /> Abrir Pokédex y editar
@@ -330,6 +456,12 @@ export default function AdminView({ onBack, onNavigate }) {
                 <LogOut size={14} /> Salir
               </button>
             </div>
+
+            <PublishPanel
+              pending={pending} version={version} description={description} busy={busy}
+              onVersion={setVersion} onDescription={setDescription}
+              onPublish={publish} onDiscard={discard}
+            />
 
             <div className="mb-3 flex items-center gap-2">
               <label className="glass-effect flex min-w-0 flex-1 items-center gap-2 px-3 py-2">

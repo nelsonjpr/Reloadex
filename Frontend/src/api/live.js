@@ -29,7 +29,11 @@ async function checkVersion() {
       await refreshDatasets(DATASET_NAMES);
       await syncDataModules();
       if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('reloadex:content-updated', { detail: { version } }));
+        const { fetchLatestRelease } = await import('./client');
+        const release = await fetchLatestRelease().catch(() => null);
+        window.dispatchEvent(
+          new CustomEvent('reloadex:content-updated', { detail: { version, release } }),
+        );
       }
     }
     lastVersion = version;

@@ -56,12 +56,16 @@ export function isDatasetLoaded(name) {
  * copia guardada en el dispositivo y, como último recurso, el snapshot que
  * viaja dentro de la APK/PWA. Así la Pokédex abre también sin internet.
  */
-async function loadDataset(name) {
+async function loadDataset(name, options = {}) {
   try {
-    const document = await fetchDataset(name);
-    try { await writeCachedDataset(name, document); } catch { /* caché opcional */ }
+    const document = await fetchDataset(name, options);
+    // Los borradores del admin no deben ensuciar la caché offline de los usuarios.
+    if (!options.draft) {
+      try { await writeCachedDataset(name, document); } catch { /* caché opcional */ }
+    }
     return document;
   } catch (apiError) {
+    if (options.draft) throw apiError;
     const cached = await readCachedDataset(name).catch(() => null);
     if (cached !== null) return cached;
     const bundled = await readBundledDataset(name).catch(() => null);
@@ -74,12 +78,12 @@ async function loadDataset(name) {
  * Carga todos los datasets en paralelo y los deja listos para getDataset().
  * `onProgress(loaded, total, name)` permite mostrar avance en el splash.
  */
-export async function loadDatasets(onProgress) {
+export async function loadDatasets(onProgress, options = {}) {
   const total = DATASET_NAMES.length;
   let loaded = 0;
   const entries = await Promise.all(
     DATASET_NAMES.map(async (name) => {
-      const document = await loadDataset(name);
+      const document = await loadDataset(name, options);
       loaded += 1;
       onProgress?.(loaded, total, name);
       return [name, document];
@@ -90,10 +94,10 @@ export async function loadDatasets(onProgress) {
 }
 
 /** Tras guardar un cambio del admin: refresca los datasets afectados. */
-export async function refreshDatasets(names) {
+export async function refreshDatasets(names, options = {}) {
   await Promise.all(
     names.map(async (name) => {
-      if (datasets.has(name)) hydrateDataset(name, await loadDataset(name));
+      if (datasets.has(name)) hydrateDataset(name, await loadDataset(name, options));
     })
   );
 }

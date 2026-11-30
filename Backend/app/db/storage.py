@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import threading
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -90,7 +91,9 @@ class LocalStorage:
 
     def __init__(self) -> None:
         OVERRIDES_DIR.mkdir(parents=True, exist_ok=True)
-        self._lock = threading.Lock()
+        # publish_pending llama a set_document/upsert_entity dentro de su propia
+        # sección crítica: necesitamos un lock reentrante para no bloquearnos.
+        self._lock = threading.RLock()
 
     def list_dataset_names(self) -> list[str]:
         return sorted(path.stem for path in DATA_DIR.glob("*.json") if not path.name.startswith("_"))
@@ -158,6 +161,82 @@ class LocalStorage:
             self._meta_path().write_text(
                 json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
             )
+
+    def _pending_path(self) -> Path:
+        return OVERRIDES_DIR / "pending.json"
+
+    def _releases_path(self) -> Path:
+        return OVERRIDES_DIR / "releases.json"
+
+    def list_pending_changes(self) -> dict[str, dict[str, dict[str, Any]]]:
+        if not self._pending_path().exists():
+            return {}
+        return json.loads(self._pending_path().read_text(encoding="utf-8"))
+
+    def upsert_pending_change(
+        self, table: str, key: str, patch: dict[str, Any]
+    ) -> dict[str, Any]:
+        with self._lock:
+            pending = self.list_pending_changes()
+            current = dict(pending.get(table, {}).get(str(key), {}))
+            current.update(patch)
+            pending.setdefault(table, {})[str(key)] = current
+            self._pending_path().write_text(
+                json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+        return current
+
+    def clear_pending_changes(self) -> None:
+        with self._lock:
+            self._pending_path().write_text("{}", encoding="utf-8")
+
+    def publish_pending(
+        self,
+        version: str,
+        description: str | None,
+        published_by: str | None = None,
+    ) -> dict[str, Any]:
+        pending = self.list_pending_changes()
+        changes: list[dict[str, Any]] = []
+        with self._lock:
+            for table, rows in pending.items():
+                for key, patch in rows.items():
+                    if table == "datasets":
+                        self.set_document(key, patch.get("document"))
+                    else:
+                        self.upsert_entity(table, key, patch)
+                    changes.append({"table": table, "id": key, "patch": patch})
+            releases: list[dict[str, Any]] = []
+            if self._releases_path().exists():
+                try:
+                    releases = json.loads(self._releases_path().read_text(encoding="utf-8"))
+                except (ValueError, OSError):
+                    releases = []
+            published_at = datetime.now(timezone.utc).isoformat()
+            release = {
+                "version": version,
+                "description": description or "",
+                "changes": changes,
+                "published_by": published_by,
+                "published_at": published_at,
+            }
+            releases.append(release)
+            self._releases_path().write_text(
+                json.dumps(releases, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            self._pending_path().write_text("{}", encoding="utf-8")
+        self.set_meta("app_version", version)
+        self.set_meta("content_version", published_at)
+        return release
+
+    def get_latest_release(self) -> dict[str, Any] | None:
+        if not self._releases_path().exists():
+            return None
+        try:
+            releases = json.loads(self._releases_path().read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            return None
+        return releases[-1] if releases else None
 
 
 class SupabaseStorage:
@@ -285,3 +364,89 @@ class SupabaseStorage:
             self._request(
                 "POST", "/rest/v1/app_meta", json={"key": key, "value": value}
             )
+
+    # Los pendientes y los releases viven en app_meta (jsonb). No hace falta
+    # crear tablas nuevas y solo la service role puede escribirlos: el frontend
+    # nunca recibe los cambios todavía no publicados.
+    def _get_json_meta(self, key: str, default: Any) -> Any:
+        rows = self._request(
+            "GET", f"/rest/v1/app_meta?key=eq.{quote(key)}&select=value"
+        ).json()
+        if not rows:
+            return default
+        value = rows[0]["value"]
+        if isinstance(value, str):
+            try:
+                return json.loads(value)
+            except ValueError:
+                return default
+        return value
+
+    def _set_json_meta(self, key: str, value: Any) -> None:
+        rows = self._request(
+            "PATCH",
+            f"/rest/v1/app_meta?key=eq.{quote(key)}",
+            json={"value": value},
+            headers={"Prefer": "return=representation"},
+        ).json()
+        if not rows:
+            self._request(
+                "POST", "/rest/v1/app_meta", json={"key": key, "value": value}
+            )
+
+    def list_pending_changes(self) -> dict[str, dict[str, dict[str, Any]]]:
+        value = self._get_json_meta("admin_pending_changes", {})
+        return value if isinstance(value, dict) else {}
+
+    def upsert_pending_change(
+        self, table: str, key: str, patch: dict[str, Any]
+    ) -> dict[str, Any]:
+        pending = self.list_pending_changes()
+        current = dict(pending.get(table, {}).get(str(key), {}))
+        current.update(patch)
+        pending.setdefault(table, {})[str(key)] = current
+        self._set_json_meta("admin_pending_changes", pending)
+        return current
+
+    def clear_pending_changes(self) -> None:
+        self._set_json_meta("admin_pending_changes", {})
+
+    def publish_pending(
+        self,
+        version: str,
+        description: str | None,
+        published_by: str | None = None,
+    ) -> dict[str, Any]:
+        pending = self.list_pending_changes()
+        changes: list[dict[str, Any]] = []
+        for table, rows in pending.items():
+            for key, patch in rows.items():
+                if table == "datasets":
+                    self.set_document(key, patch.get("document"))
+                else:
+                    self.upsert_entity(table, key, patch)
+                changes.append({"table": table, "id": key, "patch": patch})
+        stored = self._get_json_meta("admin_releases", [])
+        releases = stored if isinstance(stored, list) else []
+        if any(str(item.get("version")) == version for item in releases):
+            raise StorageError(f"La versión {version} ya está publicada")
+        published_at = datetime.now(timezone.utc).isoformat()
+        release: dict[str, Any] = {
+            "version": version,
+            "description": description or "",
+            "changes": changes,
+            "published_by": published_by,
+            "published_at": published_at,
+        }
+        releases.append(release)
+        self._set_json_meta("admin_releases", releases)
+        self.clear_pending_changes()
+        self.set_meta("app_version", version)
+        self.set_meta("content_version", published_at)
+        return release
+
+    def get_latest_release(self) -> dict[str, Any] | None:
+        stored = self._get_json_meta("admin_releases", [])
+        if not isinstance(stored, list) or not stored:
+            return None
+        return stored[-1]

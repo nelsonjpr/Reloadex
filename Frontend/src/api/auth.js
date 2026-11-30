@@ -73,6 +73,8 @@ export function logout() {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(EDIT_EVENT, { detail: false }));
   }
+  // Restauramos la versión pública sin bloquear el cierre de sesión.
+  refreshDatasetsAfterEdit().catch(() => {});
 }
 
 export async function getAdminSession() {
@@ -87,26 +89,26 @@ export function adminFetch(path, options = {}) {
   });
 }
 
-/** Guarda un campo desde el lápiz de la ficha y sincroniza la UI completa. */
+/** Guarda un campo como pendiente: no se publica hasta que el admin lo suba. */
 export async function saveAdminEdit({ id, patch, datasets = [] }) {
   await adminFetch(`/admin/pokemon/${encodeURIComponent(id)}`, {
     method: 'PATCH',
     body: patch,
   });
-  await refreshDatasetsAfterEdit(datasets);
-  // Informa al vigilante de versión de que este cambio ya está aplicado en esta
-  // pestaña, para que no recargue los datasets una segunda vez.
-  const { fetchContentVersion } = await import('./client');
-  fetchContentVersion()
-    .then((version) => {
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(
-          new CustomEvent('reloadex:content-updated', { detail: { version } }),
-        );
-      }
-    })
-    .catch(() => {});
+  await refreshDatasetsAfterEdit(datasets, { draft: true });
   return patch;
+}
+
+/** Entra al modo edición cargando los datasets con los cambios pendientes. */
+export async function enterAdminMode() {
+  setEditMode(true);
+  await refreshDatasetsAfterEdit(undefined, { draft: true });
+}
+
+/** Sale del modo edición y restaura los datasets publicados. */
+export async function exitAdminMode() {
+  setEditMode(false);
+  await refreshDatasetsAfterEdit();
 }
 
 /** Los módulos de datos exponen arrays vivos: los reconstruimos sin recargar. */
@@ -125,8 +127,9 @@ export async function syncDataModules() {
 }
 
 /** Tras un PATCH, refresca datasets y mantiene vivos los módulos de datos. */
-export async function refreshDatasetsAfterEdit(names) {
-  const { refreshDatasets } = await import('./store');
-  await refreshDatasets(names);
+export async function refreshDatasetsAfterEdit(names, options = {}) {
+  const { refreshDatasets, DATASET_NAMES } = await import('./store');
+  const headers = options.draft ? authHeaders(getToken()) : {};
+  await refreshDatasets(names || DATASET_NAMES, { ...options, headers });
   await syncDataModules();
 }

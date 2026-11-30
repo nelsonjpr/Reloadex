@@ -2,8 +2,15 @@ import React, { lazy, Suspense, useState, useEffect, useCallback, useRef } from 
 import { AnimatePresence, motion } from 'framer-motion';
 import { LogOut, Pencil, ShieldCheck } from 'lucide-react';
 import { preloadData } from './utils/dataLoader';
-import { isEditMode, onEditModeChange, logout as adminLogout } from './api/auth';
+import {
+  enterAdminMode,
+  exitAdminMode,
+  isEditMode,
+  onEditModeChange,
+  logout as adminLogout,
+} from './api/auth';
 import Home from './components/Home';
+import UpdateNotice from './components/UpdateNotice';
 
 // Las vistas pesadas se cargan solo cuando se abren. Así el arranque no debe
 // parsear los ~2,8 MB de datos (reloadex.json, guía, habilidades, movimientos).
@@ -138,6 +145,12 @@ function App() {
   useEffect(() => onEditModeChange((event) => {
     setEditModeState(Boolean(event.detail));
   }), []);
+
+  // Si la pestaña se recarga con el modo edición activo, los datasets deben
+  // volver a cargarse con los borradores pendientes (no con lo publicado).
+  useEffect(() => {
+    if (isEditMode()) enterAdminMode().catch(() => exitAdminMode());
+  }, []);
 
   useEffect(() => {
     try { localStorage.removeItem('reloadex.view'); } catch { /* noop */ }
@@ -355,6 +368,7 @@ function App() {
 
   return (
     <>
+      <UpdateNotice />
       <Suspense fallback={<Loading />}>{content}</Suspense>
       {editMode && currentView !== 'admin' && (
         <div className="fixed bottom-4 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#d8b4fe]/40 bg-[#1b1430]/90 px-3 py-2 text-xs text-white shadow-xl backdrop-blur">

@@ -1,23 +1,27 @@
-"""Endpoints de administración (JWT Supabase + rol admin)."""
+"""Endpoints de administración (JWT Supabase + rol admin).
+
+Las ediciones se guardan como pendientes: no cambian lo que ven los usuarios
+hasta que el admin llama a /publish con versión y descripción opcional.
+"""
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.api.v1.deps import get_storage, require_admin
-from app.db.storage import EDITABLE_DATASETS
+from app.db.storage import EDITABLE_DATASETS, StorageError
 from app.schemas.admin import (
     AbilityPatch,
     DatasetPatch,
     ItemPatch,
     MovePatch,
     PokemonPatch,
+    PublishRequest,
     QuestPatch,
 )
-from app.services.overlays import build_pokemon_record
+from app.services.overlays import build_dataset, build_pokemon_record
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -30,9 +34,20 @@ def _columns(patch: Any) -> dict[str, Any]:
     return payload
 
 
-def _touch_content(storage: Any) -> None:
-    """Publica una nueva versión para que las apps abiertas recarguen datos."""
-    storage.set_meta("content_version", datetime.now(timezone.utc).isoformat())
+def _next_version(current: str) -> str:
+    parts = str(current or "").strip().split(".")
+    if len(parts) == 3 and all(part.isdigit() for part in parts):
+        parts[-1] = str(int(parts[-1]) + 1)
+        return ".".join(parts)
+    return f"{current or '1.0.0'}.1"
+
+
+def _pending_changes(storage: Any) -> list[dict[str, Any]]:
+    return [
+        {"table": table, "id": key, "patch": patch}
+        for table, rows in storage.list_pending_changes().items()
+        for key, patch in rows.items()
+    ]
 
 
 @router.get("/me")
@@ -45,6 +60,63 @@ def admin_me(user: dict = Depends(require_admin), storage=Depends(get_storage)) 
     }
 
 
+@router.get("/pending")
+def pending_changes(
+    user: dict = Depends(require_admin), storage=Depends(get_storage)
+) -> dict:
+    changes = _pending_changes(storage)
+    release = storage.get_latest_release() or {}
+    current = storage.get_meta("app_version") or release.get("version") or "1.0.0"
+    return {
+        "changes": changes,
+        "count": len(changes),
+        "version": current,
+        "suggested_version": _next_version(current),
+        "release": release or None,
+    }
+
+
+@router.post("/publish")
+def publish(
+    body: PublishRequest,
+    user: dict = Depends(require_admin),
+    storage=Depends(get_storage),
+) -> dict:
+    try:
+        release = storage.publish_pending(
+            body.version.strip(), body.description, user.get("sub")
+        )
+    except StorageError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail=str(exc)
+        ) from exc
+    return {"ok": True, "release": release}
+
+
+@router.delete("/pending")
+def discard_pending(
+    user: dict = Depends(require_admin), storage=Depends(get_storage)
+) -> dict:
+    storage.clear_pending_changes()
+    return {"ok": True}
+
+
+@router.get("/datasets/{name}")
+def admin_dataset(
+    name: str,
+    user: dict = Depends(require_admin),
+    storage=Depends(get_storage),
+):
+    """Dataset con los cambios pendientes del admin, sin publicar."""
+    try:
+        return build_dataset(name, storage, pending=True)
+    except KeyError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Dataset '{name}' no encontrado",
+        ) from exc
+
+
 @router.patch("/pokemon/{pokemon_id}")
 def patch_pokemon(
     pokemon_id: str,
@@ -52,11 +124,15 @@ def patch_pokemon(
     user: dict = Depends(require_admin),
     storage=Depends(get_storage),
 ) -> dict:
-    if build_pokemon_record(pokemon_id, storage) is None:
+    if build_pokemon_record(pokemon_id, storage, pending=True) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pokémon no encontrado")
-    storage.upsert_entity("pokemon", pokemon_id, _columns(patch))
-    _touch_content(storage)
-    return {"ok": True, "id": pokemon_id, "record": build_pokemon_record(pokemon_id, storage)}
+    storage.upsert_pending_change("pokemon", pokemon_id, _columns(patch))
+    return {
+        "ok": True,
+        "id": pokemon_id,
+        "pending": True,
+        "record": build_pokemon_record(pokemon_id, storage, pending=True),
+    }
 
 
 @router.patch("/abilities/{ability_id}")
@@ -66,9 +142,8 @@ def patch_ability(
     user: dict = Depends(require_admin),
     storage=Depends(get_storage),
 ) -> dict:
-    storage.upsert_entity("abilities", ability_id, _columns(patch))
-    _touch_content(storage)
-    return {"ok": True, "id": ability_id}
+    storage.upsert_pending_change("abilities", ability_id, _columns(patch))
+    return {"ok": True, "id": ability_id, "pending": True}
 
 
 @router.patch("/moves/{move_id}")
@@ -78,9 +153,8 @@ def patch_move(
     user: dict = Depends(require_admin),
     storage=Depends(get_storage),
 ) -> dict:
-    storage.upsert_entity("moves", move_id, _columns(patch))
-    _touch_content(storage)
-    return {"ok": True, "id": move_id}
+    storage.upsert_pending_change("moves", move_id, _columns(patch))
+    return {"ok": True, "id": move_id, "pending": True}
 
 
 @router.patch("/items/{item_id}")
@@ -90,9 +164,8 @@ def patch_item(
     user: dict = Depends(require_admin),
     storage=Depends(get_storage),
 ) -> dict:
-    storage.upsert_entity("items", item_id, _columns(patch))
-    _touch_content(storage)
-    return {"ok": True, "id": item_id}
+    storage.upsert_pending_change("items", item_id, _columns(patch))
+    return {"ok": True, "id": item_id, "pending": True}
 
 
 @router.patch("/quests/{quest_id}")
@@ -102,9 +175,8 @@ def patch_quest(
     user: dict = Depends(require_admin),
     storage=Depends(get_storage),
 ) -> dict:
-    storage.upsert_entity("quests", quest_id, _columns(patch))
-    _touch_content(storage)
-    return {"ok": True, "id": quest_id}
+    storage.upsert_pending_change("quests", quest_id, _columns(patch))
+    return {"ok": True, "id": quest_id, "pending": True}
 
 
 @router.patch("/datasets/{name}")
@@ -124,6 +196,5 @@ def patch_dataset(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="El documento debe ser un objeto JSON",
         )
-    storage.set_document(name, patch.document)
-    _touch_content(storage)
-    return {"ok": True, "id": name}
+    storage.upsert_pending_change("datasets", name, {"document": patch.document})
+    return {"ok": True, "id": name, "pending": True}

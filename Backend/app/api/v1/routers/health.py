@@ -34,7 +34,7 @@ def health_payload(storage) -> dict:
             counts[key] = -1
     return {
         "status": "ok",
-        "version": "1.0.0",
+        "version": storage.get_meta("app_version") or "1.0.0",
         "storage": storage.mode,
         "counts": counts,
     }
@@ -49,3 +49,15 @@ def health(storage=Depends(get_storage)) -> dict:
 def content_version(storage=Depends(get_storage)) -> dict:
     """Versión del contenido: el frontend la vigila para recargar datasets."""
     return {"version": storage.get_meta("content_version") or "1.0.0"}
+
+
+@router.get("/meta/release")
+def latest_release(storage=Depends(get_storage)) -> dict:
+    """Última versión publicada, con su descripción, para avisar en las apps."""
+    release = storage.get_latest_release() or {}
+    return {
+        "version": storage.get_meta("app_version") or release.get("version") or "1.0.0",
+        "description": release.get("description") or "",
+        "changes": release.get("changes") or [],
+        "published_at": release.get("published_at"),
+    }

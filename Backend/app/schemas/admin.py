@@ -123,3 +123,8 @@ class QuestPatch(StrictModel):
 
 class DatasetPatch(StrictModel):
     document: Any
+
+
+class PublishRequest(StrictModel):
+    version: str = Field(min_length=1, max_length=40)
+    description: str | None = Field(default=None, max_length=4000)
