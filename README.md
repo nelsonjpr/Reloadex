@@ -63,7 +63,7 @@ Al entrar, el panel ofrece **Modo edición**: la aplicación se ve igual que la 
 ## 2) Conectar Supabase
 
 1. Crea un proyecto en <https://supabase.com> y activa **Email/Password** en Auth.
-2. En el SQL Editor, ejecuta `Backend/db/migrations/001_init.sql` (idempotente).
+2. En el SQL Editor, ejecuta `Backend/db/migrations/001_init.sql` (idempotente). Si tu proyecto ya tenía esa migración aplicada, ejecuta también `Backend/db/migrations/002_lock_app_meta.sql` para blindar los borradores del admin.
 3. Copia `Backend/.env.example` a `Backend/.env` y rellena:
 
    ```env

@@ -236,7 +236,7 @@ create table if not exists public.audit_log (
 -- ---------- grants base ----------
 grant usage on schema public to anon, authenticated;
 grant select on public.profiles, public.pokemon, public.abilities, public.moves,
-  public.items, public.quests, public.datasets, public.app_meta to anon, authenticated;
+  public.items, public.quests, public.datasets to anon, authenticated;
 
 -- ---------- RLS ----------
 alter table public.profiles enable row level security;
@@ -266,8 +266,8 @@ drop policy if exists "public read quests" on public.quests;
 create policy "public read quests" on public.quests for select using (true);
 drop policy if exists "public read datasets" on public.datasets;
 create policy "public read datasets" on public.datasets for select using (true);
-drop policy if exists "public read app_meta" on public.app_meta;
-create policy "public read app_meta" on public.app_meta for select using (true);
+-- app_meta NO es público: guarda borradores del admin. Solo service role
+-- (usado por FastAPI) puede leerlo/escribirlo. Ver 002_lock_app_meta.sql.
 
 -- Escritura solo para admin (ademas de la verificacion de JWT en FastAPI)
 drop policy if exists "admin write pokemon" on public.pokemon;
@@ -288,8 +288,6 @@ create policy "admin write quests" on public.quests for all to authenticated
 drop policy if exists "admin write datasets" on public.datasets;
 create policy "admin write datasets" on public.datasets for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
-drop policy if exists "admin write app_meta" on public.app_meta;
-create policy "admin write app_meta" on public.app_meta for all to authenticated
-  using (public.is_admin()) with check (public.is_admin());
+-- Sin política de escritura para clientes: FastAPI usa service role.
 
 -- Fin de 001_init.sql
