@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Search, Users, Zap, Sparkles, Crown, Map, MapPin, ScrollText, Smile, ChevronRight, Swords, Grid3x3, Trophy } from 'lucide-react';
 import { readDisplayVersion } from '../data/appInfo';
 import { safeTop } from '../utils/safeArea';
@@ -13,11 +13,33 @@ const Home = ({ onNavigate, onOpenPalette }) => {
   // El número de versión se toma del último release detectado por el
   // actualizador, no solo del bundle con el que se compiló la pantalla.
   const [displayVersion, setDisplayVersion] = useState(readDisplayVersion);
+  const longPressRef = useRef(null);
   useEffect(() => {
     const syncVersion = (event) => setDisplayVersion(event.detail || readDisplayVersion());
     window.addEventListener('reloadex:version', syncVersion);
     return () => window.removeEventListener('reloadex:version', syncVersion);
   }, []);
+
+  // En móvil no hay tecla "/": mantener pulsado el logo abre la paleta de comandos.
+  useEffect(() => () => {
+    if (longPressRef.current) clearTimeout(longPressRef.current);
+  }, []);
+
+  const startLongPress = () => {
+    if (typeof onOpenPalette !== 'function') return;
+    if (longPressRef.current) clearTimeout(longPressRef.current);
+    longPressRef.current = setTimeout(() => {
+      longPressRef.current = null;
+      onOpenPalette();
+    }, 900);
+  };
+
+  const cancelLongPress = () => {
+    if (longPressRef.current) {
+      clearTimeout(longPressRef.current);
+      longPressRef.current = null;
+    }
+  };
 
   // Dashboard compacto: cada bloque tiene su propia cuadrícula para que el
   // menú completo quepa casi entero en una sola pantalla.
@@ -69,7 +91,16 @@ const Home = ({ onNavigate, onOpenPalette }) => {
           <div className="text-center">
             {/* Logo + Título */}
             <div className="flex items-center justify-center gap-4 mb-4 sm:mb-6">
-              <div className="relative tech-corner">
+              <div
+                className="relative tech-corner"
+                onPointerDown={startLongPress}
+                onPointerUp={cancelLongPress}
+                onPointerLeave={cancelLongPress}
+                onPointerCancel={cancelLongPress}
+                onContextMenu={(event) => event.preventDefault()}
+                title="Mantén pulsado para abrir comandos"
+                style={{ touchAction: 'manipulation' }}
+              >
                 <img
                   src="/logo-ui.png?v=2"
                   alt="Reloadex"
