@@ -37,7 +37,7 @@ if ($frontendEnvExists) {
     Write-Host "   ❌ Frontend/.env no existe" -ForegroundColor Red
     Write-Host "      Creando desde .env.example..." -ForegroundColor Yellow
     Copy-Item "$projectRoot/Frontend/.env.example" "$projectRoot/Frontend/.env"
-    Write-Host "      ✅ Creado. Edita Frontend/.env con tus claves de Supabase" -ForegroundColor Green
+    Write-Host "      ✅ Creado. Solo necesita VITE_API_URL (Supabase se usa en el backend)" -ForegroundColor Green
 }
 
 Write-Host ""
@@ -50,9 +50,8 @@ Write-Host "   - SUPABASE_JWT_SECRET=..." -ForegroundColor Gray
 
 Write-Host ""
 Write-Host "3️⃣  Variables de entorno requeridas en Frontend/.env:"
-Write-Host "   - VITE_SUPABASE_URL=https://..." -ForegroundColor Gray
-Write-Host "   - VITE_SUPABASE_ANON_KEY=eyJ..." -ForegroundColor Gray
-Write-Host "   - VITE_API_URL=http://localhost:8000" -ForegroundColor Gray
+Write-Host "   - VITE_API_URL=http://localhost:8000 (en Vercel: /)" -ForegroundColor Gray
+Write-Host "   (NO poner claves de Supabase en el frontend; van solo en Backend/.env)" -ForegroundColor Gray
 
 Write-Host ""
 Write-Host "================================" -ForegroundColor Cyan

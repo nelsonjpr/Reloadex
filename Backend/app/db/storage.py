@@ -133,6 +133,32 @@ class LocalStorage:
         # En local el token de desarrollo ya implica rol admin (ver deps.py).
         return None
 
+    def _meta_path(self) -> Path:
+        return OVERRIDES_DIR / "meta.json"
+
+    def get_meta(self, key: str) -> str | None:
+        path = self._meta_path()
+        if not path.exists():
+            return None
+        try:
+            value = json.loads(path.read_text(encoding="utf-8")).get(key)
+        except (ValueError, OSError):
+            return None
+        return str(value) if value is not None else None
+
+    def set_meta(self, key: str, value: str) -> None:
+        with self._lock:
+            data: dict[str, Any] = {}
+            if self._meta_path().exists():
+                try:
+                    data = json.loads(self._meta_path().read_text(encoding="utf-8"))
+                except (ValueError, OSError):
+                    data = {}
+            data[key] = value
+            self._meta_path().write_text(
+                json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
 
 class SupabaseStorage:
     """Producción: PostgREST sobre Supabase usando la service role key."""
@@ -222,3 +248,21 @@ class SupabaseStorage:
             "GET", f"/rest/v1/profiles?id=eq.{quote(str(user_id))}&select=role"
         ).json()
         return rows[0] if rows else None
+
+    def get_meta(self, key: str) -> str | None:
+        rows = self._request(
+            "GET", f"/rest/v1/app_meta?key=eq.{quote(key)}&select=value"
+        ).json()
+        return str(rows[0]["value"]) if rows else None
+
+    def set_meta(self, key: str, value: str) -> None:
+        rows = self._request(
+            "PATCH",
+            f"/rest/v1/app_meta?key=eq.{quote(key)}",
+            json={"value": value},
+            headers={"Prefer": "return=representation"},
+        ).json()
+        if not rows:
+            self._request(
+                "POST", "/rest/v1/app_meta", json={"key": key, "value": value}
+            )

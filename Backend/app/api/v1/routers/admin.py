@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -29,6 +30,11 @@ def _columns(patch: Any) -> dict[str, Any]:
     return payload
 
 
+def _touch_content(storage: Any) -> None:
+    """Publica una nueva versión para que las apps abiertas recarguen datos."""
+    storage.set_meta("content_version", datetime.now(timezone.utc).isoformat())
+
+
 @router.get("/me")
 def admin_me(user: dict = Depends(require_admin), storage=Depends(get_storage)) -> dict:
     return {
@@ -49,6 +55,7 @@ def patch_pokemon(
     if build_pokemon_record(pokemon_id, storage) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pokémon no encontrado")
     storage.upsert_entity("pokemon", pokemon_id, _columns(patch))
+    _touch_content(storage)
     return {"ok": True, "id": pokemon_id, "record": build_pokemon_record(pokemon_id, storage)}
 
 
@@ -60,6 +67,7 @@ def patch_ability(
     storage=Depends(get_storage),
 ) -> dict:
     storage.upsert_entity("abilities", ability_id, _columns(patch))
+    _touch_content(storage)
     return {"ok": True, "id": ability_id}
 
 
@@ -71,6 +79,7 @@ def patch_move(
     storage=Depends(get_storage),
 ) -> dict:
     storage.upsert_entity("moves", move_id, _columns(patch))
+    _touch_content(storage)
     return {"ok": True, "id": move_id}
 
 
@@ -82,6 +91,7 @@ def patch_item(
     storage=Depends(get_storage),
 ) -> dict:
     storage.upsert_entity("items", item_id, _columns(patch))
+    _touch_content(storage)
     return {"ok": True, "id": item_id}
 
 
@@ -93,6 +103,7 @@ def patch_quest(
     storage=Depends(get_storage),
 ) -> dict:
     storage.upsert_entity("quests", quest_id, _columns(patch))
+    _touch_content(storage)
     return {"ok": True, "id": quest_id}
 
 
@@ -114,4 +125,5 @@ def patch_dataset(
             detail="El documento debe ser un objeto JSON",
         )
     storage.set_document(name, patch.document)
+    _touch_content(storage)
     return {"ok": True, "id": name}

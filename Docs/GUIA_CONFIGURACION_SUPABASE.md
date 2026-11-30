@@ -1,271 +1,209 @@
-# Guía de Configuración de Supabase para Reloadex
+# Guía de Supabase + Vercel para Reloadex
 
-Esta guía te llevará paso a paso en la configuración de Supabase para tu proyecto Reloadex.
+Objetivo: que el panel de administración sea editable desde internet, con Supabase como base de datos y con las apps abiertas actualizándose solas cuando el admin guarda un cambio.
 
----
-
-## Paso 1: Crear Proyecto en Supabase
-
-1. Ve a [https://supabase.com](https://supabase.com)
-2. Haz clic en **"Start your project"** o **"Sign In"** si ya tienes cuenta
-3. Crea una nueva organización (si no tienes una)
-4. Haz clic en **"New Project"**
-5. Completa los datos:
-   - **Name**: `Reloadex` (o el nombre que prefieras)
-   - **Database Password**: Genera una contraseña segura (guárdala bien)
-   - **Region**: Selecciona la región más cercana a tus usuarios
-   - **Pricing Plan**: Free (suficiente para empezar)
-6. Haz clic en **"Create new project"**
-7. Espera 2-3 minutos mientras Supabase crea tu base de datos
+**Arquitectura importante:** el frontend NO habla con Supabase. Solo llama a la API FastAPI (`/api/v1/...`). La `service_role` key y la verificación del JWT viven en el backend. Por eso en el frontend solo existe `VITE_API_URL`.
 
 ---
 
-## Paso 2: Obtener las Claves de API
+## Paso 1 — Confirmar el proyecto Supabase
 
-Una vez creado el proyecto:
+1. Entra en <https://supabase.com> y abre tu proyecto **Reloadex**.
+2. En **Project Settings → API** comprueba que **Data API** está activa.
+3. En **Project Settings → API** comprueba que **Grant API access to new tables** está activa (necesario para que PostgREST vea las tablas nuevas).
+4. En **Authentication → Providers** deja **Email** activado.
 
-1. En el dashboard de Supabase, ve a **Settings** (⚙️ en la barra lateral)
-2. Haz clic en **API**
-3. Copia las siguientes claves (las necesitarás después):
-   - **Project URL** (ejemplo: `https://xyzcompany.supabase.co`)
-   - **anon public** key (empieza con `eyJ...`)
-   - **service_role** key (empieza con `eyJ...`) ⚠️ **NUNCA compartas esta clave**
-
-4. Ve a **Settings** → **API** → **JWT Settings**
-5. Copia el **JWT Secret** (necesario para validar tokens)
+Si ya creaste el proyecto con región Americas, no hace falta cambiar nada.
 
 ---
 
-## Paso 3: Ejecutar la Migración SQL
+## Paso 2 — Ejecutar la migración SQL
 
-1. En el dashboard de Supabase, ve a **SQL Editor** (icono de base de datos en la barra lateral)
-2. Haz clic en **"New Query"**
-3. Abre el archivo `Backend/db/migrations/001_init.sql` de tu proyecto
-4. Copia **todo el contenido** del archivo
-5. Pégalo en el editor SQL de Supabase
-6. Haz clic en **"Run"** (o presiona Ctrl+Enter)
-7. Verifica que se ejecutó sin errores (deberías ver "Success. No rows returned")
+1. En el menú lateral, abre **SQL Editor** → **New query**.
+2. Pega **todo** el contenido de `Backend/db/migrations/001_init.sql`.
+3. Pulsa **Run**. Debe terminar con `Success. No rows returned`.
 
-Esto creará:
-- ✅ Tablas: `profiles`, `pokemon`, `abilities`, `moves`, `items`, `quests`, `datasets`, `app_meta`, `audit_log`
-- ✅ Políticas RLS (Row Level Security)
-- ✅ Triggers automáticos
-- ✅ Funciones auxiliares
+Crea, entre otras: `profiles`, `pokemon`, `abilities`, `moves`, `items`, `quests`, `datasets`, `app_meta` y `audit_log`, con RLS y sus políticas. Es idempotente: puedes ejecutarla otra vez sin duplicar nada.
+
+> `app_meta` guarda la versión del contenido. Cada edición del admin la actualiza y es lo que usa la app para recargarse sola.
 
 ---
 
-## Paso 4: Configurar Variables de Entorno en el Backend
+## Paso 3 — Crear el usuario administrador (con contraseña)
 
-1. En tu proyecto, ve a la carpeta `Backend/`
-2. Copia el archivo `.env.example` y renómbralo a `.env`:
-   ```bash
-   cp .env.example .env
-   ```
+1. Ve a **Authentication → Users**.
+2. Pulsa **Add user** → **Create new user**.
+3. Rellena:
+   - **Email**: el correo con el que entrará el admin (ej. `admin@reloadex.com`).
+   - **Password**: una contraseña segura (guárdala; no la compartas por chat).
+   - **Auto Confirm User**: activado, para no depender del correo de confirmación.
+4. Pulsa **Create user**.
+5. En la lista de usuarios, copia el **UID** del usuario recién creado.
+6. Vuelve a **SQL Editor** y ejecuta:
 
-3. Abre el archivo `.env` y completa con tus claves de Supabase:
-
-```env
-# Storage: cambiar a "supabase" para usar Supabase
-RELOADEX_STORAGE=supabase
-
-# Supabase - Pegar las claves que copiaste en el Paso 2
-SUPABASE_URL=https://tu-proyecto.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-SUPABASE_JWT_SECRET=tu-jwt-secret
-
-# API (puedes dejar los valores por defecto)
-API_HOST=0.0.0.0
-API_PORT=8000
-API_CORS_ORIGINS=http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173
-LOG_LEVEL=INFO
-
-# Solo modo local (ya no necesarios con Supabase, pero puedes dejarlos)
-DEV_ADMIN_TOKEN=dev-admin
-DEV_ADMIN_EMAIL=admin@local
-DEV_ADMIN_PASSWORD=dev-admin
+```sql
+update public.profiles
+set role = 'admin'
+where id = 'PEGAR-AQUI-EL-UID';
 ```
 
-4. **¡IMPORTANTE!** Verifica que el archivo `.env` está en tu `.gitignore` para no subir tus claves al repositorio
+7. Comprueba:
+
+```sql
+select id, role, display_name from public.profiles where role = 'admin';
+```
+
+Debes ver una fila con `role = admin`.
+
+> Alternativa sin copiar el UID:
+> ```sql
+> update public.profiles
+> set role = 'admin'
+> where id = (select id from auth.users where email = 'admin@reloadex.com');
+> ```
 
 ---
 
-## Paso 5: Configurar Variables de Entorno en el Frontend
+## Paso 4 — Copiar las claves
 
-1. Ve a la carpeta `Frontend/`
-2. Copia el archivo `.env.example` y renómbralo a `.env`:
-   ```bash
-   cp .env.example .env
-   ```
+En **Project Settings → API**:
 
-3. Abre el archivo `.env` y completa:
+- **Project URL** → `SUPABASE_URL`
+- **anon public** key → `SUPABASE_ANON_KEY` (pública; el backend la usa para hacer login)
+- **service_role** key → `SUPABASE_SERVICE_ROLE_KEY` (**solo backend**; nunca en Vercel como `VITE_*`)
+
+En **Project Settings → API → JWT Settings**:
+
+- **JWT Secret** → `SUPABASE_JWT_SECRET` (para tokens HS256)
+
+> Los proyectos nuevos de Supabase suelen usar RS256/JWKS. El backend ya incluye `PyJWT[crypto]` y verifica automáticamente contra `/.well-known/jwks.json`, así que no necesitas hacer nada extra. Si `SUPABASE_JWT_SECRET` no aparece, déjalo vacío.
+
+---
+
+## Paso 5 — Configurar el backend en local
+
+```bash
+cd Backend
+copy .env.example .env
+```
+
+Completa `Backend/.env`:
 
 ```env
-VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+RELOADEX_STORAGE=supabase
+SUPABASE_URL=https://TU-PROYECTO.supabase.co
+SUPABASE_ANON_KEY=eyJ...
+SUPABASE_SERVICE_ROLE_KEY=eyJ...
+SUPABASE_JWT_SECRET=el-jwt-secret-si-existe
+API_CORS_ORIGINS=http://localhost:5173,http://localhost:4173,http://127.0.0.1:5173
+```
+
+`.env` está ignorado por Git: no se sube a GitHub ni a Vercel.
+
+---
+
+## Paso 6 — Cargar los datos (seed)
+
+```bash
+cd Backend
+pip install -r requirements.txt
+python scripts/seed_supabase.py
+python scripts/seed_supabase.py --verify-only
+```
+
+El seed es idempotente y **no sobrescribe** filas que ya hayas editado desde el panel. Si quieres volver a los JSON originales, usa `python scripts/seed_supabase.py --force`.
+
+Conteos esperados:
+
+| Tabla | Registros |
+|---|---:|
+| pokemon | 1561 |
+| abilities | 314 |
+| moves | 866 |
+| items | 821 |
+| quests | 144 |
+| documentos (`datasets`) | 17 |
+
+Compruébalos también con `GET /api/health`.
+
+---
+
+## Paso 7 — Probar en local
+
+```bash
+# Backend
+cd Backend
+python -m uvicorn app.main:app --reload --port 8000
+
+# Frontend (otra terminal)
+cd Frontend
+npm install
+npm run dev
+```
+
+Abre <http://localhost:5173>, pulsa `/` o `Ctrl+K`, escribe **administración** y entra con el email y la contraseña del Paso 3.
+
+`Frontend/.env.local` solo necesita:
+
+```env
 VITE_API_URL=http://localhost:8000
 ```
 
-**⚠️ NOTA**: Solo usa la `ANON_KEY` en el frontend, NUNCA la `SERVICE_ROLE_KEY`
+---
+
+## Paso 8 — Publicar en Vercel
+
+La configuración ya está en `vercel.json` (Vercel Services): un proyecto con dos servicios, `Frontend/` (Vite) y `Backend/` (FastAPI), con rewrites para que `/api/*` vaya a FastAPI y todo lo demás a la app.
+
+1. Sube los cambios a `main` (Vercel redespliega automáticamente en cada push).
+2. En Vercel → **Add New… → Project** → importa `https://github.com/nelsonjpr/Reloadex`.
+3. No hace falta cambiar Build Command ni Output Directory: los toma de `vercel.json`.
+4. En **Environment Variables** añade las mismas del backend:
+
+   | Variable | Valor |
+   |---|---|
+   | `RELOADEX_STORAGE` | `supabase` |
+   | `SUPABASE_URL` | Project URL |
+   | `SUPABASE_ANON_KEY` | anon key |
+   | `SUPABASE_SERVICE_ROLE_KEY` | service_role key |
+   | `SUPABASE_JWT_SECRET` | JWT secret (o vacío si usas RS256) |
+   | `VITE_API_URL` | `/` (mismo dominio; se usa en el build del frontend) |
+   | `API_CORS_ORIGINS` | `https://TU-DOMINIO.vercel.app` (opcional; con `VITE_API_URL=/` no hay CORS) |
+
+5. Pulsa **Deploy**.
+6. Verifica:
+
+   - `https://TU-DOMINIO.vercel.app/api/health` → `"status": "ok"`, `"storage": "supabase"` y los conteos.
+   - Abre la app → paleta (`/` o `Ctrl+K`) → **administración** → login con el usuario del Paso 3.
+
+Si usas dominio propio, añádelo también a `API_CORS_ORIGINS`.
 
 ---
 
-## Paso 6: Crear Usuario Administrador en Supabase
+## Actualizaciones automáticas
 
-1. En el dashboard de Supabase, ve a **Authentication** → **Users**
-2. Haz clic en **"Add user"** → **"Create new user"**
-3. Completa:
-   - **Email**: tu email (ejemplo: `admin@reloadex.com`)
-   - **Password**: una contraseña segura
-   - **Auto Confirm User**: ✅ activado (para no tener que confirmar email)
-4. Haz clic en **"Create user"**
-5. Copia el **User UID** que aparece en la lista de usuarios
+Hay dos mecanismos distintos, para dos tipos de cambio:
 
-6. Ve a **SQL Editor** y ejecuta este query para darle rol de admin:
+- **Cambios de código** (p. ej. mejoras que te sugiera): cada push a `main` provoca un redeploy de Vercel. Tarda unos minutos y aplica a todos los usuarios.
+- **Cambios de contenido hechos en el admin**: cada `PATCH` actualiza `app_meta.content_version`. Las apps abiertas consultan esa versión cada 15 segundos (y al volver a enfocar la pestaña); si cambia, recargan los datasets y reconstruyen las vistas **sin recargar la página ni cerrar sesión**. Quien guarda ve el cambio al instante; los demás dispositivos lo ven en menos de 15 s.
 
-```sql
-UPDATE public.profiles 
-SET role = 'admin' 
-WHERE id = 'PEGAR-AQUI-EL-USER-UID';
-```
-
-7. Verifica que se actualizó correctamente:
-
-```sql
-SELECT id, role, display_name 
-FROM public.profiles 
-WHERE role = 'admin';
-```
+El service worker (`public/sw.js`) no cachea `/api/v1/*`, así que no puede servir datos viejos.
 
 ---
 
-## Paso 7: Poblar la Base de Datos (Seed)
+## Troubleshooting
 
-Ahora vamos a cargar todos los datos de Pokémon, habilidades, movimientos, etc.
-
-1. Asegúrate de tener Python instalado y las dependencias:
-   ```bash
-   cd Backend
-   pip install -r requirements.txt
-   ```
-
-2. Ejecuta el script de seed:
-   ```bash
-   python scripts/seed_supabase.py
-   ```
-
-3. Este script:
-   - Lee todos los archivos JSON de `Backend/data/`
-   - Carga los datos en las tablas de Supabase
-   - Muestra el progreso en la consola
-   - Debería tomar 2-5 minutos dependiendo de tu conexión
-
-4. Verifica que los datos se cargaron:
-   - Ve a **Table Editor** en Supabase
-   - Deberías ver:
-     - `pokemon`: ~1,561 registros
-     - `abilities`: ~314 registros
-     - `moves`: ~866 registros
-     - `items`: ~821 registros
-     - `quests`: ~144 registros
-     - `datasets`: ~17 documentos
+- **"Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY"** → revisa las variables en Vercel o en `Backend/.env` y que `RELOADEX_STORAGE=supabase`.
+- **CORS blocked** → añade el dominio exacto a `API_CORS_ORIGINS` (sin barra final). Con `VITE_API_URL=/` no debería pasar.
+- **JWT verification failed** → comprueba el JWT secret; si el proyecto es RS256, confirma que la install de `PyJWT[crypto]` se hizo (está en `requirements.txt`). Cierra sesión y vuelve a entrar para refrescar el token.
+- **No puedo editar como admin** → comprueba `profiles.role = 'admin'` para ese UID y vuelve a hacer login.
+- **Los datos no aparecen** → ejecuta `python scripts/seed_supabase.py --verify-only` y revisa `/api/health`.
 
 ---
 
-## Paso 8: Probar la Conexión
+## Referencias
 
-1. Inicia el backend:
-   ```bash
-   cd Backend
-   uvicorn app.main:app --reload
-   ```
-
-2. Verifica el health check:
-   ```bash
-   curl http://localhost:8000/api/v1/health
-   ```
-
-   Deberías ver algo como:
-   ```json
-   {
-     "status": "ok",
-     "storage": "supabase",
-     "counts": {
-       "pokemon": 1561,
-       "abilities": 314,
-       "moves": 866,
-       ...
-     }
-   }
-   ```
-
-3. Inicia el frontend:
-   ```bash
-   cd Frontend
-   npm install
-   npm run dev
-   ```
-
-4. Abre tu navegador en `http://localhost:5173`
-
-5. Intenta hacer login con el usuario admin que creaste en el Paso 6
-
----
-
-## Paso 9: Verificar Funcionalidad
-
-Prueba las siguientes funcionalidades:
-
-- ✅ Login con usuario admin
-- ✅ Ver listado de Pokémon
-- ✅ Ver detalle de un Pokémon
-- ✅ Editar información de un Pokémon (solo admin)
-- ✅ Ver movimientos y habilidades
-- ✅ Búsqueda y filtros
-
----
-
-## Troubleshooting (Solución de Problemas)
-
-### Error: "Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY"
-- Verifica que tu archivo `.env` en `Backend/` tiene todas las claves correctas
-- Asegúrate de haber cambiado `RELOADEX_STORAGE=supabase`
-
-### Error: "CORS policy blocked"
-- Verifica que `API_CORS_ORIGINS` en `.env` incluya la URL de tu frontend
-- En Supabase, ve a **Settings** → **API** → **CORS Allowed Origins** y agrega tu dominio
-
-### Error: "JWT verification failed"
-- Verifica que `SUPABASE_JWT_SECRET` esté correctamente configurado
-- Cierra sesión y vuelve a iniciar sesión
-
-### Los datos no aparecen
-- Verifica que el script de seed se ejecutó correctamente
-- Revisa en **Table Editor** de Supabase que las tablas tienen datos
-- Verifica que RLS está configurado correctamente (políticas de lectura pública)
-
-### No puedo editar como admin
-- Verifica que tu usuario tiene `role = 'admin'` en la tabla `profiles`
-- Cierra sesión y vuelve a iniciar sesión para refrescar el token
-
----
-
-## Próximos Pasos
-
-✅ **¡Felicidades!** Tu proyecto Reloadex ahora está conectado a Supabase.
-
-Puedes:
-- 📱 Crear más usuarios para pruebas
-- 🎨 Personalizar la UI del admin
-- 🚀 Desplegar a producción (ver `Docs/DEPLOY.md` cuando esté listo)
-- 📊 Monitorear uso en el dashboard de Supabase
-
----
-
-## Recursos Adicionales
-
-- [Documentación de Supabase](https://supabase.com/docs)
-- [API Reference de Supabase](https://supabase.com/docs/reference/javascript/introduction)
-- [Guía de RLS (Row Level Security)](https://supabase.com/docs/guides/auth/row-level-security)
-- [Schema del proyecto](./SCHEMA_SUPABASE.md)
+- [Esquema de la BD](./SCHEMA_SUPABASE.md)
+- [Despliegue detallado en Vercel](./DESPLIEGO_VERCEL.md)
 - [Decisiones de migración](./DECISIONES_MIGRACION.md)
+- [Documentación de Supabase](https://supabase.com/docs)

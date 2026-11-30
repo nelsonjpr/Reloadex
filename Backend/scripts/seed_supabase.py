@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -166,14 +167,19 @@ class Seeder:
         }
         self.client = httpx.Client(timeout=60.0, headers=self.headers)
 
-    def upsert(self, table: str, rows: Iterable[dict[str, Any]]) -> int:
+    def upsert(
+        self, table: str, rows: Iterable[dict[str, Any]], overwrite: bool = True
+    ) -> int:
         rows = list(rows)
+        # Por defecto no se pisan ediciones hechas desde el admin: solo se
+        # insertan filas que falten. --force sí sobrescribe con el JSON canónico.
+        resolution = "merge-duplicates" if overwrite else "ignore-duplicates"
         for start in range(0, len(rows), BATCH_SIZE):
             batch = rows[start : start + BATCH_SIZE]
             response = self.client.post(
                 f"{self.base}/rest/v1/{table}",
                 json=batch,
-                headers={"Prefer": "resolution=merge-duplicates,return=minimal"},
+                headers={"Prefer": f"resolution={resolution},return=minimal"},
             )
             if response.is_error:
                 raise RuntimeError(f"upsert {table}: {response.status_code} {response.text[:400]}")
@@ -205,6 +211,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Siembra Supabase con los datos de Reloadex")
     parser.add_argument("--dry-run", action="store_true", help="No hace requests; muestra conteos esperados")
     parser.add_argument("--verify-only", action="store_true", help="Solo comprueba conteos en Supabase")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Sobrescribe también las filas existentes con el JSON canónico",
+    )
     args = parser.parse_args()
 
     expected = expected_counts()
@@ -228,11 +239,11 @@ def main() -> None:
 
     if not args.verify_only:
         written = {
-            "pokemon": seeder.upsert("pokemon", pokemon_rows()),
-            "abilities": seeder.upsert("abilities", ability_rows()),
-            "moves": seeder.upsert("moves", move_rows()),
-            "items": seeder.upsert("items", item_rows()),
-            "quests": seeder.upsert("quests", quest_rows()),
+            "pokemon": seeder.upsert("pokemon", pokemon_rows(), overwrite=args.force),
+            "abilities": seeder.upsert("abilities", ability_rows(), overwrite=args.force),
+            "moves": seeder.upsert("moves", move_rows(), overwrite=args.force),
+            "items": seeder.upsert("items", item_rows(), overwrite=args.force),
+            "quests": seeder.upsert("quests", quest_rows(), overwrite=args.force),
             "datasets": seeder.upsert(
                 "datasets",
                 [
@@ -244,12 +255,13 @@ def main() -> None:
                     }
                     for name in DOCUMENT_DATASETS
                 ],
+                overwrite=args.force,
             ),
         }
         seeder.upsert(
             "app_meta",
             [
-                {"key": "content_version", "value": "1.0.0"},
+                {"key": "content_version", "value": datetime.now(timezone.utc).isoformat()},
                 {"key": "provenance", "value": load("provenance")},
             ],
         )

@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { loadDatasets } from './api/store'
+import { startVersionWatcher } from './api/live'
 // Solo el subset latin: cubre á/é/í/ó/ú/ñ y evita ~450 KB de devanagari y latin-ext.
 import '@fontsource/poppins/latin-400.css'
 import '@fontsource/poppins/latin-500.css'
@@ -52,6 +53,7 @@ boot
         <App />
       </React.StrictMode>,
     )
+    startVersionWatcher()
     fadeSplash()
   })
   .catch(showStartupError)

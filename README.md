@@ -92,7 +92,7 @@ Al entrar, el panel ofrece **Modo edición**: la aplicación se ve igual que la 
 
 6. Usa esas credenciales en el panel «Administración». El backend valida el JWT y comprueba `profiles.role = 'admin'`; las políticas RLS refuerzan lo mismo en BD.
 
-> Si el proyecto Supabase usa tokens RS256/JWKS en lugar del JWT secret HS256, descomenta `PyJWT[crypto]` en `Backend/requirements.txt` e instálalo.
+> `PyJWT[crypto]` ya está en `requirements.txt`: si el proyecto Supabase usa tokens RS256/JWKS, el backend los verifica automáticamente contra el JWKS público. `SUPABASE_JWT_SECRET` solo hace falta para tokens HS256.
 
 ### Conteos esperados tras el seed
 
@@ -120,7 +120,20 @@ y reconstruye antes de `cap sync`. La API debe estar en HTTPS y añadir el orige
 
 ---
 
-## 4) Dónde están los datos
+## 4) Internet (Vercel)
+
+`vercel.json` despliega en un mismo proyecto el frontend Vite y la API FastAPI (Vercel Services). `/api/*` va al backend y el resto a la app, así que `VITE_API_URL=/` en producción.
+
+1. Importa `nelsonjpr/Reloadex` en Vercel (sin cambiar build command).
+2. Environment Variables: `RELOADEX_STORAGE=supabase`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `VITE_API_URL=/`, `API_CORS_ORIGINS=https://TU-DOMINIO.vercel.app`.
+3. Deploy. Cada push a `main` redespliega automáticamente.
+4. `GET /api/health` debe devolver `"storage": "supabase"` con los conteos.
+
+Los cambios de contenido del admin actualizan `app_meta.content_version`; las apps abiertas lo consultan cada 15 s y recargan los datasets sin recargar la página. Guía completa en [`Docs/DESPLIEGO_VERCEL.md`](./Docs/DESPLIEGO_VERCEL.md).
+
+---
+
+## 5) Dónde están los datos
 
 | Antes (repo fuente) | Ahora |
 | --- | --- |
@@ -131,7 +144,7 @@ Los JSON siguen existiendo en `Frontend/src/data/` **solo** para que los scripts
 
 ---
 
-## 5) No incluido en v1
+## 6) No incluido en v1
 
 - Subida de sprites/imágenes desde el admin (requiere Supabase Storage).
 - Reordenar evoluciones, editar IDs o relaciones estructurales del juego.

@@ -43,3 +43,9 @@ def health_payload(storage) -> dict:
 @router.get("/health")
 def health(storage=Depends(get_storage)) -> dict:
     return health_payload(storage)
+
+
+@router.get("/meta/version")
+def content_version(storage=Depends(get_storage)) -> dict:
+    """Versión del contenido: el frontend la vigila para recargar datasets."""
+    return {"version": storage.get_meta("content_version") or "1.0.0"}

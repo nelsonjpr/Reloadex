@@ -4,6 +4,6 @@ pydantic>=2.7
 pydantic-settings>=2.3
 httpx>=0.27
 
-# Opcional: solo si el proyecto Supabase usa tokens RS256/JWKS en vez del
-# secret JWT HS256 (no instalado en el entorno actual; ver Docs/README):
-# PyJWT[crypto]>=2.8
+# Verificacion JWT de Supabase: HS256 con la stdlib y RS256/JWKS con PyJWT.
+# Los proyectos nuevos de Supabase usan RS256, asi que se instala siempre.
+PyJWT[crypto]>=2.8

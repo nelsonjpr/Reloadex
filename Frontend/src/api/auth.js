@@ -94,13 +94,23 @@ export async function saveAdminEdit({ id, patch, datasets = [] }) {
     body: patch,
   });
   await refreshDatasetsAfterEdit(datasets);
+  // Informa al vigilante de versión de que este cambio ya está aplicado en esta
+  // pestaña, para que no recargue los datasets una segunda vez.
+  const { fetchContentVersion } = await import('./client');
+  fetchContentVersion()
+    .then((version) => {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(
+          new CustomEvent('reloadex:content-updated', { detail: { version } }),
+        );
+      }
+    })
+    .catch(() => {});
   return patch;
 }
 
-/** Tras un PATCH, refresca datasets y mantiene vivos los módulos de datos. */
-export async function refreshDatasetsAfterEdit(names) {
-  const { refreshDatasets } = await import('./store');
-  await refreshDatasets(names);
+/** Los módulos de datos exponen arrays vivos: los reconstruimos sin recargar. */
+export async function syncDataModules() {
   const [{ syncPokemonData }, { syncPokemonIndex }, { syncTeamData }, loader] =
     await Promise.all([
       import('../data/pokemon'),
@@ -112,4 +122,11 @@ export async function refreshDatasetsAfterEdit(names) {
   syncPokemonIndex();
   syncTeamData();
   loader.resetPokemonIndexCache();
+}
+
+/** Tras un PATCH, refresca datasets y mantiene vivos los módulos de datos. */
+export async function refreshDatasetsAfterEdit(names) {
+  const { refreshDatasets } = await import('./store');
+  await refreshDatasets(names);
+  await syncDataModules();
 }

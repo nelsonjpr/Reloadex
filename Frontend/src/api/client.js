@@ -1,7 +1,8 @@
 // Cliente HTTP único del frontend. La URL se configura con VITE_API_URL.
 // La service role key de Supabase NUNCA llega aquí: el backend la guarda.
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+// En Vercel se define VITE_API_URL=/ para usar el mismo origen (rewrites a FastAPI).
+const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000').replace(/\/+$/, '');
 const VERSION = '/api/v1';
 
 export const apiBaseUrl = API_URL;
@@ -49,6 +50,14 @@ export function fetchHealth() {
     if (!response.ok) throw new Error(`API no disponible (${response.status})`);
     return response.json();
   });
+}
+
+/** Versión del contenido publicada por el backend tras cada edición del admin. */
+export async function fetchContentVersion() {
+  const response = await fetch(`${API_URL}/api/v1/meta/version`);
+  if (!response.ok) throw new Error(`No se pudo consultar la versión (${response.status})`);
+  const payload = await response.json();
+  return payload.version || '1.0.0';
 }
 
 /** Cabecera Bearer para los endpoints de administración. */

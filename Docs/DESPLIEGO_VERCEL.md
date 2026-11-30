@@ -1,0 +1,83 @@
+# Despliegue en Vercel
+
+## Qué se despliega
+
+`vercel.json` define dos servicios en un mismo proyecto de Vercel:
+
+| Servicio | Root | Framework | Contenido |
+|---|---|---|---|
+| `backend` | `Backend/` | FastAPI | API `/api/v1/*`, login admin, PATCHes, Supabase |
+| `frontend` | `Frontend/` | Vite | React + assets estáticos |
+
+Rewrites públicos:
+
+- `/api/(.*)` → `backend`
+- `/health` → `backend`
+- `/(.*)` → `frontend`
+
+El frontend llama a la API con `VITE_API_URL=/`, es decir, al mismo dominio. No hay CORS entre servicios y no hace falta exponer una URL separada para el backend.
+
+---
+
+## Pasos
+
+1. **GitHub**: asegúrate de que `main` esté actualizado (`git push origin main`).
+2. **Vercel**: *Add New… → Project* → importa `nelsonjpr/Reloadex`. Vercel detecta `vercel.json` y crea ambos servicios. No cambies Build Command ni Output Directory.
+3. **Environment Variables** (valores para todos los entornos;Production y Preview):
+
+   ```text
+   RELOADEX_STORAGE=supabase
+   SUPABASE_URL=https://TU-PROYECTO.supabase.co
+   SUPABASE_ANON_KEY=eyJ...
+   SUPABASE_SERVICE_ROLE_KEY=eyJ...
+   SUPABASE_JWT_SECRET=...
+   VITE_API_URL=/
+   API_CORS_ORIGINS=https://TU-DOMINIO.vercel.app
+   ```
+
+   > `VITE_API_URL` se lee en tiempo de **build**: si lo cambias después, haz un *Redeploy*.
+
+4. **Deploy** y espera a que terminen los dos servicios.
+5. **Verificación**:
+
+   ```bash
+   curl https://TU-DOMINIO.vercel.app/api/health
+   ```
+
+   Debe devolver `"storage": "supabase"` y los conteos (pokemon 1561, abilities 314, moves 866, items 821, quests 144, faces 361, guide 77).
+
+6. **Admin**: abre la app, pulsa `/` o `Ctrl+K`, escribe `administración`, entra con el usuario de Supabase y edita cualquier campo desde los lápices de la Pokédex.
+
+---
+
+## Actualización automática
+
+- **Código**: cada push a `main` dispara un deploy de Vercel ( integración Git). No hay que hacer nada más.
+- **Contenido**: cada edición del admin actualiza `app_meta.content_version`. El frontend consulta `/api/v1/meta/version` cada 15 s y al enfocar la pestaña; si la versión cambia, recarga los 16 datasets y sincroniza los módulos de datos sin recargar la página. Quien edita ve el cambio al instante gracias a `refreshDatasetsAfterEdit`.
+
+---
+
+## APK / Capacitor
+
+Genera `Frontend/.env.local` apuntando a la URL pública antes de compilar:
+
+```env
+VITE_API_URL=https://TU-DOMINIO.vercel.app
+```
+
+```bash
+cd Frontend
+npm run build
+npm run apk:release
+```
+
+El keystore y las contraseñas de firma se quedan solo en local (ignorados por Git). No subirlos a Vercel.
+
+---
+
+## Problemas habituales
+
+- **La web carga pero la API da 404**: revisa los `rewrites` de `vercel.json` y que el servicio `backend` se haya construido (pestaña *Functions* en Vercel).
+- **`storage: local` en producción**: falta `RELOADEX_STORAGE=supabase` en las variables de entorno.
+- **Login 401**: revisa el JWT (secret o JWKS) y que `profiles.role` sea `admin`.
+- **Cambios que no se reflejan**: comprueba `GET /api/v1/meta/version`; si la versión no cambia, el PATCH no terminó correctamente. Si la versión cambia pero la app no recarga, revisa la consola del navegador.
