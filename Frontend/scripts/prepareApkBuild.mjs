@@ -11,6 +11,8 @@ const stubs = [
     'annotations_typedef_file', 'release', 'extractReleaseAnnotations', 'typedefs.txt'),
   path.join(root, 'android', 'capacitor-cordova-android-plugins', 'build', 'intermediates',
     'annotations_typedef_file', 'release', 'extractReleaseAnnotations', 'typedefs.txt'),
+  path.join(root, 'node_modules', '@capacitor', 'preferences', 'android', 'build', 'intermediates',
+    'annotations_typedef_file', 'release', 'extractReleaseAnnotations', 'typedefs.txt'),
 ];
 
 for (const file of stubs) {
@@ -19,3 +21,28 @@ for (const file of stubs) {
 }
 
 console.log(`[apk] ${stubs.length} typedefs.txt preparados para el build sin Google Maven`);
+
+// Verificación de assets: el error "index-XXXX.css no encontrado" aparece
+// cuando el index.html empaquetado apunta a un CSS que no se copió. Comprobamos
+// TODAS las referencias antes de Gradle y dejamos además un alias con el nombre
+// del CSS que tenía la versión anterior, por si algún webview guardó esa ruta.
+const LEGACY_CSS = 'index-CCgEedb2.css';
+const targets = [
+  path.join(root, 'dist'),
+  path.join(root, 'android', 'app', 'src', 'main', 'assets', 'public'),
+];
+
+for (const base of targets) {
+  const htmlPath = path.join(base, 'index.html');
+  if (!fs.existsSync(htmlPath)) throw new Error(`[apk] Falta ${htmlPath}`);
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  const refs = [...html.matchAll(/(?:src|href)="\/?(assets\/[^"]+)"/g)].map((match) => match[1]);
+  for (const ref of refs) {
+    const file = path.join(base, ref);
+    if (!fs.existsSync(file)) throw new Error(`[apk] Falta el asset referenciado: ${ref} (${htmlPath})`);
+  }
+  const css = refs.find((ref) => ref.endsWith('.css'));
+  if (!css) throw new Error(`[apk] index.html sin hoja de estilos (${htmlPath})`);
+  fs.copyFileSync(path.join(base, css), path.join(base, 'assets', LEGACY_CSS));
+  console.log(`[apk] ${refs.length} assets verificados en ${path.relative(root, base)}; ${LEGACY_CSS} disponible`);
+}

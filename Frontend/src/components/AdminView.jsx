@@ -430,7 +430,7 @@ export default function AdminView({ onBack, onNavigate }) {
               <Search size={16} /> Editar habilidades, movimientos, objetos y misiones
             </button>
             <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-4">
-              <p className="text-xs text-white/50">Sesión: {session.id}</p>
+              <p className="text-xs text-white/50">v1.1.7 · sesión: {session.id}</p>
               <button type="button" onClick={doLogout} className="flex items-center gap-1.5 text-xs text-white/70">
                 <LogOut size={14} /> Salir
               </button>
