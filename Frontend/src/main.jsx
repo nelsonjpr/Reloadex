@@ -38,20 +38,37 @@ const logo = splash?.querySelector('img')
 const logoReady = logo?.decode ? logo.decode().catch(() => {}) : Promise.resolve()
 const minVisible = new Promise((resolve) => window.setTimeout(resolve, 420))
 
+// En Android el bridge nativo puede tardar o no responder justo después de una
+// actualización. El arranque no debe depender de él: usamos el valor local y
+// seguimos. Los datasets sí son obligatorios y ya tienen fallback offline.
+const withBootTimeout = (promise, ms, fallback) => {
+  let timer = null
+  return Promise.race([
+    promise,
+    new Promise((resolve) => {
+      timer = window.setTimeout(() => resolve(fallback), ms)
+    }),
+  ]).finally(() => {
+    if (timer !== null) window.clearTimeout(timer)
+  })
+}
+
 const boot = Promise.all([
-  hydrateFavorites(),
-  hydrateTeams(),
+  withBootTimeout(hydrateFavorites(), 1200, null),
+  withBootTimeout(hydrateTeams(), 1200, null),
   loadDatasets((loaded, total) => {
     if (status) status.textContent = `CARGANDO DATOS... ${loaded}/${total}`
   }),
-  logoReady,
+  withBootTimeout(logoReady, 1200, null),
   minVisible,
 ])
 
 boot
   .then(async () => {
     // Importación dinámica: evita evaluar los módulos de datos antes de hidratar.
-    const { default: App } = await import('./App.jsx')
+    const appModule = await withBootTimeout(import('./App.jsx'), 15000, null)
+    if (!appModule?.default) throw new Error('No se pudo cargar la interfaz')
+    const App = appModule.default
     ReactDOM.createRoot(document.getElementById('root')).render(
       <React.StrictMode>
         <App />
