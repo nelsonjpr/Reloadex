@@ -215,11 +215,30 @@ class SupabaseStorage:
         return "id," + ",".join(EDITABLE_COLUMNS[table])
 
     def list_entity_overrides(self, table: str) -> dict[str, dict[str, Any]]:
-        rows = self._request("GET", f"/rest/v1/{table}?select={self._select_columns(table)}").json()
-        return {
-            str(row["id"]): {key: value for key, value in row.items() if value is not None}
-            for row in rows
-        }
+        # PostgREST devuelve como máximo 1000 filas por petición. Sin paginación,
+        # una fila editada recientemente puede quedar fuera de esa primera página
+        # y el cambio no se reflejaría en los datasets. Pedimos todas las páginas
+        # con orden estable por id.
+        select = self._select_columns(table)
+        overrides: dict[str, dict[str, Any]] = {}
+        batch_size = 1000
+        for start in range(0, 100000, batch_size):
+            response = self._request(
+                "GET",
+                f"/rest/v1/{table}?select={select}&order=id.asc",
+                headers={
+                    "Range": f"{start}-{start + batch_size - 1}",
+                    "Prefer": "count=exact",
+                },
+            )
+            rows = response.json()
+            for row in rows:
+                overrides[str(row["id"])] = {
+                    key: value for key, value in row.items() if value is not None
+                }
+            if len(rows) < batch_size:
+                break
+        return overrides
 
     def get_entity_override(self, table: str, key: str) -> dict[str, Any] | None:
         rows = self._request(
