@@ -30,38 +30,36 @@ const OVERSCAN = 4;
 
 function PaginationControls({ safePage, totalPages, onPrev, onNext, pageSize, onPageSize, showSize }) {
   return (
-    <div className="flex flex-col items-center gap-3">
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          disabled={safePage <= 1}
-          onClick={onPrev}
-          aria-label="Página anterior"
-          className="h-10 w-10 rounded-2xl glass-effect flex items-center justify-center disabled:opacity-30 active:scale-95 transition"
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <span className="text-sm tabular-nums text-white/70">Página {safePage} / {totalPages}</span>
-        <button
-          type="button"
-          disabled={safePage >= totalPages}
-          onClick={onNext}
-          aria-label="Página siguiente"
-          className="h-10 w-10 rounded-2xl glass-effect flex items-center justify-center disabled:opacity-30 active:scale-95 transition"
-        >
-          <ChevronRightIcon size={18} />
-        </button>
-      </div>
+    <div className="flex items-center justify-center gap-2">
+      <button
+        type="button"
+        disabled={safePage <= 1}
+        onClick={onPrev}
+        aria-label="Página anterior"
+        className="h-8 w-8 rounded-xl glass-effect flex items-center justify-center disabled:opacity-30 active:scale-95 transition"
+      >
+        <ChevronLeft size={16} />
+      </button>
+      <span className="text-[11px] tabular-nums text-white/70">Pág. {safePage}/{totalPages}</span>
+      <button
+        type="button"
+        disabled={safePage >= totalPages}
+        onClick={onNext}
+        aria-label="Página siguiente"
+        className="h-8 w-8 rounded-xl glass-effect flex items-center justify-center disabled:opacity-30 active:scale-95 transition"
+      >
+        <ChevronRightIcon size={16} />
+      </button>
       {showSize && (
         <select
           value={String(pageSize)}
           onChange={(e) => onPageSize(Number(e.target.value))}
           aria-label="Pokémon por página"
-          className="h-9 px-3 rounded-2xl text-xs glass-effect text-white focus:outline-none"
+          className="h-8 px-2 rounded-xl text-[10px] glass-effect text-white focus:outline-none ml-2"
         >
           {PAGE_SIZES.map((n) => (
             <option key={n} value={n} className="bg-[var(--surface)] text-white">
-              {n >= 1000000 ? 'Todos' : `${n} por página`}
+              {n >= 1000000 ? 'Todos' : `${n}`}
             </option>
           ))}
         </select>
@@ -239,29 +237,29 @@ export default function Pokedex({ onBack, onSelect }) {
 
   return (
     <div className="min-h-screen app-screen safe-bottom">
-      {/* Header sticky: capa superior, fondo sólido con glass para que nada se vea a través */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[var(--app-bg)] shadow-[0_16px_36px_-24px_rgba(3,10,26,0.95)]" style={safeTop(20)}>
-        <div className="mx-auto max-w-3xl px-4 pb-4">
-          <div className="flex items-center gap-3 mb-4">
+      {/* Header sticky: MÁS COMPACTO */}
+      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[var(--app-bg)] shadow-[0_16px_36px_-24px_rgba(3,10,26,0.95)]" style={safeTop(12)}>
+        <div className="mx-auto max-w-3xl px-3 pb-2">
+          {/* Logo y back más pequeños */}
+          <div className="flex items-center gap-2 mb-2">
             {onBack && (
               <button onClick={onBack} aria-label="Volver"
-                className="h-11 w-11 rounded-2xl glass-effect flex items-center justify-center hover:bg-white/10 active:scale-95 transition">
-                <ChevronLeft size={20} />
+                className="h-9 w-9 rounded-xl glass-effect flex items-center justify-center hover:bg-white/10 active:scale-95 transition">
+                <ChevronLeft size={18} />
               </button>
             )}
-            <div className="flex items-center gap-3 flex-1 min-w-0">
-              <img src="/logo-ui.png?v=2" alt="Reloadex" className="h-9 w-9 rounded-xl object-cover ring-1 ring-white/15" />
+            <div className="flex items-center gap-2 flex-1 min-w-0">
+              <img src="/logo-ui.png?v=2" alt="Reloadex" className="h-7 w-7 rounded-lg object-cover ring-1 ring-white/15" />
               <div className="min-w-0">
-                <h1 className="truncate text-xl font-semibold tracking-[-0.035em] sm:text-2xl">Reloadex</h1>
-                <p className="truncate text-[11px] font-normal tracking-[0.08em] text-white/50">Pokédex de Pokémon Reloaded</p>
+                <h1 className="truncate text-base font-semibold tracking-[-0.035em]">Pokédex</h1>
               </div>
             </div>
-            <span className="text-xs text-white/50 tabular-nums hidden sm:inline">{filtered.length} Pokémon</span>
+            <span className="text-[10px] text-white/50 tabular-nums hidden sm:inline">{filtered.length}</span>
           </div>
 
-          {/* Buscador */}
-          <div className="relative mb-3">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" size={18} />
+          {/* Buscador más pequeño */}
+          <div className="relative mb-2">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" size={16} />
             <input
               type="search"
               inputMode="search"
@@ -270,65 +268,62 @@ export default function Pokedex({ onBack, onSelect }) {
               placeholder="Nombre o número…"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-12 pl-11 pr-11 rounded-2xl bg-[var(--surface)] border border-white/10 text-white placeholder-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus:outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400/40 transition"
+              className="w-full h-10 pl-10 pr-10 rounded-xl bg-[var(--surface)] border border-white/10 text-sm text-white placeholder-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus:outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400/40 transition"
             />
             {searchTerm && (
               <button onClick={() => setSearchTerm('')} aria-label="Limpiar búsqueda"
-                className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20">
-                <X size={16} />
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20">
+                <X size={14} />
               </button>
             )}
           </div>
 
-          {/* Barra de filtros/orden */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Barra de filtros más compacta */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               onClick={() => setFavoritesOnly((v) => !v)}
               aria-pressed={favoritesOnly}
-              className={`shrink-0 h-10 px-3.5 rounded-2xl border text-xs font-semibold flex items-center gap-1.5 transition ${favoritesOnly ? 'bg-rose-500/90 border-rose-300/40 text-white shadow-[0_6px_18px_rgba(244,63,94,0.30)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}
+              className={`shrink-0 h-8 px-2.5 rounded-xl border text-[10px] font-semibold flex items-center gap-1 transition ${favoritesOnly ? 'bg-rose-500/90 border-rose-300/40 text-white shadow-[0_6px_18px_rgba(244,63,94,0.30)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}
             >
-              <Heart size={15} fill={favoritesOnly ? 'currentColor' : 'none'} />
-              Favoritos{favorites.size ? ` (${favorites.size})` : ''}
+              <Heart size={12} fill={favoritesOnly ? 'currentColor' : 'none'} />
+              <span className="hidden sm:inline">Favoritos</span>
+              {favorites.size > 0 && <span className="sm:hidden">{favorites.size}</span>}
             </button>
             <button onClick={() => setShowTypeFilter(true)}
-              className={`shrink-0 h-10 px-3.5 rounded-2xl border text-xs font-semibold flex items-center gap-1.5 transition ${selectedTypes.length ? 'bg-sky-500/90 border-sky-300/40 text-white shadow-[0_6px_18px_rgba(56,189,248,0.28)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}>
-              <Filter size={15} /> {selectedTypes.length ? selectedTypes.map(typeName).join(' + ') : 'Tipo'}
+              className={`shrink-0 h-8 px-2.5 rounded-xl border text-[10px] font-semibold flex items-center gap-1 transition ${selectedTypes.length ? 'bg-sky-500/90 border-sky-300/40 text-white shadow-[0_6px_18px_rgba(56,189,248,0.28)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}>
+              <Filter size={12} /> {selectedTypes.length ? selectedTypes.map(typeName).join('+') : 'Tipo'}
             </button>
             <button onClick={() => setShowGenFilter(true)}
-              className={`shrink-0 h-10 px-3.5 rounded-2xl border text-xs font-semibold flex items-center gap-1.5 transition ${selectedGeneration ? 'bg-sky-500/90 border-sky-300/40 text-white shadow-[0_6px_18px_rgba(56,189,248,0.28)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}>
-              {selectedGeneration || 'Generación'}
+              className={`shrink-0 h-8 px-2.5 rounded-xl border text-[10px] font-semibold flex items-center gap-1 transition ${selectedGeneration ? 'bg-sky-500/90 border-sky-300/40 text-white shadow-[0_6px_18px_rgba(56,189,248,0.28)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}>
+              Gen {selectedGeneration || 'Todas'}
             </button>
             <select value={formFilter} onChange={(e) => setFormFilter(e.target.value)} aria-label="Forma"
-              className="shrink-0 h-10 px-3.5 rounded-2xl border border-white/10 bg-[var(--surface)] text-xs font-semibold text-white [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-sky-400/50">
-              <option value="all" className="bg-[var(--surface)] text-white">Todas las formas</option>
-              <option value="base" className="bg-[var(--surface)] text-white">Base</option>
-              <option value="mega" className="bg-[var(--surface)] text-white">Mega</option>
-              <option value="forme" className="bg-[var(--surface)] text-white">Formas</option>
+              className="shrink-0 h-8 px-2 rounded-xl border border-white/10 bg-[var(--surface)] text-[10px] font-semibold text-white [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-sky-400/50">
+              <option value="all">Todas</option>
+              <option value="base">Base</option>
+              <option value="mega">Mega</option>
+              <option value="forme">Formas</option>
             </select>
             <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Ordenar"
-              className="shrink-0 h-10 px-3.5 rounded-2xl border border-white/10 bg-[var(--surface)] text-xs font-semibold text-white [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-sky-400/50">
-              <option value="id-asc" className="bg-[var(--surface)] text-white">ID ↑</option>
-              <option value="id-desc" className="bg-[var(--surface)] text-white">ID ↓</option>
-              <option value="name-asc" className="bg-[var(--surface)] text-white">Nombre A-Z</option>
-              <option value="name-desc" className="bg-[var(--surface)] text-white">Nombre Z-A</option>
-              <option value="bst-desc" className="bg-[var(--surface)] text-white">Estadisticas ↓</option>
+              className="shrink-0 h-8 px-2 rounded-xl border border-white/10 bg-[var(--surface)] text-[10px] font-semibold text-white [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-sky-400/50">
+              <option value="id-asc">ID ↑</option>
+              <option value="id-desc">ID ↓</option>
+              <option value="name-asc">A-Z</option>
+              <option value="name-desc">Z-A</option>
+              <option value="bst-desc">Stats ↓</option>
             </select>
           </div>
 
           {activeFilters > 0 && (
             <button onClick={() => { setSelectedTypes([]); setSelectedGeneration(null); setFormFilter('all'); setFavoritesOnly(false); }}
-              className="mt-2 text-[11px] text-sky-300 hover:text-sky-200 underline">Limpiar {activeFilters} filtro(s)</button>
+              className="mt-1.5 text-[10px] text-sky-300 hover:text-sky-200 underline">Limpiar {activeFilters} filtros</button>
           )}
-
-          <div className="mt-2 text-center text-[11px] text-white/45 tabular-nums">
-            Mostrando <span className="text-sky-300 font-semibold">{filtered.length}</span> de {pokemonData.length}
-          </div>
         </div>
       </header>
 
-      {/* Paginación superior: cambia de página sin bajar miles de píxeles */}
+      {/* Paginación superior MÁS PEQUEÑA */}
       {filtered.length > pageSize && (
-        <div className="mx-auto max-w-3xl px-4 pt-4">
+        <div className="mx-auto max-w-3xl px-3 pt-2">
           <PaginationControls
             safePage={safePage}
             totalPages={totalPages}
@@ -342,7 +337,7 @@ export default function Pokedex({ onBack, onSelect }) {
       )}
 
       {/* Lista: se separa del header sticky para que la primera tarjeta quede visible */}
-      <main className="mx-auto max-w-3xl px-4 pt-5 pb-5 sm:pt-6 sm:pb-8">
+      <main className="mx-auto max-w-3xl px-3 pt-3 pb-5">
         <div
           ref={listRef}
           className="relative w-full pt-1"

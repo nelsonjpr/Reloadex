@@ -826,10 +826,10 @@ html {
   width: 46px;
   height: 46px;
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow-float);
-  border: 1px solid var(--border);
+  background: var(--crimson);
+  color: #ffffff;
+  box-shadow: 0 8px 24px -6px var(--crimson-glow);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -846,11 +846,19 @@ html {
 }
 
 .scroll-to-top:hover {
-  color: var(--crimson);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px -6px var(--crimson-glow);
 }
 
 .scroll-to-top:active {
-  transform: translateY(-2px) scale(0.96);
+  transform: translateY(-1px) scale(0.96);
+}
+
+[data-theme='light'] .scroll-to-top {
+  background: var(--crimson);
+  color: #ffffff;
+  box-shadow: 0 8px 24px -6px rgba(220, 38, 38, 0.4);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .glow-red {
@@ -1110,4 +1118,73 @@ html {
   .rx-title {
     font-size: 1.3rem;
   }
+}
+
+/* Correcciones para PokemonDetail en modo claro */
+[data-theme='light'] .pokemon-detail-text,
+[data-theme='light'] .pokemon-stat-label,
+[data-theme='light'] .pokemon-info-text {
+  color: var(--text) !important;
+}
+
+[data-theme='light'] .pokemon-detail-muted {
+  color: var(--text-muted) !important;
+}
+
+[data-theme='light'] .pokemon-detail-subtle {
+  color: var(--text-subtle) !important;
+}
+
+/* Fondo de hero en modo claro (gradiente de tipo) */
+[data-theme='light'] .pokemon-hero-bg {
+  opacity: 0.15 !important;
+}
+
+/* Tabs en modo claro */
+[data-theme='light'] .tab-button {
+  color: var(--text-muted);
+}
+
+[data-theme='light'] .tab-button-active {
+  color: var(--crimson);
+  border-color: var(--crimson);
+}
+
+/* Stats bars en modo claro */
+[data-theme='light'] .stat-bar-bg {
+  background: var(--surface-2);
+}
+
+[data-theme='light'] .stat-value {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Badges y pills en Pokemon Detail modo claro */
+[data-theme='light'] .pokemon-badge {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Botones de acción en modo claro */
+[data-theme='light'] .action-button {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme='light'] .action-button:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+/* Evolution tree en modo claro */
+[data-theme='light'] .evolution-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme='light'] .evolution-arrow {
+  color: var(--text-subtle);
 }
