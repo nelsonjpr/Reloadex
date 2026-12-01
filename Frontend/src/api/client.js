@@ -7,6 +7,17 @@ const VERSION = '/api/v1';
 
 export const apiBaseUrl = API_URL;
 
+async function readJson(response, path) {
+  const contentType = response.headers.get('content-type') || '';
+  if (!/\bjson\b/i.test(contentType)) {
+    throw new Error(
+      `La ruta ${path} devolvió ${contentType || 'contenido no JSON'} en vez de JSON. ` +
+      'Comprueba que VITE_API_URL apunte al backend FastAPI y que el proxy /api esté activo.'
+    );
+  }
+  return response.json();
+}
+
 /**
  * Petición genérica a la API. Devuelve el JSON parseado o lanza un Error con
  * el detalle del backend (formato { detail: '...' } de FastAPI).
@@ -25,7 +36,7 @@ export async function apiRequest(path, options = {}) {
   if (!response.ok) {
     let detail = `Error ${response.status} en ${path}`;
     try {
-      const error = await response.json();
+      const error = await readJson(response, path);
       if (error?.detail) detail = typeof error.detail === 'string' ? error.detail : JSON.stringify(error.detail);
     } catch {
       // Cuerpo no JSON: se conserva el mensaje genérico.
@@ -36,7 +47,7 @@ export async function apiRequest(path, options = {}) {
   }
 
   if (response.status === 204) return null;
-  return response.json();
+  return readJson(response, path);
 }
 
 /** Descarga un dataset completo (la fuente de verdad pasa a ser la API). */

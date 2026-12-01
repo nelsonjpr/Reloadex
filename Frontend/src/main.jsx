@@ -62,7 +62,7 @@ const reportProgress = (loaded, total) => {
 const bootDatasets = async () => {
   const fromApi = await withBootTimeout(
     loadDatasets(reportProgress).then(() => true),
-    6000,
+    12000,
     false,
   )
   if (fromApi) return

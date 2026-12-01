@@ -1,5 +1,5 @@
 /* Reloadex service worker — 100% offline (APK/PWA) */
-const VERSION = 'reloadex-v1.2.0-cache1'; // subir con cada release para invalidar la caché
+const VERSION = 'reloadex-v1.2.1-cache1'; // subir con cada release para invalidar la caché
 // Precarga mínimo: el logo grande y los iconos pesados se descargan bajo
 // demanda (o ya están en el APK), no bloquean el primer render.
 const CORE = [
@@ -33,14 +33,21 @@ self.addEventListener('fetch', (event) => {
   // Incluye JS/CSS, fuentes woff2, JSON, sprites GIF, iconos PNG y gritos MP3.
   const isLocalAsset = /\.(gif|png|jpg|jpeg|webp|svg|ico|wav|mp3|ogg|js|css|json|woff2?|webmanifest)(\?|$)/.test(url.pathname);
   if (isLocalAsset) {
+    const isJsonAsset = /\.json$/.test(url.pathname);
     event.respondWith(
       caches.open(VERSION).then((cache) =>
-        cache.match(request).then((cached) =>
-          cached || fetch(request).then((res) => {
-            if (res.ok) cache.put(request, res.clone());
+        cache.match(request).then(async (cached) => {
+          const cachedType = cached?.headers.get('content-type') || '';
+          if (cached && (!isJsonAsset || /\bjson\b/i.test(cachedType))) return cached;
+          if (cached) await cache.delete(request);
+          return fetch(request).then((res) => {
+            const contentType = res.headers.get('content-type') || '';
+            if (res.ok && (!isJsonAsset || /\bjson\b/i.test(contentType))) {
+              cache.put(request, res.clone());
+            }
             return res;
           })
-        )
+        })
       )
     );
     return;

@@ -1,13 +1,13 @@
 {
   "name": "reloadex",
   "private": true,
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "description": "Reloadex - Pokédex profesional de Pokémon Reloaded (datos fieles al juego; app móvil/APK ready)",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/copyOfflineData.mjs",
-    "preview": "vite preview",
+    "dev": "node scripts/copyOfflineData.mjs && vite",
+    "build": "node scripts/copyOfflineData.mjs && vite build",
+    "preview": "vite preview --config vite.preview.config.js",
     "build:abilities": "node scripts/buildAbilities.mjs",
     "build:learnsets": "node scripts/buildLearnsets.mjs",
     "build:objetos": "node scripts/buildObjectLocations.mjs",

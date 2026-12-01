@@ -61,5 +61,12 @@ export async function readBundledDataset(name) {
   const url = `${base}/datasets/${encodeURIComponent(name)}.json`;
   const response = await fetch(url, { cache: 'force-cache' });
   if (!response.ok) throw new Error(`Snapshot local no disponible (${response.status})`);
+  const contentType = response.headers.get('content-type') || '';
+  if (!/\bjson\b/i.test(contentType)) {
+    throw new Error(
+      `El snapshot ${name}.json devolvió ${contentType || 'contenido no JSON'}. ` +
+      'Comprueba que la app se haya construido con los archivos de dist/datasets.'
+    );
+  }
   return response.json();
 }

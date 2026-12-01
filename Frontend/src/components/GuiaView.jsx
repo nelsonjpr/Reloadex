@@ -170,18 +170,17 @@ const GuiaView = ({ onBack, target = null }) => {
     });
   }, []);
 
-  if (loading || !guideData) {
-    return <LoadingSpinner message="Cargando guía..." />;
-  }
-
-  const chapters = guideData.chapters;
+  const chapters = guideData?.chapters || [];
   const [region, setRegion] = useState(target ? 'Todo' : 'Star');
   const [phase, setPhase] = useState('Todo');
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
   const [open, setOpen] = useState(target?.chapterId || 'liga-star');
   const [indexOpen, setIndexOpen] = useState(false);
-  const index = useMemo(() => chapters.map((c) => ({ id: c.id, text: chapterText(c) })), []);
+  const index = useMemo(
+    () => chapters.map((chapter) => ({ id: chapter.id, text: chapterText(chapter) })),
+    [chapters],
+  );
   const indexText = useMemo(
     () => new globalThis.Map(index.map((entry) => [entry.id, entry.text])),
     [index],
@@ -225,10 +224,14 @@ const GuiaView = ({ onBack, target = null }) => {
   };
 
   useEffect(() => {
-    if (!target?.chapterId) return undefined;
+    if (!guideData || !target?.chapterId) return undefined;
     const timer = window.setTimeout(() => scrollToTarget(target.chapterId, target.sectionId), 120);
     return () => window.clearTimeout(timer);
-  }, [target]);
+  }, [target, guideData]);
+
+  if (loading || !guideData) {
+    return <LoadingSpinner message="Cargando guía..." />;
+  }
 
   const regionOptions = ['Todo', ...guideData.regions.map((r) => REGION_LABEL[r] || r)];
   const phaseOptions = ['Todo', 'inicio', 'medalla', 'liga', 'misiones', 'final'];
