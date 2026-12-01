@@ -13,7 +13,7 @@ import {
 import { pokemonData } from '../data/pokemon';
 import { abilityNameEs } from '../data/abilityNames.es';
 import { getAbility } from '../data/abilities';
-import { effectivenessGroups, formatMultiplier } from '../data/typeChart';
+import { effectivenessGroups } from '../data/typeChart';
 import EvolutionTree, { normalizeLink } from './EvolutionTree';
 import { safeTop } from '../utils/safeArea';
 import { getFormGroup } from '../utils/formGroups';
@@ -25,6 +25,7 @@ import {
   FAVORITES_EVENT,
 } from '../utils/favoritesStorage';
 import PokemonEditModal from './PokemonEditModal';
+import PokemonAreaMap from './PokemonAreaMap';
 
 const PokemonMovesPanel = lazy(() => import('./PokemonMovesPanel'));
 
@@ -170,8 +171,8 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
   const types = Array.isArray(pokemon?.types) ? pokemon.types : [];
   const hasTypes = types.length > 0;
   const typeKey = types.join(',');
-  const { weaknesses, resistances } = useMemo(
-    () => (hasTypes ? effectivenessGroups(types) : { weaknesses: [], resistances: [] }),
+  const { weaknesses, strengths } = useMemo(
+    () => (hasTypes ? effectivenessGroups(types) : { weaknesses: [], strengths: [] }),
     [typeKey, hasTypes],
   );
   const variants = Array.isArray(pokemon?.variants) ? pokemon.variants : [];
@@ -270,7 +271,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
   };
 
   const abilities = Array.isArray(pokemon.abilities) ? pokemon.abilities : [];
-  const hasBreeding = !!(pokemon.eggGroups?.length || pokemon.eggSteps || pokemon.growthRate);
+  const hasBreeding = !!(pokemon.eggGroups?.length || pokemon.eggSteps || pokemon.growthRate || pokemon.captureRate != null || pokemon.baseExperience != null || pokemon.genderRatio);
 
   return (
     <>
@@ -683,20 +684,6 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                   )}
                 </AnimatePresence>
 
-                {/* Crianza y crecimiento (solo si el registro lo contiene) */}
-                {hasBreeding && (
-                  <Card>
-                    <SectionTitle icon={Egg} color={primary}>Crianza y crecimiento</SectionTitle>
-                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                      {pokemon.eggGroups?.length > 0 && (
-                        <Info label="Grupos huevo" value={pokemon.eggGroups.map(eggName).join(', ')} />
-                      )}
-                      {pokemon.eggSteps && <Info label="Pasos de eclosión" value={String(pokemon.eggSteps)} />}
-                      {pokemon.growthRate && <Info label="Crecimiento" value={growthName(pokemon.growthRate)} />}
-                    </div>
-                  </Card>
-                )}
-
                 {/* Formas */}
                 <Card>
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -865,6 +852,32 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                   </Card>
                 )}
 
+                {/* Datos de crianza del juego, debajo de las estadísticas base. */}
+                {hasBreeding && (
+                  <Card>
+                    <SectionTitle icon={Egg} color={primary}>Cría y crecimiento</SectionTitle>
+                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                      {pokemon.eggGroups?.length > 0 && (
+                        <Info label="Grupos huevo" value={pokemon.eggGroups.map(eggName).join(', ')} />
+                      )}
+                      {pokemon.eggSteps != null && <Info label="Pasos para eclosionar" value={Number(pokemon.eggSteps).toLocaleString('es-ES')} />}
+                      {pokemon.genderRatio && <Info label="Género" value={`${pokemon.genderRatio.male}% macho · ${pokemon.genderRatio.female}% hembra`} />}
+                      {pokemon.growthRate && <Info label="Crecimiento" value={growthName(pokemon.growthRate)} />}
+                    </div>
+                  </Card>
+                )}
+
+                {pokemon.captureRate != null || pokemon.baseExperience != null || pokemon.happiness != null ? (
+                  <Card>
+                    <SectionTitle icon={Activity} color={primary}>Otras estadísticas</SectionTitle>
+                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                      {pokemon.captureRate != null && <Info label="Ratio de captura" value={String(pokemon.captureRate)} />}
+                      {pokemon.baseExperience != null && <Info label="Experiencia base" value={String(pokemon.baseExperience)} />}
+                      {pokemon.happiness != null && <Info label="Felicidad" value={String(pokemon.happiness)} />}
+                    </div>
+                  </Card>
+                ) : null}
+
                 {/* Fortalezas y debilidades */}
                 {hasTypes && (
                   <Card>
@@ -872,22 +885,24 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                     <div className="mt-4 grid gap-4 sm:grid-cols-2">
                       <div className="rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.06] p-4">
                         <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-300">
-                          <ShieldCheck size={15} /> Fortalezas
+                          <ShieldCheck size={15} /> Fortalezas ofensivas
                         </div>
+                        <p className="mb-3 text-xs text-white/55">Tipos a los que sus ataques son supereficaces.</p>
                         <div className="flex flex-wrap gap-2">
-                          {resistances.map(([type, multiplier]) => (
-                            <MultiplierChip key={type} type={type} multiplier={multiplier} />
-                          ))}
+                          {strengths.length
+                            ? strengths.map((type) => <MultiplierChip key={type} type={type} />)
+                            : <span className="text-xs text-white/55">Ninguna por tipo.</span>}
                         </div>
                       </div>
                       <div className="rounded-2xl border border-rose-400/20 bg-rose-400/[0.06] p-4">
                         <div className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-rose-300">
                           <ShieldAlert size={15} /> Debilidades
                         </div>
+                        <p className="mb-3 text-xs text-white/55">Tipos cuyos ataques le hacen más daño.</p>
                         <div className="flex flex-wrap gap-2">
-                          {weaknesses.map(([type, multiplier]) => (
-                            <MultiplierChip key={type} type={type} multiplier={multiplier} />
-                          ))}
+                          {weaknesses.length
+                            ? weaknesses.map(([type]) => <MultiplierChip key={type} type={type} />)
+                            : <span className="text-xs text-white/55">Ninguna.</span>}
                         </div>
                       </div>
                     </div>
@@ -915,7 +930,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                 transition={{ duration: 0.18 }}
                 className="mt-4 flex flex-col gap-4 pb-6"
               >
-                <PokemonAreaPanel areaInfo={areaInfo} primary={primary}
+                <PokemonAreaPanel areaInfo={areaInfo} pokemonId={id} primary={primary}
                   editMode={editMode} onEditArea={() => openEditor('area')} />
               </motion.div>
             )}
@@ -957,25 +972,32 @@ function MomentBadge({ when }) {
   );
 }
 
-function PokemonAreaPanel({ areaInfo, primary, editMode, onEditArea }) {
+function PokemonAreaPanel({ areaInfo, pokemonId, primary, editMode, onEditArea }) {
   const wild = Array.isArray(areaInfo?.wild) ? areaInfo.wild : [];
   const trades = Array.isArray(areaInfo?.trades) ? areaInfo.trades : [];
   const notes = Array.isArray(areaInfo?.notes) ? areaInfo.notes : [];
+  const mapZones = [
+    ...wild.map((loc) => loc.zone),
+    ...trades.map((trade) => trade.place),
+  ];
   const pencil = editMode
     ? <EditPencil onClick={onEditArea} label="Editar área" />
     : null;
 
   if (!wild.length && !trades.length && !notes.length) {
     return (
-      <Card>
-        <div className="flex items-center justify-between gap-2">
-          <SectionTitle icon={MapPin} color={primary}>Área</SectionTitle>
-          {pencil}
-        </div>
-        <p className="mt-4 text-sm leading-7 text-white/60">
-          No hay una zona de captura ni un intercambio disponible para esta entrada en los datos del juego.
-        </p>
-      </Card>
+      <>
+        <Card>
+          <div className="flex items-center justify-between gap-2">
+            <SectionTitle icon={MapPin} color={primary}>Área</SectionTitle>
+            {pencil}
+          </div>
+          <p className="mt-4 text-sm leading-7 text-white/60">
+            No hay una zona de captura ni un intercambio disponible para esta entrada en los datos del juego.
+          </p>
+        </Card>
+        <PokemonAreaMap zones={[]} pokemonId={pokemonId} unknownFallback />
+      </>
     );
   }
 
@@ -1014,6 +1036,10 @@ function PokemonAreaPanel({ areaInfo, primary, editMode, onEditArea }) {
           </div>
         </Card>
       )}
+
+      {mapZones.some(Boolean)
+        ? <PokemonAreaMap zones={mapZones} pokemonId={pokemonId} />
+        : <PokemonAreaMap zones={[]} pokemonId={pokemonId} unknownFallback />}
 
       {trades.length > 0 && (
         <Card>
@@ -1116,7 +1142,7 @@ function Info({ icon: Icon, label, value, color }) {
   );
 }
 
-function MultiplierChip({ type, multiplier }) {
+function MultiplierChip({ type }) {
   const color = typeColor(type);
   return (
     <span
@@ -1124,9 +1150,6 @@ function MultiplierChip({ type, multiplier }) {
       style={{ background: `${color}33`, borderColor: `${color}aa` }}
     >
       <span>{typeName(type)}</span>
-      <span className="rounded-full bg-black/35 px-2 py-0.5 font-semibold tabular-nums">
-        {formatMultiplier(multiplier)}
-      </span>
     </span>
   );
 }

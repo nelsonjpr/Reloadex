@@ -1,0 +1,1 @@
+if(instance_exists((17))){if((17).TURNOS=true)exit;} if(!instance_exists((4)))exit; speed=vel; direction=random(360); ex(9373,direction); ex(9407,mira); ex(6915,global.pkmn1[global.actual1]); 

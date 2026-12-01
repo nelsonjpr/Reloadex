@@ -15,6 +15,7 @@
 // =============================================================
 
 import { getDataset } from '../api/store';
+import gameLifeStats from './gameLifeStats.json';
 
 let reloadexData = getDataset('reloadex');
 // import { pokemonData as officialData } from './pokemon.original.backup.js';
@@ -123,6 +124,7 @@ function rebuildPokemonData() {
     pokemonData.length,
     ...reloadexData.map((p) => ({
       ...p,
+      ...gameLifeStats[String(p.id)],
       id: Number(p.id),
       types: typesFor(p),
       generation: p.generation || generationForPokemon(p),

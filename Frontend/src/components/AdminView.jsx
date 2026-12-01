@@ -6,6 +6,7 @@ import { typeTranslations } from '../data/typeMeta';
 import { getDataset } from '../api/store';
 import { APP_VERSION } from '../data/appInfo';
 import { readPublishedVersion } from '../utils/updater';
+import MapLocationAdmin from './MapLocationAdmin';
 import {
   adminFetch,
   enterAdminMode,
@@ -231,17 +232,19 @@ export default function AdminView({ onBack, onNavigate }) {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const manifestInfo = await readPublishedVersion();
-      if (!alive) return;
-      setPublishedVersion(manifestInfo);
+      const manifestPromise = readPublishedVersion().catch(() => null);
       try {
         const me = await getAdminSession();
         if (!alive) return;
         setSession(me);
+        setChecking(false);
         if (me) {
-          await enterAdminMode();
-          await loadPending(manifestInfo);
+          enterAdminMode().catch((error) => setStatus(`No se pudieron cargar los cambios pendientes: ${error.message}`));
+          loadPending().catch((error) => setStatus(`No se pudo cargar el estado de publicación: ${error.message}`));
         }
+        manifestPromise.then((manifestInfo) => {
+          if (alive) setPublishedVersion(manifestInfo);
+        });
       } catch {
         // Sin sesión previa se muestra el formulario de acceso.
       } finally {
@@ -270,9 +273,9 @@ export default function AdminView({ onBack, onNavigate }) {
       await login(email, password);
       const me = await getAdminSession();
       setSession(me);
-      await enterAdminMode();
-      await loadPending(publishedVersion);
-      setStatus('');
+      enterAdminMode().catch((error) => setStatus(`No se pudieron cargar los cambios pendientes: ${error.message}`));
+      try { await loadPending(publishedVersion); setStatus(''); }
+      catch (error) { setStatus(`No se pudo cargar el estado de publicación: ${error.message}`); }
     } catch (error) {
       setStatus(`Error: ${error.message}`);
     } finally {
@@ -440,6 +443,7 @@ export default function AdminView({ onBack, onNavigate }) {
               description={description} busy={busy}
               onDescription={setDescription} onPublish={publish} onDiscard={discard}
             />
+            <MapLocationAdmin onStatus={setStatus} />
             <button type="button" onClick={() => onNavigate?.('pokedex')}
               className="pill cyber-panel--interactive flex w-full items-center justify-center gap-2 !py-2 text-sm font-bold text-white">
               <Pencil size={16} /> Abrir Pokédex y editar

@@ -16,6 +16,7 @@ from app.schemas.admin import (
     AbilityPatch,
     DatasetPatch,
     ItemPatch,
+    MapLocationsPatch,
     MovePatch,
     PokemonPatch,
     PublishRequest,
@@ -108,6 +109,32 @@ def admin_dataset(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Dataset '{name}' no encontrado",
         ) from exc
+
+
+@router.get("/map-locations")
+def admin_map_locations(
+    user: dict = Depends(require_admin), storage=Depends(get_storage),
+) -> dict[str, Any]:
+    pending = storage.list_pending_changes().get("datasets", {}).get("pokemonAreas", {})
+    if "map_locations" in pending:
+        return pending["map_locations"]
+    if "document" in pending:
+        return pending["document"].get("mapLocations") or {}
+    return storage.get_document("pokemonAreas").get("mapLocations") or {}
+
+
+@router.patch("/map-locations")
+def patch_admin_map_locations(
+    body: MapLocationsPatch,
+    user: dict = Depends(require_admin),
+    storage=Depends(get_storage),
+) -> dict[str, Any]:
+    locations = {
+        key: [rect.model_dump() for rect in rectangles]
+        for key, rectangles in body.map_locations.items()
+    }
+    storage.upsert_pending_change("datasets", "pokemonAreas", {"map_locations": locations})
+    return {"ok": True, "pending": True, "locations": len(locations)}
 
 
 @router.patch("/pokemon/{pokemon_id}")

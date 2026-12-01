@@ -34,7 +34,7 @@ const esDescriptions = readText('es/txt_abilities_desc.dll');
 const orderEs = readText('es/ordenNameAbility.dll');
 const orderEn = readText('en/ordenNameAbility.dll');
 
-const EXPECTED = 314;
+const EXPECTED = esNames.length;
 for (const [label, lines] of Object.entries({
   'es/txt_abilities.dll': esNames,
   'en/txt_abilities.dll': enNames,
@@ -197,7 +197,7 @@ for (const section of sections) {
   console.log(`[PokemonHabilidad] ${section.label}: ${parsed} reglas`);
 }
 
-// El script del juego no contempla algunas entradas añadidas en Beta 1.9.2.2.
+// El script anterior no contempla algunas entradas añadidas en Beta 1.9.3.
 // Se completan solo con habilidades cuyo nombre existe en el DLL del juego,
 // usando la asignación oficial de esas especies (las formas de Ogerpon y
 // Terapagos conservan la habilidad de su forma base/transformación).
@@ -220,6 +220,8 @@ const CURATED_ASSIGNMENTS = {
   2421: [['Teraform Zero', false]],
   100993: [['Soul-Heart', false]],
   102237: [['Unseen Fist', false]],
+  // Añadida oficialmente en 1.9.3 para Mega-Lucario Z.
+  200448: [['Aura Guard', false]],
 };
 
 const assignments = {};
@@ -242,7 +244,7 @@ const assignmentSources = Object.fromEntries(Object.keys(assignments).map((id) =
 const idByCatalogKey = new Map(catalog.map((a) => [a.key, a.id]));
 for (const [rawId, list] of Object.entries(CURATED_ASSIGNMENTS)) {
   const id = Number(rawId);
-  if (assignments[id]) continue;
+  if (assignments[id] && id !== 200448) continue;
   const resolved = list.map(([key, hidden]) => {
     const abilityId = idByCatalogKey.get(key);
     if (!abilityId) throw new Error(`Curaduría ${id}: "${key}" no existe en el DLL del juego`);

@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const repo = path.resolve(import.meta.dirname, '..');
 const gameDir = process.env.GAME_DIR
-  || 'D:/reloaded/Proyecto Reloaded The Last Beta 1.9.2.2 Full';
+  || 'D:/Juegos/Proyecto Reloaded The Last Beta 1.9.3 Full';
 const trainerDir = path.join(gameDir, 'data', 'trainer');
 const csvPath = path.join(repo, 'scripts', 'data', 'faces.csv');
 const outDir = path.join(repo, 'public', 'caras');

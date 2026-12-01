@@ -125,6 +125,17 @@ class DatasetPatch(StrictModel):
     document: Any
 
 
+class MapRectangle(StrictModel):
+    x: float = Field(ge=0, le=1280)
+    y: float = Field(ge=0, le=720)
+    width: float = Field(gt=0, le=1280)
+    height: float = Field(gt=0, le=720)
+
+
+class MapLocationsPatch(StrictModel):
+    map_locations: dict[str, list[MapRectangle]]
+
+
 class PublishRequest(StrictModel):
     # Opcional: si no se envía, se publica con la versión actual de la app.
     version: str | None = Field(default=None, max_length=40)

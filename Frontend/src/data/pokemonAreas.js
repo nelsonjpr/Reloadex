@@ -5,6 +5,7 @@
 //   npm run build:areas
 // La app solo lee el JSON generado; nunca inventa ubicaciones.
 import { getDataset } from '../api/store';
+import { dedupeWildLocations } from './wildLocations';
 
 const asArray = (value) => (Array.isArray(value) ? value : []);
 const text = (value) => (value == null ? '' : String(value).trim());
@@ -24,7 +25,7 @@ const baseIdOf = (value) => {
   return n - offset;
 };
 
-const normalizeWild = (entry) => asArray(entry.wild || entry.encounters || entry.capturas)
+const normalizeWild = (entry) => dedupeWildLocations(asArray(entry.wild || entry.encounters || entry.capturas)
   .map((item) => {
     const zone = firstText(item, ['zone', 'place', 'area', 'lugar', 'zona', 'ruta']);
     const detail = firstText(item, ['detail', 'method', 'via', 'metodo', 'descripcion']);
@@ -34,7 +35,7 @@ const normalizeWild = (entry) => asArray(entry.wild || entry.encounters || entry
     if (!zone && !detail && !when && !level) return null;
     return { zone, detail, when, method: method || detail, level };
   })
-  .filter(Boolean);
+  .filter(Boolean));
 
 const normalizeTrades = (entry) => asArray(entry.trades || entry.intercambios)
   .map((item) => {

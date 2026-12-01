@@ -157,6 +157,9 @@ def build_dataset(name: str, storage: Any, pending: bool = False) -> Any:
         patch = pending_rows.get("datasets", {}).get(name, {})
         if "document" in patch:
             document = patch["document"]
+        if name == "pokemonAreas" and "map_locations" in patch:
+            document = dict(document)
+            document["mapLocations"] = patch["map_locations"]
     overrides = {
         table: storage.list_entity_overrides(table)
         for table in DATASET_TABLES.get(name, ())

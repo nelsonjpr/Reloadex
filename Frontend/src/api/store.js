@@ -32,6 +32,30 @@ export const DATASET_NAMES = Object.freeze([
 
 const datasets = new Map();
 
+const GAME_LIFE_FIELDS = ['eggGroups', 'eggSteps', 'growthRate', 'captureRate'];
+
+// Estos campos proceden de las tablas del juego y pueden no existir todavía
+// en una copia remota/caché anterior del catálogo. El snapshot incluido en la
+// app los completa sin pisar el resto de los datos editables del servidor.
+async function completeGameLifeStats(name, document) {
+  if (name !== 'reloadex' || !Array.isArray(document)) return document;
+  try {
+    const bundled = await readBundledDataset(name);
+    const byId = new Map(bundled.map((row) => [String(row.id), row]));
+    return document.map((row) => {
+      const source = byId.get(String(row.id));
+      if (!source) return row;
+      const completed = { ...row };
+      for (const field of GAME_LIFE_FIELDS) {
+        if (source[field] !== undefined) completed[field] = source[field];
+      }
+      return completed;
+    });
+  } catch {
+    return document;
+  }
+}
+
 /** Lectura síncrona. Lanza si el dataset aún no se ha cargado. */
 export function getDataset(name) {
   if (!datasets.has(name)) {
@@ -58,7 +82,7 @@ export function isDatasetLoaded(name) {
  */
 async function loadDataset(name, options = {}) {
   try {
-    const document = await fetchDataset(name, options);
+    const document = await completeGameLifeStats(name, await fetchDataset(name, options));
     // Los borradores del admin no deben ensuciar la caché offline de los usuarios.
     // La escritura es best-effort: si IndexedDB se queda colgada, el arranque
     // no debe esperar a que termine para mostrar la interfaz.
@@ -69,9 +93,9 @@ async function loadDataset(name, options = {}) {
   } catch (apiError) {
     if (options.draft) throw apiError;
     const cached = await readCachedDataset(name).catch(() => null);
-    if (cached !== null) return cached;
+    if (cached !== null) return completeGameLifeStats(name, cached);
     const bundled = await readBundledDataset(name).catch(() => null);
-    if (bundled !== null) return bundled;
+    if (bundled !== null) return completeGameLifeStats(name, bundled);
     throw apiError;
   }
 }

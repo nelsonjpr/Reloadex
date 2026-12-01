@@ -157,7 +157,7 @@ const items = ITEMS.map((name, i) => {
 // duplicar las rutas que ya hubiera extraído el GML.
 const itemsByName = new Map(items.map((item) => [item.name, item]));
 let curatedMegaLocations = 0;
-for (const [rawName, zone, detail] of MEGA_STONE_LOCATIONS) {
+for (const [rawName, zone, detail, curatedMethod] of MEGA_STONE_LOCATIONS) {
   const item = itemsByName.get(String(rawName).trim());
   if (!item) {
     console.warn(`[Reloadex] megapiedra no encontrada en txt_obj.dll: ${rawName}`);
@@ -177,8 +177,10 @@ for (const [rawName, zone, detail] of MEGA_STONE_LOCATIONS) {
     y: null,
     num: null,
     qty: 1,
-    method: 'En el suelo',
-    source: 'Guía de megapiedras de Pokémon Reloaded',
+    method: curatedMethod || 'En el suelo',
+    source: curatedMethod
+      ? 'Diálogo del especialista de megapiedras de Reloaded 1.9.3'
+      : 'Guía de megapiedras de Pokémon Reloaded',
   });
   item.locations.sort((a, b) => a.zone.localeCompare(b.zone, 'es') || a.room - b.room || a.num - b.num);
   curatedMegaLocations += 1;

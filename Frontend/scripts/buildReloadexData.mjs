@@ -37,14 +37,17 @@ import { dexTextForId } from './dexTextMap.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(__dirname, '..');
-const GAME_DATA = process.env.RELOADEX_GAME_DATA || 'D:\\Juegos\\Reloaded\\data';
+const GAME_DATA = process.env.RELOADEX_GAME_DATA || 'D:\\Juegos\\Proyecto Reloaded The Last Beta 1.9.3 Full\\data';
 // Los gritos de la serie extraídos por fans se mantienen en esta carpeta, que el
 // usuario actualiza. Se sincroniza a public/cries en cada build de datos.
 const CRIES_SOURCE = process.env.RELOADEX_CRIES_DATA
-  || 'D:\\reloaded\\Proyecto Reloaded The Last Beta 1.9.2.2 Full\\data\\audio\\grito';
+  || path.join(GAME_DATA, 'audio', 'grito');
 const PUBLIC = path.join(PROJECT, 'public');
 const SRC_DATA = path.join(PROJECT, 'src', 'data');
 const GAME_BASE_STATS = JSON.parse(fs.readFileSync(path.join(SRC_DATA, 'gameBaseStats.json'), 'utf8')).stats;
+// El extractor de stats corresponde a 1.9.2.2. Hasta extraer las tablas del
+// EXE 1.9.3, no mostramos stats base como si fueran los valores de estas megas.
+const UNEXTRACTED_193_MEGA_STATS = new Set([100952, 102356, 102398, 102399]);
 
 const OUT_JSON = path.join(SRC_DATA, 'reloadex.json');
 // Índice para la lista/team/árbol: sin descripciones, habilidades ni metadatos
@@ -126,7 +129,7 @@ const syncCries = () => {
   return copied;
 };
 
-const syncedCries = syncCries();
+const syncedCries = process.env.RELOADEX_SYNC_CRIES === '0' ? 0 : syncCries();
 
 const isPlaceholderName = (name, id) => {
   if (!name) return true;
@@ -309,8 +312,18 @@ const baseOfVariant = (id) => {
 // Se lee la copia ORIGINAL (no el pokemon.js reescrito que ya importa reloadex.json).
 const backupPath = path.join(SRC_DATA, 'pokemon.original.backup.js');
 const pokemonJsPath = fs.existsSync(backupPath) ? backupPath : path.join(SRC_DATA, 'pokemon.js');
-const mod = await import(pathToFileURL(pokemonJsPath).href + `?t=${Date.now()}`);
-const existing = Array.isArray(mod.pokemonData) ? mod.pokemonData : [];
+let existing = [];
+if (fs.existsSync(backupPath)) {
+  const mod = await import(pathToFileURL(backupPath).href + `?t=${Date.now()}`);
+  existing = Array.isArray(mod.pokemonData) ? mod.pokemonData : [];
+} else if (fs.existsSync(OUT_JSON)) {
+  // El archivo de salida ya es la fuente local de las fichas heredadas. Leerlo
+  // como JSON evita cargar módulos React/Vite y hace que el generador corra en Node.
+  existing = JSON.parse(fs.readFileSync(OUT_JSON, 'utf8'));
+} else {
+  const mod = await import(pathToFileURL(pokemonJsPath).href + `?t=${Date.now()}`);
+  existing = Array.isArray(mod.pokemonData) ? mod.pokemonData : [];
+}
 
 const normName = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
@@ -611,9 +624,10 @@ for (const id of [...allIds].sort((a, b) => a - b)) {
   // buildGameBaseStats.mjs. Las fichas heredadas solo se usan si el juego no
   // define las seis stats para esa ID (no se inventa ningún valor).
   const gameStats = GAME_BASE_STATS[String(id)] || GAME_BASE_STATS[id] || null;
-  const statEntry = gameStats || (byName?.stats ? byName : null) || (exReal?.stats ? exReal : null)
-    || (baseTypeEntry?.stats ? baseTypeEntry : null)
-    || (form !== 'base' && baseRealOK?.stats ? baseRealOK : null);
+  const statEntry = UNEXTRACTED_193_MEGA_STATS.has(id) ? null
+    : gameStats || (byName?.stats ? byName : null) || (exReal?.stats ? exReal : null)
+      || (baseTypeEntry?.stats ? baseTypeEntry : null)
+      || (form !== 'base' && baseRealOK?.stats ? baseRealOK : null);
   const s = statEntry?.stats || statEntry || null;
   const statsObj = s ? {
     hp: num(s.hp, 0), attack: num(s.attack, 0), defense: num(s.defense, 0),
@@ -621,11 +635,12 @@ for (const id of [...allIds].sort((a, b) => a - b)) {
     speed: num(s.speed, 0),
   } : null;
   const statsSource = gameStats ? 'game-gml'
-    : (statsObj
+    : (UNEXTRACTED_193_MEGA_STATS.has(id) ? 'unavailable-new-game-gml'
+      : (statsObj
       ? (byName?.stats ? 'official-name-matched'
         : (nameMatchesLegacy && exReal?.stats ? 'official-base'
           : (exReal?.stats ? 'inferred-slot' : 'inferred-base')))
-      : 'unknown');
+      : 'unknown'));
 
   const abilityEntry = byName || (nameMatchesLegacy ? exReal : null) || null;
   const resolvedAbilities = abilitiesForGameId(id, name, baseForm, abilityEntry?.abilities);

@@ -2,14 +2,14 @@
   "version": 2,
   "source": "GML de Pokémon Reloaded (AparicionSalvajes, Intercambiador*, CreateNPC*, CreateDoors) + txt_menu/txt_places/txt_character + NameLugar + Guía de Obtención",
   "stats": {
-    "pokemon": 1171,
-    "wildEntries": 9077,
+    "pokemon": 1175,
+    "wildEntries": 9081,
     "trades": 12,
-    "zones": 200,
+    "zones": 201,
     "guide": {
       "entries": 118,
       "addedZones": 21,
-      "addedNotes": 8,
+      "addedNotes": 2,
       "unresolved": 0,
       "unresolvedNames": []
     },
@@ -14551,7 +14551,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Isla Viento, tras vencer a todos los Pokémon Boss (Glalie y Froslass) y acomodar todas las rocas de la cueva, en el fondo de la cueva.",
         "Para que aparezca, en tu equipo no podrás llevar Pokémon Legendarios y deberás dirigirte al Bosque Mental, en Isla Espíritu. Para esto habremos conseguido el 7.º Pétalo de Alola de parte de Denio. Luego derrotaremos a todos los Pokémon Boss que se encuentran en ambas zonas del bosque sin salir de este y volveremos a la parte de inicio, donde Articuno estará esperándonos."
       ]
     },
@@ -14559,7 +14558,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Isla Energía, tras vencer a todos los Pokémon Boss (Electrode y Magneton), aparece en la esquina superior derecha.",
         "Para que aparezca, en tu equipo no podrás llevar Pokémon Legendarios y deberás dirigirte al Abismo Perdido, en Isla Espíritu. Luego derrotaremos a todos los Pokémon Boss que se encuentran en ambas zonas del abismo sin salir de este y volveremos a la parte de inicio, donde Zapdos Galar estará esperándonos."
       ]
     },
@@ -14567,7 +14565,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Isla Calor, tras vencer a todos los Pokémon Boss (Golem y Golem de Alola) y acomodar todas las rocas de la cueva, en el fondo de la cueva.",
         "Para que aparezca, en tu equipo no podrás llevar Pokémon Legendarios; necesitarás haber conseguido la 2.ª Medalla de Kalos y dirigirte al Monte Fénix en Isla Nebulosa, a la derecha de Costa Cetácea. Una vez allí deberás derrotar a todos los Pokémon Boss de la zona y entonces Moltres de Galar aparecerá en la zona más a la derecha del lugar. Para moverte necesitarás un Pokémon que sepa usar Treparrocas."
       ]
     },
@@ -14936,7 +14933,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Calle Victoria, solo si has ganado la octava medalla de Kanto y has liberado a Mewthree del Team Rocket.",
         "En la Cueva Retaguardia, tras conseguir al menos 5 victorias consecutivas en cada modalidad de todos los pisos de la Torre del Frente."
       ]
     },
@@ -61913,6 +61909,66 @@
       "trades": [],
       "notes": []
     },
+    "2158": {
+      "wild": [
+        {
+          "zone": "Templo Passimian (Isla Llanos)",
+          "detail": "Evento de captura de los Pendientes Star",
+          "when": "Tras entregar los Pendientes Star y vencer a Llanos",
+          "level": "",
+          "weight": null
+        }
+      ],
+      "trades": [],
+      "notes": [
+        "Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos."
+      ]
+    },
+    "2159": {
+      "wild": [
+        {
+          "zone": "Templo Passimian (Isla Llanos)",
+          "detail": "Evento de captura de los Pendientes Star",
+          "when": "Tras entregar los Pendientes Star y vencer a Llanos",
+          "level": "",
+          "weight": null
+        }
+      ],
+      "trades": [],
+      "notes": [
+        "Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos."
+      ]
+    },
+    "2162": {
+      "wild": [
+        {
+          "zone": "Templo Passimian (Isla Llanos)",
+          "detail": "Evento de captura de los Pendientes Star",
+          "when": "Tras entregar los Pendientes Star y vencer a Llanos",
+          "level": "",
+          "weight": null
+        }
+      ],
+      "trades": [],
+      "notes": [
+        "Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos."
+      ]
+    },
+    "2163": {
+      "wild": [
+        {
+          "zone": "Templo Passimian (Isla Llanos)",
+          "detail": "Evento de captura de los Pendientes Star",
+          "when": "Tras entregar los Pendientes Star y vencer a Llanos",
+          "level": "",
+          "weight": null
+        }
+      ],
+      "trades": [],
+      "notes": [
+        "Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos."
+      ]
+    },
     "2230": {
       "wild": [
         {
@@ -62013,7 +62069,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Isla Viento, tras vencer a todos los Pokémon Boss (Glalie y Froslass) y acomodar todas las rocas de la cueva, en el fondo de la cueva.",
         "Para que aparezca, en tu equipo no podrás llevar Pokémon Legendarios y deberás dirigirte al Bosque Mental, en Isla Espíritu. Para esto habremos conseguido el 7.º Pétalo de Alola de parte de Denio. Luego derrotaremos a todos los Pokémon Boss que se encuentran en ambas zonas del bosque sin salir de este y volveremos a la parte de inicio, donde Articuno estará esperándonos."
       ]
     },
@@ -62021,7 +62076,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Isla Energía, tras vencer a todos los Pokémon Boss (Electrode y Magneton), aparece en la esquina superior derecha.",
         "Para que aparezca, en tu equipo no podrás llevar Pokémon Legendarios y deberás dirigirte al Abismo Perdido, en Isla Espíritu. Luego derrotaremos a todos los Pokémon Boss que se encuentran en ambas zonas del abismo sin salir de este y volveremos a la parte de inicio, donde Zapdos Galar estará esperándonos."
       ]
     },
@@ -62029,7 +62083,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Isla Calor, tras vencer a todos los Pokémon Boss (Golem y Golem de Alola) y acomodar todas las rocas de la cueva, en el fondo de la cueva.",
         "Para que aparezca, en tu equipo no podrás llevar Pokémon Legendarios; necesitarás haber conseguido la 2.ª Medalla de Kalos y dirigirte al Monte Fénix en Isla Nebulosa, a la derecha de Costa Cetácea. Una vez allí deberás derrotar a todos los Pokémon Boss de la zona y entonces Moltres de Galar aparecerá en la zona más a la derecha del lugar. Para moverte necesitarás un Pokémon que sepa usar Treparrocas."
       ]
     },
@@ -62044,7 +62097,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Se obtiene evolucionando a Kubfu al nivel 36 mientras lleva equipadas las Gafas de sol.",
         "Se obtiene evolucionando a Kubfu al nivel 36 mientras lleva equipada el Agua Mística."
       ]
     },
@@ -62052,7 +62104,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Se obtiene evolucionando a Kubfu al nivel 36 mientras lleva equipadas las Gafas de sol.",
         "Se obtiene evolucionando a Kubfu al nivel 36 mientras lleva equipada el Agua Mística."
       ]
     },
@@ -62936,7 +62987,6 @@
       "wild": [],
       "trades": [],
       "notes": [
-        "Calle Victoria, solo si has ganado la octava medalla de Kanto y has liberado a Mewthree del Team Rocket.",
         "En la Cueva Retaguardia, tras conseguir al menos 5 victorias consecutivas en cada modalidad de todos los pisos de la Torre del Frente."
       ]
     },

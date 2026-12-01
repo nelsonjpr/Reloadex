@@ -3,12 +3,12 @@
   "source": "GameMaker gamedata (CreateObjects, NameLugar) + txt_obj.dll + txt_places.dll + guía de megapiedras",
   "stats": {
     "items": 821,
-    "withRoutes": 497,
+    "withRoutes": 500,
     "placements": 1407,
     "rooms": 423,
     "roomsWithPlace": 421,
     "megaStones": 97,
-    "curatedMegaLocations": 22
+    "curatedMegaLocations": 26
   },
   "items": [
     {
@@ -21303,6 +21303,18 @@
       "category": "Mega",
       "locations": [
         {
+          "zone": "Cúpula del Frente",
+          "place": null,
+          "detail": "Canje por PB con el especialista de megapiedras",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Canje por PB",
+          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
+        },
+        {
           "zone": "Zona Volcánica",
           "place": 73,
           "detail": "Justo al entrar",
@@ -21755,13 +21767,39 @@
       "id": 816,
       "name": "Golisopodita",
       "category": "Mega",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Cúpula del Frente",
+          "place": null,
+          "detail": "Canje por PB con el especialista de megapiedras",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Canje por PB",
+          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
+        }
+      ]
     },
     {
       "id": 817,
       "name": "Magearnita",
       "category": "Mega",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Cúpula del Frente",
+          "place": null,
+          "detail": "Canje por 72 PB con el especialista de megapiedras",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Canje por PB",
+          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
+        }
+      ]
     },
     {
       "id": 818,
@@ -21836,7 +21874,20 @@
       "id": 821,
       "name": "Tatsugirita",
       "category": "Mega",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Cúpula del Frente",
+          "place": null,
+          "detail": "Canje por PB con el especialista de megapiedras",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Canje por PB",
+          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
+        }
+      ]
     }
   ]
 }

@@ -42,14 +42,20 @@ export function effectivenessFor(defendingTypes) {
   return out;
 }
 
-// Agrupa debilidades (>1) y fortalezas (<1), de mayor a menor impacto.
+// Las debilidades son tipos que hacen daño supereficaz al Pokémon.
+// Las fortalezas son tipos frente a los que sus propios tipos atacan con
+// supereficacia (unión de sus tipos ofensivos; no son resistencias).
 export function effectivenessGroups(defendingTypes) {
-  const entries = Object.entries(effectivenessFor(defendingTypes))
-    .filter(([, multiplier]) => multiplier !== 1)
+  const defense = (Array.isArray(defendingTypes) && defendingTypes.length ? defendingTypes : ['normal'])
+    .map((type) => String(type).toLowerCase());
+  const entries = Object.entries(effectivenessFor(defense))
+    .filter(([, multiplier]) => multiplier > 1)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
+  const strengths = [...new Set(defense.flatMap((attacker) => ALL_TYPES
+    .filter((defender) => (CHART[attacker]?.[defender] ?? 1) > 1)))];
   return {
-    weaknesses: entries.filter(([, m]) => m > 1),
-    resistances: entries.filter(([, m]) => m < 1),
+    weaknesses: entries,
+    strengths,
   };
 }
 

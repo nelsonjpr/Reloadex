@@ -12,12 +12,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decodeFile } from './decodeReloaded.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RAW = path.join(ROOT, 'src/data/learnsets.json');
 const PP = path.join(ROOT, 'src/data/movePp.json');
 const EXTRA = path.join(ROOT, 'scripts/game-scripts-extra');
 const OUTPUT = path.join(ROOT, 'src/data/moveCatalog.json');
+const GAME_DATA = process.env.RELOADEX_GAME_DATA
+  || 'D:\\Juegos\\Proyecto Reloaded The Last Beta 1.9.3 Full\\data';
+const TEXT = path.join(GAME_DATA, 'text', 'es');
+const gameMoveNames = decodeFile(path.join(TEXT, 'txt_attack.dll'));
+const gameMoveDescriptions = decodeFile(path.join(TEXT, 'txt_attack_desc.dll'));
 
 const read = (name) => fs.readFileSync(path.join(EXTRA, `${name}.gml.txt`), 'utf8');
 const parseReturns = (src, pattern = /if\(argument0=(\d+)\)return\((\d+)\);?/g) => {
@@ -96,13 +102,13 @@ const catalog = raw.moves.map((name, index) => {
   return {
     id: source.label,
     internalId,
-    name: name || `Ataque ${internalId}`,
+    name: gameMoveNames[index] || name || `Ataque ${internalId}`,
     type: TYPES[rawType] || null,
     power: rawPower > 0 ? rawPower : null,
     // El juego no expone precisión ni categoría por ID: se omiten.
     accuracy: null,
     category: '',
-    description: raw.moveDesc[index] || '',
+    description: gameMoveDescriptions[index] || raw.moveDesc[index] || '',
     categoryKey: source.key,
     itemId: source.itemId,
     tutorIndex: source.tutorIndex,

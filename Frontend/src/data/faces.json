@@ -1948,8 +1948,8 @@
     "sub": 207,
     "tipo": "adicional",
     "nombre": "Liliana",
-    "id": 203,
-    "sprite": "/caras/e203.gif",
+    "id": 207,
+    "sprite": "/caras/e207.gif",
     "codigo": "CARA 10 207"
   },
   {
@@ -1957,8 +1957,8 @@
     "sub": 208,
     "tipo": "adicional",
     "nombre": "Silva",
-    "id": 204,
-    "sprite": "/caras/e204.gif",
+    "id": 208,
+    "sprite": "/caras/e208.gif",
     "codigo": "CARA 10 208"
   },
   {
@@ -1966,8 +1966,8 @@
     "sub": 209,
     "tipo": "adicional",
     "nombre": "Mika",
-    "id": 205,
-    "sprite": "/caras/e205.gif",
+    "id": 209,
+    "sprite": "/caras/e209.gif",
     "codigo": "CARA 10 209"
   },
   {
@@ -1975,8 +1975,8 @@
     "sub": 210,
     "tipo": "adicional",
     "nombre": "Teron",
-    "id": 110,
-    "sprite": "/caras/e110.gif",
+    "id": 210,
+    "sprite": "/caras/e210.gif",
     "codigo": "CARA 10 210"
   },
   {
@@ -1984,8 +1984,8 @@
     "sub": 211,
     "tipo": "adicional",
     "nombre": "Siracusa",
-    "id": 206,
-    "sprite": "/caras/e206.gif",
+    "id": 211,
+    "sprite": "/caras/e211.gif",
     "codigo": "CARA 10 211"
   },
   {
@@ -1993,8 +1993,8 @@
     "sub": 212,
     "tipo": "adicional",
     "nombre": "Llanos",
-    "id": 179,
-    "sprite": "/caras/e179.gif",
+    "id": 212,
+    "sprite": "/caras/e212.gif",
     "codigo": "CARA 10 212"
   },
   {
@@ -2002,8 +2002,8 @@
     "sub": 213,
     "tipo": "adicional",
     "nombre": "Nébulo",
-    "id": 180,
-    "sprite": "/caras/e180.gif",
+    "id": 213,
+    "sprite": "/caras/e213.gif",
     "codigo": "CARA 10 213"
   },
   {
@@ -2011,8 +2011,8 @@
     "sub": 214,
     "tipo": "adicional",
     "nombre": "Nova",
-    "id": 181,
-    "sprite": "/caras/e181.gif",
+    "id": 214,
+    "sprite": "/caras/e214.gif",
     "codigo": "CARA 10 214"
   },
   {
@@ -2020,8 +2020,8 @@
     "sub": 215,
     "tipo": "adicional",
     "nombre": "Hole",
-    "id": 182,
-    "sprite": "/caras/e182.gif",
+    "id": 215,
+    "sprite": "/caras/e215.gif",
     "codigo": "CARA 10 215"
   },
   {
@@ -2029,8 +2029,8 @@
     "sub": 216,
     "tipo": "adicional",
     "nombre": "Mino",
-    "id": 2001,
-    "sprite": "/caras/e2001.gif",
+    "id": 216,
+    "sprite": "/caras/e216.gif",
     "codigo": "CARA 10 216"
   },
   {
@@ -2038,8 +2038,8 @@
     "sub": 217,
     "tipo": "adicional",
     "nombre": "Willy",
-    "id": 2002,
-    "sprite": "/caras/e2002.gif",
+    "id": 217,
+    "sprite": "/caras/e217.gif",
     "codigo": "CARA 10 217"
   },
   {

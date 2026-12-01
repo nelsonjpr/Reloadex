@@ -1,5 +1,5 @@
 /* Reloadex service worker — 100% offline (APK/PWA) */
-const VERSION = 'reloadex-v1.2.1-cache1'; // subir con cada release para invalidar la caché
+const VERSION = 'reloadex-v1.2.2-cache1'; // subir con cada release para invalidar la caché
 // Precarga mínimo: el logo grande y los iconos pesados se descargan bajo
 // demanda (o ya están en el APK), no bloquean el primer render.
 const CORE = [

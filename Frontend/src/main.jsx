@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { loadBundledDatasets, loadDatasets } from './api/store'
+import { syncDataModules } from './api/auth'
 import { startVersionWatcher } from './api/live'
 import { hydrateFavorites } from './utils/favoritesStorage'
 import { hydrateTeams } from './utils/teamStorage'
@@ -12,9 +13,9 @@ import '@fontsource/poppins/latin-700.css'
 import '@fontsource/poppins/latin-800.css'
 import './index.css'
 
-// El splash inline cubre el primer frame y ahora también la carga de datos desde
-// la API. Los módulos de src/data/ leen del store de forma síncrona, así que la
-// app NO se importa hasta que todos los datasets están hidratados.
+// El splash inline cubre el primer frame. La app se hidrata primero con los
+// snapshots que incluye el paquete; la API se consulta después, sin bloquear el
+// inicio ni convertir un fallo de red en una pantalla inutilizable.
 const splash = document.getElementById('app-splash')
 const status = splash?.querySelector('span')
 
@@ -28,7 +29,7 @@ const fadeSplash = () => {
 const showStartupError = (error) => {
   console.error('No se pudo iniciar Reloadex:', error)
   if (status) {
-    status.textContent = 'NO SE PUDO CARGAR — CONECTA UNA VEZ O REVISA LA API'
+    status.textContent = 'NO SE PUDIERON LEER LOS DATOS INCLUIDOS EN LA APP'
     status.style.color = '#ff6b6b'
     status.style.fontSize = '0.8rem'
   }
@@ -40,7 +41,7 @@ const minVisible = new Promise((resolve) => window.setTimeout(resolve, 420))
 
 // En Android el bridge nativo puede tardar o no responder justo después de una
 // actualización. El arranque no debe depender de él: usamos el valor local y
-// seguimos. Los datasets sí son obligatorios y ya tienen fallback offline.
+// seguimos.
 const withBootTimeout = (promise, ms, fallback) => {
   let timer = null
   return Promise.race([
@@ -57,23 +58,26 @@ const reportProgress = (loaded, total) => {
   if (status) status.textContent = `CARGANDO DATOS... ${loaded}/${total}`
 }
 
-// Si la API tarda o la caché local se bloquea, entramos con los snapshots que
-// ya viajan dentro de la APK/PWA. El splash no debe quedarse en "Cargando".
+// Los JSON incluidos en el paquete son la base fiable del arranque. La carga de
+// estos archivos no toca red ni IndexedDB y permite abrir la app sin conexión.
 const bootDatasets = async () => {
-  const fromApi = await withBootTimeout(
-    loadDatasets(reportProgress).then(() => true),
-    12000,
-    false,
-  )
-  if (fromApi) return
-
-  console.warn('Datasets remotos lentos; usando copia local incluida en la app')
   const bundled = await withBootTimeout(
     loadBundledDatasets(reportProgress).then(() => true),
-    8000,
+    10000,
     false,
   )
-  if (!bundled) throw new Error('No se pudieron cargar los datos locales')
+  if (!bundled) throw new Error('No se pudieron leer los datos incluidos en la app')
+}
+
+// Refresca los datos publicados en segundo plano. Si la API no responde, la
+// interfaz sigue usando los snapshots locales y el error solo queda en el log.
+const refreshPublishedDatasets = async () => {
+  try {
+    await loadDatasets()
+    await syncDataModules()
+  } catch (error) {
+    console.warn('No se pudieron sincronizar los datos con la API; se conserva la copia local:', error)
+  }
 }
 
 const boot = Promise.all([
@@ -97,6 +101,7 @@ boot
     )
     startVersionWatcher()
     fadeSplash()
+    void refreshPublishedDatasets()
   })
   .catch(showStartupError)
 

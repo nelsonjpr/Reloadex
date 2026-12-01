@@ -13,7 +13,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeFile } from './decodeReloaded.mjs';
 import { mergeGuideAreas } from './mergeGuideAreas.mjs';
-import { legendaries } from '../src/data/legendaries.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -466,9 +465,15 @@ for (let i = 1; i <= TRADE_OBJECT_IDS.length; i++) {
 
 // ---------- guía de localización para singulares ----------
 const guideNotes = new Map();
-for (const item of legendaries) {
-  if (item.location && !/no disponible/i.test(item.location)) {
-    guideNotes.set(Number(item.spriteId), item.location);
+// Conserva las notas de la última generación sin importar el store React/Vite
+// (que no es ejecutable desde Node), y las fusiona con las ubicaciones nuevas.
+const previousAreasPath = path.join(ROOT, 'src', 'data', 'pokemonAreas.json');
+if (fs.existsSync(previousAreasPath)) {
+  const previousAreas = JSON.parse(fs.readFileSync(previousAreasPath, 'utf8'));
+  for (const [id, entry] of Object.entries(previousAreas.ids || {})) {
+    for (const note of entry.notes || []) {
+      if (note && !/no disponible/i.test(note)) guideNotes.set(Number(id), note);
+    }
   }
 }
 
@@ -507,6 +512,24 @@ for (const [id, trades] of tradesByPokemon) writeEntry(id);
 for (const [id, note] of guideNotes) {
   const target = writeEntry(id);
   if (target && !target.notes.includes(note)) target.notes.push(note);
+}
+
+// Reloaded 1.9.3 confirma en sus diálogos el evento de captura de los dos
+// legendarios invocados en el Templo Passimian tras entregar los Pendientes
+// Star. Tras elegir uno, el otro espera en otra zona de Isla Llanos; el texto
+// del juego no precisa cuál.
+for (const id of [2158, 2159, 2162, 2163]) {
+  const target = writeEntry(id);
+  if (!target) continue;
+  target.wild.push({
+    zone: 'Templo Passimian (Isla Llanos)',
+    detail: 'Evento de captura de los Pendientes Star',
+    when: 'Tras entregar los Pendientes Star y vencer a Llanos',
+    level: '',
+    weight: null,
+  });
+  const roamingNote = 'Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos.';
+  if (!target.notes.includes(roamingNote)) target.notes.push(roamingNote);
 }
 for (const raw of [...rawWildIds, ...rawTradeIds]) {
   const id = normalizePokemonId(raw);

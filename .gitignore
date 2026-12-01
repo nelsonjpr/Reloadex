@@ -4,6 +4,9 @@ dist/
 release/
 *.tsbuildinfo
 Frontend/public/datasets/
+/mapas-juego/
+/mapas-juego.zip
+/mapas-juego.rar
 
 # Secretos
 .env

@@ -1,0 +1,1 @@
+ex(6931,argument0);ex(6932,argument0); if(argument0>200000)argument0-=200000; if(argument0>100000)argument0-=100000; if(ex(7521,argument0))argument0-=1000; ex(6935,argument0); global.pkdexV[ex(7788,argument0)]=true; 

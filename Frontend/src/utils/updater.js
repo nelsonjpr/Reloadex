@@ -68,6 +68,18 @@ export async function getNativeInfo() {
  * corresponde al release, sin obligar a subir el número en cada cambio.
  */
 export async function readPublishedVersion() {
+  // El manifiesto está en un asset de GitHub Releases, cuyo host no permite
+  // leerlo desde fetch del navegador (CORS). La web ya conoce su versión de
+  // compilación; Capacitor conserva la lectura nativa para el panel admin.
+  if (!isNative) {
+    return {
+      versionName: APP_VERSION || '',
+      versionCode: null,
+      nativeVersionCode: null,
+      tag: null,
+      generatedAt: null,
+    };
+  }
   try {
     const { json: release } = await getJson(LATEST_API);
     const asset = release.assets?.find((a) => a.name === 'update-manifest.json');

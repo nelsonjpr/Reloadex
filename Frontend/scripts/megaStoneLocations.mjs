@@ -99,4 +99,10 @@ export const MEGA_STONE_LOCATIONS = [
   ['Floettita', 'Bosque Hechizo', 'Parte rosa'],
   ['Eelektrossita', 'Ruta 11', 'Agua'],
   ['Scovillainita', 'Isla Calor', 'Solo en 1.9.2.1'],
+
+  // Disponibles por canje de PB con el especialista de megapiedras (1.9.3).
+  ['Pyroarita', 'Cúpula del Frente', 'Canje por PB con el especialista de megapiedras', 'Canje por PB'],
+  ['Golisopodita', 'Cúpula del Frente', 'Canje por PB con el especialista de megapiedras', 'Canje por PB'],
+  ['Magearnita', 'Cúpula del Frente', 'Canje por 72 PB con el especialista de megapiedras', 'Canje por PB'],
+  ['Tatsugirita', 'Cúpula del Frente', 'Canje por PB con el especialista de megapiedras', 'Canje por PB'],
 ];

@@ -208,7 +208,13 @@ class LocalStorage:
             for table, rows in pending.items():
                 for key, patch in rows.items():
                     if table == "datasets":
-                        self.set_document(key, patch.get("document"))
+                        document = patch.get("document")
+                        if document is None:
+                            document = self.get_document(key)
+                        if key == "pokemonAreas" and "map_locations" in patch:
+                            document = dict(document)
+                            document["mapLocations"] = patch["map_locations"]
+                        self.set_document(key, document)
                     else:
                         self.upsert_entity(table, key, patch)
                     changes.append({"table": table, "id": key, "patch": patch})
@@ -428,7 +434,13 @@ class SupabaseStorage:
         for table, rows in pending.items():
             for key, patch in rows.items():
                 if table == "datasets":
-                    self.set_document(key, patch.get("document"))
+                    document = patch.get("document")
+                    if document is None:
+                        document = self.get_document(key)
+                    if key == "pokemonAreas" and "map_locations" in patch:
+                        document = dict(document)
+                        document["mapLocations"] = patch["map_locations"]
+                    self.set_document(key, document)
                 else:
                     self.upsert_entity(table, key, patch)
                 changes.append({"table": table, "id": key, "patch": patch})
