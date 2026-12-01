@@ -348,6 +348,41 @@
     letter-spacing: 0.02em;
   }
 
+  /* Clases de texto adaptables al modo claro/oscuro */
+  .text-adaptive {
+    color: var(--text);
+  }
+
+  .text-adaptive-muted {
+    color: var(--text-muted);
+  }
+
+  .text-adaptive-subtle {
+    color: var(--text-subtle);
+  }
+
+  /* Backgrounds adaptativos */
+  .bg-adaptive {
+    background-color: var(--surface);
+  }
+
+  .bg-adaptive-2 {
+    background-color: var(--surface-2);
+  }
+
+  .bg-adaptive-strong {
+    background-color: var(--surface-strong);
+  }
+
+  /* Borders adaptativos */
+  .border-adaptive {
+    border-color: var(--border);
+  }
+
+  .border-adaptive-strong {
+    border-color: var(--border-strong);
+  }
+
   .rx-icon-button {
     display: inline-flex;
     align-items: center;

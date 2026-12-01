@@ -170,7 +170,12 @@ const LegendariesView = ({ onBack }) => {
                 <button
                   onClick={() => setSelected(null)}
                   aria-label="Cerrar"
-                  className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/25 text-white ring-1 ring-white/20 transition hover:bg-black/40 active:scale-95"
+                  style={{
+                    backgroundColor: 'var(--surface-2)',
+                    color: 'var(--text)',
+                    borderColor: 'var(--border-strong)'
+                  }}
+                  className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full ring-1 transition hover:opacity-80 active:scale-95"
                 >
                   <X size={20} />
                 </button>

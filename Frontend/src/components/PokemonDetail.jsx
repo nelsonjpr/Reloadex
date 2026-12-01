@@ -297,7 +297,12 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
               <button
                 onClick={onClose}
                 aria-label="Volver"
-                className="pill flex h-11 w-11 items-center justify-center bg-black/25 text-white ring-1 ring-white/25 transition hover:bg-black/35 active:scale-95"
+                style={{
+                  backgroundColor: 'var(--surface-2)',
+                  color: 'var(--text)',
+                  borderColor: 'var(--border-strong)'
+                }}
+                className="pill flex h-11 w-11 items-center justify-center ring-1 transition hover:opacity-80 active:scale-95"
               >
                 <ArrowLeft size={20} />
               </button>
