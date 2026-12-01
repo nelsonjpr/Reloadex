@@ -4,6 +4,8 @@ import { safeTop } from '../utils/safeArea';
 import { spriteUrl, typeName } from '../utils/sprites';
 import { typeTranslations } from '../data/typeMeta';
 import { getDataset } from '../api/store';
+import { APP_VERSION } from '../data/appInfo';
+import { readPublishedVersion } from '../utils/updater';
 import {
   adminFetch,
   enterAdminMode,
@@ -147,8 +149,9 @@ function Field({ field, value, onChange }) {
   );
 }
 
-function PublishPanel({ pending, version, description, busy, onVersion, onDescription, onPublish, onDiscard }) {
+function PublishPanel({ pending, manifestVersion, version, description, busy, onDescription, onPublish, onDiscard }) {
   const count = Number(pending?.count || 0);
+  const shownVersion = manifestVersion?.versionName || version || APP_VERSION || pending?.version || '—';
   return (
     <form onSubmit={onPublish} className="glass-effect space-y-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -158,27 +161,31 @@ function PublishPanel({ pending, version, description, busy, onVersion, onDescri
         </span>
       </div>
       <p className="text-xs leading-5 text-white/60">
-        Los cambios se guardan en el servidor, pero no aparecen en la app ni en la APK hasta que los subas.
+        Los cambios se guardan en el servidor y se publican en la versión actual de la app.
+        Los dispositivos los reciben al conectar, sin cambiar de versión ni instalar otra APK.
       </p>
-      <div className="grid gap-3 sm:grid-cols-[140px_1fr]">
+      <div className="grid gap-3 sm:grid-cols-[180px_1fr]">
         <div className="space-y-1">
-          <label htmlFor="admin-version" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">Versión</label>
-          <input id="admin-version" value={version} onChange={(e) => onVersion(e.target.value)}
-            placeholder={pending?.suggested_version || '1.0.1'}
-            className="glass-effect w-full px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none" />
-          <p className="text-[10px] text-white/40">Sugerida: {pending?.suggested_version || '—'}</p>
+          <label className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">Versión de la app</label>
+          <div className="glass-effect flex items-center justify-between gap-2 px-3 py-2">
+            <span className="text-sm font-semibold text-white">v{shownVersion}</span>
+            {manifestVersion?.versionCode && (
+              <span className="text-[10px] text-white/50">código {manifestVersion.versionCode}</span>
+            )}
+          </div>
+          <p className="text-[10px] text-white/40">Del manifest publicado · se mantiene igual.</p>
         </div>
         <div className="space-y-1">
           <label htmlFor="admin-description" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">Descripción (opcional)</label>
           <textarea id="admin-description" rows={2} value={description} onChange={(e) => onDescription(e.target.value)}
-            placeholder="Qué incluye esta versión"
+            placeholder="Qué incluye este cambio"
             className="glass-effect w-full resize-y px-3 py-2 text-sm text-white placeholder:text-white/35 focus:outline-none" />
         </div>
       </div>
       <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={busy || !version.trim()}
+        <button type="submit" disabled={busy}
           className="pill cyber-panel--interactive flex flex-1 items-center justify-center gap-2 !py-2 text-sm font-bold text-white disabled:opacity-50">
-          <Upload size={16} /> {busy ? 'Subiendo…' : 'Subir cambios'}
+          <Upload size={16} /> {busy ? 'Subiendo…' : 'Publicar cambios'}
         </button>
         <button type="button" onClick={onDiscard} disabled={busy || count === 0}
           className="glass-effect flex items-center justify-center gap-2 px-4 py-2 text-xs text-white/70 disabled:opacity-40">
@@ -186,7 +193,10 @@ function PublishPanel({ pending, version, description, busy, onVersion, onDescri
         </button>
       </div>
       {pending?.version && (
-        <p className="text-[10px] text-white/40">Publicada actualmente: v{pending.version}</p>
+        <p className="text-[10px] text-white/40">
+          Último cambio publicado: v{pending.version}
+          {pending.release?.published_at ? ` · ${new Date(pending.release.published_at).toLocaleString()}` : ''}
+        </p>
       )}
     </form>
   );
@@ -205,30 +215,39 @@ export default function AdminView({ onBack, onNavigate }) {
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState(null);
+  const [publishedVersion, setPublishedVersion] = useState(null);
   const [version, setVersion] = useState('');
   const [description, setDescription] = useState('');
 
-  const loadPending = async () => {
+  const loadPending = async (manifestInfo = publishedVersion) => {
     const data = await adminFetch('/admin/pending');
     setPending(data);
-    setVersion((current) => current || data.suggested_version || data.version);
+    setVersion((current) => current || manifestInfo?.versionName || APP_VERSION || data.version || '');
     return data;
   };
 
   // La sesión vive en sessionStorage: al volver al panel no hay que entrar dos veces.
+  // La versión se lee del manifest publicado, no del contador de cambios del backend.
   useEffect(() => {
     let alive = true;
-    getAdminSession()
-      .then(async (me) => {
+    (async () => {
+      const manifestInfo = await readPublishedVersion();
+      if (!alive) return;
+      setPublishedVersion(manifestInfo);
+      try {
+        const me = await getAdminSession();
         if (!alive) return;
         setSession(me);
         if (me) {
           await enterAdminMode();
-          await loadPending();
+          await loadPending(manifestInfo);
         }
-      })
-      .catch(() => {})
-      .finally(() => { if (alive) setChecking(false); });
+      } catch {
+        // Sin sesión previa se muestra el formulario de acceso.
+      } finally {
+        if (alive) setChecking(false);
+      }
+    })();
     return () => { alive = false; };
   }, []);
 
@@ -252,7 +271,7 @@ export default function AdminView({ onBack, onNavigate }) {
       const me = await getAdminSession();
       setSession(me);
       await enterAdminMode();
-      await loadPending();
+      await loadPending(publishedVersion);
       setStatus('');
     } catch (error) {
       setStatus(`Error: ${error.message}`);
@@ -329,20 +348,20 @@ export default function AdminView({ onBack, onNavigate }) {
       const result = await adminFetch('/admin/publish', {
         method: 'POST',
         body: {
-          version: (version || pending?.suggested_version || '').trim(),
+          version: (publishedVersion?.versionName || version || APP_VERSION || pending?.version || '').trim() || undefined,
           description: description || null,
         },
       });
       setDescription('');
       setVersion('');
-      await loadPending();
+      await loadPending(publishedVersion);
       await refreshDatasetsAfterEdit(undefined, { draft: true });
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('reloadex:content-updated', {
-          detail: { version: result.release?.version, release: result.release },
+          detail: { version: result.release?.version, release: result.release, silent: true },
         }));
       }
-      setStatus(`Versión ${result.release?.version || ''} publicada.`);
+      setStatus(`Cambios publicados en v${result.release?.version || ''}.`);
     } catch (error) {
       setStatus(`Error al publicar: ${error.message}`);
     } finally {
@@ -356,7 +375,7 @@ export default function AdminView({ onBack, onNavigate }) {
     try {
       await adminFetch('/admin/pending', { method: 'DELETE' });
       setVersion('');
-      await loadPending();
+      await loadPending(publishedVersion);
       await refreshDatasetsAfterEdit(undefined, { draft: true });
       setStatus('Cambios pendientes descartados.');
     } catch (error) {
@@ -417,9 +436,9 @@ export default function AdminView({ onBack, onNavigate }) {
               la pestaña Área (zonas de captura, intercambios y notas).
             </p>
             <PublishPanel
-              pending={pending} version={version} description={description} busy={busy}
-              onVersion={setVersion} onDescription={setDescription}
-              onPublish={publish} onDiscard={discard}
+              pending={pending} manifestVersion={publishedVersion} version={version}
+              description={description} busy={busy}
+              onDescription={setDescription} onPublish={publish} onDiscard={discard}
             />
             <button type="button" onClick={() => onNavigate?.('pokedex')}
               className="pill cyber-panel--interactive flex w-full items-center justify-center gap-2 !py-2 text-sm font-bold text-white">
@@ -430,7 +449,9 @@ export default function AdminView({ onBack, onNavigate }) {
               <Search size={16} /> Editar habilidades, movimientos, objetos y misiones
             </button>
             <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-4">
-              <p className="text-xs text-white/50">v1.1.9 · sesión: {session.id}</p>
+              <p className="text-xs text-white/50">
+                v{publishedVersion?.versionName || version || APP_VERSION || pending?.version || '—'} · sesión: {session.id}
+              </p>
               <button type="button" onClick={doLogout} className="flex items-center gap-1.5 text-xs text-white/70">
                 <LogOut size={14} /> Salir
               </button>
@@ -458,9 +479,9 @@ export default function AdminView({ onBack, onNavigate }) {
             </div>
 
             <PublishPanel
-              pending={pending} version={version} description={description} busy={busy}
-              onVersion={setVersion} onDescription={setDescription}
-              onPublish={publish} onDiscard={discard}
+              pending={pending} manifestVersion={publishedVersion} version={version}
+              description={description} busy={busy}
+              onDescription={setDescription} onPublish={publish} onDiscard={discard}
             />
 
             <div className="mb-3 flex items-center gap-2">

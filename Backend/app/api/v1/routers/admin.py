@@ -34,14 +34,6 @@ def _columns(patch: Any) -> dict[str, Any]:
     return payload
 
 
-def _next_version(current: str) -> str:
-    parts = str(current or "").strip().split(".")
-    if len(parts) == 3 and all(part.isdigit() for part in parts):
-        parts[-1] = str(int(parts[-1]) + 1)
-        return ".".join(parts)
-    return f"{current or '1.0.0'}.1"
-
-
 def _pending_changes(storage: Any) -> list[dict[str, Any]]:
     return [
         {"table": table, "id": key, "patch": patch}
@@ -71,7 +63,7 @@ def pending_changes(
         "changes": changes,
         "count": len(changes),
         "version": current,
-        "suggested_version": _next_version(current),
+        "suggested_version": current,
         "release": release or None,
     }
 
@@ -83,8 +75,9 @@ def publish(
     storage=Depends(get_storage),
 ) -> dict:
     try:
+        requested_version = (body.version or "").strip() or None
         release = storage.publish_pending(
-            body.version.strip(), body.description, user.get("sub")
+            requested_version, body.description, user.get("sub")
         )
     except StorageError as exc:
         raise HTTPException(

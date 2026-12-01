@@ -40,6 +40,7 @@ const UpdateButton = ({ onVersion }) => {
   const [modal, setModal] = useState(null); // 'prompt' | 'progress'
   const [progress, setProgress] = useState({ downloaded: 0, total: 0 });
   const resultRef = useRef(null);
+  const silentRunningRef = useRef(false);
 
   const publishVersion = (version) => {
     if (!version) return;
@@ -72,9 +73,25 @@ const UpdateButton = ({ onVersion }) => {
       publishVersion(result?.versionName);
       resultRef.current = result;
       setState(result.available ? 'available' : 'uptodate');
-      if (result.available && readDismissed() !== updateKey(result)) {
-        setModal('prompt');
+
+      if (!result.available || readDismissed() === updateKey(result)) return;
+
+      if (result.silent && !silentRunningRef.current) {
+        // Misma versión visible: se aplica en segundo plano, sin modal ni spinner.
+        silentRunningRef.current = true;
+        writeDismissed(updateKey(result));
+        applyUpdate(result)
+          .then(() => {
+            if (!alive) return;
+            publishVersion(result.versionName);
+            setState('uptodate');
+          })
+          .catch(() => { if (alive) setState('error'); })
+          .finally(() => { silentRunningRef.current = false; });
+        return;
       }
+
+      setModal('prompt');
     })();
     return () => { alive = false; };
   }, []);
@@ -101,6 +118,7 @@ const UpdateButton = ({ onVersion }) => {
   // "Actualización disponible" usan exactamente la misma descarga e
   // instalación, con la tarjeta de progreso real del plugin nativo.
   const startUpdate = async () => {
+    if (silentRunningRef.current) return;
     if (state === 'checking' || state === 'working') return;
     if (state === 'uptodate') {
       await recheck();

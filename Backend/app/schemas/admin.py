@@ -126,5 +126,6 @@ class DatasetPatch(StrictModel):
 
 
 class PublishRequest(StrictModel):
-    version: str = Field(min_length=1, max_length=40)
+    # Opcional: si no se envía, se publica con la versión actual de la app.
+    version: str | None = Field(default=None, max_length=40)
     description: str | None = Field(default=None, max_length=4000)

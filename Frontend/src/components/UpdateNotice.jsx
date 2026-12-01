@@ -19,6 +19,7 @@ export default function UpdateNotice() {
       markSeen(next.version);
     };
     const onUpdate = (event) => {
+      if (event?.detail?.silent) return;
       if (event?.detail?.release) show(event.detail.release);
     };
 

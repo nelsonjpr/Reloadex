@@ -1,12 +1,12 @@
 {
-  "versionCode": 23,
+  "versionCode": 24,
   "versionName": "1.2.0",
   "nativeVersionCode": 11,
   "tag": "v1.2.0",
-  "notes": "✨ Rediseño UI/UX más compacto y profesional\n🌞 Modo claro completamente legible (WCAG AA)\n📱 Headers y navegación 40% más compactos\n🎨 Iconos y badges visibles en ambos modos\n⚡ Scroll automático al cambiar página en Pokédex\n🔧 TypeFilter optimizado: 5 columnas, iconos más pequeños\n🏠 Home simplificado sin botón de búsqueda\n💎 Legendarios: textos y números legibles en modo claro",
+  "notes": "Admin: muestra la versión del manifest (v1.2.0) sin obligar a cambiarla al publicar.\nLas publicaciones del admin se aplican en la misma versión y sin avisos.\nActualización OTA silenciosa cuando el texto de versión no cambia.",
   "bundleAsset": "web-delta-v1.2.0.zip",
   "deltaAsset": "web-delta-v1.2.0.zip",
   "fullAsset": null,
-  "bundleSize": 471057,
+  "bundleSize": 429661,
   "updateUrl": "https://reloadex.vercel.app"
 }

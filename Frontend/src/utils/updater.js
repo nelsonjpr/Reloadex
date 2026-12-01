@@ -1,4 +1,5 @@
 import { CapacitorHttp, registerPlugin } from '@capacitor/core';
+import { APP_VERSION } from '../data/appInfo';
 
 const Updater = registerPlugin('Updater');
 
@@ -61,6 +62,29 @@ export async function getNativeInfo() {
   return Updater.getInfo();
 }
 
+/**
+ * Versión del manifest publicado en GitHub, sin compararla con la instalada.
+ * La usa el panel admin para publicar siempre en la versión de la app que
+ * corresponde al release, sin obligar a subir el número en cada cambio.
+ */
+export async function readPublishedVersion() {
+  try {
+    const { json: release } = await getJson(LATEST_API);
+    const asset = release.assets?.find((a) => a.name === 'update-manifest.json');
+    if (!asset) return null;
+    const { json: manifest } = await getJson(asset.browser_download_url);
+    return {
+      versionName: manifest.versionName || release.tag_name || '',
+      versionCode: Number(manifest.versionCode) || null,
+      nativeVersionCode: Number(manifest.nativeVersionCode ?? manifest.versionCode) || null,
+      tag: manifest.tag || release.tag_name || '',
+      generatedAt: manifest.generatedAt || null,
+    };
+  } catch {
+    return null;
+  }
+}
+
 /** Escucha el progreso real del plugin nativo mientras se descarga. */
 async function withProgress(onProgress, work) {
   if (typeof onProgress !== 'function' || !isNative) return work();
@@ -110,11 +134,18 @@ export async function checkForUpdate({ force = false } = {}) {
     const nativeCode = Number(manifest.nativeVersionCode ?? targetCode);
     const nativeUpdate = nativeCode > Number(info.versionCode);
     const webAsset = delta || full;
+    const publishedName = String(manifest.versionName || release.tag_name || '');
+    // Cambios internos con el mismo nombre de versión se aplican sin aviso:
+    // el usuario no ve "Actualización disponible" ni cambia el texto de la app.
+    const silent = Boolean(
+      publishedName && APP_VERSION && publishedName === String(APP_VERSION) && !nativeUpdate
+    );
 
     const result = {
       available: targetCode > Number(info.webVersionCode),
       versionCode: targetCode,
-      versionName: manifest.versionName || release.tag_name,
+      versionName: publishedName,
+      silent,
       notes: manifest.notes || release.body || '',
       webVersionCode: Number(info.webVersionCode),
       canInstallApps: Boolean(info.canInstallApps),

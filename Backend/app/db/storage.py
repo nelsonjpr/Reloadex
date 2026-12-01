@@ -192,12 +192,18 @@ class LocalStorage:
 
     def publish_pending(
         self,
-        version: str,
+        version: str | None,
         description: str | None,
         published_by: str | None = None,
     ) -> dict[str, Any]:
         pending = self.list_pending_changes()
         changes: list[dict[str, Any]] = []
+        final_version = str(
+            version
+            or self.get_meta("app_version")
+            or (self.get_latest_release() or {}).get("version")
+            or "1.0.0"
+        )
         with self._lock:
             for table, rows in pending.items():
                 for key, patch in rows.items():
@@ -214,7 +220,7 @@ class LocalStorage:
                     releases = []
             published_at = datetime.now(timezone.utc).isoformat()
             release = {
-                "version": version,
+                "version": final_version,
                 "description": description or "",
                 "changes": changes,
                 "published_by": published_by,
@@ -225,7 +231,7 @@ class LocalStorage:
                 json.dumps(releases, ensure_ascii=False, indent=2), encoding="utf-8"
             )
             self._pending_path().write_text("{}", encoding="utf-8")
-        self.set_meta("app_version", version)
+        self.set_meta("app_version", final_version)
         self.set_meta("content_version", published_at)
         return release
 
@@ -413,7 +419,7 @@ class SupabaseStorage:
 
     def publish_pending(
         self,
-        version: str,
+        version: str | None,
         description: str | None,
         published_by: str | None = None,
     ) -> dict[str, Any]:
@@ -426,13 +432,19 @@ class SupabaseStorage:
                 else:
                     self.upsert_entity(table, key, patch)
                 changes.append({"table": table, "id": key, "patch": patch})
+        # La misma versión puede publicarse muchas veces: cada cambio se identifica
+        # por content_version/published_at, no por un número de versión nuevo.
+        final_version = str(
+            version
+            or self.get_meta("app_version")
+            or (self.get_latest_release() or {}).get("version")
+            or "1.0.0"
+        )
         stored = self._get_json_meta("admin_releases", [])
         releases = stored if isinstance(stored, list) else []
-        if any(str(item.get("version")) == version for item in releases):
-            raise StorageError(f"La versión {version} ya está publicada")
         published_at = datetime.now(timezone.utc).isoformat()
         release: dict[str, Any] = {
-            "version": version,
+            "version": final_version,
             "description": description or "",
             "changes": changes,
             "published_by": published_by,
@@ -441,7 +453,7 @@ class SupabaseStorage:
         releases.append(release)
         self._set_json_meta("admin_releases", releases)
         self.clear_pending_changes()
-        self.set_meta("app_version", version)
+        self.set_meta("app_version", final_version)
         self.set_meta("content_version", published_at)
         return release
 
