@@ -119,19 +119,6 @@ const Home = ({ onNavigate, onOpenPalette }) => {
 
       <main>
         <section className="rx-section">
-          <button
-            type="button"
-            className="rx-search-button"
-            onClick={onOpenPalette}
-            aria-label="Abrir paleta de comandos"
-          >
-            <Search size={18} />
-            <span>Buscar una sección o escribir un comando</span>
-            <kbd>/</kbd>
-          </button>
-        </section>
-
-        <section className="rx-section">
           <div className="rx-section-head">
             <h2>Explorar</h2>
             <span>6 herramientas</span>

@@ -61,18 +61,23 @@ const MovesView = ({ onBack, onOpenMove }) => {
   return (
     <div className="min-h-screen app-screen safe-bottom">
       <div className="container mx-auto px-4 pb-8 max-w-6xl" style={safeTop(32)}>
-        {/* Header */}
-        <div className="flex items-center gap-4 mb-8">
+        {/* Header MÁS COMPACTO */}
+        <div className="flex items-center gap-3 mb-5">
           <button
             onClick={onBack}
             aria-label="Volver"
-            className="w-10 h-10 rounded-full glass-effect flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+            style={{
+              backgroundColor: 'var(--surface-2)',
+              color: 'var(--text)',
+              borderColor: 'var(--border-strong)'
+            }}
+            className="h-9 w-9 rounded-xl glass-effect flex items-center justify-center ring-1 hover:opacity-80 transition active:scale-95"
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={18} />
           </button>
           <div>
-            <h1 className="text-4xl font-bold text-white mb-2">Movimientos</h1>
-            <p className="text-white/60">Base de datos completa de movimientos</p>
+            <h1 className="text-xl font-bold tracking-[-0.03em]" style={{ color: 'var(--text)' }}>Movimientos</h1>
+            <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Base de datos completa</p>
           </div>
         </div>
 
@@ -99,22 +104,23 @@ const MovesView = ({ onBack, onOpenMove }) => {
           )}
         </div>
 
-        {/* Category Tabs */}
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 mb-8">
+        {/* Category Tabs MÁS COMPACTAS */}
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2 mb-5">
           {moveCategories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => changeCategory(cat)}
-              className={`cyber-panel cyber-panel--interactive p-4 text-left ${
+              className={`cyber-panel cyber-panel--interactive p-2.5 text-left ${
                 selectedCategory === cat
                   ? 'cyber-panel--active text-[var(--crimson)]'
-                  : 'text-white/70 hover:text-white'
+                  : 'hover:opacity-80'
               }`}
+              style={selectedCategory !== cat ? { color: 'var(--text-muted)' } : {}}
             >
-              <div className="text-sm font-bold uppercase tracking-[0.06em]">{moveCategoryNames[cat]}</div>
-              <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
-                {MOVE_INDEX[cat].length} {MOVE_INDEX[cat].length === 1 ? 'movimiento' : 'movimientos'}
+              <div className="text-[11px] font-bold uppercase tracking-[0.06em]">{moveCategoryNames[cat]}</div>
+              <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] opacity-50">
+                {MOVE_INDEX[cat].length} {MOVE_INDEX[cat].length === 1 ? 'mov' : 'movs'}
               </div>
             </button>
           ))}

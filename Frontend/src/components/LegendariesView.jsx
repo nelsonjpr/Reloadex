@@ -62,15 +62,20 @@ const LegendariesView = ({ onBack }) => {
             <button
               onClick={onBack}
               aria-label="Volver"
-              className="h-11 w-11 shrink-0 rounded-2xl glass-effect flex items-center justify-center hover:bg-white/10 active:scale-95 transition"
+              style={{
+                backgroundColor: 'var(--surface-2)',
+                color: 'var(--text)',
+                borderColor: 'var(--border-strong)'
+              }}
+              className="h-11 w-11 shrink-0 rounded-2xl glass-effect flex items-center justify-center ring-1 hover:opacity-80 active:scale-95 transition"
             >
               <ArrowLeft size={20} />
             </button>
             <div className="min-w-0">
-              <h1 className="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">
+              <h1 className="text-2xl font-semibold tracking-[-0.035em] sm:text-4xl" style={{ color: 'var(--text)' }}>
                 Legendarios y singulares
               </h1>
-              <p className="mt-0.5 text-xs font-normal tracking-[0.08em] text-white/50 sm:text-sm">
+              <p className="mt-0.5 text-xs font-normal tracking-[0.08em] sm:text-sm" style={{ color: 'var(--text-muted)' }}>
                 Guía de localización de Pokémon Reloaded
               </p>
             </div>
@@ -78,17 +83,22 @@ const LegendariesView = ({ onBack }) => {
         </header>
 
         <div className="relative mb-5">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" size={18} />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} size={18} />
           <input
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por nombre, número o ubicación…"
-            className="w-full h-12 pl-11 pr-4 rounded-2xl border border-white/10 bg-[var(--surface)] text-sm text-white placeholder-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-300/40 transition"
+            style={{
+              backgroundColor: 'var(--surface)',
+              color: 'var(--text)',
+              borderColor: 'var(--border)'
+            }}
+            className="w-full h-12 pl-11 pr-4 rounded-2xl border text-sm placeholder:opacity-40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-300/40 transition"
           />
         </div>
 
-        <div className="mb-6 text-center text-[11px] text-white/45 tabular-nums">
+        <div className="mb-6 text-center text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
           Mostrando <span className="font-semibold text-amber-300">{filtered.length}</span> de {legendaries.length} en el orden de la guía
         </div>
 
@@ -115,22 +125,22 @@ const LegendariesView = ({ onBack }) => {
                     onError={(e) => { e.currentTarget.style.opacity = '0'; }}
                   />
                 </div>
-                <span className="pill absolute left-3 top-3 bg-black/30 px-2.5 py-1 font-mono text-[11px] font-bold text-white/90 ring-1 ring-white/25">
+                <span className="pill absolute left-3 top-3 bg-white/90 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-900 ring-1 ring-black/10 shadow-sm">
                   #{item.dex}
                 </span>
                 {item.level != null && (
-                  <span className="pill absolute right-3 top-3 bg-black/30 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/25">
+                  <span className="pill absolute right-3 top-3 bg-white/90 px-2.5 py-1 text-[11px] font-bold text-slate-900 ring-1 ring-black/10 shadow-sm">
                     Nv. {item.level}
                   </span>
                 )}
               </div>
 
               <div className="relative space-y-2.5 bg-[var(--surface-strong)] p-4 sm:p-5">
-                <h2 className="text-lg font-semibold tracking-[-0.03em] text-white sm:text-xl">{item.name}</h2>
+                <h2 className="text-lg font-semibold tracking-[-0.03em] sm:text-xl" style={{ color: 'var(--text)' }}>{item.name}</h2>
                 <TypePills types={item.types} />
                 <div className="flex items-start gap-2">
                   <MapPin size={15} className="mt-0.5 shrink-0 text-amber-300" />
-                  <p className="line-clamp-3 text-xs font-normal leading-relaxed text-white/65">{item.location}</p>
+                  <p className="line-clamp-3 text-xs font-normal leading-relaxed" style={{ color: 'var(--text-muted)' }}>{item.location}</p>
                 </div>
                 <span className="block pt-1 text-[11px] font-semibold tracking-[0.08em] text-amber-300/90">
                   VER GUÍA COMPLETA →
@@ -180,7 +190,14 @@ const LegendariesView = ({ onBack }) => {
                   <X size={20} />
                 </button>
                 <div className="relative z-[1] flex h-full flex-col items-center justify-center px-6 pt-4">
-                  <span className="pill mb-2 bg-black/25 px-3 py-1 font-mono text-xs font-bold text-white/90 ring-1 ring-white/25">
+                  <span 
+                    className="pill mb-2 px-3 py-1 font-mono text-xs font-bold ring-1"
+                    style={{
+                      backgroundColor: 'var(--surface-2)',
+                      color: 'var(--text)',
+                      borderColor: 'var(--border-strong)'
+                    }}
+                  >
                     #{selected.dex}
                   </span>
                   <img
@@ -188,7 +205,7 @@ const LegendariesView = ({ onBack }) => {
                     alt={selected.name}
                     className="h-36 w-36 object-contain pixelated drop-shadow-[0_18px_20px_rgba(0,0,0,0.5)] sm:h-40 sm:w-40"
                   />
-                  <h2 className="mt-3 text-center text-2xl font-semibold tracking-[-0.035em] text-white sm:text-3xl">
+                  <h2 className="mt-3 text-center text-2xl font-semibold tracking-[-0.035em] sm:text-3xl" style={{ color: 'var(--text)' }}>
                     {selected.name}
                   </h2>
                 </div>
@@ -198,7 +215,14 @@ const LegendariesView = ({ onBack }) => {
                 <div className="flex flex-wrap items-center gap-2">
                   <TypePills types={selected.types} />
                   {selected.level != null && (
-                    <span className="pill bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/85 ring-1 ring-white/15">
+                    <span 
+                      className="pill px-3 py-1.5 text-xs font-semibold ring-1"
+                      style={{
+                        backgroundColor: 'var(--surface-2)',
+                        color: 'var(--text)',
+                        borderColor: 'var(--border)'
+                      }}
+                    >
                       Nivel {selected.level}
                     </span>
                   )}
@@ -207,12 +231,12 @@ const LegendariesView = ({ onBack }) => {
                 <section className="rounded-2xl border border-white/[0.06] bg-[var(--surface)] p-4">
                   <div className="mb-2 flex items-center gap-2">
                     <MapPin size={17} className="text-amber-300" />
-                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">Localización</h3>
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--text-muted)' }}>Localización</h3>
                   </div>
-                  <p className="text-sm font-normal leading-relaxed text-white/90">{selected.location}</p>
+                  <p className="text-sm font-normal leading-relaxed" style={{ color: 'var(--text)' }}>{selected.location}</p>
                 </section>
 
-                <section className="flex items-center gap-2 rounded-2xl border border-white/[0.06] bg-[var(--surface)] p-4 text-xs text-white/55">
+                <section className="flex items-center gap-2 rounded-2xl border border-white/[0.06] bg-[var(--surface)] p-4 text-xs" style={{ color: 'var(--text-muted)' }}>
                   <Sparkles size={15} className="shrink-0 text-amber-300" />
                   <span>Sigue los pasos de la guía; algunos legendarios requieren condiciones especiales antes de aparecer.</span>
                 </section>

@@ -29,39 +29,49 @@ const AbilitiesView = ({ onBack }) => {
   return (
     <div className="min-h-screen app-screen safe-bottom">
       <div className="container mx-auto px-4 pb-8 max-w-4xl" style={safeTop(32)}>
-        {/* Header */}
-        <div className="flex items-center gap-4 mb-8">
+        {/* Header MÁS COMPACTO */}
+        <div className="flex items-center gap-3 mb-5">
           <button
             onClick={onBack}
             aria-label="Volver"
-            className="w-10 h-10 rounded-full glass-effect flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+            style={{
+              backgroundColor: 'var(--surface-2)',
+              color: 'var(--text)',
+              borderColor: 'var(--border-strong)'
+            }}
+            className="h-9 w-9 rounded-xl glass-effect flex items-center justify-center ring-1 hover:opacity-80 transition active:scale-95"
           >
-            <ArrowLeft size={20} />
+            <ArrowLeft size={18} />
           </button>
           <div className="flex-1">
-            <h1 className="text-4xl font-bold text-white mb-2">Habilidades</h1>
-            <p className="text-white/60">Base de datos completa de habilidades</p>
+            <h1 className="text-xl font-bold tracking-[-0.03em]" style={{ color: 'var(--text)' }}>Habilidades</h1>
+            <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Base de datos completa</p>
           </div>
         </div>
 
-        {/* Search */}
-        <div className="relative mb-8">
-          <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-white/40" size={20} />
+        {/* Search MÁS COMPACTO */}
+        <div className="relative mb-4">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} size={16} />
           <input
             type="text"
             placeholder="Buscar habilidad..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-14 pr-4 py-4 rounded-2xl glass-dark text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-colors"
+            style={{
+              backgroundColor: 'var(--surface)',
+              color: 'var(--text)',
+              borderColor: 'var(--border)'
+            }}
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border text-sm placeholder:opacity-40 focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-colors"
           />
         </div>
 
-        {/* Count */}
-        <div className="text-center mb-6">
-          <span className="glass-dark px-6 py-3 rounded-full text-sm font-semibold inline-block">
-            <span className="text-white/60">Mostrando </span>
+        {/* Count MÁS COMPACTO */}
+        <div className="text-center mb-4">
+          <span className="glass-dark px-4 py-1.5 rounded-full text-[11px] font-semibold inline-block">
+            <span style={{ color: 'var(--text-muted)' }}>Mostrando </span>
             <span className="text-purple-400 font-bold">{filteredAbilities.length}</span>
-            <span className="text-white/60"> habilidades</span>
+            <span style={{ color: 'var(--text-muted)' }}> habilidades</span>
           </span>
         </div>
 

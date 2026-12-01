@@ -42,7 +42,8 @@ const TypeFilter = ({ selectedTypes = [], onToggleType, onClear, onDone }) => {
 
   return (
     <div>
-      <div className="grid grid-cols-4 justify-items-center gap-3 sm:grid-cols-6">
+      {/* Grid más compacto: 5 columnas en mobile, 6 en desktop */}
+      <div className="grid grid-cols-5 justify-items-center gap-2 sm:grid-cols-6 sm:gap-2.5">
         {types.map((type) => {
           const order = selectedTypes.indexOf(type);
           const isSelected = order >= 0;
@@ -62,7 +63,7 @@ const TypeFilter = ({ selectedTypes = [], onToggleType, onClear, onDone }) => {
               aria-label={`Filtrar por ${label}`}
               aria-pressed={isSelected}
               title={disabled ? `Máximo ${MAX_TYPES} tipos` : label}
-              className={`type-filter-button relative flex aspect-square w-full max-w-[88px] items-center justify-center rounded-[20px] border border-white/20 ${
+              className={`type-filter-button relative flex aspect-square w-full max-w-[72px] items-center justify-center rounded-2xl border border-white/20 ${
                 disabled
                   ? 'cursor-not-allowed opacity-40'
                   : isSelected
@@ -76,15 +77,16 @@ const TypeFilter = ({ selectedTypes = [], onToggleType, onClear, onDone }) => {
                   : `0 6px 14px -5px ${shadowColor}, 0 2px 5px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28)`,
               }}
             >
+              {/* Iconos más pequeños */}
               <img
                 src={typeIconHd(type)}
                 alt=""
                 aria-hidden="true"
                 draggable="false"
-                className="type-filter-icon h-1/2 w-1/2 object-contain drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]"
+                className="type-filter-icon h-[45%] w-[45%] object-contain drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]"
               />
               {isSelected && (
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-slate-900 shadow-lg">
+                <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-extrabold text-slate-900 shadow-lg">
                   {order + 1}
                 </span>
               )}
@@ -94,23 +96,23 @@ const TypeFilter = ({ selectedTypes = [], onToggleType, onClear, onDone }) => {
         })}
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+      {/* Footer más compacto */}
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
         <button
           type="button"
           onClick={onClear}
           disabled={selectedTypes.length === 0}
-          className="rounded-xl px-3 py-2 text-xs font-semibold text-white/70 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+          className="rounded-xl px-3 py-1.5 text-[11px] font-semibold text-white/70 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
         >
           Limpiar
         </button>
-        <span className="text-center text-[11px] text-white/50">
+        <span className="text-center text-[10px] text-white/50">
           {selectedTypes.length}/{MAX_TYPES} tipos
-          {selectedTypes.length === MAX_TYPES && ' · deben tener ambos'}
         </span>
         <button
           type="button"
           onClick={onDone}
-          className="rounded-xl bg-sky-500 px-4 py-2 text-xs font-bold text-white shadow-[0_6px_16px_rgba(56,189,248,0.3)] transition hover:bg-sky-400 active:scale-95"
+          className="rounded-xl bg-sky-500 px-4 py-1.5 text-[11px] font-bold text-white shadow-[0_6px_16px_rgba(56,189,248,0.3)] transition hover:bg-sky-400 active:scale-95"
         >
           Listo
         </button>

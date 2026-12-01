@@ -217,10 +217,8 @@ export default function Pokedex({ onBack, onSelect }) {
       firstPageRender.current = false;
       return;
     }
-    const el = listRef.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 12;
-    window.scrollTo({ top, behavior: 'auto' });
+    // Ir al inicio de la página para ver el primer Pokémon
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [safePage]);
 
   const activeFilters = selectedTypes.length + (selectedGeneration ? 1 : 0) + (formFilter !== 'all' ? 1 : 0) + (favoritesOnly ? 1 : 0);
