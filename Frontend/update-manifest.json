@@ -1,12 +1,12 @@
 {
-  "versionCode": 24,
+  "versionCode": 25,
   "versionName": "1.2.0",
   "nativeVersionCode": 11,
   "tag": "v1.2.0",
-  "notes": "Admin: muestra la versión del manifest (v1.2.0) sin obligar a cambiarla al publicar.\nLas publicaciones del admin se aplican en la misma versión y sin avisos.\nActualización OTA silenciosa cuando el texto de versión no cambia.",
+  "notes": "Creador de equipos: hasta 4 movimientos aprendibles por Pokémon.\nSe incluyen todos los métodos del juego (nivel, MT/MO, tutor, DT y huevo).\nSelección validada contra el learnset y guardada en el equipo.",
   "bundleAsset": "web-delta-v1.2.0.zip",
   "deltaAsset": "web-delta-v1.2.0.zip",
   "fullAsset": null,
-  "bundleSize": 429661,
+  "bundleSize": 437943,
   "updateUrl": "https://reloadex.vercel.app"
 }

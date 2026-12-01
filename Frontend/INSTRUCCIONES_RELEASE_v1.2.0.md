@@ -55,7 +55,7 @@ https://github.com/nelsonjpr/Reloadex/releases/new
 
 ### 📊 Detalles técnicos
 
-- **Versión**: 1.2.0 (código web 24)
+- **Versión**: 1.2.0 (código web 25)
 - **APK compatible**: 1.1.9 (código 22) o superior; actualización solo web
 - **Tipo de actualización**: OTA (Over-The-Air) - solo cambios web
 - **Tamaño descarga**: 450 KB (0.45 MB)

@@ -8,6 +8,24 @@ const TEAMS_KEY = 'reloadex:teams:v1';
 const LEGACY_KEY = 'pokemonTeam';
 const SLOTS = 6;
 
+// Se define aquí (sin importar datasets) porque este módulo se carga en el boot,
+// antes de que la app hidrate learnsets/moveCatalog.
+export const MAX_MOVES = 4;
+
+const normalizeMoveIds = (value) => {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const result = [];
+  for (const raw of value) {
+    const id = Number(raw);
+    if (!Number.isInteger(id) || id < 1 || seen.has(id)) continue;
+    seen.add(id);
+    result.push(id);
+    if (result.length === MAX_MOVES) break;
+  }
+  return result;
+};
+
 let current = null;
 
 const clampLevel = (value) => {
@@ -25,6 +43,7 @@ export const createSlot = (pokemon, overrides = {}) => (
       shiny: Boolean(overrides.shiny),
       ability: overrides.ability || null,
       item: overrides.item || null,
+      moves: normalizeMoveIds(overrides.moves),
     }
     : null
 );
@@ -38,6 +57,7 @@ const normalizeSlot = (slot) => {
     shiny: Boolean(slot.shiny),
     ability: slot.ability || null,
     item: slot.item || null,
+    moves: normalizeMoveIds(slot.moves),
   };
 };
 
@@ -56,6 +76,16 @@ const normalizeTeam = (team, index) => ({
 const defaultState = () => {
   const first = createTeam(1);
   return { activeId: first.id, teams: [first] };
+};
+
+/** Normaliza un estado venido de storage o de un archivo importado. */
+export const normalizeState = (state) => {
+  if (!state || !Array.isArray(state.teams) || !state.teams.length) return null;
+  const teams = state.teams.map(normalizeTeam);
+  const activeId = teams.some((team) => team.id === state.activeId)
+    ? String(state.activeId)
+    : teams[0].id;
+  return { activeId, teams };
 };
 
 // Migra el formato antiguo: un array de hasta 6 IDs guardado en "pokemonTeam".
@@ -97,12 +127,9 @@ export async function hydrateTeams() {
   if (raw) {
     try {
       const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.teams) && parsed.teams.length) {
-        const teams = parsed.teams.map(normalizeTeam);
-        const activeId = teams.some((t) => t.id === parsed.activeId)
-          ? parsed.activeId
-          : teams[0].id;
-        current = { activeId, teams };
+      const normalized = normalizeState(parsed);
+      if (normalized) {
+        current = normalized;
         return current;
       }
     } catch {

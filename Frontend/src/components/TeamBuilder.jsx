@@ -1,18 +1,25 @@
 ﻿import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowLeft, Check, ChevronLeft, ChevronRight, Download, Pencil, Plus,
+  ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Download, Pencil, Plus,
   Search, Sparkles, Trash2, Upload, Users, X, Zap,
 } from 'lucide-react';
 import { teamPokemon } from '../data/teamData';
 import { allItems } from '../data/allItems';
+import { learnsetMethods } from '../data/learnsets';
 import { typeColor, typeName, spriteUrl, spriteFallbacks } from '../utils/sprites';
 import { calculateStats, STAT_KEYS, STAT_LABELS, statsTotal } from '../utils/pokemonStats';
-import { loadTeams, saveTeams, createTeam, createSlot } from '../utils/teamStorage';
+import {
+  loadTeams, saveTeams, createTeam, createSlot, normalizeState, MAX_MOVES,
+} from '../utils/teamStorage';
+import {
+  getLearnableMoves, moveLabel, movePpCost, moveType, sanitizeMoves,
+} from '../utils/teamMoves';
 import { safeBottom, safeTop } from '../utils/safeArea';
 
 const PAGE_SIZE = 24;
 const MAX_TEAMS = 12;
+const MOVE_PAGE_SIZE = 80;
 
 const normalize = (value) => String(value || '')
   .toLowerCase()
@@ -43,12 +50,12 @@ const Sprite = ({ pokemon, shiny, className = '' }) => {
   );
 };
 
-const Modal = ({ children, onClose }) => (
+const Modal = ({ children, onClose, layer = 'z-[80]' }) => (
   <motion.div
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     exit={{ opacity: 0 }}
-    className="fixed inset-0 z-[80] flex items-end justify-center bg-black/75 sm:items-center"
+    className={`fixed inset-0 ${layer} flex items-end justify-center bg-black/75 sm:items-center`}
     onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}
   >
     <motion.div
@@ -64,11 +71,204 @@ const Modal = ({ children, onClose }) => (
   </motion.div>
 );
 
+/** Selector de hasta 4 movimientos aprendibles. Se renderiza fuera del modal de
+ *  configuración para que el overlay anidado no quede atrapado por su scroll. */
+const MovePicker = ({ pokemon, selected, onToggle, onClose }) => {
+  const [method, setMethod] = useState('all');
+  const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
+  const [visibleCount, setVisibleCount] = useState(MOVE_PAGE_SIZE);
+
+  const moves = useMemo(() => getLearnableMoves(pokemon), [pokemon]);
+  const selectedSet = useMemo(() => new Set(selected), [selected]);
+  const color = typeColor(pokemon?.types?.[0]);
+
+  const counts = useMemo(() => {
+    const result = { all: moves.length };
+    for (const move of moves) {
+      const seen = new Set();
+      for (const via of move.methods) {
+        if (seen.has(via.key)) continue;
+        seen.add(via.key);
+        result[via.key] = (result[via.key] || 0) + 1;
+      }
+    }
+    return result;
+  }, [moves]);
+
+  const filtered = useMemo(() => {
+    const q = normalize(deferredQuery);
+    return moves.filter((move) => {
+      if (method !== 'all' && !move.methods.some((via) => via.key === method)) return false;
+      if (!q) return true;
+      return normalize(move.name).includes(q)
+        || normalize(move.internalName).includes(q)
+        || String(move.id) === q;
+    });
+  }, [deferredQuery, method, moves]);
+
+  useEffect(() => { setVisibleCount(MOVE_PAGE_SIZE); }, [deferredQuery, method]);
+
+  const full = selected.length >= MAX_MOVES;
+  const tabs = [{ key: 'all', short: 'Todos' }, ...learnsetMethods];
+
+  return (
+    <Modal layer="z-[90]" onClose={onClose}>
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-xl font-semibold tracking-[-0.03em] text-white">
+            Movimientos de {pokemon?.name}
+          </h2>
+          <p className="mt-0.5 text-[11px] text-white/50">
+            Todos los que aprende en el juego · {moves.length} disponibles
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar movimientos"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-white/70"
+        >
+          <X size={18} />
+        </button>
+      </div>
+
+      <p className={`mb-3 text-[11px] font-bold ${full ? 'text-amber-200' : 'text-white/50'}`}>
+        {full
+          ? `${selected.length}/${MAX_MOVES} elegidos · quita uno para cambiar`
+          : `${selected.length}/${MAX_MOVES} elegidos`}
+      </p>
+
+      <div className="mb-3 grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap">
+        {tabs.map((tab) => {
+          const active = method === tab.key;
+          return (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setMethod(tab.key)}
+              aria-pressed={active}
+              className="pill min-h-[38px] px-2 text-[11px] font-bold transition sm:px-3"
+              style={active
+                ? { background: color, color: '#0b1220' }
+                : { background: `${color}18`, color: 'rgba(255,255,255,0.78)' }}
+            >
+              {tab.short}
+              <span className="ml-1 opacity-70">{counts[tab.key] || 0}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mb-3 flex h-11 items-center gap-2 rounded-xl border border-white/10 bg-[var(--surface)] px-3 focus-within:border-violet-300/40">
+        <Search size={15} className="shrink-0 text-white/40" />
+        <input
+          type="text"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Buscar movimiento…"
+          autoComplete="off"
+          className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/35"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            aria-label="Limpiar búsqueda"
+            className="shrink-0 rounded-lg p-1 text-white/45 hover:text-white"
+          >
+            <X size={14} />
+          </button>
+        )}
+      </div>
+
+      {moves.length === 0 ? (
+        <p className="rounded-2xl border border-white/10 bg-white/5 px-4 py-7 text-center text-sm text-white/55">
+          Este Pokémon no tiene aprendizajes registrados.
+        </p>
+      ) : filtered.length === 0 ? (
+        <p className="rounded-2xl border border-white/10 bg-white/5 px-4 py-7 text-center text-sm text-white/55">
+          No hay movimientos con ese nombre.
+        </p>
+      ) : (
+        <>
+          <div className="max-h-[46vh] space-y-1.5 overflow-y-auto pr-1">
+            {filtered.slice(0, visibleCount).map((move) => {
+              const isSelected = selectedSet.has(move.id);
+              const disabled = full && !isSelected;
+              return (
+                <button
+                  key={move.id}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onToggle(move.id)}
+                  className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition ${
+                    isSelected
+                      ? 'border-violet-300/50 bg-violet-500/15'
+                      : 'border-white/[0.06] bg-white/[0.03] hover:bg-white/[0.08]'
+                  } ${disabled ? 'cursor-not-allowed opacity-45' : ''}`}
+                >
+                  <span
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold text-white"
+                    style={{ backgroundColor: move.type ? typeColor(move.type) : '#777777' }}
+                  >
+                    {move.type ? typeName(move.type).slice(0, 2) : '—'}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13px] font-semibold text-white/90">
+                      {move.name}
+                    </span>
+                    <span className="mt-0.5 flex flex-wrap gap-1">
+                      {move.methods.map((via) => (
+                        <span
+                          key={`${via.key}-${via.detail}`}
+                          className="rounded bg-white/10 px-1.5 py-0.5 text-[9px] text-white/55"
+                        >
+                          {via.label}{via.detail ? ` · ${via.detail}` : ''}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    {move.power ? (
+                      <span className="block text-[10px] text-white/45">Pot. {move.power}</span>
+                    ) : null}
+                    {move.ppCost ? (
+                      <span className="block text-[10px] text-white/45">PP {move.ppCost}</span>
+                    ) : null}
+                  </span>
+                  <span
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                      isSelected ? 'border-violet-300 bg-violet-500 text-white' : 'border-white/20 text-transparent'
+                    }`}
+                  >
+                    <Check size={14} />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {visibleCount < filtered.length && (
+            <button
+              type="button"
+              onClick={() => setVisibleCount((count) => count + MOVE_PAGE_SIZE)}
+              className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 py-2 text-[11px] font-bold text-white/70 transition hover:bg-white/10"
+            >
+              Mostrar {Math.min(MOVE_PAGE_SIZE, filtered.length - visibleCount)} movimientos más
+            </button>
+          )}
+        </>
+      )}
+    </Modal>
+  );
+};
+
 export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   const [store, setStore] = useState(loadTeams);
   const [renaming, setRenaming] = useState(false);
   const [selectorSlot, setSelectorSlot] = useState(null);
   const [configSlot, setConfigSlot] = useState(null);
+  const [movePickerOpen, setMovePickerOpen] = useState(false);
   const [pending, setPending] = useState(null);
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
@@ -88,6 +288,10 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   useEffect(() => {
     if (!onRegisterOverlayBack) return undefined;
     onRegisterOverlayBack(() => {
+      if (movePickerOpen) {
+        setMovePickerOpen(false);
+        return true;
+      }
       if (configSlot !== null) {
         setConfigSlot(null);
         setPending(null);
@@ -100,7 +304,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
       return false;
     });
     return () => onRegisterOverlayBack(null);
-  }, [onRegisterOverlayBack, configSlot, selectorSlot]);
+  }, [onRegisterOverlayBack, configSlot, selectorSlot, movePickerOpen]);
 
   const filtered = useMemo(() => {
     const q = normalize(deferredSearch);
@@ -147,14 +351,16 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
 
   const choosePokemon = (pokemon) => {
     const slot = activeTeam.slots[selectorSlot];
-    setItemQuery(slot?.id === pokemon.id ? slot.item || '' : '');
+    const same = slot?.id === pokemon.id;
+    setItemQuery(same ? slot.item || '' : '');
     setItemListOpen(false);
     setPending({
       pokemon,
-      level: slot?.id === pokemon.id ? slot.level : 50,
-      shiny: slot?.id === pokemon.id ? slot.shiny : false,
-      ability: slot?.id === pokemon.id ? slot.ability : (pokemon.abilities?.[0]?.name || null),
-      item: slot?.id === pokemon.id ? slot.item : null,
+      level: same ? slot.level : 50,
+      shiny: same ? slot.shiny : false,
+      ability: same ? slot.ability : (pokemon.abilities?.[0]?.name || null),
+      item: same ? slot.item : null,
+      moves: same ? sanitizeMoves(pokemon, slot.moves) : [],
     });
     setConfigSlot(selectorSlot);
     setSelectorSlot(null);
@@ -172,6 +378,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
       shiny: slot.shiny,
       ability: slot.ability || pokemon.abilities?.[0]?.name || null,
       item: slot.item || null,
+      moves: sanitizeMoves(pokemon, slot.moves),
     });
     setConfigSlot(slotIndex);
   };
@@ -179,8 +386,12 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   const acceptSlot = () => {
     if (!pending || configSlot == null) return;
     const slots = [...activeTeam.slots];
-    slots[configSlot] = createSlot(pending.pokemon, pending);
+    slots[configSlot] = createSlot(pending.pokemon, {
+      ...pending,
+      moves: sanitizeMoves(pending.pokemon, pending.moves),
+    });
     updateSlots(slots);
+    setMovePickerOpen(false);
     setConfigSlot(null);
     setPending(null);
   };
@@ -231,7 +442,21 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        if (parsed && Array.isArray(parsed.teams) && parsed.teams.length) setStore(parsed);
+        const normalized = normalizeState(parsed);
+        if (!normalized) return;
+        // Un archivo externo puede traer IDs de movimientos inventados; solo se
+        // conservan los que el Pokémon realmente aprende según el juego.
+        setStore({
+          ...normalized,
+          teams: normalized.teams.map((team) => ({
+            ...team,
+            slots: team.slots.map((slot) => (
+              slot
+                ? { ...slot, moves: sanitizeMoves(byId.get(slot.id), slot.moves) }
+                : null
+            )),
+          })),
+        });
       } catch { /* archivo no válido: se ignora */ }
     };
     reader.readAsText(file);
@@ -243,6 +468,10 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   )], [activeTeam.slots, byId]);
 
   const pendingStats = pending ? calculateStats(pending.pokemon, pending.level) : null;
+  const pendingLearnableCount = useMemo(
+    () => (pending ? getLearnableMoves(pending.pokemon).length : 0),
+    [pending?.pokemon],
+  );
 
   return (
     <div className="min-h-screen app-screen safe-bottom">
@@ -421,6 +650,19 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
                         {slot.shiny && <Sparkles size={13} className="text-yellow-300" />}
                       </div>
                     )}
+                    {slot.moves?.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-1">
+                        {slot.moves.map((id) => (
+                          <span
+                            key={id}
+                            className="rounded-md px-1.5 py-0.5 text-[9px] font-bold text-white"
+                            style={{ backgroundColor: typeColor(moveType(id)) }}
+                          >
+                            {moveLabel(id)}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     <div className="mt-3 flex gap-2">
                       <button
                         type="button"
@@ -588,7 +830,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
       {/* Configuración del Pokémon */}
       <AnimatePresence>
         {configSlot !== null && pending && (
-          <Modal onClose={() => { setConfigSlot(null); setPending(null); }}>
+          <Modal onClose={() => { setMovePickerOpen(false); setConfigSlot(null); setPending(null); }}>
             <div className="mb-5 flex items-start gap-4">
               <div className="rounded-[22px] bg-white/[0.05] p-2">
                 <Sprite
@@ -618,7 +860,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
               </div>
               <button
                 type="button"
-                onClick={() => { setConfigSlot(null); setPending(null); }}
+                onClick={() => { setMovePickerOpen(false); setConfigSlot(null); setPending(null); }}
                 aria-label="Cerrar"
                 className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.07] text-white/70"
               >
@@ -762,6 +1004,71 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
               </div>
             </div>
 
+            {/* Movimientos aprendibles */}
+            <div className="mb-4 rounded-2xl border border-white/[0.07] bg-[var(--surface)] p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-white/55">
+                  <BookOpen size={14} /> Movimientos · {(pending.moves || []).length}/{MAX_MOVES}
+                </span>
+                {pendingLearnableCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setMovePickerOpen(true)}
+                    className="rounded-xl bg-violet-500/20 px-3 py-1.5 text-[11px] font-bold text-violet-100 transition hover:bg-violet-500/30"
+                  >
+                    Elegir movimientos
+                  </button>
+                )}
+              </div>
+              {pendingLearnableCount === 0 ? (
+                <p className="rounded-xl border border-dashed border-white/10 px-3 py-3 text-xs text-white/45">
+                  Este Pokémon no tiene aprendizajes registrados en el juego.
+                </p>
+              ) : (pending.moves || []).length ? (
+                <div className="grid gap-1.5 sm:grid-cols-2">
+                  {Array.from({ length: MAX_MOVES }, (_, index) => {
+                    const id = pending.moves[index];
+                    return id ? (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => setMovePickerOpen(true)}
+                        className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.04] px-2.5 py-2 text-left transition hover:bg-white/[0.08]"
+                      >
+                        <span
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: typeColor(moveType(id)) }}
+                        />
+                        <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white/85">
+                          {moveLabel(id)}
+                        </span>
+                        {movePpCost(id) != null && (
+                          <span className="shrink-0 text-[9px] text-white/40">PP {movePpCost(id)}</span>
+                        )}
+                      </button>
+                    ) : (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => setMovePickerOpen(true)}
+                        className="rounded-xl border border-dashed border-white/10 px-2.5 py-2 text-left text-[11px] text-white/35 transition hover:border-violet-300/30 hover:text-white/60"
+                      >
+                        Puesto {index + 1} · vacío
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setMovePickerOpen(true)}
+                  className="w-full rounded-xl border border-dashed border-white/10 px-3 py-3 text-xs text-white/45 transition hover:border-violet-300/30 hover:text-white/70"
+                >
+                  Elige hasta 4 movimientos de {pendingLearnableCount} disponibles
+                </button>
+              )}
+            </div>
+
             {/* Estadísticas calculadas */}
             <div className="mb-5 rounded-2xl border border-white/[0.07] bg-[var(--surface)] p-4">
               <div className="mb-3 flex items-center justify-between">
@@ -788,7 +1095,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
             <div className="flex gap-3">
               <button
                 type="button"
-                onClick={() => { setConfigSlot(null); setPending(null); }}
+                onClick={() => { setMovePickerOpen(false); setConfigSlot(null); setPending(null); }}
                 className="flex-1 rounded-2xl border border-white/10 bg-white/[0.05] py-3 text-sm font-bold text-white/70 transition hover:bg-white/10"
               >
                 Cancelar
@@ -802,6 +1109,26 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
               </button>
             </div>
           </Modal>
+        )}
+      </AnimatePresence>
+
+      {/* Selector de movimientos, por encima del modal de configuración */}
+      <AnimatePresence>
+        {movePickerOpen && pending && (
+          <MovePicker
+            pokemon={pending.pokemon}
+            selected={pending.moves || []}
+            onToggle={(id) => setPending((current) => {
+              if (!current) return current;
+              const moves = current.moves || [];
+              if (moves.includes(id)) {
+                return { ...current, moves: moves.filter((moveId) => moveId !== id) };
+              }
+              if (moves.length >= MAX_MOVES) return current;
+              return { ...current, moves: [...moves, id] };
+            })}
+            onClose={() => setMovePickerOpen(false)}
+          />
         )}
       </AnimatePresence>
     </div>
