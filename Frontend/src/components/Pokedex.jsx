@@ -411,7 +411,7 @@ export default function Pokedex({ onBack, onSelect }) {
         {showScrollTop && (
           <motion.button initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 right-6 z-[60] h-[52px] w-[52px] rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center active:scale-90"
+            className="fixed bottom-6 right-6 z-[60] h-[52px] w-[52px] rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center active:scale-90 text-white"
             style={{
               bottom: 'calc(max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) + 24px)',
               boxShadow: '0 14px 34px -12px rgba(56,189,248,0.75), inset 0 1px 0 rgba(255,255,255,0.25)',
@@ -493,7 +493,7 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h2 className="truncate text-lg font-semibold leading-tight tracking-[-0.03em] text-white drop-shadow-sm sm:text-xl">
+            <h2 className="truncate text-lg font-semibold leading-tight tracking-[-0.03em] drop-shadow-sm sm:text-xl" style={{ color: 'var(--text)' }}>
               {pokemon.name}
             </h2>
             {editMode && (
@@ -511,7 +511,12 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
             {(pokemon.types || []).map((t) => (
               <span
                 key={t}
-                className="pill inline-flex items-center gap-1 bg-black/25 px-2.5 py-1 text-[10px] uppercase text-white ring-1 ring-white/20"
+                className="pill inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-medium uppercase ring-1"
+                style={{
+                  backgroundColor: 'var(--surface-2)',
+                  color: 'var(--text)',
+                  borderColor: 'var(--border-strong)'
+                }}
               >
                 <img src={typeIcon(t)} alt="" aria-hidden="true" loading="lazy" className="h-3.5 w-3.5 object-contain pixelated" />
                 {typeName(t)}
@@ -527,11 +532,13 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
             aria-label={shiny ? `Ver sprite normal de ${pokemon.name}` : `Ver sprite shiny de ${pokemon.name}`}
             aria-pressed={shiny}
             title="Shiny"
-            className={`flex h-9 w-9 items-center justify-center rounded-full border transition active:scale-90 ${
-              shiny
-                ? 'border-white/70 bg-yellow-300/90 text-slate-900 shadow-[0_0_16px_rgba(253,230,138,0.55)]'
-                : 'border-white/25 bg-black/25 text-white hover:bg-white/25'
-            }`}
+            style={{
+              backgroundColor: shiny ? 'rgb(253 224 71 / 0.95)' : 'var(--surface-2)',
+              borderColor: shiny ? 'rgb(253 224 71 / 0.7)' : 'var(--border-strong)',
+              color: shiny ? '#0f172a' : 'var(--text)',
+              boxShadow: shiny ? '0 0 16px rgba(253,230,138,0.55)' : 'none'
+            }}
+            className="flex h-9 w-9 items-center justify-center rounded-full border transition active:scale-90 hover:opacity-80"
           >
             <Sparkles size={16} />
           </button>
@@ -541,11 +548,13 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
             aria-label={isFavorite ? `Quitar ${pokemon.name} de favoritos` : `Añadir ${pokemon.name} a favoritos`}
             aria-pressed={isFavorite}
             title="Favorito"
-            className={`flex h-9 w-9 items-center justify-center rounded-full border transition active:scale-90 ${
-              isFavorite
-                ? 'border-white/60 bg-rose-500/90 text-white shadow-[0_0_16px_rgba(244,63,94,0.5)]'
-                : 'border-white/25 bg-black/25 text-white hover:bg-white/25'
-            }`}
+            style={{
+              backgroundColor: isFavorite ? 'rgb(244 63 94 / 0.95)' : 'var(--surface-2)',
+              borderColor: isFavorite ? 'rgb(244 63 94 / 0.6)' : 'var(--border-strong)',
+              color: isFavorite ? '#ffffff' : 'var(--text)',
+              boxShadow: isFavorite ? '0 0 16px rgba(244,63,94,0.5)' : 'none'
+            }}
+            className="flex h-9 w-9 items-center justify-center rounded-full border transition active:scale-90 hover:opacity-80"
           >
             <Heart size={16} fill={isFavorite ? 'currentColor' : 'none'} />
           </button>
@@ -555,9 +564,13 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
               onClick={playCry}
               aria-label={`Escuchar grito de ${pokemon.name}`}
               title="Grito"
-              className={`flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/25 text-white transition hover:bg-white/25 active:scale-90 ${
-                playing ? 'bg-white/35 shadow-[0_0_16px_rgba(255,255,255,0.35)]' : ''
-              }`}
+              style={{
+                backgroundColor: playing ? 'var(--surface-hover)' : 'var(--surface-2)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text)',
+                boxShadow: playing ? '0 0 16px rgba(56,189,248,0.35)' : 'none'
+              }}
+              className="flex h-9 w-9 items-center justify-center rounded-full border transition hover:opacity-80 active:scale-90"
             >
               <Volume2 size={16} />
             </button>
