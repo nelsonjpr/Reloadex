@@ -1,10 +1,13 @@
 // Genera los artefactos de actualización incremental para un release de GitHub:
 //   release/update-manifest.json  -> lista de archivos web con su SHA-256
-//   release/web-delta-<tag>.zip   -> SOLO archivos nuevos/cambiados desde la versión base
+//   release/web-delta-<tag>.zip   -> archivos nuevos/cambiados desde la web de la APK
 //   release/web-full-<tag>.zip    -> paquete completo (cuando aún no hay base)
 //
-// La versión base se guarda en tools/update-baseline.json. Se actualiza con
-// --set-baseline al publicar para que los deltas sean acumulativos.
+// La base por defecto es la web empaquetada en la APK
+// (tools/update-baseline.apk.json), no la última publicación. Así un dispositivo
+// que se quedó en una versión intermedia también puede aplicar el parche.
+// Se puede forzar otra con --baseline <archivo>. tools/update-baseline.json
+// sigue guardando la última versión publicada.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -13,10 +16,8 @@ const root = path.resolve(import.meta.dirname, '..');
 const distDir = path.join(root, 'dist');
 const outDir = path.join(root, 'release');
 const baselinePath = path.join(root, 'tools', 'update-baseline.json');
+const apkBaselinePath = path.join(root, 'tools', 'update-baseline.apk.json');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-const initialBaseline = fs.existsSync(baselinePath)
-  ? JSON.parse(fs.readFileSync(baselinePath, 'utf8'))
-  : null;
 
 function parseArgs(argv) {
   const args = {};
@@ -32,6 +33,13 @@ function parseArgs(argv) {
 }
 
 const args = parseArgs(process.argv.slice(2));
+const baselineArg = typeof args.baseline === 'string'
+  ? path.resolve(root, args.baseline)
+  : (fs.existsSync(apkBaselinePath) ? apkBaselinePath : baselinePath);
+const initialBaseline = fs.existsSync(baselineArg)
+  ? JSON.parse(fs.readFileSync(baselineArg, 'utf8'))
+  : null;
+
 const versionCode = Number(args['version-code'] || (Number(initialBaseline?.versionCode) + 1) || 8);
 const versionName = args['version-name'] || packageJson.version;
 const nativeVersionCode = Number(args['native-version-code'] || versionCode);
@@ -140,9 +148,7 @@ function writeZip(dest, entries) {
   fs.closeSync(fd);
 }
 
-const baseline = fs.existsSync(baselinePath)
-  ? JSON.parse(fs.readFileSync(baselinePath, 'utf8'))
-  : null;
+const baseline = initialBaseline;
 
 const files = walk(distDir).sort();
 const manifestFiles = [];
@@ -200,5 +206,6 @@ const mb = (n) => `${(n / 1024 / 1024).toFixed(2)} MB`;
 console.log(`[update] ${tag} · versión ${versionCode}`);
 console.log(`[update] ${manifestFiles.length} archivos web, ${useDelta ? `${changed.length} cambiados` : 'paquete completo'}`);
 console.log(`[update] ZIP: ${bundleName} (${mb(fs.statSync(bundlePath).size)})`);
+console.log(`[update] Base: ${path.relative(root, baselineArg)}`);
 console.log('[update] Manifiesto: release/update-manifest.json');
 if (setBaseline || !baseline) console.log(`[update] Base fijada en ${baselinePath}`);

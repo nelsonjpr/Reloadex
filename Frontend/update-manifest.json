@@ -1,12 +1,12 @@
 {
-  "versionCode": 25,
+  "versionCode": 26,
   "versionName": "1.2.0",
   "nativeVersionCode": 11,
   "tag": "v1.2.0",
-  "notes": "Creador de equipos: hasta 4 movimientos aprendibles por Pokémon.\nSe incluyen todos los métodos del juego (nivel, MT/MO, tutor, DT y huevo).\nSelección validada contra el learnset y guardada en el equipo.",
+  "notes": "Corrector OTA: el parche ahora incluye todos los archivos cambiados desde la APK base, así dispositivos en versiones intermedias ya no fallan con hash incorrecto en sw.js.",
   "bundleAsset": "web-delta-v1.2.0.zip",
   "deltaAsset": "web-delta-v1.2.0.zip",
   "fullAsset": null,
-  "bundleSize": 437943,
+  "bundleSize": 484510,
   "updateUrl": "https://reloadex.vercel.app"
 }

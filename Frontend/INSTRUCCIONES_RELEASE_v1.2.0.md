@@ -9,8 +9,9 @@ La carpeta `release/` está en `.gitignore`, así que los archivos del bundle OT
    - Contiene metadatos de la actualización
    - La app lo descarga primero para saber qué actualizar
 
-2. **web-delta-v1.2.0.zip** (450 KB)
-   - Contiene solo los 36 archivos cambiados desde v1.1.9
+2. **web-delta-v1.2.0.zip** (473 KB)
+   - Contiene los 37 archivos cambiados desde la web incluida en la APK v1.1.9
+   - Es acumulativo: funciona aunque el dispositivo esté en una versión web intermedia
    - Este es el archivo que descargará la app
 
 ## 🚀 Pasos para crear el Release
@@ -55,11 +56,11 @@ https://github.com/nelsonjpr/Reloadex/releases/new
 
 ### 📊 Detalles técnicos
 
-- **Versión**: 1.2.0 (código web 25)
+- **Versión**: 1.2.0 (código web 26)
 - **APK compatible**: 1.1.9 (código 22) o superior; actualización solo web
 - **Tipo de actualización**: OTA (Over-The-Air) - solo cambios web
-- **Tamaño descarga**: 450 KB (0.45 MB)
-- **Archivos modificados**: 36 de 5063
+- **Tamaño descarga**: 473 KB (0.46 MB)
+- **Archivos modificados**: 37 de 5063
 - **Tiempo estimado**: 30 segundos
 
 ### 🔧 Cambios detallados
