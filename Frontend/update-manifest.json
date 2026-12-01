@@ -1,0 +1,10 @@
+{
+  "versionCode": 12,
+  "versionName": "1.2.0",
+  "nativeVersionCode": 11,
+  "notes": "✨ Rediseño UI/UX más compacto y profesional\n🌞 Modo claro completamente legible (WCAG AA)\n📱 Headers y navegación 40% más compactos\n🎨 Iconos y badges visibles en ambos modos\n⚡ Scroll automático al cambiar página en Pokédex\n🔧 TypeFilter optimizado: 5 columnas, iconos más pequeños\n🏠 Home simplificado sin botón de búsqueda\n💎 Legendarios: textos y números legibles en modo claro",
+  "deltaAsset": "web-delta-1.2.0.zip",
+  "fullAsset": "web-full-1.2.0.zip",
+  "bundleSize": 2500000,
+  "updateUrl": "https://reloadex.vercel.app"
+}
