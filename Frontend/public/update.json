@@ -1,0 +1,32 @@
+{
+  "version": "1.2.0",
+  "build": "120",
+  "minAppVersion": "1.0.0",
+  "updateType": "live",
+  "updateUrl": "https://reloadex.vercel.app",
+  "releaseDate": "2024-11-30",
+  "changelog": {
+    "es": [
+      "✨ Rediseño UI/UX más compacto y profesional",
+      "🌞 Modo claro completamente legible (WCAG AA)",
+      "📱 Headers y navegación 40% más compactos",
+      "🎨 Iconos y badges visibles en ambos modos",
+      "⚡ Scroll automático al cambiar página en Pokédex",
+      "🔧 TypeFilter optimizado: 5 columnas, iconos más pequeños",
+      "🏠 Home simplificado sin botón de búsqueda",
+      "💎 Legendarios: textos y números legibles en modo claro"
+    ],
+    "en": [
+      "✨ More compact and professional UI/UX redesign",
+      "🌞 Fully readable light mode (WCAG AA compliant)",
+      "📱 Headers and navigation 40% more compact",
+      "🎨 Icons and badges visible in both modes",
+      "⚡ Auto-scroll when changing Pokédex page",
+      "🔧 Optimized TypeFilter: 5 columns, smaller icons",
+      "🏠 Simplified Home without search button",
+      "💎 Legendaries: readable text and numbers in light mode"
+    ]
+  },
+  "forceUpdate": false,
+  "mandatory": false
+}
