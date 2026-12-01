@@ -10,6 +10,8 @@ import {
   logout as adminLogout,
 } from './api/auth';
 import Home from './components/Home';
+import MoreView from './components/MoreView';
+import BottomNav from './components/BottomNav';
 import UpdateNotice from './components/UpdateNotice';
 
 // Las vistas pesadas se cargan solo cuando se abren. Así el arranque no debe
@@ -32,7 +34,7 @@ const TopsView = lazy(() => import('./components/TopsView'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 const AdminView = lazy(() => import('./components/AdminView'));
 
-const VIEWS = ['home', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'legendaries', 'objetos', 'misiones', 'caras', 'comparador', 'typechart', 'tops', 'admin'];
+const VIEWS = ['home', 'more', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'legendaries', 'objetos', 'misiones', 'caras', 'comparador', 'typechart', 'tops', 'admin'];
 
 // Paleta de comandos: atajo para abrir cualquier vista escribiendo su nombre.
 const COMMANDS = [
@@ -62,6 +64,11 @@ const COMMANDS = [
     id: 'tops', text: 'tops', label: 'Tops',
     description: 'Ranking de estadísticas base',
     aliases: ['tops', 'top', 'ranking', 'mejores', 'estadisticas'],
+  },
+  {
+    id: 'more', text: 'más', label: 'Más',
+    description: 'Todas las herramientas',
+    aliases: ['mas', 'más', 'herramientas', 'utilidades'],
   },
   {
     id: 'admin', text: 'administracion', label: 'Administración',
@@ -104,15 +111,15 @@ function Loading() {
           <motion.img
             src="/logo-ui.png?v=2"
             alt=""
-            className="relative h-28 w-28 rounded-[32px] object-cover ring-1 ring-white/25 sm:h-36 sm:w-36"
+            className="relative h-24 w-24 rounded-[26px] object-cover ring-1 ring-[var(--border)] sm:h-32 sm:w-32"
             animate={{ y: [0, -6, 0] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
           />
         </motion.div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">Cargando…</p>
-        <div className="h-1 w-28 overflow-hidden rounded-full bg-white/10">
+        <p className="text-[11px] font-medium tracking-[0.12em] text-[var(--text-muted)]">Cargando…</p>
+        <div className="h-1 w-28 overflow-hidden rounded-full bg-[var(--surface-2)]">
           <motion.div
-            className="h-full w-full origin-left rounded-full bg-gradient-to-r from-fuchsia-400 to-violet-300"
+            className="h-full w-full origin-left rounded-full bg-[var(--crimson)]"
             initial={{ scaleX: 0.1 }}
             animate={{ scaleX: [0.1, 0.85, 1] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
@@ -254,6 +261,16 @@ function App() {
     pushEntry(createEntry(view));
   }, [pushEntry]);
 
+  // Las pestañas inferiores son raíces de navegación: cambiar de pestaña
+  // reinicia la pila, pero el back físico sigue funcionando dentro de cada una.
+  const switchTab = useCallback((view) => {
+    setEntries((prev) => {
+      const last = prev[prev.length - 1];
+      if (prev.length === 1 && last?.view === view) return prev;
+      return [createEntry(view)];
+    });
+  }, []);
+
   const runCommand = useCallback((text) => {
     const command = resolveCommand(text);
     if (!command) return false;
@@ -361,6 +378,8 @@ function App() {
     content = <TypeChartView onBack={handleBack} />;
   } else if (currentView === 'tops') {
     content = <TopsView onBack={handleBack} />;
+  } else if (currentView === 'more') {
+    content = <MoreView onBack={handleBack} onNavigate={navigate} onOpenPalette={openPalette} />;
   } else if (currentView === 'admin') {
     content = <AdminView onBack={handleBack} onNavigate={navigate} />;
   } else {
@@ -371,8 +390,9 @@ function App() {
     <>
       <UpdateNotice />
       <Suspense fallback={<Loading />}>{content}</Suspense>
+      {currentView !== 'admin' && <BottomNav currentView={currentView} onTab={switchTab} />}
       {editMode && currentView !== 'admin' && (
-        <div className="fixed bottom-4 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#d8b4fe]/40 bg-[#1b1430]/90 px-3 py-2 text-xs text-white shadow-xl backdrop-blur">
+        <div className="rx-edit-bar fixed bottom-4 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full border px-3 py-2 text-xs shadow-xl backdrop-blur">
           <ShieldCheck size={15} className="text-[#d8b4fe]" />
           <span className="flex items-center gap-1 font-semibold"><Pencil size={12} /> Modo edición</span>
           <button type="button" onClick={() => navigate('admin')}

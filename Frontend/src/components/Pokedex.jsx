@@ -473,7 +473,7 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
   const stop = (e) => e.stopPropagation();
 
   return (
-    <div className="premium-card group relative h-[124px] w-full overflow-hidden rounded-[28px] border border-white/[0.16]">
+    <div className="premium-card pokemon-card-compact group relative w-full overflow-hidden rounded-[28px] border border-white/[0.16]" style={{ height: 'var(--pokemon-card-height, 124px)' }}>
       <button
         type="button"
         onClick={onClick}
@@ -483,13 +483,13 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
 
       <div className="pointer-events-none relative z-20 flex items-center gap-3 p-3.5 sm:gap-4 sm:p-4">
         <div className="relative shrink-0">
-          <div className="relative flex h-20 w-20 items-center justify-center rounded-full border border-white/15 bg-[var(--surface-strong)] sm:h-[88px] sm:w-[88px]">
+          <div className="pokemon-sprite-compact relative flex h-20 w-20 items-center justify-center rounded-full border border-white/15 bg-[var(--surface-strong)] sm:h-[88px] sm:w-[88px]">
             <div className="absolute inset-[3px] rounded-full border border-white/15" />
             <img
               key={`${pokemon.id}-${shiny}`}
               src={imgSrc}
               alt={pokemon.name}
-              className="h-full w-full origin-center scale-[1.28] object-contain pixelated"
+              className="sprite-img-compact h-full w-full origin-center scale-[1.28] object-contain pixelated"
               loading="lazy"
               onError={onImgError}
             />

@@ -185,7 +185,7 @@ const PokemonCard = ({ pokemon, onPick, status = null }) => {
       onClick={onPick}
       aria-label={`${pokemon.name}${won ? ', ganador' : ''}. Toca para cambiar`}
       className="cyber-panel cyber-panel--interactive relative min-w-0 px-1.5 py-2 text-center sm:px-2"
-      style={{ background: `linear-gradient(135deg, ${color}66 0%, rgba(5, 5, 5, 0.97) 72%)` }}
+      style={{ background: `linear-gradient(135deg, ${color}18 0%, var(--surface) 72%)` }}
     >
       {(status === 'win' || status === 'tie') && (
         <span
@@ -193,8 +193,8 @@ const PokemonCard = ({ pokemon, onPick, status = null }) => {
           style={{
             background: won ? 'rgba(250, 204, 21, 0.16)' : 'rgba(192, 192, 192, 0.12)',
             borderColor: won ? 'rgba(250, 204, 21, 0.65)' : 'rgba(192, 192, 192, 0.35)',
-            color: won ? '#facc15' : 'var(--silver)',
-            boxShadow: won ? '0 0 10px rgba(250, 204, 21, 0.35)' : 'none',
+            color: won ? '#b7791f' : 'var(--text-muted)',
+            boxShadow: 'none',
           }}
         >
           <Trophy size={9} />
@@ -228,10 +228,9 @@ const EmptySlot = ({ label, onPick }) => (
     <span
       className="flex h-9 w-9 items-center justify-center"
       style={{
-        background: 'rgba(220, 20, 60, 0.12)',
-        border: '1px solid rgba(220, 20, 60, 0.55)',
-        clipPath: 'polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)',
-        boxShadow: '0 0 12px rgba(220, 20, 60, 0.3), inset 0 0 10px rgba(220, 20, 60, 0.18)',
+        borderRadius: 14,
+        background: 'var(--crimson-soft)',
+        border: '1px solid var(--border)',
       }}
     >
       <Plus size={18} className="text-[var(--crimson)]" />
@@ -243,10 +242,7 @@ const EmptySlot = ({ label, onPick }) => (
 
 const VersusMark = () => (
   <div className="flex h-7 w-7 items-center justify-center sm:h-8 sm:w-8">
-    <span
-      className="text-sm font-black italic tracking-tighter text-white sm:text-base"
-      style={{ textShadow: '0 0 12px var(--crimson), 0 0 22px rgba(220, 20, 60, 0.5)' }}
-    >
+    <span className="text-sm font-bold italic tracking-tighter text-[var(--text-subtle)] sm:text-base">
       VS
     </span>
   </div>

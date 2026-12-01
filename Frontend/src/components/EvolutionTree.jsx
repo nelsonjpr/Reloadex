@@ -234,21 +234,21 @@ function EvolutionNode({ node, onNavigate, compact = false, branchColor = null }
         aria-label={`Ver ${node.name}`}
         className="relative flex h-[78px] w-[78px] shrink-0 items-center justify-center rounded-full bg-[var(--surface-strong)] transition-shadow"
         style={{
-          border: `3px solid ${node.active ? '#ffffff' : node.color}`,
-          boxShadow: `0 0 18px ${node.color}77, inset 0 0 0 1px rgba(255,255,255,0.08)`,
+          border: `3px solid ${node.active ? 'var(--crimson)' : node.color}`,
+          boxShadow: '0 8px 18px -12px rgba(0, 0, 0, 0.6)',
         }}
       >
         <Sprite
           id={node.id}
           name={node.name}
           className="h-full w-full scale-[1.18] transform-gpu"
-          style={{ filter: `drop-shadow(0 3px 5px rgba(2,6,18,0.45)) drop-shadow(0 0 6px ${node.color}55)` }}
+          style={{ filter: 'drop-shadow(0 3px 5px rgba(2,6,18,0.28))' }}
         />
       </motion.button>
       {branchColor && (
         <span
           className="absolute left-full top-[39px] h-[2px] w-3 rounded-full"
-          style={{ background: `${branchColor}cc`, boxShadow: `0 0 8px ${branchColor}66` }}
+          style={{ background: `${branchColor}cc` }}
         />
       )}
       <span className="mt-2 w-full truncate text-[11px] font-semibold leading-tight tracking-[-0.02em] text-white">
@@ -267,11 +267,11 @@ function Connector({ method, color }) {
     <div className="relative flex h-14 w-[112px] shrink-0 items-center sm:w-[132px]">
       <span
         className="h-[2px] w-full rounded-full"
-        style={{ background: color, boxShadow: `0 0 8px ${color}88` }}
+        style={{ background: color }}
       />
       <span
         className="pill absolute left-1/2 top-1/2 flex w-[112px] -translate-x-1/2 -translate-y-1/2 items-center gap-1 border px-2 py-1 text-[9px] font-bold uppercase leading-[1.15] tracking-wide text-white/85 sm:w-[132px]"
-        style={{ background: 'var(--surface-strong)', borderColor: `${color}66` }}
+        style={{ background: 'var(--surface-2)', borderColor: 'var(--border)' }}
       >
         <Icon size={10} style={{ color }} className="shrink-0 self-center" />
         <span className="min-w-0 whitespace-normal break-words text-center">{displayMethod(method)}</span>
@@ -279,7 +279,7 @@ function Connector({ method, color }) {
       <ChevronRight
         size={16}
         className="absolute -right-1.5 top-1/2 -translate-y-1/2"
-        style={{ color, filter: `drop-shadow(0 0 5px ${color}aa)` }}
+        style={{ color }}
       />
     </div>
   );
@@ -293,12 +293,12 @@ function BranchConnector({ method, color }) {
     <div className="relative h-[100px] w-[132px] shrink-0">
       <span
         className="absolute left-0 h-[2px] w-[132px] rounded-full"
-        style={{ top: 39, background: color, boxShadow: `0 0 8px ${color}88` }}
+        style={{ top: 39, background: color }}
       />
       <ChevronRight
         size={14}
         className="absolute -translate-y-1/2"
-        style={{ top: 39, left: 125, color, filter: `drop-shadow(0 0 5px ${color}aa)` }}
+        style={{ top: 39, left: 125, color }}
       />
       <span
         className="pill absolute flex w-[116px] -translate-x-1/2 -translate-y-1/2 items-center gap-1 border px-2 py-1 text-[9px] font-bold uppercase leading-[1.15] tracking-wide text-white/85"
@@ -351,7 +351,6 @@ function BranchNode({ node, childMap, onNavigate, compact = false }) {
                 top: index === 0 ? 39 : 0,
                 bottom: index === children.length - 1 ? 'calc(100% - 39px)' : 0,
                 background: `${node.color}cc`,
-                boxShadow: `0 0 8px ${node.color}66`,
               }}
             />
             <BranchConnector method={child.method} color={child.color} />
