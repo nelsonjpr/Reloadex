@@ -59,7 +59,11 @@ export async function writeCachedDataset(name, document) {
 export async function readBundledDataset(name) {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   const url = `${base}/datasets/${encodeURIComponent(name)}.json`;
-  const response = await fetch(url, { cache: 'force-cache' });
+  // En desarrollo el snapshot cambia con el backend y debe leerse fresco;
+  // en producción puede aprovechar la caché versionada del paquete.
+  const response = await fetch(url, {
+    cache: import.meta.env.DEV ? 'no-cache' : 'force-cache',
+  });
   if (!response.ok) throw new Error(`Snapshot local no disponible (${response.status})`);
   const contentType = response.headers.get('content-type') || '';
   if (!/\bjson\b/i.test(contentType)) {

@@ -7,19 +7,23 @@ import {
 import { isEditMode } from '../api/auth';
 import { loadFavorites, toggleFavoriteId, FAVORITES_EVENT } from '../utils/favoritesStorage';
 import { loadPokemonIndex } from '../utils/pokemonLoader';
+import { normalizeGeneration } from '../data/pokemon';
 import LoadingSpinner from './LoadingSpinner';
 import {
   spriteUrl, spriteFallbacks, cryUrl, cryFallbacks,
   typeColor, typeName, typeIcon,
 } from '../utils/sprites';
 import TypeFilter from './TypeFilter';
-import GenerationFilter from './GenerationFilter';
+import GenerationFilter, { generations } from './GenerationFilter';
 import { safeBottom, safeTop } from '../utils/safeArea';
 
 // =============================================================
 // Reloadex — Pokédex profesional (Pokémon Reloaded)
 // =============================================================
 const PAGE_SIZES = [30, 60, 120, 1000000];
+const STARTER_ORDER_BY_GENERATION = new Map(
+  generations.map(({ id, starters }) => [id, new Map(starters.map((pokemonId, index) => [pokemonId, index]))]),
+);
 
 // Lista virtual: la tarjeta mide 124 px y hay 12 px de separación. Solo se
 // montan las filas visibles (±4 de margen), aunque «Todos» tenga 1.561 Pokémon.
@@ -140,7 +144,7 @@ export default function Pokedex({ onBack, onSelect }) {
     for (let i = 0; i < pokemonData.length; i += 1) {
       const p = pokemonData[i];
       if (selectedTypes.length && !selectedTypes.every((type) => p.types.includes(type))) continue;
-      if (selectedGeneration && p.generation !== selectedGeneration) continue;
+      if (selectedGeneration && normalizeGeneration(p.generation) !== selectedGeneration) continue;
       if (formFilter !== 'all' && (p.form || 'base') !== formFilter) continue;
       if (favoritesOnly && !favorites.has(Number(p.id))) continue;
       if (q) {
@@ -153,6 +157,15 @@ export default function Pokedex({ onBack, onSelect }) {
     indices.sort((ia, ib) => {
       const a = SEARCH_INDEX[ia];
       const b = SEARCH_INDEX[ib];
+      // En el orden predeterminado, cada generación comienza con sus tres
+      // iniciales (planta, fuego y agua), aunque Reloaded use IDs distintos
+      // al orden de la Pokédex nacional.
+      if (selectedGeneration && sort === 'id-asc') {
+        const starterOrder = STARTER_ORDER_BY_GENERATION.get(selectedGeneration);
+        const rankA = starterOrder?.get(a.idNum) ?? Number.POSITIVE_INFINITY;
+        const rankB = starterOrder?.get(b.idNum) ?? Number.POSITIVE_INFINITY;
+        if (rankA !== rankB) return rankA - rankB;
+      }
       switch (sort) {
         case 'id-desc': return b.idNum - a.idNum;
         case 'name-asc': return byName(a.name, b.name);

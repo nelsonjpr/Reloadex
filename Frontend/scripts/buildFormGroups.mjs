@@ -232,6 +232,25 @@ const heldItemForms = new Map([
 ]);
 for (const [id, ob] of heldItemForms) if (ob) addMethod(id, `Con ${itemName(ob)}`);
 
+// CambioForma agrupa varias operaciones en un mismo bloque: la extracción por
+// regex puede mezclar objetos que cambian forma con el ajuste de habilidad al
+// llevar la Tabla Prohibida (objeto 108). Fijamos los métodos confirmados en
+// el GML extraído de 1.9.2.2; la 1.9.3 no incluye GML editable. La Tabla
+// Prohibida sí cambia a Arceus Descon.
+methods.set(821, new Set([`Con ${itemName(442)}`]));
+methods.set(822, new Set([`Con ${itemName(443)}`]));
+methods.set(881, new Set([`Con ${itemName(451)}`]));
+methods.set(882, new Set([`Con ${itemName(450)}`]));
+methods.set(717, new Set([`Con ${itemName(108)}`]));
+// El GML de 1.9.2.2 confirma los objetos oxidados y el cambio de Cabeza de
+// hierro (444) a los ataques característicos mientras están coronados.
+methods.set(2162, new Set([
+  `Con ${itemName(657)}; Cabeza de hierro pasa a Tajo supremo en combate`,
+]));
+methods.set(2163, new Set([
+  `Con ${itemName(656)}; Cabeza de hierro pasa a Embate supremo en combate`,
+]));
+
 // ---------- construcción de grupos ----------
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 const byId = new Map(index.map((p) => [Number(p.id), p]));

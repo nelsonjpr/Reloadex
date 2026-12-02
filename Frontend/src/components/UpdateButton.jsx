@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, Download, RefreshCw, X } from 'lucide-react';
-import { applyUpdate, checkForUpdate, getNativeInfo } from '../utils/updater';
+import {
+  applyUpdate, checkForUpdate, getNativeInfo, getFullApkDownloadStatus,
+  startFullApkDownload, installDownloadedApk, isNative,
+} from '../utils/updater';
 import { rememberLatestVersion } from '../data/appInfo';
 
 const LABELS = {
@@ -9,6 +12,8 @@ const LABELS = {
   available: 'Actualizar ahora',
   uptodate: 'Actualizado',
   working: 'Actualizando…',
+  downloading: 'Descargando APK…',
+  ready: 'Instalar actualización',
   error: 'Reintentar',
 };
 
@@ -39,6 +44,7 @@ const UpdateButton = ({ onVersion }) => {
   const [message, setMessage] = useState('');
   const [modal, setModal] = useState(null); // 'prompt' | 'progress'
   const [progress, setProgress] = useState({ downloaded: 0, total: 0 });
+  const [apkDownload, setApkDownload] = useState({ status: 'none' });
   const resultRef = useRef(null);
   const silentRunningRef = useRef(false);
 
@@ -63,6 +69,11 @@ const UpdateButton = ({ onVersion }) => {
     (async () => {
       const nativeInfo = await getNativeInfo().catch(() => null);
       if (alive) setInfo(nativeInfo);
+      const savedDownload = await getFullApkDownloadStatus().catch(() => ({ status: 'none' }));
+      if (alive) {
+        setApkDownload(savedDownload);
+        setProgress({ downloaded: Number(savedDownload.downloaded) || 0, total: Number(savedDownload.total) || 0 });
+      }
 
       // Al abrir la app queremos ver una release publicada aunque la cache de
       // 6 h diga lo contrario. Si la red falla, sí caemos a la cache.
@@ -72,9 +83,19 @@ const UpdateButton = ({ onVersion }) => {
 
       publishVersion(result?.versionName);
       resultRef.current = result;
-      setState(result.available ? 'available' : 'uptodate');
+      if (result?.reason === 'missing-apk') {
+        setState('error');
+        setMessage(result.error || 'El release no incluye la APK necesaria para esta actualización.');
+        setModal('prompt');
+        return;
+      }
+      const hasActiveDownload = ['pending', 'running', 'paused'].includes(savedDownload?.status);
+      const downloadIsNewer = Number(savedDownload?.targetVersion) > Number(nativeInfo?.versionCode || 0);
+      const hasReadyDownload = savedDownload?.status === 'complete' && downloadIsNewer;
+      const resumeDownload = hasActiveDownload && downloadIsNewer;
+      setState(resumeDownload ? 'downloading' : hasReadyDownload ? 'ready' : result.available ? 'available' : 'uptodate');
 
-      if (!result.available || readDismissed() === updateKey(result)) return;
+      if (!result.available || resumeDownload || hasReadyDownload || readDismissed() === updateKey(result)) return;
 
       if (result.silent && !silentRunningRef.current) {
         // Misma versión visible: se aplica en segundo plano, sin modal ni spinner.
@@ -96,12 +117,37 @@ const UpdateButton = ({ onVersion }) => {
     return () => { alive = false; };
   }, []);
 
+  useEffect(() => {
+    if (!isNative || state !== 'downloading') return undefined;
+    let alive = true;
+    const poll = async () => {
+      const status = await getFullApkDownloadStatus().catch(() => null);
+      if (!alive || !status) return;
+      setApkDownload(status);
+      setProgress({ downloaded: Number(status.downloaded) || 0, total: Number(status.total) || Number(resultRef.current?.downloadBytes) || 0 });
+      if (status.status === 'complete') setState('ready');
+      else if (status.status === 'failed' || status.status === 'missing') {
+        setMessage('La descarga se interrumpió. Pulsa Reintentar para comenzar de nuevo.');
+        setState('error');
+      }
+    };
+    void poll();
+    const timer = window.setInterval(poll, 1800);
+    return () => { alive = false; window.clearInterval(timer); };
+  }, [state]);
+
   const recheck = async () => {
     setState('checking');
     setMessage('');
     const result = await checkForUpdate({ force: true });
     publishVersion(result?.versionName);
     resultRef.current = result;
+    if (result?.reason === 'missing-apk') {
+      setState('error');
+      setMessage(result.error || 'El release no incluye la APK necesaria para esta actualización.');
+      setModal('prompt');
+      return;
+    }
     setState(result.available ? 'available' : 'uptodate');
     if (result.available) {
       writeDismissed('');
@@ -120,6 +166,25 @@ const UpdateButton = ({ onVersion }) => {
   const startUpdate = async () => {
     if (silentRunningRef.current) return;
     if (state === 'checking' || state === 'working') return;
+    if (state === 'downloading') {
+      setModal('progress');
+      return;
+    }
+    if (state === 'ready') {
+      setModal('progress');
+      try {
+        const installed = await installDownloadedApk(apkDownload.downloadId);
+        if (installed?.needSettings) {
+          setMessage('Autoriza la instalación para Reloadex en Ajustes y vuelve a pulsar “Instalar actualización”.');
+          return;
+        }
+        setMessage('Android abrió el instalador. Confirma allí la actualización para terminar.');
+      } catch (error) {
+        setMessage(error?.message || 'No se pudo validar el APK descargado.');
+        setState('error');
+      }
+      return;
+    }
     if (state === 'uptodate') {
       await recheck();
       return;
@@ -127,10 +192,26 @@ const UpdateButton = ({ onVersion }) => {
 
     const result = resultRef.current;
     if (!result) return;
+    if (result.reason === 'missing-apk') {
+      await recheck();
+      return;
+    }
 
     setMessage('');
     setProgress({ downloaded: 0, total: result.downloadBytes || 0 });
     setModal('progress');
+    if (result.nativeUpdate) {
+      try {
+        const download = await startFullApkDownload(result);
+        setApkDownload(download);
+        setProgress({ downloaded: Number(download.downloaded) || 0, total: Number(download.total) || result.downloadBytes || 0 });
+        setState('downloading');
+      } catch (error) {
+        setMessage(error?.message || 'No se pudo iniciar la descarga del APK.');
+        setState('error');
+      }
+      return;
+    }
     setState('working');
 
     try {
@@ -208,7 +289,9 @@ const UpdateButton = ({ onVersion }) => {
                 <Download size={19} />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-white">Actualización disponible</h2>
+                <h2 className="text-base font-semibold text-white">
+                  {result.reason === 'missing-apk' ? 'Falta la APK del release' : 'Actualización disponible'}
+                </h2>
                 <p className="mt-0.5 text-xs text-white/50">
                   v{result.versionName || 'nueva'}
                   {info?.versionName ? ` · instalada v${info.versionName}` : ''}
@@ -216,7 +299,13 @@ const UpdateButton = ({ onVersion }) => {
               </div>
             </div>
 
-            {notes && (
+            {result.reason === 'missing-apk' && (
+              <p className="mt-4 rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] p-3 text-xs leading-relaxed text-amber-100/90">
+                {result.error} El administrador del release debe adjuntar una APK válida antes de que puedas instalar esta versión.
+              </p>
+            )}
+
+            {notes && result.reason !== 'missing-apk' && (
               <div className="mt-4 rounded-2xl bg-[var(--surface-strong)] p-3">
                 <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/40">Cambios</p>
                 <p
@@ -236,14 +325,14 @@ const UpdateButton = ({ onVersion }) => {
                 onClick={startUpdate}
                 className="rounded-2xl bg-sky-400 px-4 py-2.5 text-sm font-bold text-[#04101f] transition-colors hover:bg-sky-300"
               >
-                Actualizar ahora
+                {result.reason === 'missing-apk' ? 'Volver a comprobar' : 'Actualizar ahora'}
               </button>
               <button
                 type="button"
                 onClick={dismissPrompt}
                 className="rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/75 transition-colors hover:bg-white/10"
               >
-                Actualizar más tarde
+                {result.reason === 'missing-apk' ? 'Cerrar' : 'Actualizar más tarde'}
               </button>
             </div>
           </div>
@@ -272,7 +361,7 @@ const UpdateButton = ({ onVersion }) => {
                 </div>
                 <div>
                   <h2 className="text-base font-semibold text-white">
-                    {state === 'error' ? 'Actualización detenida' : 'Actualizando Reloadex'}
+                    {state === 'error' ? 'Descarga detenida' : state === 'ready' ? 'APK listo para instalar' : 'Descarga de Reloadex'}
                   </h2>
                   <p className="mt-0.5 text-xs text-white/50">
                     {result?.versionName || 'Nueva versión'}
@@ -285,7 +374,7 @@ const UpdateButton = ({ onVersion }) => {
                 onClick={() => setModal(null)}
                 disabled={state === 'working'}
                 className="rounded-full p-1.5 text-white/45 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
-                aria-label="Cerrar"
+                aria-label={state === 'downloading' ? 'Seguir usando Reloadex' : 'Cerrar'}
               >
                 <X size={17} />
               </button>
@@ -312,7 +401,7 @@ const UpdateButton = ({ onVersion }) => {
 
             <div className="mt-4 rounded-2xl border border-sky-400/20 bg-sky-400/[0.06] p-3">
               <div className="flex items-center justify-between text-xs font-semibold text-white/75">
-                <span>{state === 'error' ? 'Progreso' : 'Descargando'}</span>
+                <span>{state === 'ready' ? 'Descarga completada' : state === 'error' ? 'Descarga interrumpida' : apkDownload.status === 'paused' ? 'En pausa · Android reanudará al conectar' : 'Descargando en segundo plano'}</span>
                 <span>{percent}%</span>
               </div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -328,6 +417,24 @@ const UpdateButton = ({ onVersion }) => {
 
             {message && (
               <p className="mt-3 text-xs leading-relaxed text-amber-200/90">{message}</p>
+            )}
+            {state === 'downloading' && (
+              <button
+                type="button"
+                onClick={() => setModal(null)}
+                className="mt-4 w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white/80 transition hover:bg-white/10"
+              >
+                Seguir usando Reloadex
+              </button>
+            )}
+            {(state === 'ready' || state === 'error') && (
+              <button
+                type="button"
+                onClick={startUpdate}
+                className="mt-4 w-full rounded-2xl bg-sky-400 px-4 py-2.5 text-sm font-bold text-[#04101f] transition-colors hover:bg-sky-300"
+              >
+                {state === 'ready' ? 'Validar e instalar APK' : 'Reintentar descarga'}
+              </button>
             )}
           </div>
         </div>,

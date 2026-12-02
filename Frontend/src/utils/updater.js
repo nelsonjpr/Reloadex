@@ -145,6 +145,19 @@ export async function checkForUpdate({ force = false } = {}) {
     // que no existe en el release (los manifests antiguos no traen el campo).
     const nativeCode = Number(manifest.nativeVersionCode ?? targetCode);
     const nativeUpdate = nativeCode > Number(info.versionCode);
+    if (nativeUpdate && !apk) {
+      return writeResult({
+        available: true,
+        reason: 'missing-apk',
+        error: `El release ${manifest.versionName || release.tag_name} requiere una APK nativa, pero no incluye ningún archivo .apk.`,
+        versionCode: targetCode,
+        nativeVersionCode: nativeCode,
+        versionName: String(manifest.versionName || release.tag_name || ''),
+        nativeUpdate: true,
+        webVersionCode: Number(info.webVersionCode),
+        notes: manifest.notes || release.body || '',
+      });
+    }
     const webAsset = delta || full;
     const publishedName = String(manifest.versionName || release.tag_name || '');
     // Cambios internos con el mismo nombre de versión se aplican sin aviso:
@@ -164,8 +177,10 @@ export async function checkForUpdate({ force = false } = {}) {
       nativeUpdate,
       deltaUrl: delta?.browser_download_url || null,
       fullUrl: full?.browser_download_url || null,
-      apkUrl: apk?.browser_download_url || release.html_url,
+      apkUrl: apk?.browser_download_url || null,
       apkName: apk?.name || 'Reloadex.apk',
+      apkSha256: String(apk?.digest || '').replace(/^sha256:/i, ''),
+      nativeVersionCode: nativeCode,
       downloadBytes: Number(nativeUpdate ? apk?.size : (webAsset?.size || manifest.bundleSize)) || 0,
       downloadAsset: nativeUpdate ? (apk?.name || 'APK completo') : (webAsset?.name || 'paquete web'),
       manifestJson: manifestText,
@@ -181,17 +196,37 @@ function writeResult(result) {
   return result;
 }
 
-/** Descarga e instala el APK completo. Devuelve needSettings si falta permiso. */
-export async function installFullApk(result, onProgress) {
+/** Encola la descarga de APK en Android; continúa aunque se cierre Reloadex. */
+export async function startFullApkDownload(result) {
+  if (!isNative) throw new Error('La descarga de APK solo está disponible en Android');
+  if (!result?.apkUrl) throw new Error('El release no incluye un APK descargable');
+  return Updater.startApkDownload({
+    url: result.apkUrl,
+    fileName: result.apkName || 'Reloadex.apk',
+    expectedSize: Number(result.downloadBytes) || 0,
+    sha256: result.apkSha256 || '',
+    targetVersion: Number(result.nativeVersionCode) || 0,
+  });
+}
+
+export async function getFullApkDownloadStatus() {
+  if (!isNative) return { status: 'none' };
+  return Updater.getApkDownloadStatus();
+}
+
+/** Verifica e instala el APK ya descargado. */
+export async function installDownloadedApk(downloadId) {
   const info = await getNativeInfo();
   if (!info.canInstallApps) {
     await Updater.openInstallSettings();
     return { needSettings: true };
   }
-  return withProgress(onProgress, () => Updater.downloadAndInstallApk({
-    url: result?.apkUrl,
-    fileName: result?.apkName || 'Reloadex.apk',
-  }));
+  return Updater.installDownloadedApk(downloadId == null ? {} : { downloadId });
+}
+
+/** Compatibilidad del punto de entrada: las APK se descargan en segundo plano. */
+export async function installFullApk(result) {
+  return startFullApkDownload(result);
 }
 
 /** Aplica solo los archivos cambiados. El WebView se recarga automáticamente. */

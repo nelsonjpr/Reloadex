@@ -918,7 +918,7 @@
       "id": 821,
       "name": "Lugia Dark",
       "label": "Lugia Dark",
-      "method": "Con Prisma Oscuro / Con Tabla Prohibida / Prisma Oscuro"
+      "method": "Con Prisma Oscuro"
     }
   ],
   "263": [
@@ -986,7 +986,7 @@
       "id": 881,
       "name": "Kyogre Primigenio",
       "label": "Kyogre Primigenio",
-      "method": "Con Prisma Azul / Con Tabla Prohibida"
+      "method": "Con Prisma Azul"
     }
   ],
   "383": [
@@ -1000,7 +1000,7 @@
       "id": 882,
       "name": "Groudon Primigenio",
       "label": "Groudon Primigenio",
-      "method": "Con Prisma Rojo / Con Tabla Prohibida"
+      "method": "Con Prisma Rojo"
     }
   ],
   "386": [
@@ -1224,7 +1224,7 @@
       "id": 822,
       "name": "Dialga Primario",
       "label": "Dialga Primario",
-      "method": "Con Prisma Primario / Con Tabla Prohibida / Prisma Primario"
+      "method": "Con Prisma Primario"
     }
   ],
   "484": [
@@ -3020,7 +3020,7 @@
       "id": 2162,
       "name": "Zacian",
       "label": null,
-      "method": "Con Espada Oxidada / Con Tabla Prohibida / Con Tajo supremo"
+      "method": "Con Espada Oxidada; Cabeza de hierro pasa a Tajo supremo en combate"
     }
   ],
   "2159": [
@@ -3034,7 +3034,7 @@
       "id": 2163,
       "name": "Zamazenta",
       "label": null,
-      "method": "Con Escudo Oxidado / Con Tabla Prohibida / Con Embate supremo"
+      "method": "Con Escudo Oxidado; Cabeza de hierro pasa a Embate supremo en combate"
     }
   ],
   "2236": [

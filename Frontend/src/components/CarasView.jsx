@@ -44,7 +44,6 @@ const FaceCard = memo(function FaceCard({ face }) {
         <span className="pill bg-rose-400/10 px-2 py-0.5 font-mono text-[11px] font-bold text-rose-200 ring-1 ring-rose-300/20">
           {numero}
         </span>
-        <span className="font-mono text-[10px] font-bold text-[#C0C0C0]">#{face.id}</span>
       </div>
       <p className="mt-1 truncate text-[12px] font-semibold text-white/90" title={face.nombre}>
         {face.nombre}
@@ -89,7 +88,7 @@ const CarasView = ({ onBack }) => {
           <div>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">Caras</h1>
             <p className="text-xs sm:text-sm text-white/60">
-              Los 361 personajes del truco <span className="font-mono text-rose-200">CARA</span>
+              Los {FACE_SEARCH_INDEX.length} personajes del truco <span className="font-mono text-rose-200">CARA</span>
             </p>
           </div>
         </div>
@@ -104,7 +103,7 @@ const CarasView = ({ onBack }) => {
                 En el juego: <span className="font-mono text-white/90">F3 → CARA</span> y elige
                 del <span className="font-mono text-white/90">0 al 9</span>. Para los demás,
                 escribe <span className="font-mono text-white/90">10</span> y luego del{' '}
-                <span className="font-mono text-white/90">1 al 351</span>.
+                <span className="font-mono text-white/90">1 al {extraFaces.length}</span>.
               </p>
               <p className="mt-1 text-white/45">
                 Aquí el número aparece debajo de cada sprite: <span className="font-mono">10·N</span> = cara 10, número N.

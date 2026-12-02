@@ -12,6 +12,7 @@ const trainerDir = path.join(gameDir, 'data', 'trainer');
 const csvPath = path.join(repo, 'scripts', 'data', 'faces.csv');
 const outDir = path.join(repo, 'public', 'caras');
 const jsonPath = path.join(repo, 'src', 'data', 'faces.json');
+const backendJsonPath = path.resolve(repo, '..', 'Backend', 'data', 'faces.json');
 
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -37,9 +38,9 @@ const readCsv = (file) => {
   });
 };
 
-// char2 338..351 no tienen GIF suelto: sus sprites se exportaron del EXE
+// char2 349..362 no tienen GIF suelto: sus sprites se exportaron del EXE
 // (spr_GreyBig ... spr_SegovienBig) y se guardan como e<sub>.png.
-const EMBEDDED = new Set(['338', '339', '340', '341', '342', '343', '344', '345', '346', '347', '348', '349', '350', '351']);
+const EMBEDDED = new Set(['349', '350', '351', '352', '353', '354', '355', '356', '357', '358', '359', '360', '361', '362']);
 
 const faces = [];
 let copied = 0;
@@ -77,6 +78,7 @@ for (const row of readCsv(csvPath)) {
 }
 
 fs.writeFileSync(jsonPath, `${JSON.stringify(faces, null, 2)}\n`, 'utf8');
+fs.writeFileSync(backendJsonPath, `${JSON.stringify(faces, null, 2)}\n`, 'utf8');
 
 console.log(`Caras: ${faces.length} entradas (10 principales + ${faces.length - 10} adicionales)`);
 console.log(`GIF copiados: ${copied}; sprites embebidos verificados: ${EMBEDDED.size}`);
@@ -86,4 +88,5 @@ if (missing.length) {
   process.exitCode = 1;
 } else {
   console.log(`JSON: ${path.relative(repo, jsonPath)}`);
+console.log(`Backend: ${path.relative(path.resolve(repo, '..'), backendJsonPath)}`);
 }

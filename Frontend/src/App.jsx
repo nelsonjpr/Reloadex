@@ -40,7 +40,7 @@ const VIEWS = ['home', 'more', 'pokedex', 'team', 'moves', 'abilities', 'guia', 
 const COMMANDS = [
   {
     id: 'caras', text: 'cambio cara', label: 'Caras',
-    description: 'Los 361 personajes del truco CARA',
+    description: 'Los 372 personajes del truco CARA',
     aliases: ['cambio cara', 'cambiar cara', 'cambio de cara', 'cara', 'caras'],
   },
   { id: 'pokedex', text: 'pokedex', label: 'Pokédex', description: 'Explora todos los Pokémon', aliases: ['pokedex', 'pokemon'] },

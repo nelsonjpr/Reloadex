@@ -49,6 +49,23 @@ export function regionForPokemon(p) {
   return found ? found.region : null;
 }
 
+// Los snapshots publicados pueden traer etiquetas con formatos distintos
+// ("Gen 5", "Generación V", etc.). La Pokédex usa siempre las etiquetas
+// canónicas para que el filtro coincida también con datos remotos antiguos.
+export function normalizeGeneration(value) {
+  const label = String(value ?? '').trim().toLowerCase();
+  if (!label) return null;
+  if (label.includes('star')) return 'Gen Star';
+  const match = label.match(/(?:gen(?:eraci[oó]n)?\s*)?(\d+|i{1,3}|iv|v|vi{0,3}|ix)\b/i);
+  if (!match) return value;
+  const token = match[1].toUpperCase();
+  const roman = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9 };
+  const number = /^\d+$/.test(token) ? Number(token) : roman[token];
+  return number >= 1 && number <= 9 ? `Gen ${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][number - 1]}` : value;
+}
+
+const isMissingNo = (pokemon) => /missing\s*no|missigno/i.test(String(pokemon?.name ?? pokemon?.displayName ?? ''));
+
 // El juego reutiliza IDs de la Pokédex oficial con otros nombres (Pikablue
 // ocupa el hueco 495, que en la lista oficial es Snivy). Copiar tipos por ID
 // asignaba Planta a Pikablue. Aquí los tipos se resuelven por NOMBRE del juego.
@@ -127,7 +144,9 @@ function rebuildPokemonData() {
       ...gameLifeStats[String(p.id)],
       id: Number(p.id),
       types: typesFor(p),
-      generation: p.generation || generationForPokemon(p),
+      // MissingNo ocupa el ID 1000 como entrada especial; no pertenece a
+      // ninguna generación y no debe aparecer dentro del filtro Gen IX.
+      generation: isMissingNo(p) ? null : normalizeGeneration(p.generation || generationForPokemon(p)),
       region: p.region || regionForPokemon(p),
     })),
   );

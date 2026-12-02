@@ -4,11 +4,11 @@ import {
   Volume2, Sparkles, ArrowLeft, ChevronDown, BookOpen, Heart,
   BarChart3, Layers, Ruler, Weight, Dna, Egg,
   ShieldCheck, ShieldAlert, FileText, Activity, MapPin, ArrowLeftRight, Info as InfoIcon,
-  Sun, Moon, Clock, Pencil,
+  Sun, Moon, Clock, Pencil, Footprints, TrendingUp, Target,
 } from 'lucide-react';
 import {
   typeColor, typeName, typeIcon, spriteUrl, spriteFallbacks,
-  formatId, baseFormId, safeStats,
+  typeIconHd, formatId, baseFormId, safeStats,
 } from '../utils/sprites';
 import { pokemonData } from '../data/pokemon';
 import { abilityNameEs } from '../data/abilityNames.es';
@@ -271,7 +271,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
   };
 
   const abilities = Array.isArray(pokemon.abilities) ? pokemon.abilities : [];
-  const hasBreeding = !!(pokemon.eggGroups?.length || pokemon.eggSteps || pokemon.growthRate || pokemon.captureRate != null || pokemon.baseExperience != null || pokemon.genderRatio);
+  const hasBreeding = !!(pokemon.eggGroups?.length || pokemon.eggSteps != null || pokemon.growthRate || pokemon.genderRatio);
 
   return (
     <>
@@ -856,13 +856,29 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                 {hasBreeding && (
                   <Card>
                     <SectionTitle icon={Egg} color={primary}>Cría y crecimiento</SectionTitle>
-                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                      {pokemon.eggGroups?.length > 0 && (
-                        <Info label="Grupos huevo" value={pokemon.eggGroups.map(eggName).join(', ')} />
+                    <div className="mt-4 flex flex-col gap-4">
+                      {pokemon.genderRatio && (
+                        <GenderRatioBar ratio={pokemon.genderRatio} />
                       )}
-                      {pokemon.eggSteps != null && <Info label="Pasos para eclosionar" value={Number(pokemon.eggSteps).toLocaleString('es-ES')} />}
-                      {pokemon.genderRatio && <Info label="Género" value={`${pokemon.genderRatio.male}% macho · ${pokemon.genderRatio.female}% hembra`} />}
-                      {pokemon.growthRate && <Info label="Crecimiento" value={growthName(pokemon.growthRate)} />}
+                      {pokemon.eggGroups?.length > 0 && (
+                        <div>
+                          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/50">Grupos huevo</p>
+                          <div className="flex flex-wrap gap-2">
+                            {pokemon.eggGroups.map((group) => (
+                              <span key={eggName(group)} className="pill inline-flex items-center gap-1.5 border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[11px] font-semibold text-white/85">
+                                <Egg size={13} className="text-emerald-300" aria-hidden="true" />
+                                {eggName(group)}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {(pokemon.eggSteps != null || pokemon.growthRate) && (
+                        <div className="grid grid-cols-2 gap-2.5">
+                          {pokemon.eggSteps != null && <Info icon={Footprints} label="Eclosión · pasos" value={Number(pokemon.eggSteps).toLocaleString('es-ES')} color={primary} />}
+                          {pokemon.growthRate && <Info icon={TrendingUp} label="Crecimiento" value={growthName(pokemon.growthRate)} color={primary} />}
+                        </div>
+                      )}
                     </div>
                   </Card>
                 )}
@@ -871,9 +887,9 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                   <Card>
                     <SectionTitle icon={Activity} color={primary}>Otras estadísticas</SectionTitle>
                     <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                      {pokemon.captureRate != null && <Info label="Ratio de captura" value={String(pokemon.captureRate)} />}
-                      {pokemon.baseExperience != null && <Info label="Experiencia base" value={String(pokemon.baseExperience)} />}
-                      {pokemon.happiness != null && <Info label="Felicidad" value={String(pokemon.happiness)} />}
+                      {pokemon.captureRate != null && <Info icon={Target} label="Ratio de captura" value={String(pokemon.captureRate)} color={primary} />}
+                      {pokemon.baseExperience != null && <Info icon={Sparkles} label="Experiencia base" value={String(pokemon.baseExperience)} color={primary} />}
+                      {pokemon.happiness != null && <Info icon={Heart} label="Felicidad" value={String(pokemon.happiness)} color={primary} />}
                     </div>
                   </Card>
                 ) : null}
@@ -956,6 +972,25 @@ const growthName = (rate) => ({
   slow: 'Lenta', medium: 'Media', 'medium-slow': 'Media lenta', fast: 'Rápida',
   erratic: 'Errática', fluctuating: 'Fluctuante',
 }[String(rate).toLowerCase()] || String(rate));
+
+function GenderRatioBar({ ratio }) {
+  const male = Number(ratio?.male);
+  const female = Number(ratio?.female);
+  const total = male + female;
+  if (!Number.isFinite(total) || total <= 0) return null;
+  const malePercent = (male / total) * 100;
+  return (
+    <div>
+      <div className="mb-2 flex items-center justify-between gap-3 text-[11px] font-medium">
+        <span className="inline-flex items-center gap-1.5 text-sky-300"><span className="text-sm leading-none" aria-hidden="true">♂</span> Macho <span className="text-white/80">{male}%</span></span>
+        <span className="inline-flex items-center gap-1.5 text-pink-300">Hembra <span className="text-white/80">{female}%</span><span className="text-sm leading-none" aria-hidden="true">♀</span></span>
+      </div>
+      <div className="h-2.5 overflow-hidden rounded-full bg-pink-400/80" role="img" aria-label={`Proporción de género: ${male}% macho y ${female}% hembra`}>
+        <div className="h-full rounded-full bg-sky-400 transition-[width] duration-500" style={{ width: `${malePercent}%` }} />
+      </div>
+    </div>
+  );
+}
 
 function MomentBadge({ when }) {
   const value = String(when || '').trim();
@@ -1144,11 +1179,13 @@ function Info({ icon: Icon, label, value, color }) {
 
 function MultiplierChip({ type }) {
   const color = typeColor(type);
+  const icon = typeIconHd(type);
   return (
     <span
       className="pill inline-flex items-center gap-2 border px-3 py-1.5 text-xs text-white"
       style={{ background: `${color}33`, borderColor: `${color}aa` }}
     >
+      {icon && <img src={icon} alt="" aria-hidden="true" loading="lazy" className="h-4 w-4 object-contain" />}
       <span>{typeName(type)}</span>
     </span>
   );

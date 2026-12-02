@@ -149,6 +149,9 @@
 
   html,
   body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     background-color: var(--app-bg);
     background-image: var(--ambient-bg);
     background-size: var(--ambient-size);
@@ -170,6 +173,9 @@
 
   /* Espacio reservado para la navegación inferior en TODAS las vistas. */
   #root {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px) + var(--safe-area-inset-bottom, 0px));
   }
 

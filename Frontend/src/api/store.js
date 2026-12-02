@@ -56,6 +56,46 @@ async function completeGameLifeStats(name, document) {
   }
 }
 
+// Las caras son una tabla fija del juego. Una base remota/caché antigua puede
+// traer índices desplazados (p. ej. 10·214 = Nova en vez de Rocío) o carecer de
+// las entradas nuevas. El snapshot del paquete es la referencia canónica: se
+// usa para las claves conocidas y se conservan únicamente filas extra propias.
+async function completeFaces(document) {
+  if (!Array.isArray(document)) return document;
+  const faceKey = (face) => `${face.tipo}:${face.n}:${face.sub}`;
+  try {
+    const bundled = await readBundledDataset('faces');
+    if (!Array.isArray(bundled)) return document;
+    const canonicalKeys = new Set(bundled.map(faceKey));
+    const customRows = document.filter((face) => !canonicalKeys.has(faceKey(face)));
+    return customRows.length ? [...bundled, ...customRows] : bundled;
+  } catch {
+    return document;
+  }
+}
+
+// Los métodos de cambio de forma confirmados en los scripts del juego son
+// catálogo estático. El snapshot del paquete prevalece frente a copias remotas
+// anteriores; así se corrigen formas sin mutar Supabase y se preservan grupos
+// adicionales que pudieran existir en el servidor.
+async function completeFormGroups(document) {
+  if (!document || typeof document !== 'object' || Array.isArray(document)) return document;
+  try {
+    const bundled = await readBundledDataset('formGroups');
+    if (!bundled || typeof bundled !== 'object' || Array.isArray(bundled)) return document;
+    return { ...document, ...bundled };
+  } catch {
+    return document;
+  }
+}
+
+async function completeDataset(name, document) {
+  const withGameStats = await completeGameLifeStats(name, document);
+  if (name === 'faces') return completeFaces(withGameStats);
+  if (name === 'formGroups') return completeFormGroups(withGameStats);
+  return withGameStats;
+}
+
 /** Lectura síncrona. Lanza si el dataset aún no se ha cargado. */
 export function getDataset(name) {
   if (!datasets.has(name)) {
@@ -82,7 +122,7 @@ export function isDatasetLoaded(name) {
  */
 async function loadDataset(name, options = {}) {
   try {
-    const document = await completeGameLifeStats(name, await fetchDataset(name, options));
+    const document = await completeDataset(name, await fetchDataset(name, options));
     // Los borradores del admin no deben ensuciar la caché offline de los usuarios.
     // La escritura es best-effort: si IndexedDB se queda colgada, el arranque
     // no debe esperar a que termine para mostrar la interfaz.
@@ -93,9 +133,9 @@ async function loadDataset(name, options = {}) {
   } catch (apiError) {
     if (options.draft) throw apiError;
     const cached = await readCachedDataset(name).catch(() => null);
-    if (cached !== null) return completeGameLifeStats(name, cached);
+    if (cached !== null) return completeDataset(name, cached);
     const bundled = await readBundledDataset(name).catch(() => null);
-    if (bundled !== null) return completeGameLifeStats(name, bundled);
+    if (bundled !== null) return completeDataset(name, bundled);
     throw apiError;
   }
 }
