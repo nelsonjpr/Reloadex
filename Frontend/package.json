@@ -1,19 +1,21 @@
 {
   "name": "reloadex",
   "private": true,
-  "version": "1.2.6",
+  "version": "1.2.7",
   "reloadex": {
-    "androidVersionCode": 31,
+    "androidVersionCode": 32,
     "releaseNotes": {
       "es": [
-        "Mejoras de estabilidad y compatibilidad en Android.",
-        "La descarga completa de la APK continúa en segundo plano y se puede recuperar desde cualquier pantalla.",
-        "Se valida el archivo antes de instalarlo para evitar paquetes incompletos o incorrectos."
+        "La descarga completa de la APK continúa en segundo plano aunque cierres la ventana de actualización o la app.",
+        "Puedes recuperar el progreso desde cualquier sección y reintentar sin volver a descargar el mismo archivo.",
+        "Se limpian las descargas antiguas después de instalar; Administración muestra la versión instalada en el dispositivo.",
+        "La APK completa se valida por paquete, versión, tamaño y SHA-256 antes de ofrecer la instalación."
       ],
       "en": [
-        "Android stability and compatibility improvements.",
-        "The full APK download continues in the background and can be resumed from any screen.",
-        "The file is validated before installation to prevent incomplete or incorrect packages."
+        "The full APK download continues in the background when you close the update screen or the app.",
+        "Resume progress from any section and retry without downloading the same file again.",
+        "Old downloads are cleaned after installation; Admin shows the version installed on the device.",
+        "The full APK is checked for package, version, size, and SHA-256 before installation."
       ]
     }
   },
@@ -40,7 +42,8 @@
     "apk:debug": "npm run apk:prepare && node scripts/runGradle.mjs assembleDebug --no-daemon",
     "apk:release": "npm run apk:prepare && node scripts/buildAndroidReleaseManifest.mjs && node scripts/runGradle.mjs assembleRelease --no-daemon -x :capacitor-android:extractReleaseAnnotations -x :capacitor-cordova-android-plugins:extractReleaseAnnotations -x :capacitor-preferences:extractReleaseAnnotations -x :capacitor-android:lintVitalAnalyzeRelease -x :capacitor-cordova-android-plugins:lintVitalAnalyzeRelease -x :capacitor-preferences:lintVitalAnalyzeRelease -x :app:lintVitalAnalyzeRelease -x :app:lintVitalReportRelease -x :app:lintVitalRelease && node scripts/finalizeAndroidRelease.mjs",
     "update:bundle": "node scripts/buildUpdateBundle.mjs",
-    "release:update": "npm run build && npm run update:bundle"
+    "release:update": "npm run build && npm run update:bundle",
+    "release:github:draft": "node scripts/createGithubAndroidReleaseDraft.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

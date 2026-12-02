@@ -1,20 +1,22 @@
 {
-  "version": "1.2.6",
-  "build": "1002006",
+  "version": "1.2.7",
+  "build": "1002007",
   "minAppVersion": "1.0.0",
   "updateType": "live",
   "updateUrl": "https://reloadex-2whk.vercel.app",
   "releaseDate": "2026-12-02",
   "changelog": {
     "es": [
-      "Mejoras de estabilidad y compatibilidad en Android.",
-      "La descarga completa de la APK continúa en segundo plano y se puede recuperar desde cualquier pantalla.",
-      "Se valida el archivo antes de instalarlo para evitar paquetes incompletos o incorrectos."
+      "La descarga completa de la APK continúa en segundo plano aunque cierres la ventana de actualización o la app.",
+      "Puedes recuperar el progreso desde cualquier sección y reintentar sin volver a descargar el mismo archivo.",
+      "Se limpian las descargas antiguas después de instalar; Administración muestra la versión instalada en el dispositivo.",
+      "La APK completa se valida por paquete, versión, tamaño y SHA-256 antes de ofrecer la instalación."
     ],
     "en": [
-      "Android stability and compatibility improvements.",
-      "The full APK download continues in the background and can be resumed from any screen.",
-      "The file is validated before installation to prevent incomplete or incorrect packages."
+      "The full APK download continues in the background when you close the update screen or the app.",
+      "Resume progress from any section and retry without downloading the same file again.",
+      "Old downloads are cleaned after installation; Admin shows the version installed on the device.",
+      "The full APK is checked for package, version, size, and SHA-256 before installation."
     ]
   },
   "forceUpdate": false,

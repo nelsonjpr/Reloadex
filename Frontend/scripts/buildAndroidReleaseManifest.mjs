@@ -11,7 +11,20 @@ const versionCode = Number(pkg.reloadex?.androidVersionCode);
 const versionName = pkg.version;
 const webVersionCode = Number(baseline.versionCode) + 1;
 
+const compareVersions = (left, right) => {
+  const a = String(left || '').split('.').map(Number);
+  const b = String(right || '').split('.').map(Number);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const difference = (a[i] || 0) - (b[i] || 0);
+    if (difference) return difference;
+  }
+  return 0;
+};
+
 if (!versionCode || !versionName) throw new Error('package.json debe definir version y reloadex.androidVersionCode.');
+if (compareVersions(versionName, baseline.versionName) <= 0) {
+  throw new Error(`La versión ${versionName} debe ser mayor que el último release ${baseline.versionName}.`);
+}
 if (versionCode <= Number(baseline.nativeVersionCode || 0)) {
   throw new Error(`La APK debe aumentar el versionCode nativo (${versionCode} <= ${baseline.nativeVersionCode}).`);
 }
