@@ -1,8 +1,17 @@
 // Cliente HTTP único del frontend. La URL se configura con VITE_API_URL.
 // La service role key de Supabase NUNCA llega aquí: el backend la guarda.
 
-// En Vercel se define VITE_API_URL=/ para usar el mismo origen (rewrites a FastAPI).
-const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:8000').replace(/\/+$/, '');
+// La web usa el mismo origen y el rewrite de Vercel. En la APK, una ruta `/`
+// apunta al servidor local de Capacitor (https://localhost), así que las
+// peticiones deben ir al dominio público de la API.
+const isNativeApp = typeof window !== 'undefined' && Boolean(
+  window.Capacitor?.isNativePlatform?.() || window.Capacitor?.platform === 'android'
+);
+const API_URL = (
+  isNativeApp
+    ? (import.meta.env.VITE_NATIVE_API_URL ?? 'https://reloadex-2whk.vercel.app')
+    : (import.meta.env.VITE_API_URL ?? 'http://localhost:8000')
+).replace(/\/+$/, '');
 const VERSION = '/api/v1';
 
 export const apiBaseUrl = API_URL;
