@@ -514,22 +514,26 @@ for (const [id, note] of guideNotes) {
   if (target && !target.notes.includes(note)) target.notes.push(note);
 }
 
-// Reloaded 1.9.3 confirma en sus diálogos el evento de captura de los dos
-// legendarios invocados en el Templo Passimian tras entregar los Pendientes
-// Star. Tras elegir uno, el otro espera en otra zona de Isla Llanos; el texto
-// del juego no precisa cuál.
-for (const id of [2158, 2159, 2162, 2163]) {
+// Zacian y Zamazenta son los dos jefes legendarios del Templo Passimian.
+// Se guardan por IDs de sprite y por número de Pokédex: la Dex abre estas
+// fichas usando 888/889, mientras que las formas del juego usan 2158-2163.
+const templeBosses = new Map([
+  [2158, 'Zacian'], [2162, 'Zacian'], [888, 'Zacian'],
+  [2159, 'Zamazenta'], [2163, 'Zamazenta'], [889, 'Zamazenta'],
+]);
+for (const [id, name] of templeBosses) {
   const target = writeEntry(id);
   if (!target) continue;
+  // 888 y 889 son entradas Pokédex; sus áreas anteriores eran encuentros
+  // cruzados de IDs del motor y no correspondían a estos legendarios.
+  if (id === 888 || id === 889) target.wild = [];
   target.wild.push({
     zone: 'Templo Passimian (Isla Llanos)',
-    detail: 'Evento de captura de los Pendientes Star',
-    when: 'Tras entregar los Pendientes Star y vencer a Llanos',
+    detail: `Jefe legendario: ${name}`,
+    when: 'Dentro del templo, tras entregar los Pendientes Star y vencer a Llanos',
     level: '',
     weight: null,
   });
-  const roamingNote = 'Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos.';
-  if (!target.notes.includes(roamingNote)) target.notes.push(roamingNote);
 }
 for (const raw of [...rawWildIds, ...rawTradeIds]) {
   const id = normalizePokemonId(raw);

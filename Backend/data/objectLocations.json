@@ -21769,16 +21769,16 @@
       "category": "Mega",
       "locations": [
         {
-          "zone": "Cúpula del Frente",
+          "zone": "Bosque Spica",
           "place": null,
-          "detail": "Canje por PB con el especialista de megapiedras",
+          "detail": "Casa arriba del Bosque Spica",
           "room": null,
           "x": null,
           "y": null,
           "num": null,
           "qty": 1,
-          "method": "Canje por PB",
-          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
+          "method": "En el suelo",
+          "source": "Ubicación confirmada para Reloaded 1.9.3"
         }
       ]
     },
@@ -21788,16 +21788,16 @@
       "category": "Mega",
       "locations": [
         {
-          "zone": "Cúpula del Frente",
+          "zone": "Isla Neptuno",
           "place": null,
-          "detail": "Canje por 72 PB con el especialista de megapiedras",
+          "detail": null,
           "room": null,
           "x": null,
           "y": null,
           "num": null,
           "qty": 1,
-          "method": "Canje por PB",
-          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
+          "method": "En el suelo",
+          "source": "Ubicación confirmada para Reloaded 1.9.3"
         }
       ]
     },
@@ -21876,16 +21876,16 @@
       "category": "Mega",
       "locations": [
         {
-          "zone": "Cúpula del Frente",
+          "zone": "Ruta 22",
           "place": null,
-          "detail": "Canje por PB con el especialista de megapiedras",
+          "detail": null,
           "room": null,
           "x": null,
           "y": null,
           "num": null,
           "qty": 1,
-          "method": "Canje por PB",
-          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
+          "method": "En el suelo",
+          "source": "Ubicación confirmada para Reloaded 1.9.3"
         }
       ]
     }

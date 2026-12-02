@@ -51371,60 +51371,11 @@
     "888": {
       "wild": [
         {
-          "zone": "Bosque Hechizo",
-          "detail": "Haciendo Surf",
-          "when": "Día y noche",
-          "level": "59-82",
-          "weight": 10
-        },
-        {
-          "zone": "Bosque Hechizo",
-          "detail": "Haciendo Surf · super raro",
-          "when": "Día y noche",
-          "level": "59-82",
-          "weight": 0
-        },
-        {
-          "zone": "Cueva Sagitario",
-          "detail": "Caminando",
-          "when": "Día y noche",
-          "level": "59-82",
-          "weight": 2
-        },
-        {
-          "zone": "Cueva Sagitario",
-          "detail": "Caminando · super raro",
-          "when": "Día y noche",
-          "level": "59-82",
-          "weight": 0
-        },
-        {
-          "zone": "Mansión Hollow",
-          "detail": "Caminando",
-          "when": "Día y noche",
-          "level": "58-68",
-          "weight": 4
-        },
-        {
-          "zone": "Mansión Hollow",
-          "detail": "Caminando · super raro",
-          "when": "Día y noche",
-          "level": "58-68",
-          "weight": 0
-        },
-        {
-          "zone": "Teatro Melody",
-          "detail": "Caminando",
-          "when": "Día y noche",
-          "level": "41-45",
-          "weight": 4
-        },
-        {
-          "zone": "Teatro Melody",
-          "detail": "Caminando · super raro",
-          "when": "Día y noche",
-          "level": "41-45",
-          "weight": 0
+          "zone": "Templo Passimian (Isla Llanos)",
+          "detail": "Jefe legendario: Zacian",
+          "when": "Dentro del templo, tras entregar los Pendientes Star y vencer a Llanos",
+          "level": "",
+          "weight": null
         }
       ],
       "trades": [],
@@ -51433,60 +51384,11 @@
     "889": {
       "wild": [
         {
-          "zone": "Bosque Hechizo",
-          "detail": "Haciendo Surf",
-          "when": "Día y noche",
-          "level": "59-82",
-          "weight": 10
-        },
-        {
-          "zone": "Bosque Hechizo",
-          "detail": "Haciendo Surf · super raro",
-          "when": "Día y noche",
-          "level": "59-82",
-          "weight": 0
-        },
-        {
-          "zone": "Cueva Sagitario",
-          "detail": "Caminando",
-          "when": "Día y noche",
-          "level": "59-82",
-          "weight": 2
-        },
-        {
-          "zone": "Cueva Sagitario",
-          "detail": "Caminando · super raro",
-          "when": "Día y noche",
-          "level": "59-82",
-          "weight": 0
-        },
-        {
-          "zone": "Mansión Hollow",
-          "detail": "Caminando",
-          "when": "Día y noche",
-          "level": "58-68",
-          "weight": 4
-        },
-        {
-          "zone": "Mansión Hollow",
-          "detail": "Caminando · super raro",
-          "when": "Día y noche",
-          "level": "58-68",
-          "weight": 0
-        },
-        {
-          "zone": "Teatro Melody",
-          "detail": "Caminando",
-          "when": "Día y noche",
-          "level": "41-45",
-          "weight": 4
-        },
-        {
-          "zone": "Teatro Melody",
-          "detail": "Caminando · super raro",
-          "when": "Día y noche",
-          "level": "41-45",
-          "weight": 0
+          "zone": "Templo Passimian (Isla Llanos)",
+          "detail": "Jefe legendario: Zamazenta",
+          "when": "Dentro del templo, tras entregar los Pendientes Star y vencer a Llanos",
+          "level": "",
+          "weight": null
         }
       ],
       "trades": [],
@@ -61913,61 +61815,53 @@
       "wild": [
         {
           "zone": "Templo Passimian (Isla Llanos)",
-          "detail": "Evento de captura de los Pendientes Star",
-          "when": "Tras entregar los Pendientes Star y vencer a Llanos",
+          "detail": "Jefe legendario: Zacian",
+          "when": "Dentro del templo, tras entregar los Pendientes Star y vencer a Llanos",
           "level": "",
           "weight": null
         }
       ],
       "trades": [],
-      "notes": [
-        "Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos."
-      ]
+      "notes": []
     },
     "2159": {
       "wild": [
         {
           "zone": "Templo Passimian (Isla Llanos)",
-          "detail": "Evento de captura de los Pendientes Star",
-          "when": "Tras entregar los Pendientes Star y vencer a Llanos",
+          "detail": "Jefe legendario: Zamazenta",
+          "when": "Dentro del templo, tras entregar los Pendientes Star y vencer a Llanos",
           "level": "",
           "weight": null
         }
       ],
       "trades": [],
-      "notes": [
-        "Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos."
-      ]
+      "notes": []
     },
     "2162": {
       "wild": [
         {
           "zone": "Templo Passimian (Isla Llanos)",
-          "detail": "Evento de captura de los Pendientes Star",
-          "when": "Tras entregar los Pendientes Star y vencer a Llanos",
+          "detail": "Jefe legendario: Zacian",
+          "when": "Dentro del templo, tras entregar los Pendientes Star y vencer a Llanos",
           "level": "",
           "weight": null
         }
       ],
       "trades": [],
-      "notes": [
-        "Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos."
-      ]
+      "notes": []
     },
     "2163": {
       "wild": [
         {
           "zone": "Templo Passimian (Isla Llanos)",
-          "detail": "Evento de captura de los Pendientes Star",
-          "when": "Tras entregar los Pendientes Star y vencer a Llanos",
+          "detail": "Jefe legendario: Zamazenta",
+          "when": "Dentro del templo, tras entregar los Pendientes Star y vencer a Llanos",
           "level": "",
           "weight": null
         }
       ],
       "trades": [],
-      "notes": [
-        "Tras elegir uno, el otro legendario queda en otra zona de Isla Llanos."
-      ]
+      "notes": []
     },
     "2230": {
       "wild": [

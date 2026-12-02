@@ -319,7 +319,10 @@ const GuiaView = ({ onBack, target = null }) => {
                 className={`pill shrink-0 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition active:scale-95 ${
                   active ? 'text-slate-950' : 'text-white/55 hover:text-white'
                 }`}
-                style={{ backgroundColor: active ? color : 'rgba(255,255,255,0.05)' }}
+                style={{
+                  backgroundColor: active ? color : 'rgba(255,255,255,0.05)',
+                  color: active ? '#0f172a' : undefined,
+                }}
               >
                 {label}
               </button>

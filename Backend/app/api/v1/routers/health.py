@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends
 
 from app.api.v1.deps import get_storage
+from app.db.storage import StorageError
 from app.services.overlays import build_dataset
 
 router = APIRouter(tags=["health"])
@@ -30,11 +31,15 @@ def health_payload(storage) -> dict:
             elif isinstance(document, dict):
                 value = document.get(key) if key != "guide" else document.get("chapters")
                 counts[key] = len(value) if isinstance(value, (list, dict)) else 0
-        except (KeyError, OSError):
+        except (KeyError, OSError, StorageError):
             counts[key] = -1
+    try:
+        version = storage.get_meta('app_version') or '1.0.0'
+    except StorageError:
+        version = 'unknown'
     return {
-        "status": "ok",
-        "version": storage.get_meta("app_version") or "1.0.0",
+        "status": "degraded" if any(value < 0 for value in counts.values()) else "ok",
+        "version": version,
         "storage": storage.mode,
         "counts": counts,
     }

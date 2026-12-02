@@ -105,11 +105,32 @@ boot
   })
   .catch(showStartupError)
 
-// En la APK todo ya está dentro del paquete: registrar el service worker solo
-// añadiría copias de cada asset a CacheStorage. En PWA sí lo necesitamos.
+// En la APK todo ya está dentro del paquete. En desarrollo tampoco se usa el
+// service worker: su caché cache-first puede mezclar CSS/JS de distintas
+// compilaciones de Vite y dejar la pantalla sin estilos.
 const cap = window.Capacitor
 const isNative = Boolean(cap && (cap.isNativePlatform?.() || cap.platform === 'android'))
-if ('serviceWorker' in navigator && !isNative) {
+if ('serviceWorker' in navigator && !isNative && import.meta.env.DEV) {
+  const removeDevWorker = async () => {
+    try {
+      const registrations = await navigator.serviceWorker.getRegistrations()
+      const appWorkers = registrations.filter((registration) =>
+        [registration.active, registration.waiting, registration.installing]
+          .some((worker) => worker && new URL(worker.scriptURL).pathname === '/sw.js'),
+      )
+      if (!appWorkers.length) return
+      await Promise.all(appWorkers.map((registration) => registration.unregister()))
+      if (navigator.serviceWorker.controller && !sessionStorage.getItem('reloadex-dev-worker-removed')) {
+        sessionStorage.setItem('reloadex-dev-worker-removed', '1')
+        window.location.reload()
+      }
+      sessionStorage.removeItem('reloadex-dev-worker-removed')
+    } catch {
+      // La interfaz sigue arrancando aunque el navegador bloquee el registro.
+    }
+  }
+  window.addEventListener('load', removeDevWorker, { once: true })
+} else if ('serviceWorker' in navigator && !isNative && import.meta.env.PROD) {
   const register = () => navigator.serviceWorker.register('/sw.js').catch(() => { /* noop */ })
   window.addEventListener('load', () => {
     if ('requestIdleCallback' in window) window.requestIdleCallback(register, { timeout: 3000 })
