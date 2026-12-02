@@ -71,16 +71,14 @@ export default function MapLocationAdmin({ onStatus }) {
   }, [onStatus]);
   useEffect(() => { setSelectedRectIndex(0); }, [selected, selectedPokemon, mode, map, style]);
   useEffect(() => {
-    if (!expanded) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const closeOnEscape = (event) => { if (event.key === 'Escape') setExpanded(false); };
-    window.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', closeOnEscape);
+    if (!dirty) return undefined;
+    const warnBeforeLeaving = (event) => {
+      event.preventDefault();
+      event.returnValue = '';
     };
-  }, [expanded]);
+    window.addEventListener('beforeunload', warnBeforeLeaving);
+    return () => window.removeEventListener('beforeunload', warnBeforeLeaving);
+  }, [dirty]);
   const toPoint = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
     return { x: Math.max(0, Math.min(VIEW.width, (event.clientX - rect.left) * VIEW.width / rect.width)),
@@ -160,6 +158,17 @@ export default function MapLocationAdmin({ onStatus }) {
     if (dirty && !await save()) return;
     setExpanded(false);
   };
+  useEffect(() => {
+    if (!expanded) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const closeOnEscape = (event) => { if (event.key === 'Escape') void closeEditor(); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [expanded, closeEditor]);
   const remove = () => {
     const key = activeKey; const nextRects = rects.filter((_, index) => index !== selectedRectIndex);
     const next = { ...geometry };
@@ -214,7 +223,7 @@ export default function MapLocationAdmin({ onStatus }) {
           <h2 id="map-editor-title" className="truncate text-base font-bold">Editar {selected || `${selectedPokemon?.displayName || selectedPokemon?.name} · Ubicación desconocida`}</h2>
           <p className="mt-0.5 text-xs text-white/55">Mapa {map} · Estilo {style} · {rects.length} {rects.length === 1 ? 'área marcada' : 'áreas marcadas'}</p>
         </div>
-        <button type="button" onClick={() => setExpanded(false)} aria-label="Cerrar editor ampliado"
+        <button type="button" onClick={closeEditor} aria-label="Guardar y cerrar editor ampliado"
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"><X size={21} /></button>
       </header>
       <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2">
