@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.content.res.AssetManager;
 import android.net.Uri;
 import android.os.Build;
@@ -61,6 +62,10 @@ public class UpdaterPlugin extends Plugin {
     private static final String KEY_APK_DOWNLOAD_SIZE = "apkDownloadSize";
     private static final String KEY_APK_DOWNLOAD_SHA = "apkDownloadSha256";
     private static final String KEY_APK_DOWNLOAD_VERSION = "apkDownloadVersionCode";
+    private static final String KEY_APK_DOWNLOAD_URL = "apkDownloadUrl";
+    private static final String KEY_APK_RETRY_COUNT = "apkDownloadRetryCount";
+    private static final String KEY_APK_RETRY_AFTER = "apkDownloadRetryAfter";
+    private static final int MAX_APK_RETRIES = 8;
 
     // Mismo nombre que usa el plugin WebView de Capacitor para persistir la ruta.
     private static final String CAP_PREFS = "CapWebViewSettings";
@@ -109,6 +114,9 @@ public class UpdaterPlugin extends Plugin {
         ret.put("webVersionCode", prefs().getLong(KEY_WEB_VERSION, apkVersionCode()));
         ret.put("webRoot", webRoot().getAbsolutePath());
         ret.put("canInstallApps", canInstallApps());
+        ret.put("androidApi", Build.VERSION.SDK_INT);
+        ret.put("manufacturer", Build.MANUFACTURER == null ? "" : Build.MANUFACTURER);
+        ret.put("model", Build.MODEL == null ? "" : Build.MODEL);
         call.resolve(ret);
     }
 
@@ -189,32 +197,46 @@ public class UpdaterPlugin extends Plugin {
             if (!requestedName.toLowerCase().endsWith(".apk")) requestedName += ".apk";
             long expectedSize = call.getData().optLong("expectedSize", 0L);
             long targetVersion = call.getData().optLong("targetVersion", 0L);
-            String safeName = requestedName.substring(0, requestedName.length() - 4)
-                + "-" + targetVersion + "-" + System.currentTimeMillis() + ".apk";
             String sha = call.getData().optString("sha256", "");
             long oldId = prefs().getLong(KEY_APK_DOWNLOAD_ID, -1L);
             String previousName = prefs().getString(KEY_APK_DOWNLOAD_NAME, "");
+            String previousUrl = prefs().getString(KEY_APK_DOWNLOAD_URL, "");
+            long previousTarget = prefs().getLong(KEY_APK_DOWNLOAD_VERSION, 0L);
+
+            // Reutiliza el trabajo o APK ya descargado para este mismo release.
+            // Repetir el toque o reabrir la app no debe reiniciar los megas.
+            if (oldId >= 0 && url.equals(previousUrl) && targetVersion == previousTarget) {
+                JSObject previous = apkDownloadStatus(oldId);
+                String previousStatus = previous.optString("status", "missing");
+                File previousApk = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), previousName);
+                boolean completeFileReady = previousApk.isFile()
+                    && previousApk.length() >= 4
+                    && (expectedSize <= 0 || previousApk.length() == expectedSize);
+                if ("pending".equals(previousStatus) || "running".equals(previousStatus)
+                    || "paused".equals(previousStatus) || "retrying".equals(previousStatus)
+                    || ("complete".equals(previousStatus) && completeFileReady)) {
+                    call.resolve(previous);
+                    return;
+                }
+            }
+
+            String safeName = requestedName.substring(0, requestedName.length() - 4)
+                + "-" + targetVersion + "-" + System.currentTimeMillis() + ".apk";
             if (oldId >= 0) manager.remove(oldId);
             if (!previousName.isEmpty()) {
                 File oldApk = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), previousName);
                 if (oldApk.exists()) oldApk.delete();
             }
-            DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url))
-                .setTitle("Actualización de Reloadex")
-                .setDescription("Descargando APK. Puedes seguir usando la app.")
-                .setMimeType("application/vnd.android.package-archive")
-                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                .setAllowedOverRoaming(false)
-                .setDestinationInExternalFilesDir(getContext(), Environment.DIRECTORY_DOWNLOADS, safeName);
-            request.addRequestHeader("User-Agent", "Reloadex-Updater");
-            request.addRequestHeader("Accept", "application/vnd.android.package-archive, application/octet-stream");
-            long id = manager.enqueue(request);
+            long id = enqueueApkDownload(manager, url, safeName);
             prefs().edit()
                 .putLong(KEY_APK_DOWNLOAD_ID, id)
                 .putString(KEY_APK_DOWNLOAD_NAME, safeName)
                 .putLong(KEY_APK_DOWNLOAD_SIZE, expectedSize)
                 .putString(KEY_APK_DOWNLOAD_SHA, sha == null ? "" : sha.replaceFirst("(?i)^sha256:", "").toLowerCase())
                 .putLong(KEY_APK_DOWNLOAD_VERSION, targetVersion)
+                .putString(KEY_APK_DOWNLOAD_URL, url)
+                .putInt(KEY_APK_RETRY_COUNT, 0)
+                .putLong(KEY_APK_RETRY_AFTER, 0L)
                 .apply();
             JSObject ret = apkDownloadStatus(id);
             call.resolve(ret);
@@ -227,8 +249,33 @@ public class UpdaterPlugin extends Plugin {
     /** Consulta un trabajo persistente incluso después de cerrar y abrir la app. */
     @PluginMethod
     public void getApkDownloadStatus(PluginCall call) {
+        discardInstalledApkDownload();
         long id = call.getData().optLong("downloadId", prefs().getLong(KEY_APK_DOWNLOAD_ID, -1L));
         call.resolve(apkDownloadStatus(id));
+    }
+
+    /** Limpia el APK y el estado persistido una vez que esa versión ya se instaló. */
+    private void discardInstalledApkDownload() {
+        SharedPreferences preferences = prefs();
+        long targetVersion = preferences.getLong(KEY_APK_DOWNLOAD_VERSION, 0L);
+        if (targetVersion <= 0 || targetVersion > apkVersionCode()) return;
+        long downloadId = preferences.getLong(KEY_APK_DOWNLOAD_ID, -1L);
+        DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
+        if (manager != null && downloadId >= 0) manager.remove(downloadId);
+        String fileName = preferences.getString(KEY_APK_DOWNLOAD_NAME, "");
+        File downloadDir = getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (downloadDir != null && !fileName.isEmpty()) {
+            File downloadedApk = new File(downloadDir, new File(fileName).getName());
+            if (downloadedApk.isFile()) downloadedApk.delete();
+        }
+        preferences.edit()
+            .remove(KEY_APK_DOWNLOAD_ID)
+            .remove(KEY_APK_DOWNLOAD_NAME)
+            .remove(KEY_APK_DOWNLOAD_SIZE)
+            .remove(KEY_APK_DOWNLOAD_SHA)
+            .remove(KEY_APK_DOWNLOAD_VERSION)
+            .remove(KEY_APK_DOWNLOAD_URL)
+            .apply();
     }
 
     /** Valida el archivo completo antes de entregarlo al instalador. */
@@ -250,19 +297,34 @@ public class UpdaterPlugin extends Plugin {
                 prefs().getString(KEY_APK_DOWNLOAD_NAME, "reloadex-update.apk"));
             long expectedSize = prefs().getLong(KEY_APK_DOWNLOAD_SIZE, 0L);
             if (!apk.isFile() || apk.length() < 4 || (expectedSize > 0 && apk.length() != expectedSize)) {
-                throw new IOException("El APK quedó incompleto. Reintenta la descarga con una conexión estable.");
+                throw new IOException("[APK_SIZE_MISMATCH] El APK quedó incompleto o su tamaño no coincide. Reintenta la descarga.");
             }
             String expectedSha = prefs().getString(KEY_APK_DOWNLOAD_SHA, "");
-            if (!expectedSha.isEmpty() && !sha256(apk).equals(expectedSha)) {
-                throw new IOException("La verificación del APK falló. Borra la descarga y vuelve a intentarlo.");
+            if (expectedSha.isEmpty()) {
+                throw new IOException("[APK_HASH_MISSING] El release no publicó una huella SHA-256 verificable.");
             }
-            PackageInfo archive = getContext().getPackageManager().getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+            if (!sha256(apk).equalsIgnoreCase(expectedSha)) {
+                throw new IOException("[APK_HASH_MISMATCH] La huella del APK no coincide con la publicada. Descarga cancelada por seguridad.");
+            }
+            PackageManager packageManager = getContext().getPackageManager();
+            int packageInfoFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                ? PackageManager.GET_SIGNING_CERTIFICATES
+                : PackageManager.GET_SIGNATURES;
+            PackageInfo archive = packageManager.getPackageArchiveInfo(apk.getAbsolutePath(), packageInfoFlags);
             if (archive == null || !getContext().getPackageName().equals(archive.packageName)) {
-                throw new IOException("El archivo descargado no es un APK válido de Reloadex.");
+                throw new IOException("[APK_NOT_PARSEABLE] Android no pudo leer el paquete descargado. La descarga no se instalará.");
             }
             long targetVersion = prefs().getLong(KEY_APK_DOWNLOAD_VERSION, 0L);
             if (targetVersion > 0 && PackageInfoCompat.getLongVersionCode(archive) != targetVersion) {
-                throw new IOException("La versión del APK no coincide con la publicada. Reintenta la descarga.");
+                throw new IOException("[APK_VERSION_MISMATCH] El versionCode del APK no coincide con el release publicado.");
+            }
+            int requiredSdk = archive.applicationInfo == null ? 1 : archive.applicationInfo.minSdkVersion;
+            if (requiredSdk > Build.VERSION.SDK_INT) {
+                throw new IOException("[ANDROID_VERSION_TOO_OLD] Esta versión requiere Android " + requiredSdk + " o posterior.");
+            }
+            PackageInfo installed = packageManager.getPackageInfo(getContext().getPackageName(), packageInfoFlags);
+            if (!hasCompatibleSigningIdentity(installed, archive)) {
+                throw new IOException("[APK_SIGNER_MISMATCH] La firma del APK no coincide con la app instalada. Android no permitirá actualizarla.");
             }
             installApk(apk);
             JSObject ret = new JSObject();
@@ -282,10 +344,14 @@ public class UpdaterPlugin extends Plugin {
         ret.put("downloaded", 0);
         ret.put("total", prefs().getLong(KEY_APK_DOWNLOAD_SIZE, 0L));
         ret.put("status", "none");
+        ret.put("retryAttempts", prefs().getInt(KEY_APK_RETRY_COUNT, 0));
+        ret.put("maxRetries", MAX_APK_RETRIES);
         if (id < 0) return ret;
         DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
         if (manager == null) return ret;
         Cursor cursor = null;
+        boolean failed = false;
+        int failureReason = 0;
         try {
             cursor = manager.query(new DownloadManager.Query().setFilterById(id));
             if (cursor == null || !cursor.moveToFirst()) {
@@ -298,11 +364,19 @@ public class UpdaterPlugin extends Plugin {
             if (total > 0) ret.put("total", total);
             String value = "pending";
             if (status == DownloadManager.STATUS_RUNNING) value = "running";
-            else if (status == DownloadManager.STATUS_PAUSED) value = "paused";
-            else if (status == DownloadManager.STATUS_SUCCESSFUL) value = "complete";
+            else if (status == DownloadManager.STATUS_PAUSED) {
+                value = "paused";
+                ret.put("reason", cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)));
+            }
+            else if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                value = "complete";
+                prefs().edit().putInt(KEY_APK_RETRY_COUNT, 0).putLong(KEY_APK_RETRY_AFTER, 0L).apply();
+            }
             else if (status == DownloadManager.STATUS_FAILED) {
                 value = "failed";
-                ret.put("reason", cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON)));
+                failed = true;
+                failureReason = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON));
+                ret.put("reason", failureReason);
             }
             ret.put("status", value);
         } catch (Exception ignored) {
@@ -310,7 +384,127 @@ public class UpdaterPlugin extends Plugin {
         } finally {
             if (cursor != null) cursor.close();
         }
+        if (failed && isRetryableApkFailure(failureReason)) {
+            int attempts = prefs().getInt(KEY_APK_RETRY_COUNT, 0);
+            if (attempts < MAX_APK_RETRIES) {
+                long nextRetryAt = prefs().getLong(KEY_APK_RETRY_AFTER, 0L);
+                long retryId = nextRetryAt <= System.currentTimeMillis()
+                    ? retryFailedApkDownload(id, failureReason)
+                    : -1L;
+                if (retryId >= 0) return apkDownloadStatus(retryId);
+                if (nextRetryAt > System.currentTimeMillis()) {
+                    // La UI sigue consultando el trabajo; no presenta una caída
+                    // momentánea como fallo terminal durante la espera.
+                    ret.put("status", "retrying");
+                    ret.put("retryAttempts", attempts);
+                    ret.put("retryAfter", nextRetryAt);
+                }
+            }
+        }
         return ret;
+    }
+
+    private long enqueueApkDownload(DownloadManager manager, String url, String fileName) {
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url))
+            .setTitle("Actualización de Reloadex")
+            .setDescription("Descargando APK. Puedes seguir usando la app.")
+            .setMimeType("application/vnd.android.package-archive")
+            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+            .setAllowedNetworkTypes(DownloadManager.Request.NETWORK_WIFI | DownloadManager.Request.NETWORK_MOBILE)
+            .setAllowedOverRoaming(false)
+            .setDestinationInExternalFilesDir(getContext(), Environment.DIRECTORY_DOWNLOADS, fileName);
+        request.addRequestHeader("User-Agent", "Reloadex-Updater");
+        request.addRequestHeader("Accept", "application/vnd.android.package-archive, application/octet-stream");
+        return manager.enqueue(request);
+    }
+
+    private boolean isRetryableApkFailure(int reason) {
+        return reason == DownloadManager.ERROR_UNKNOWN
+            || reason == DownloadManager.ERROR_HTTP_DATA_ERROR
+            || reason == DownloadManager.ERROR_CANNOT_RESUME
+            || reason == DownloadManager.ERROR_UNHANDLED_HTTP_CODE;
+    }
+
+    /** Acepta la misma firma o una rotación cuyo linaje Android reconozca. */
+    private boolean hasCompatibleSigningIdentity(PackageInfo installed, PackageInfo downloaded) {
+        if (installed == null || downloaded == null) return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+            && installed.signingInfo != null && downloaded.signingInfo != null) {
+            Signature[] installedSigners = installed.signingInfo.getApkContentsSigners();
+            Signature[] downloadedSigners = downloaded.signingInfo.getApkContentsSigners();
+            Signature[] downloadedHistory = downloaded.signingInfo.getSigningCertificateHistory();
+            if (installedSigners == null || downloadedSigners == null
+                || installedSigners.length == 0 || downloadedSigners.length == 0
+                || downloadedHistory == null || downloadedHistory.length == 0) return false;
+
+            for (Signature installedSigner : installedSigners) {
+                boolean found = false;
+                for (Signature downloadedSigner : downloadedSigners) {
+                    if (MessageDigest.isEqual(installedSigner.toByteArray(), downloadedSigner.toByteArray())) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    for (Signature historicalSigner : downloadedHistory) {
+                        if (MessageDigest.isEqual(installedSigner.toByteArray(), historicalSigner.toByteArray())) {
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                if (!found) return false;
+            }
+            return true;
+        }
+
+        Signature[] installedSigners = installed.signatures;
+        Signature[] downloadedSigners = downloaded.signatures;
+        if (installedSigners == null || downloadedSigners == null
+            || installedSigners.length == 0 || installedSigners.length != downloadedSigners.length) return false;
+        for (Signature installedSigner : installedSigners) {
+            boolean found = false;
+            for (Signature downloadedSigner : downloadedSigners) {
+                if (MessageDigest.isEqual(installedSigner.toByteArray(), downloadedSigner.toByteArray())) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) return false;
+        }
+        return true;
+    }
+
+    /** Reencola los errores de red temporales con espera exponencial. */
+    private synchronized long retryFailedApkDownload(long failedId, int reason) {
+        if (!isRetryableApkFailure(reason)) return -1L;
+        SharedPreferences preferences = prefs();
+        if (preferences.getLong(KEY_APK_DOWNLOAD_ID, -1L) != failedId) return -1L;
+        int attempts = preferences.getInt(KEY_APK_RETRY_COUNT, 0);
+        if (attempts >= MAX_APK_RETRIES) return -1L;
+
+        String url = preferences.getString(KEY_APK_DOWNLOAD_URL, "");
+        String fileName = preferences.getString(KEY_APK_DOWNLOAD_NAME, "");
+        if (url.isEmpty() || fileName.isEmpty()) return -1L;
+
+        DownloadManager manager = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
+        if (manager == null) return -1L;
+        manager.remove(failedId);
+        File partial = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName);
+        if (partial.exists()) partial.delete();
+
+        try {
+            long newId = enqueueApkDownload(manager, url, fileName);
+            long delay = Math.min(30000L, 2000L << Math.min(attempts, 4));
+            preferences.edit()
+                .putLong(KEY_APK_DOWNLOAD_ID, newId)
+                .putInt(KEY_APK_RETRY_COUNT, attempts + 1)
+                .putLong(KEY_APK_RETRY_AFTER, System.currentTimeMillis() + delay)
+                .apply();
+            return newId;
+        } catch (Exception ignored) {
+            return -1L;
+        }
     }
 
     /** Abre Ajustes → Instalar aplicaciones desconocidas para esta app. */

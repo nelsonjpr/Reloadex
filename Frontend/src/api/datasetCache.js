@@ -65,12 +65,12 @@ export async function readBundledDataset(name) {
     cache: import.meta.env.DEV ? 'no-cache' : 'force-cache',
   });
   if (!response.ok) throw new Error(`Snapshot local no disponible (${response.status})`);
-  const contentType = response.headers.get('content-type') || '';
-  if (!/\bjson\b/i.test(contentType)) {
-    throw new Error(
-      `El snapshot ${name}.json devolvió ${contentType || 'contenido no JSON'}. ` +
-      'Comprueba que la app se haya construido con los archivos de dist/datasets.'
-    );
+  // Algunos WebView/OEM sirven los JSON locales como text/plain u octet-stream.
+  // El MIME no demuestra que el contenido esté mal: validamos el JSON real.
+  try {
+    return await response.json();
+  } catch (error) {
+    const contentType = response.headers.get('content-type') || 'MIME desconocido';
+    throw new Error(`Snapshot ${name}.json inválido (${contentType}): ${error?.message || 'JSON ilegible'}`);
   }
-  return response.json();
 }

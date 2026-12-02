@@ -42,10 +42,13 @@ const initialBaseline = fs.existsSync(baselineArg)
 
 const versionCode = Number(args['version-code'] || (Number(initialBaseline?.versionCode) + 1) || 8);
 const versionName = args['version-name'] || packageJson.version;
-const nativeVersionCode = Number(args['native-version-code'] || versionCode);
+// En una publicación solo web, el código nativo no avanza. Para una release
+// con APK, buildAndroidReleaseManifest.mjs pasa el código nativo explícitamente.
+const nativeVersionCode = Number(args['native-version-code'] || initialBaseline?.nativeVersionCode || versionCode);
 const tag = args.tag || `v${versionName}`;
 const notes = typeof args.notes === 'string' ? args.notes : '';
 const setBaseline = args['set-baseline'] === true;
+const apkAsset = typeof args['apk-asset'] === 'string' ? args['apk-asset'] : null;
 
 if (!fs.existsSync(distDir)) {
   console.error('[update] No existe dist/. Ejecuta npm run build primero.');
@@ -186,6 +189,7 @@ const manifest = {
   bundleSize: bundleBytes,
   deltaAsset: useDelta ? bundleName : null,
   fullAsset: useDelta ? null : bundleName,
+  ...(apkAsset ? { apkAsset } : {}),
   files: manifestFiles,
 };
 fs.writeFileSync(path.join(outDir, 'update-manifest.json'), JSON.stringify(manifest));

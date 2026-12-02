@@ -1,13 +1,14 @@
-// Versión pública mostrada en la interfaz de Reloadex.
-// Fuente de verdad: este archivo, package.json, android/app/build.gradle y el
-// manifest del último release. En cada cambio de versión hay que subir los cuatro.
-const SOURCE_VERSION = '1.2.4';
+// package.json es la fuente única para la versión visible del bundle.
+import packageMetadata from '../../package.json';
+const SOURCE_VERSION = packageMetadata.version;
 const LATEST_VERSION_KEY = 'reloadex.latestVersion';
 const VERSION_EVENT = 'reloadex:version';
 
 function compareVersions(a, b) {
-  const pa = String(a || '').split(/[.-]/).map(Number).filter(Number.isFinite);
-  const pb = String(b || '').split(/[.-]/).map(Number).filter(Number.isFinite);
+  const parse = (value) => String(value || '').trim().replace(/^v/i, '')
+    .split(/[.+-]/).map(Number).filter(Number.isFinite);
+  const pa = parse(a);
+  const pb = parse(b);
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
     const diff = (pa[i] || 0) - (pb[i] || 0);
     if (diff) return diff;

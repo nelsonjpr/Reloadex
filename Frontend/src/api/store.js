@@ -37,10 +37,10 @@ const GAME_LIFE_FIELDS = ['eggGroups', 'eggSteps', 'growthRate', 'captureRate'];
 // Estos campos proceden de las tablas del juego y pueden no existir todavía
 // en una copia remota/caché anterior del catálogo. El snapshot incluido en la
 // app los completa sin pisar el resto de los datos editables del servidor.
-async function completeGameLifeStats(name, document) {
+async function completeGameLifeStats(name, document, bundledDocuments) {
   if (name !== 'reloadex' || !Array.isArray(document)) return document;
   try {
-    const bundled = await readBundledDataset(name);
+    const bundled = bundledDocuments?.get(name) || await readBundledDataset(name);
     const byId = new Map(bundled.map((row) => [String(row.id), row]));
     return document.map((row) => {
       const source = byId.get(String(row.id));
@@ -60,11 +60,11 @@ async function completeGameLifeStats(name, document) {
 // traer índices desplazados (p. ej. 10·214 = Nova en vez de Rocío) o carecer de
 // las entradas nuevas. El snapshot del paquete es la referencia canónica: se
 // usa para las claves conocidas y se conservan únicamente filas extra propias.
-async function completeFaces(document) {
+async function completeFaces(document, bundledDocuments) {
   if (!Array.isArray(document)) return document;
   const faceKey = (face) => `${face.tipo}:${face.n}:${face.sub}`;
   try {
-    const bundled = await readBundledDataset('faces');
+    const bundled = bundledDocuments?.get('faces') || await readBundledDataset('faces');
     if (!Array.isArray(bundled)) return document;
     const canonicalKeys = new Set(bundled.map(faceKey));
     const customRows = document.filter((face) => !canonicalKeys.has(faceKey(face)));
@@ -78,10 +78,10 @@ async function completeFaces(document) {
 // catálogo estático. El snapshot del paquete prevalece frente a copias remotas
 // anteriores; así se corrigen formas sin mutar Supabase y se preservan grupos
 // adicionales que pudieran existir en el servidor.
-async function completeFormGroups(document) {
+async function completeFormGroups(document, bundledDocuments) {
   if (!document || typeof document !== 'object' || Array.isArray(document)) return document;
   try {
-    const bundled = await readBundledDataset('formGroups');
+    const bundled = bundledDocuments?.get('formGroups') || await readBundledDataset('formGroups');
     if (!bundled || typeof bundled !== 'object' || Array.isArray(bundled)) return document;
     return { ...document, ...bundled };
   } catch {
@@ -89,10 +89,10 @@ async function completeFormGroups(document) {
   }
 }
 
-async function completeDataset(name, document) {
-  const withGameStats = await completeGameLifeStats(name, document);
-  if (name === 'faces') return completeFaces(withGameStats);
-  if (name === 'formGroups') return completeFormGroups(withGameStats);
+async function completeDataset(name, document, bundledDocuments) {
+  const withGameStats = await completeGameLifeStats(name, document, bundledDocuments);
+  if (name === 'faces') return completeFaces(withGameStats, bundledDocuments);
+  if (name === 'formGroups') return completeFormGroups(withGameStats, bundledDocuments);
   return withGameStats;
 }
 
@@ -166,14 +166,30 @@ export async function loadDatasets(onProgress, options = {}) {
 export async function loadBundledDatasets(onProgress) {
   const total = DATASET_NAMES.length;
   let loaded = 0;
-  const entries = await Promise.all(
-    DATASET_NAMES.map(async (name) => {
-      const document = await readBundledDataset(name);
+  const bundledDocuments = new Map();
+  let nextIndex = 0;
+  const worker = async () => {
+    while (true) {
+      const index = nextIndex++;
+      if (index >= total) return;
+      const name = DATASET_NAMES[index];
+      try {
+        bundledDocuments.set(name, await readBundledDataset(name));
+      } catch (error) {
+        throw new Error(`No se pudo leer el dataset local "${name}": ${error?.message || 'error de lectura'}`);
+      }
       loaded += 1;
       onProgress?.(loaded, total, name);
-      return [name, document];
-    })
-  );
+    }
+  };
+
+  // Limita memoria simultánea en teléfonos modestos y evita volver a descargar
+  // snapshots que ya se leyeron para completar campos canónicos.
+  await Promise.all(Array.from({ length: Math.min(4, total) }, worker));
+  const entries = await Promise.all(DATASET_NAMES.map(async (name) => [
+    name,
+    await completeDataset(name, bundledDocuments.get(name), bundledDocuments),
+  ]));
   for (const [name, document] of entries) datasets.set(name, document);
   return datasets;
 }

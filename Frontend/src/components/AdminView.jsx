@@ -5,7 +5,7 @@ import { spriteUrl, typeName } from '../utils/sprites';
 import { typeTranslations } from '../data/typeMeta';
 import { getDataset } from '../api/store';
 import { APP_VERSION } from '../data/appInfo';
-import { readPublishedVersion } from '../utils/updater';
+import { getNativeInfo } from '../utils/updater';
 import MapLocationAdmin from './MapLocationAdmin';
 import {
   adminFetch,
@@ -174,7 +174,7 @@ function PublishPanel({ pending, manifestVersion, version, description, busy, on
               <span className="text-[10px] text-white/50">código {manifestVersion.versionCode}</span>
             )}
           </div>
-          <p className="text-[10px] text-white/40">Del manifest publicado · se mantiene igual.</p>
+          <p className="text-[10px] text-white/40">De esta instalación · código nativo Android.</p>
         </div>
         <div className="space-y-1">
           <label htmlFor="admin-description" className="block text-[11px] font-bold uppercase tracking-[0.12em] text-white/55">Descripción (opcional)</label>
@@ -227,12 +227,12 @@ export default function AdminView({ onBack, onNavigate }) {
     return data;
   };
 
-  // La sesión vive en sessionStorage: al volver al panel no hay que entrar dos veces.
-  // La versión se lee del manifest publicado, no del contador de cambios del backend.
+  // La sesión vive en sessionStorage. La versión corresponde a esta instalación,
+  // no al último release público de GitHub (que puede ser anterior al APK local).
   useEffect(() => {
     let alive = true;
     (async () => {
-      const manifestPromise = readPublishedVersion().catch(() => null);
+      const installedVersionPromise = getNativeInfo().catch(() => null);
       try {
         const me = await getAdminSession();
         if (!alive) return;
@@ -242,8 +242,13 @@ export default function AdminView({ onBack, onNavigate }) {
           enterAdminMode().catch((error) => setStatus(`No se pudieron cargar los cambios pendientes: ${error.message}`));
           loadPending().catch((error) => setStatus(`No se pudo cargar el estado de publicación: ${error.message}`));
         }
-        manifestPromise.then((manifestInfo) => {
-          if (alive) setPublishedVersion(manifestInfo);
+        installedVersionPromise.then((installedInfo) => {
+          if (!alive) return;
+          setPublishedVersion({
+            versionName: installedInfo?.versionName || APP_VERSION,
+            versionCode: installedInfo?.versionCode ?? null,
+            nativeVersionCode: installedInfo?.versionCode ?? null,
+          });
         });
       } catch {
         // Sin sesión previa se muestra el formulario de acceso.

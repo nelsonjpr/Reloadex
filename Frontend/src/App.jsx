@@ -1,7 +1,8 @@
 import React, { lazy, Suspense, useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LogOut, Pencil, ShieldCheck } from 'lucide-react';
+import { Download, LogOut, Pencil, ShieldCheck } from 'lucide-react';
 import { preloadData } from './utils/dataLoader';
+import { getFullApkDownloadStatus, getNativeInfo, isNative } from './utils/updater';
 import {
   enterAdminMode,
   exitAdminMode,
@@ -127,6 +128,71 @@ function Loading() {
         </div>
       </div>
     </motion.div>
+  );
+}
+
+function ApkDownloadBanner({ onOpen }) {
+  const [download, setDownload] = useState(null);
+
+  useEffect(() => {
+    if (!isNative) return undefined;
+    let alive = true;
+    const refresh = async () => {
+      const [status, nativeInfo] = await Promise.all([
+        getFullApkDownloadStatus().catch(() => null),
+        getNativeInfo().catch(() => null),
+      ]);
+      if (!alive || !status) return;
+      const targetIsNewer = Number(status.targetVersion) > Number(nativeInfo?.versionCode || 0);
+      const visibleStatuses = ['pending', 'running', 'paused', 'retrying', 'complete', 'failed', 'missing'];
+      setDownload(targetIsNewer && visibleStatuses.includes(status.status) ? status : null);
+    };
+    void refresh();
+    const timer = window.setInterval(refresh, 2200);
+    return () => { alive = false; window.clearInterval(timer); };
+  }, []);
+
+  if (!download) return null;
+  const complete = download.status === 'complete';
+  const failed = download.status === 'failed' || download.status === 'missing';
+  const total = Number(download.total) || 0;
+  const received = Number(download.downloaded) || 0;
+  const percent = total > 0 ? Math.min(100, Math.round((received / total) * 100)) : 0;
+  const stateLabel = complete
+    ? 'APK lista para instalar'
+    : failed
+      ? 'Descarga interrumpida'
+      : download.status === 'paused'
+        ? 'Descarga en pausa'
+        : download.status === 'retrying'
+          ? 'Reconectando descarga'
+          : 'Descarga en segundo plano';
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-x-3 z-[85] mx-auto max-w-md overflow-hidden rounded-2xl border border-sky-300/20 bg-[#11151d] shadow-[0_12px_36px_rgba(0,0,0,0.38)]"
+      style={{ bottom: 'calc(env(safe-area-inset-bottom, 0px) + 82px)' }}
+    >
+      <button type="button" onClick={onOpen} className="flex w-full items-center gap-3 p-3 text-left">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-400/10 text-sky-300">
+          <Download size={17} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-semibold text-white">{stateLabel}</span>
+          <span className="block text-xs text-white/55">
+            {complete ? 'Toca para continuar con la instalación' : failed ? 'Toca para reanudar sin buscar el archivo' : `${percent}% · puedes seguir usando Reloadex`}
+          </span>
+        </span>
+        <span className="shrink-0 text-xs font-semibold text-sky-300">{complete ? 'Instalar' : failed ? 'Reintentar' : 'Ver'}</span>
+      </button>
+      {!complete && !failed && total > 0 && (
+        <div className="h-1 bg-white/5" aria-hidden="true">
+          <div className="h-full bg-sky-400 transition-[width] duration-300" style={{ width: `${percent}%` }} />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -271,6 +337,12 @@ function App() {
     });
   }, []);
 
+  const openSavedDownload = useCallback(() => {
+    try { localStorage.setItem('reloadex.openSavedApkDownload', '1'); } catch { /* noop */ }
+    window.dispatchEvent(new Event('reloadex:openSavedApkDownload'));
+    switchTab('home');
+  }, [switchTab]);
+
   const runCommand = useCallback((text) => {
     const command = resolveCommand(text);
     if (!command) return false;
@@ -391,6 +463,7 @@ function App() {
       <UpdateNotice />
       <Suspense fallback={<Loading />}>{content}</Suspense>
       {currentView !== 'admin' && <BottomNav currentView={currentView} onTab={switchTab} />}
+      {currentView !== 'admin' && <ApkDownloadBanner onOpen={openSavedDownload} />}
       {editMode && currentView !== 'admin' && (
         <div className="rx-edit-bar fixed bottom-4 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 rounded-full border px-3 py-2 text-xs shadow-xl backdrop-blur">
           <ShieldCheck size={15} className="text-[#d8b4fe]" />

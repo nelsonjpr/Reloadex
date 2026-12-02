@@ -1,22 +1,20 @@
 {
-  "version": "1.2.1",
-  "build": "121",
+  "version": "1.2.6",
+  "build": "1002006",
   "minAppVersion": "1.0.0",
   "updateType": "live",
   "updateUrl": "https://reloadex-2whk.vercel.app",
-  "releaseDate": "2026-12-01",
+  "releaseDate": "2026-12-02",
   "changelog": {
     "es": [
-      "🛠️ Corregido el arranque cuando la API tarda y se necesita la copia local",
-      "📖 Corregido el error de hooks al abrir la Guía",
-      "📦 El service worker ya no guarda páginas HTML como datasets JSON",
-      "🔌 Corregida la ruta de API en la previsualización local"
+      "Mejoras de estabilidad y compatibilidad en Android.",
+      "La descarga completa de la APK continúa en segundo plano y se puede recuperar desde cualquier pantalla.",
+      "Se valida el archivo antes de instalarlo para evitar paquetes incompletos o incorrectos."
     ],
     "en": [
-      "🛠️ Fixed startup when the API is slow and the local copy is needed",
-      "📖 Fixed the hooks error when opening the Guide",
-      "📦 The service worker no longer caches HTML pages as JSON datasets",
-      "🔌 Fixed the API route in local preview"
+      "Android stability and compatibility improvements.",
+      "The full APK download continues in the background and can be resumed from any screen.",
+      "The file is validated before installation to prevent incomplete or incorrect packages."
     ]
   },
   "forceUpdate": false,

@@ -16,7 +16,7 @@ function readCache() {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    if (!parsed || !Number.isFinite(parsed.at)) return null;
+    if (!parsed || !Number.isFinite(parsed.at) || parsed.appVersion !== APP_VERSION) return null;
     return parsed;
   } catch {
     return null;
@@ -25,7 +25,7 @@ function readCache() {
 
 function writeCache(result) {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), result }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), appVersion: APP_VERSION, result }));
   } catch {
     // almacenamiento lleno: simplemente no cacheamos
   }
@@ -57,7 +57,7 @@ async function getJson(url) {
 
 export async function getNativeInfo() {
   if (!isNative) {
-    return { versionCode: 9, versionName: '1.0.7', webVersionCode: 9, canInstallApps: true, webRoot: null };
+    return { versionCode: null, versionName: APP_VERSION, webVersionCode: null, canInstallApps: false, webRoot: null };
   }
   return Updater.getInfo();
 }
@@ -114,7 +114,7 @@ async function withProgress(onProgress, work) {
  */
 export async function checkForUpdate({ force = false } = {}) {
   if (!isNative) {
-    return { available: false, reason: 'web', webVersionCode: 8, versionCode: 8 };
+    return { available: false, reason: 'web', webVersionCode: null, versionCode: null, versionName: APP_VERSION };
   }
 
   if (!force) {
@@ -137,7 +137,12 @@ export async function checkForUpdate({ force = false } = {}) {
     const delta = assets.find((a) => a.name === manifest.deltaAsset);
     const full = assets.find((a) => a.name === manifest.fullAsset)
       || assets.find((a) => a.name.startsWith('web-full-'));
-    const apk = assets.find((a) => /\.apk$/i.test(a.name));
+    // Los manifests nuevos nombran el APK exacto. Solo los releases antiguos
+    // usan la búsqueda compatible; nunca se sustituye un asset declarado que
+    // falte por otro APK distinto de la misma release.
+    const apk = manifest.apkAsset
+      ? assets.find((a) => a.name === manifest.apkAsset)
+      : assets.find((a) => /\.apk$/i.test(a.name));
 
     const targetCode = Number(manifest.versionCode);
     // `versionCode` es la versión WEB del manifest. El código del APK que la
@@ -145,11 +150,38 @@ export async function checkForUpdate({ force = false } = {}) {
     // que no existe en el release (los manifests antiguos no traen el campo).
     const nativeCode = Number(manifest.nativeVersionCode ?? targetCode);
     const nativeUpdate = nativeCode > Number(info.versionCode);
+    const apkApiSha = String(apk?.digest || '').replace(/^sha256:/i, '').toLowerCase();
+    const apkManifestSha = String(manifest.apkSha256 || '').replace(/^sha256:/i, '').toLowerCase();
+    const apkSha = apkApiSha || apkManifestSha;
+    const apkSize = Number(apk?.size) || 0;
+    const manifestApkSize = Number(manifest.apkSize) || 0;
+    const invalidApkMetadata = Boolean(apk && (
+      !apk.browser_download_url
+      || !/\.apk$/i.test(apk.name)
+      || !apkSize
+      || !/^[a-f0-9]{64}$/i.test(apkSha)
+      || (manifestApkSize > 0 && manifestApkSize !== apkSize)
+      || (apkApiSha && apkManifestSha && apkApiSha !== apkManifestSha)
+    ));
+
+    if (nativeUpdate && invalidApkMetadata) {
+      return writeResult({
+        available: true,
+        reason: 'invalid-apk',
+        error: `La APK ${manifest.apkAsset || apk?.name || ''} no coincide con el tamaño o la huella SHA-256 publicados.`,
+        versionCode: targetCode,
+        nativeVersionCode: nativeCode,
+        versionName: String(manifest.versionName || release.tag_name || ''),
+        nativeUpdate: true,
+        webVersionCode: Number(info.webVersionCode),
+        notes: manifest.notes || release.body || '',
+      });
+    }
     if (nativeUpdate && !apk) {
       return writeResult({
         available: true,
         reason: 'missing-apk',
-        error: `El release ${manifest.versionName || release.tag_name} requiere una APK nativa, pero no incluye ningún archivo .apk.`,
+        error: `El release ${manifest.versionName || release.tag_name} requiere la APK ${manifest.apkAsset || ''}, pero ese archivo no está adjunto.`,
         versionCode: targetCode,
         nativeVersionCode: nativeCode,
         versionName: String(manifest.versionName || release.tag_name || ''),
@@ -179,7 +211,7 @@ export async function checkForUpdate({ force = false } = {}) {
       fullUrl: full?.browser_download_url || null,
       apkUrl: apk?.browser_download_url || null,
       apkName: apk?.name || 'Reloadex.apk',
-      apkSha256: String(apk?.digest || '').replace(/^sha256:/i, ''),
+      apkSha256: apkSha,
       nativeVersionCode: nativeCode,
       downloadBytes: Number(nativeUpdate ? apk?.size : (webAsset?.size || manifest.bundleSize)) || 0,
       downloadAsset: nativeUpdate ? (apk?.name || 'APK completo') : (webAsset?.name || 'paquete web'),
@@ -200,6 +232,12 @@ function writeResult(result) {
 export async function startFullApkDownload(result) {
   if (!isNative) throw new Error('La descarga de APK solo está disponible en Android');
   if (!result?.apkUrl) throw new Error('El release no incluye un APK descargable');
+  if (!/\.apk$/i.test(result.apkName || '') || !Number(result.downloadBytes)) {
+    throw new Error('El release no publicó el nombre o tamaño del APK esperado. No se iniciará una descarga insegura.');
+  }
+  if (!/^[a-f0-9]{64}$/i.test(result.apkSha256 || '')) {
+    throw new Error('El release no publicó una huella SHA-256 válida para el APK.');
+  }
   return Updater.startApkDownload({
     url: result.apkUrl,
     fileName: result.apkName || 'Reloadex.apk',

@@ -1,5 +1,10 @@
 apply plugin: 'com.android.application'
 
+// package.json centraliza versionName y versionCode para evitar que Android,
+// la web y el manifiesto del actualizador diverjan entre sí.
+def reloadexPackage = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json'))
+def reloadexAndroidVersionCode = reloadexPackage.reloadex.androidVersionCode as int
+
 // Firma del APK release. Las credenciales viven en android/keystore.properties (ignorado por git).
 def keystorePropertiesFile = rootProject.file('keystore.properties')
 def keystoreProperties = new Properties()
@@ -14,8 +19,8 @@ android {
         applicationId "com.reloadex.pokedex"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 30
-        versionName "1.2.5"
+        versionCode reloadexAndroidVersionCode
+        versionName reloadexPackage.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

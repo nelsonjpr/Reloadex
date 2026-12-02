@@ -28,10 +28,27 @@ const fadeSplash = () => {
 
 const showStartupError = (error) => {
   console.error('No se pudo iniciar Reloadex:', error)
+  if (splash) splash.setAttribute('aria-hidden', 'false')
   if (status) {
-    status.textContent = 'NO SE PUDIERON LEER LOS DATOS INCLUIDOS EN LA APP'
+    status.textContent = 'NO SE PUDO CARGAR EL CATÁLOGO LOCAL'
     status.style.color = '#ff6b6b'
-    status.style.fontSize = '0.8rem'
+    status.style.fontSize = '0.78rem'
+    status.style.letterSpacing = '0.06em'
+    status.style.maxWidth = '82vw'
+    status.style.textAlign = 'center'
+    status.style.lineHeight = '1.5'
+
+    const detail = document.createElement('small')
+    detail.textContent = String(error?.message || 'Error desconocido').slice(0, 180)
+    detail.style.cssText = 'position:relative;z-index:10;max-width:82vw;color:#a6abb5;font:12px/1.5 system-ui,sans-serif;text-align:center;overflow-wrap:anywhere'
+
+    const retry = document.createElement('button')
+    retry.type = 'button'
+    retry.textContent = 'Reintentar'
+    retry.style.cssText = 'position:relative;z-index:10;margin-top:8px;padding:10px 18px;border:1px solid #ffffff24;border-radius:14px;background:#ffffff12;color:#fff;font:600 14px system-ui,sans-serif'
+    retry.addEventListener('click', () => window.location.reload())
+
+    splash?.append(detail, retry)
   }
 }
 
@@ -61,12 +78,10 @@ const reportProgress = (loaded, total) => {
 // Los JSON incluidos en el paquete son la base fiable del arranque. La carga de
 // estos archivos no toca red ni IndexedDB y permite abrir la app sin conexión.
 const bootDatasets = async () => {
-  const bundled = await withBootTimeout(
-    loadBundledDatasets(reportProgress).then(() => true),
-    10000,
-    false,
-  )
-  if (!bundled) throw new Error('No se pudieron leer los datos incluidos en la app')
+  // Los snapshots locales se leen desde el APK, pero en móviles modestos el
+  // análisis de varios JSON puede tardar más de 10 s. Un timeout total fijo
+  // convertía un arranque lento pero válido en un error permanente.
+  await loadBundledDatasets(reportProgress)
 }
 
 // Refresca los datos publicados en segundo plano. Si la API no responde, la
@@ -91,7 +106,9 @@ const boot = Promise.all([
 boot
   .then(async () => {
     // Importación dinámica: evita evaluar los módulos de datos antes de hidratar.
-    const appModule = await withBootTimeout(import('./App.jsx'), 15000, null)
+    // La importación es local. Dejar que termine evita fallos falsos en
+    // dispositivos lentos; los errores reales siguen llegando al catch de boot.
+    const appModule = await import('./App.jsx')
     if (!appModule?.default) throw new Error('No se pudo cargar la interfaz')
     const App = appModule.default
     ReactDOM.createRoot(document.getElementById('root')).render(
