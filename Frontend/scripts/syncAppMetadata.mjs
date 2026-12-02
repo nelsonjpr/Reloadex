@@ -30,11 +30,12 @@ fs.writeFileSync(webManifestPath, `${JSON.stringify(webManifest, null, 2)}\n`);
 
 const serviceWorkerPath = path.join(root, 'public', 'sw.js');
 const serviceWorker = fs.readFileSync(serviceWorkerPath, 'utf8');
+const cacheGeneration = serviceWorker.match(/const VERSION = 'reloadex-v\d+\.\d+\.\d+-(cache\d+)'/)?.[1] || 'cache1';
 const updatedServiceWorker = serviceWorker.replace(
   /const VERSION = 'reloadex-v[^']+';/,
-  `const VERSION = 'reloadex-v${version}-cache1';`,
+  `const VERSION = 'reloadex-v${version}-${cacheGeneration}';`,
 );
-if (updatedServiceWorker === serviceWorker && !serviceWorker.includes(`reloadex-v${version}-cache1`)) {
+if (updatedServiceWorker === serviceWorker && !serviceWorker.includes(`reloadex-v${version}-${cacheGeneration}`)) {
   throw new Error('No se encontró la constante de caché VERSION en public/sw.js.');
 }
 fs.writeFileSync(serviceWorkerPath, updatedServiceWorker);
