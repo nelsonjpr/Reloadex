@@ -1,22 +1,26 @@
 {
-  "version": "1.2.7",
-  "build": "1002007",
+  "version": "1.2.8",
+  "build": "1002008",
   "minAppVersion": "1.0.0",
   "updateType": "live",
   "updateUrl": "https://reloadex-2whk.vercel.app",
-  "releaseDate": "2026-12-02",
+  "releaseDate": "2026-12-05",
   "changelog": {
     "es": [
-      "La descarga completa de la APK continúa en segundo plano aunque cierres la ventana de actualización o la app.",
-      "Puedes recuperar el progreso desde cualquier sección y reintentar sin volver a descargar el mismo archivo.",
-      "Se limpian las descargas antiguas después de instalar; Administración muestra la versión instalada en el dispositivo.",
-      "La APK completa se valida por paquete, versión, tamaño y SHA-256 antes de ofrecer la instalación."
+      "Nuevas secciones Zonas y rutas y Puzzles y exámenes, con 7 pruebas y 128 preguntas reales del juego.",
+      "Zonas muestra Pokémon capturables, rareza de encuentro, intercambios y acceso directo a cada ficha.",
+      "Puzzles incluye respuestas, enlaces a la misión o guía relacionada y buscador por pregunta.",
+      "Misiones y legendarios amplían su información: resolución de objetivos, enlaces a cuestionarios y avisos de Pokémon errantes o evasivos.",
+      "La localización de objetos indica las evoluciones que activa cada objeto.",
+      "Administración renueva la sesión de Supabase automáticamente sin volver a iniciar sesión."
     ],
     "en": [
-      "The full APK download continues in the background when you close the update screen or the app.",
-      "Resume progress from any section and retry without downloading the same file again.",
-      "Old downloads are cleaned after installation; Admin shows the version installed on the device.",
-      "The full APK is checked for package, version, size, and SHA-256 before installation."
+      "New Zones & Routes and Puzzles & Exams sections, with 7 tests and 128 real game questions.",
+      "Zones shows catchable Pokémon, encounter rarity, trades, and direct access to each entry.",
+      "Puzzles includes answers, links to the related quest or guide, and search by question.",
+      "Quests and legendaries show more detail: how objectives are solved, puzzle links, and wandering or evasive Pokémon badges.",
+      "Item locations now show which evolutions each item triggers.",
+      "Admin automatically refreshes the Supabase session without signing in again."
     ]
   },
   "forceUpdate": false,

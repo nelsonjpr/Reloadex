@@ -2,6 +2,7 @@ import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, MapPin, Search, Sparkles, X } from 'lucide-react';
 import { legendaries } from '../data/legendaries';
+import { legendaryStatus } from '../data/legendaryAreaIndex';
 import { spriteUrl, typeColor, typeName, typeIcon } from '../utils/sprites';
 import { safeBottom, safeTop } from '../utils/safeArea';
 
@@ -54,6 +55,8 @@ const LegendariesView = ({ onBack }) => {
     return () => { document.body.style.overflow = previous; };
   }, [selected]);
 
+  const selectedStatus = selected ? legendaryStatus(selected.location) : null;
+
   return (
     <div className="min-h-screen app-screen safe-bottom">
       <div className="mx-auto max-w-7xl px-4 pb-6 sm:pb-8" style={safeTop(24)}>
@@ -103,7 +106,9 @@ const LegendariesView = ({ onBack }) => {
         </div>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 sm:gap-4">
-          {filtered.map((item) => (
+          {filtered.map((item) => {
+            const status = legendaryStatus(item.location);
+            return (
             <button
               key={`${item.dex}-${item.name}`}
               type="button"
@@ -138,6 +143,13 @@ const LegendariesView = ({ onBack }) => {
               <div className="relative space-y-2.5 bg-[var(--surface-strong)] p-4 sm:p-5">
                 <h2 className="text-lg font-semibold tracking-[-0.03em] sm:text-xl" style={{ color: 'var(--text)' }}>{item.name}</h2>
                 <TypePills types={item.types} />
+                {(status.wandering || status.evasive) && (
+                  <span className="pill inline-flex w-fit items-center gap-1 border border-amber-300/35 bg-amber-400/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-200">
+                    {status.wandering && status.evasive
+                      ? 'Errante y evasivo'
+                      : status.wandering ? 'Errante' : 'Evasivo'}
+                  </span>
+                )}
                 <div className="flex items-start gap-2">
                   <MapPin size={15} className="mt-0.5 shrink-0 text-amber-300" />
                   <p className="line-clamp-3 text-xs font-normal leading-relaxed" style={{ color: 'var(--text-muted)' }}>{item.location}</p>
@@ -147,7 +159,8 @@ const LegendariesView = ({ onBack }) => {
                 </span>
               </div>
             </button>
-          ))}
+            );
+          })}
         </div>
 
         {filtered.length === 0 && (
@@ -214,6 +227,20 @@ const LegendariesView = ({ onBack }) => {
               <div className="space-y-4 p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <TypePills types={selected.types} />
+                  {selectedStatus && (selectedStatus.wandering || selectedStatus.evasive) && (
+                    <span
+                      className="pill px-3 py-1.5 text-xs font-semibold ring-1"
+                      style={{
+                        backgroundColor: 'rgba(251, 191, 36, 0.16)',
+                        color: '#fcd34d',
+                        borderColor: 'rgba(251, 191, 36, 0.35)'
+                      }}
+                    >
+                      {selectedStatus.wandering && selectedStatus.evasive
+                        ? 'Errante y evasivo'
+                        : selectedStatus.wandering ? 'Errante' : 'Evasivo'}
+                    </span>
+                  )}
                   {selected.level != null && (
                     <span 
                       className="pill px-3 py-1.5 text-xs font-semibold ring-1"

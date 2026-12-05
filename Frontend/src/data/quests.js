@@ -33,6 +33,14 @@ export const quests = (Array.isArray(raw.quests) ? raw.quests : []).map((quest) 
   ...quest,
   guide: GUIDE_CROSSWALK[quest.id] ? { ...GUIDE_CROSSWALK[quest.id] } : null,
 }));
+
+// Permite que la guía muestre cómo se resuelve una misión cuando el usuario
+// llega a su apartado mediante el botón «Ver en la guía».
+export const questsByGuideSection = new Map(
+  quests
+    .filter((quest) => quest.guide)
+    .map((quest) => [`${quest.guide.chapterId}/${quest.guide.sectionId}`, quest]),
+);
 export const questStats = raw.stats || {};
 export const questGroups = raw.groups || [];
 

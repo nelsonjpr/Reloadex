@@ -4,10 +4,66 @@
 import { apiRequest, authHeaders } from './client';
 
 const TOKEN_KEY = 'reloadex.admin.token';
+const REFRESH_KEY = 'reloadex.admin.refresh';
 const USER_KEY = 'reloadex.admin.user';
 const EDIT_KEY = 'reloadex.admin.edit';
 
 const EDIT_EVENT = 'reloadex:editmode';
+
+// Supabase emite access tokens de 1 h. Se renuevan un minuto antes para que
+// una acción del admin nunca salga con un token a punto de caducar.
+const EXPIRY_MARGIN_MS = 60_000;
+
+const readStorage = (key) => {
+  try {
+    return sessionStorage.getItem(key) || '';
+  } catch {
+    return '';
+  }
+};
+
+const writeStorage = (key, value) => {
+  try {
+    if (value) sessionStorage.setItem(key, value);
+    else sessionStorage.removeItem(key);
+  } catch {
+    // Almacenamiento bloqueado: la sesión sigue viva en memoria del módulo.
+  }
+};
+
+let memorySession = null;
+
+function storeSession(session) {
+  memorySession = {
+    accessToken: String(session?.access_token || ''),
+    refreshToken: String(session?.refresh_token || ''),
+    user: session?.user || {},
+  };
+  writeStorage(TOKEN_KEY, memorySession.accessToken);
+  writeStorage(REFRESH_KEY, memorySession.refreshToken);
+  writeStorage(USER_KEY, memorySession.user ? JSON.stringify(memorySession.user) : '');
+}
+
+function clearSession() {
+  memorySession = null;
+  writeStorage(TOKEN_KEY, '');
+  writeStorage(REFRESH_KEY, '');
+  writeStorage(USER_KEY, '');
+}
+
+/** Momento de caducidad (ms) del access token, o null si no es un JWT legible. */
+function tokenExpiresAt(token) {
+  const payload = String(token || '').split('.')[1];
+  if (!payload) return null;
+  try {
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const claims = JSON.parse(atob(base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=')));
+    const exp = Number(claims.exp);
+    return Number.isFinite(exp) ? exp * 1000 : null;
+  } catch {
+    return null;
+  }
+}
 
 /** El modo edición añade lápices a la UI normal; es solo durante la pestaña. */
 export function isEditMode() {
@@ -41,31 +97,29 @@ export async function login(email, password) {
     method: 'POST',
     body: { email, password },
   });
-  sessionStorage.setItem(TOKEN_KEY, session.access_token);
-  sessionStorage.setItem(USER_KEY, JSON.stringify(session.user || {}));
+  storeSession(session);
   return session;
 }
 
 export function getToken() {
-  try {
-    return sessionStorage.getItem(TOKEN_KEY) || '';
-  } catch {
-    return '';
-  }
+  return readStorage(TOKEN_KEY) || memorySession?.accessToken || '';
+}
+
+export function getRefreshToken() {
+  return readStorage(REFRESH_KEY) || memorySession?.refreshToken || '';
 }
 
 export function getStoredUser() {
   try {
-    return JSON.parse(sessionStorage.getItem(USER_KEY) || '{}');
+    return JSON.parse(readStorage(USER_KEY) || '{}');
   } catch {
-    return {};
+    return memorySession?.user || {};
   }
 }
 
 export function logout() {
+  clearSession();
   try {
-    sessionStorage.removeItem(TOKEN_KEY);
-    sessionStorage.removeItem(USER_KEY);
     sessionStorage.removeItem(EDIT_KEY);
   } catch {
     // Entornos con almacenamiento bloqueado: se ignora.
@@ -77,16 +131,77 @@ export function logout() {
   refreshDatasetsAfterEdit().catch(() => {});
 }
 
-export async function getAdminSession() {
-  if (!getToken()) return null;
-  return apiRequest('/admin/me', { headers: authHeaders(getToken()) });
+// Una sola renovación en vuelo: varias peticiones que caducan a la vez
+// comparten el mismo refresh token (Supabase lo rota en cada uso).
+let refreshInFlight = null;
+
+async function requestRefresh() {
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) return '';
+  const session = await apiRequest('/auth/refresh', {
+    method: 'POST',
+    body: { refresh_token: refreshToken },
+  });
+  if (!session?.access_token) {
+    throw new Error('La sesión no devolvió un token nuevo');
+  }
+  storeSession(session);
+  return session.access_token;
 }
 
-export function adminFetch(path, options = {}) {
-  return apiRequest(path, {
+/** Renueva la sesión. Devuelve el token nuevo o '' si no hay refresh token. */
+export function refreshSession() {
+  if (!refreshInFlight) {
+    refreshInFlight = requestRefresh()
+      .catch((error) => {
+        // Un refresh rechazado ya no sirve: se limpia para volver a entrar.
+        if (error?.status === 401) clearSession();
+        throw error;
+      })
+      .finally(() => { refreshInFlight = null; });
+  }
+  return refreshInFlight;
+}
+
+/** Token listo para usar; renueva de forma proactiva si está a punto de caducar. */
+async function getFreshToken() {
+  const token = getToken();
+  if (!token) return '';
+  const expiresAt = tokenExpiresAt(token);
+  if (expiresAt == null || expiresAt - Date.now() > EXPIRY_MARGIN_MS) return token;
+  const refreshed = await refreshSession().catch(() => '');
+  return refreshed || token;
+}
+
+export async function getAdminSession() {
+  if (!getToken()) return null;
+  try {
+    return await adminFetch('/admin/me');
+  } catch (error) {
+    // Sin token válido el panel debe mostrar el formulario de acceso, no un
+    // error técnico. Cualquier otro fallo (red, permisos) sí se propaga.
+    if (error?.status === 401 || error?.status === 403) return null;
+    throw error;
+  }
+}
+
+export async function adminFetch(path, options = {}) {
+  const token = await getFreshToken();
+  const run = (accessToken) => apiRequest(path, {
     ...options,
-    headers: { ...authHeaders(getToken()), ...(options.headers || {}) },
+    headers: { ...authHeaders(accessToken), ...(options.headers || {}) },
   });
+
+  try {
+    return await run(token);
+  } catch (error) {
+    if (error?.status !== 401 || !getRefreshToken()) throw error;
+    // El token caducó entre la comprobación y la petición: se renueva y se
+    // reintenta una sola vez. Un 401 del endpoint de refresh no se reintenta.
+    const refreshed = await refreshSession().catch(() => '');
+    if (!refreshed) throw error;
+    return run(refreshed);
+  }
 }
 
 /** Guarda un campo como pendiente: no se publica hasta que el admin lo suba. */
@@ -129,7 +244,7 @@ export async function syncDataModules() {
 /** Tras un PATCH, refresca datasets y mantiene vivos los módulos de datos. */
 export async function refreshDatasetsAfterEdit(names, options = {}) {
   const { refreshDatasets, DATASET_NAMES } = await import('./store');
-  const headers = options.draft ? authHeaders(getToken()) : {};
+  const headers = options.draft ? authHeaders(await getFreshToken()) : {};
   await refreshDatasets(names || DATASET_NAMES, { ...options, headers });
   await syncDataModules();
 }

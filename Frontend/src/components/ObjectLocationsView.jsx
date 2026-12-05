@@ -1,14 +1,17 @@
 import React, { memo, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, ChevronDown, Gift, MapPin, Package, Search, User } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Gift, MapPin, Package, Search, Sparkles, User } from 'lucide-react';
 import {
   OBJECT_SEARCH_INDEX, normalizeText, objectLocations, objectLocationStats,
 } from '../data/objectLocations';
 import { giftsByItemId } from '../data/itemGifts';
+import { getItemEvolutions } from '../data/itemEvolutions';
+import { spriteUrl } from '../utils/sprites';
 import { safeTop } from '../utils/safeArea';
 
 // La lista se entrega en tandas: nunca se montan los 821 objetos a la vez.
 const PAGE_SIZE = 40;
 const PREVIEW_LOCATIONS = 2;
+const PREVIEW_EVOLUTIONS = 4;
 const NO_GIFTS = [];
 
 // Los IDs de sala son internos del juego. Si algún dato antiguo todavía los
@@ -22,10 +25,13 @@ const visibleDetail = (detail) => {
 // a volver a renderizar las otras tarjetas ya visibles.
 const ObjectCard = memo(function ObjectCard({ item, gifts }) {
   const locations = item.locations || [];
+  const evolutions = getItemEvolutions(item.id);
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [giftsOpen, setGiftsOpen] = useState(false);
+  const [evolutionsOpen, setEvolutionsOpen] = useState(false);
   const visibleLocations = locationsOpen ? locations : locations.slice(0, PREVIEW_LOCATIONS);
   const visibleGifts = giftsOpen ? gifts : gifts.slice(0, 1);
+  const visibleEvolutions = evolutionsOpen ? evolutions : evolutions.slice(0, PREVIEW_EVOLUTIONS);
 
   return (
     <article
@@ -118,6 +124,56 @@ const ObjectCard = memo(function ObjectCard({ item, gifts }) {
                 >
                   {giftsOpen ? 'Ver menos regalos' : `Ver ${gifts.length} regalos`}
                   <ChevronDown size={13} className={giftsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
+                </button>
+              )}
+            </div>
+          )}
+
+          {evolutions.length > 0 && (
+            <div className="mt-3 space-y-2">
+              {visibleEvolutions.map((evolution, evolutionIndex) => (
+                <div
+                  key={`evolution-${item.id}-${evolutionIndex}-${evolution.fromId}-${evolution.toId}`}
+                  className="flex items-center gap-2.5 rounded-2xl border border-fuchsia-300/15 bg-fuchsia-300/[0.05] px-3 py-2.5"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
+                    <img
+                      src={spriteUrl(evolution.fromId)}
+                      alt=""
+                      loading="lazy"
+                      className="h-9 w-9 object-contain"
+                      onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
+                    />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-fuchsia-200/80">
+                      <Sparkles size={12} /> Evoluciona
+                    </p>
+                    <p className="mt-1 truncate text-[12px] font-semibold text-white/90">
+                      {evolution.fromName} <span className="text-white/35">→</span> {evolution.toName}
+                    </p>
+                    <p className="mt-0.5 line-clamp-2 text-[10px] leading-relaxed text-white/50">
+                      {evolution.method}
+                    </p>
+                  </div>
+                  <img
+                    src={spriteUrl(evolution.toId)}
+                    alt=""
+                    loading="lazy"
+                    className="h-10 w-10 shrink-0 object-contain"
+                    onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
+                  />
+                </div>
+              ))}
+              {evolutions.length > PREVIEW_EVOLUTIONS && (
+                <button
+                  type="button"
+                  onClick={() => setEvolutionsOpen((open) => !open)}
+                  aria-expanded={evolutionsOpen}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-[11px] font-bold text-fuchsia-200/80 transition hover:bg-white/5"
+                >
+                  {evolutionsOpen ? 'Ver menos evoluciones' : `Ver las ${evolutions.length} evoluciones`}
+                  <ChevronDown size={13} className={evolutionsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
                 </button>
               )}
             </div>

@@ -64,7 +64,7 @@ def main():
             "reloadex", "pokemonIndex", "teamData", "abilities",
             "legendaries", "moveCatalog", "movePp", "learnsets",
             "objectLocations", "itemGifts", "pokemonAreas", "quests",
-            "guide", "faces", "formGroups", "equippableItems", "provenance"
+            "puzzles", "guide", "faces", "formGroups", "equippableItems", "provenance"
         ]
         missing = set(expected_datasets) - set(datasets)
         if missing:

@@ -1,13 +1,15 @@
 import React from 'react';
 import {
-  ChevronRight, Crown, Grid3x3, Map, ScrollText, Smile, Trophy,
+  ChevronRight, Crown, GraduationCap, Grid3x3, Map, MapPinned, ScrollText, Smile, Trophy,
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 const MORE_ITEMS = [
   { id: 'typechart', title: 'Tabla de tipos', description: 'Fortalezas y debilidades', icon: Grid3x3 },
   { id: 'guia', title: 'Guía', description: 'Recorrido por regiones', icon: Map },
+  { id: 'zones', title: 'Zonas y rutas', description: 'Pokémon capturables por lugar', icon: MapPinned },
   { id: 'misiones', title: 'Misiones', description: 'Objetivos del juego', icon: ScrollText },
+  { id: 'puzzles', title: 'Puzzles y exámenes', description: 'Preguntas y respuestas reales', icon: GraduationCap },
   { id: 'caras', title: 'Personajes', description: 'Sprites faciales', icon: Smile },
   { id: 'legendaries', title: 'Legendarios', description: 'Ubicaciones y capturas', icon: Crown },
   { id: 'tops', title: 'Tops', description: 'Rankings y consejos', icon: Trophy },
@@ -31,7 +33,7 @@ const MoreView = ({ onBack, onNavigate, onOpenPalette }) => (
     <main className="rx-section">
       <div className="rx-section-head">
         <h2>Herramientas</h2>
-        <span>6 secciones</span>
+        <span>8 secciones</span>
       </div>
       <div className="rx-grid">
         {MORE_ITEMS.map(({ id, title, description, icon: Icon }) => (
@@ -65,6 +67,14 @@ const MoreView = ({ onBack, onNavigate, onOpenPalette }) => (
           <small>El tema se guarda solo en este dispositivo</small>
         </span>
         <ThemeToggle />
+      </div>
+
+      <div className="rx-credit-card">
+        <span className="rx-credit-label">Créditos</span>
+        <p>
+          <strong>Pokémon Reloaded</strong> es un fangame creado por <strong>F3R</strong>.
+          Reloadex es una herramienta no oficial hecha por la comunidad.
+        </p>
       </div>
     </main>
   </div>

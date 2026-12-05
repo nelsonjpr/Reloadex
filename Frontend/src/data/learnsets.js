@@ -1,6 +1,7 @@
 // Learnsets reales extraídos del gamedata de Pokémon Reloaded.
 // Generado por scripts/buildLearnsets.mjs. Se importa bajo demanda en la ficha.
 import { getDataset } from '../api/store';
+import { getFormGroupBase } from '../utils/formGroups';
 
 const raw = getDataset('learnsets');
 
@@ -18,16 +19,31 @@ export const learnsetMethods = [
 ];
 
 // Las formas y megas comparten learnset con su base; el juego usa el ID base en
-// sus tablas interiores (ex(9888, PK, ...)).
+// sus tablas interiores (ex(9888, PK, ...)). Además de `baseForm`, se consulta
+// el grupo de formas de la Pokédex para cubrir formas especiales (por ejemplo,
+// Groudon Primigenio 882 → Groudon 383) que no traen un learnset completo.
+//
+// En los scripts de la 1.9.3 (Ataque_Nivel, Ataque_MT, Ataque_Tutor,
+// Ataque_DT y AprendeAtaqueHuevo) no existe ningún bloque para estos IDs y
+// tampoco tienen forma base en formGroups.json, así que se dejan sin learnset
+// en vez de inventar movimientos:
+//   1000 Missigno · 2382 Chi-Yu · 2416, 2417, 2418 Ogerpon ·
+//   2419 y 2421 Terapagos.
 export function pokemonLearnsetIds(pokemon) {
   const id = Number(pokemon?.id);
   const base = Number(pokemon?.baseForm);
-  const ids = [];
-  if (Number.isFinite(id) && learnsets[id]) ids.push(id);
-  if (Number.isFinite(base) && base !== id && learnsets[base]) ids.push(base);
   const normalized = id > 200000 ? id - 200000 : id > 100000 ? id - 100000 : id;
-  if (Number.isFinite(normalized) && normalized !== id && learnsets[normalized]) ids.push(normalized);
-  return [...new Set(ids)];
+  const candidates = [id, base, normalized].filter((value) => Number.isFinite(value));
+  // La forma base del grupo también aporta su learnset; el propio se conserva.
+  for (const candidate of [...candidates]) {
+    const groupBase = getFormGroupBase(candidate);
+    if (Number.isFinite(groupBase)) candidates.push(groupBase);
+  }
+  const ids = [];
+  for (const candidate of candidates) {
+    if (learnsets[candidate] && !ids.includes(candidate)) ids.push(candidate);
+  }
+  return ids;
 }
 
 export function getLearnset(pokemon) {

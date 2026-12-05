@@ -93,7 +93,7 @@ const PokemonMovesPanel = ({ pokemon, onClose, color = '#7dd3fc' }) => {
           <div>
             <h4 className="text-sm font-bold text-white">Movimientos de {pokemon.name}</h4>
             <p className="text-[11px] text-white/50">
-              {learnset ? `Datos del juego · IDs ${learnset.ids.join(', ')}` : 'Sin learnset en el juego'}
+              {learnset ? `Datos del juego · IDs ${learnset.ids.join(', ')}` : 'Sin movimientos en 1.9.3'}
             </p>
           </div>
         </div>
@@ -167,7 +167,7 @@ const PokemonMovesPanel = ({ pokemon, onClose, color = '#7dd3fc' }) => {
         </>
       ) : (
         <p className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-6 text-center text-sm text-white/55">
-          Este Pokémon no tiene aprendizajes registrados.
+          La versión 1.9.3 no registra movimientos para este Pokémon.
         </p>
       )}
     </motion.div>

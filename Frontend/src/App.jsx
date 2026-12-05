@@ -32,10 +32,12 @@ const CarasView = lazy(() => import('./components/CarasView'));
 const ComparatorView = lazy(() => import('./components/ComparatorView'));
 const TypeChartView = lazy(() => import('./components/TypeChartView'));
 const TopsView = lazy(() => import('./components/TopsView'));
+const ZonesView = lazy(() => import('./components/ZonesView'));
+const PuzzlesView = lazy(() => import('./components/PuzzlesView'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 const AdminView = lazy(() => import('./components/AdminView'));
 
-const VIEWS = ['home', 'more', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'legendaries', 'objetos', 'misiones', 'caras', 'comparador', 'typechart', 'tops', 'admin'];
+const VIEWS = ['home', 'more', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'zones', 'legendaries', 'objetos', 'misiones', 'puzzles', 'caras', 'comparador', 'typechart', 'tops', 'admin'];
 
 // Paleta de comandos: atajo para abrir cualquier vista escribiendo su nombre.
 const COMMANDS = [
@@ -48,7 +50,17 @@ const COMMANDS = [
   { id: 'abilities', text: 'habilidades', label: 'Habilidades', description: 'Todas las habilidades', aliases: ['habilidades', 'abilities'] },
   { id: 'moves', text: 'movimientos', label: 'Movimientos', description: 'MTs, MOs, DTs y tutores', aliases: ['movimientos', 'moves'] },
   { id: 'misiones', text: 'misiones', label: 'Misiones', description: 'Las misiones del juego', aliases: ['misiones', 'quests'] },
+  {
+    id: 'puzzles', text: 'puzzles', label: 'Puzzles y exámenes',
+    description: 'Preguntas y respuestas reales del juego',
+    aliases: ['puzzles', 'puzzle', 'examenes', 'exámenes', 'examen', 'universidad', 'respuestas', 'cuestionario'],
+  },
   { id: 'objetos', text: 'objetos', label: 'Localización de objetos', description: 'Objetos y sus rutas', aliases: ['objetos', 'items'] },
+  {
+    id: 'zones', text: 'zonas', label: 'Zonas y rutas',
+    description: 'Pokémon capturables por lugar',
+    aliases: ['zonas', 'zona', 'rutas', 'ruta', 'lugares', 'zonas y rutas'],
+  },
   { id: 'legendaries', text: 'legendarios', label: 'Legendarios', description: 'Ubicaciones y capturas', aliases: ['legendarios', 'legendaries'] },
   { id: 'guia', text: 'guia', label: 'Guía', description: 'Recorrido por regiones', aliases: ['guia', 'guía', 'guide'] },
   { id: 'team', text: 'equipo', label: 'Equipo', description: 'Crea tu equipo perfecto', aliases: ['equipo', 'team'] },
@@ -211,6 +223,9 @@ function App() {
   const selectedPokemon = currentEntry.selectedPokemon;
   const selectedMove = currentEntry.selectedMove || null;
   const guideTarget = currentEntry.guideTarget || null;
+  const questTarget = currentEntry.questId || null;
+  const puzzleTarget = currentEntry.puzzleId || null;
+  const zoneTarget = currentEntry.zoneTarget || null;
   const overlayBackRef = useRef(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [editMode, setEditModeState] = useState(() => isEditMode());
@@ -381,6 +396,16 @@ function App() {
     pushEntry(createEntry('guia', null, { guideTarget: target }));
   }, [pushEntry]);
 
+  // Los puzzles enlazan con su misión o con el apartado de la guía donde ya se
+  // explica cómo se resuelven.
+  const openQuest = useCallback((questId) => {
+    pushEntry(createEntry('misiones', null, { questId }));
+  }, [pushEntry]);
+
+  const openPuzzle = useCallback((puzzleId) => {
+    pushEntry(createEntry('puzzles', null, { puzzleId }));
+  }, [pushEntry]);
+
   // Cada movimiento abre su propia ficha (descripción real, fuentes y aprendices).
   const openMove = useCallback((move) => {
     pushEntry(createEntry('moves', null, { selectedMove: move }));
@@ -403,7 +428,7 @@ function App() {
         onOpenPokemon={openPokemonFromMove}
       />
     );
-  } else if (selectedPokemon && (currentView === 'pokedex' || currentView === 'team')) {
+  } else if (selectedPokemon && (currentView === 'pokedex' || currentView === 'team' || currentView === 'zones')) {
     content = (
       <AnimatePresence mode="wait">
         <PokemonDetail
@@ -431,12 +456,30 @@ function App() {
     content = <AbilitiesView onBack={handleBack} />;
   } else if (currentView === 'guia') {
     content = <GuiaView onBack={handleBack} target={guideTarget} />;
+  } else if (currentView === 'zones') {
+    content = <ZonesView onBack={handleBack} onOpenPokemon={handleEvolutionNavigate} target={zoneTarget} />;
   } else if (currentView === 'legendaries') {
     content = <LegendariesView onBack={handleBack} />;
   } else if (currentView === 'objetos') {
     content = <ObjectLocationsView onBack={handleBack} />;
   } else if (currentView === 'misiones') {
-    content = <QuestsView onBack={handleBack} onOpenGuide={openGuide} />;
+    content = (
+      <QuestsView
+        onBack={handleBack}
+        onOpenGuide={openGuide}
+        onOpenPuzzle={openPuzzle}
+        target={questTarget}
+      />
+    );
+  } else if (currentView === 'puzzles') {
+    content = (
+      <PuzzlesView
+        onBack={handleBack}
+        onOpenGuide={openGuide}
+        onOpenQuest={openQuest}
+        target={puzzleTarget}
+      />
+    );
   } else if (currentView === 'caras') {
     content = <CarasView onBack={handleBack} />;
   } else if (currentView === 'comparador') {

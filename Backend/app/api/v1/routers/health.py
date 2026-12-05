@@ -16,6 +16,7 @@ COUNT_KEYS = (
     ("moveCatalog", "moves"),
     ("objectLocations", "items"),
     ("quests", "quests"),
+    ("puzzles", "puzzles"),
     ("faces", "faces"),
     ("guide", "guide"),
 )

@@ -31,7 +31,7 @@ El plan permite **JSONB para acelerar la migración inicial** y normalizar despu
 
 Trigger `on_auth_user_created` crea el perfil con rol `user`. Para dar admin: `update public.profiles set role='admin' where id = (select id from auth.users where email='...');` (el usuario se crea en Supabase Auth con email+password). El backend valida el JWT de Supabase y comprueba el rol; RLS refuerza lo mismo en BD.
 
-### 2.2 `pokemon` (1561 filas)
+### 2.2 `pokemon` (1566 filas)
 
 Columnas editables (lista **cerrada v1**, español):
 
@@ -55,7 +55,7 @@ Columnas **de solo lectura** en v1 (se sirven desde `raw` o columnas internas): 
 
 `raw jsonb not null`: registro exacto de `reloadex.json`. `source_fields jsonb`: procedencia por campo (`nameSource`, `statsSource`, `typesSource`).
 
-### 2.3 `abilities` (314), `moves` (866), `items` (821), `quests` (144)
+### 2.3 `abilities` (315), `moves` (866), `items` (821), `quests` (144)
 
 | Tabla | Editables v1 | Solo lectura |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Nota: `moves.type` y `pokemon.types` se dejan fuera de la edición avanzada para
 
 `name text PK`, `document jsonb not null`, `description text`, `version text`, `created_at`, `updated_at`.
 
-Nombres sembrados (17, coinciden con `Frontend/src/api/store.js`): `reloadex`, `pokemonIndex`, `teamData`, `abilities`, `legendaries`, `moveCatalog`, `movePp`, `learnsets`, `objectLocations`, `itemGifts`, `pokemonAreas`, `quests`, `guide`, `faces`, `formGroups`, `equippableItems`, `provenance`.
+Nombres sembrados (18): `reloadex`, `pokemonIndex`, `teamData`, `abilities`, `legendaries`, `moveCatalog`, `movePp`, `learnsets`, `objectLocations`, `itemGifts`, `pokemonAreas`, `quests`, `puzzles`, `guide`, `faces`, `formGroups`, `equippableItems`, `provenance`. La app descarga 17 (todos salvo `provenance`, que es solo de auditoría y no se consume en el cliente).
 Edición v1 sobre estos documentos: `pokemon_areas.notes[]`, `item_gifts.gifts[].quote`, bloques de texto de `guide` (endpoint acotado, Fase 3 avanzada). El resto se considera derivado del juego.
 
 ### 2.5 `app_meta`
@@ -102,7 +102,8 @@ Base `/api/v1`. Lectura pública:
 | Endpoint | Origen |
 | --- | --- |
 | `GET /health` | — |
-| `POST /auth/login` | Supabase Auth (anon key en backend); en local, `DEV_ADMIN_*` |
+| `POST /auth/login` | Supabase Auth (anon key en backend); devuelve access y refresh token. En local, `DEV_ADMIN_*` |
+| `POST /auth/refresh` | Supabase Auth (`grant_type=refresh_token`, anon key en backend); en local, devuelve `DEV_ADMIN_TOKEN` |
 | `GET /datasets/{name}` | tabla o documento (`reloadex`, `pokemonIndex`, `teamData`, `abilities`, `moveCatalog`, `objectLocations`, `quests`, `learnsets`, `guide`, …) |
 | `GET /pokemon` / `GET /pokemon/{id}` | `pokemon` (merge `raw` + overrides) |
 | `GET /pokemon/{id}/areas` | `datasets['pokemon_areas'].document['ids'][id]` |
@@ -136,7 +137,7 @@ En modo local los `PATCH` admin escriben en esos JSON (sobrescribiendo el campo 
 
 ## 6. Verificación de semilla (Fase 2)
 
-Conteos esperados (del repo fuente): Pokémon **1561**, habilidades **314**, movimientos **866**, objetos **821**, misiones **144**, caras **361**, regiones de guía **10** / capítulos **77**, zonas de captura **200**, gritos **1381**. La comprobación se hace con `GET /api/v1/health` (incluye `counts`) y comparando con `reloadex.provenance.json`.
+Conteos esperados (del repo fuente): Pokémon **1566**, habilidades **315**, movimientos **866**, objetos **821**, misiones **144**, caras **372**, regiones de guía **10** / capítulos **77**, zonas de captura **201**, gritos **1381**. La comprobación se hace con `GET /api/v1/health` (incluye `counts`) y comparando con `reloadex.provenance.json`.
 
 ---
 

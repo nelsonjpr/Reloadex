@@ -117,12 +117,12 @@ Conteos esperados:
 
 | Tabla | Registros |
 |---|---:|
-| pokemon | 1561 |
-| abilities | 314 |
+| pokemon | 1566 |
+| abilities | 315 |
 | moves | 866 |
 | items | 821 |
 | quests | 144 |
-| documentos (`datasets`) | 17 |
+| documentos (`datasets`) | 18 |
 
 Compruébalos también con `GET /api/health`.
 

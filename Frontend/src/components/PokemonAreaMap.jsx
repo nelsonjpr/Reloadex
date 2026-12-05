@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Expand, MapPinned, X } from 'lucide-react';
 import { normalizeMapZone } from '../data/pokemonAreaMapLocations';
 import { getDataset } from '../api/store';
+import { useDatasetsVersion } from '../api/useDatasetsVersion';
 
 const MAPS = [
   { id: 1, name: 'Mapa 1' },
@@ -11,17 +12,21 @@ const MAPS = [
   { id: 4, name: 'Mapa 4' },
 ];
 
-function imageFor(map, style, hidden) {
+// Las marcas guardadas usan el estilo 3 del mapa. El resto de estilos se
+// conserva solo como respaldo para datos antiguos.
+const MAP_STYLE = 3;
+
+function imageFor(map, hidden) {
   const suffix = map === 3 && hidden ? '-con-zonas-ocultas' : '';
-  return `/maps/mapa${map}-estilo${style}${suffix}.png`;
+  return `/maps/mapa${map}-estilo${MAP_STYLE}${suffix}.png`;
 }
 
 /** Visor regional. Los mapas no incluyen una capa de coordenadas oficial. */
-export default function PokemonAreaMap({ zones = [], pokemonId, unknownFallback = false }) {
+export default function PokemonAreaMap({ zones = [], pokemonId, unknownFallback = false, zoneLabel = 'Zonas registradas para este Pokémon' }) {
   const [map, setMap] = useState(1);
-  const [style, setStyle] = useState(2);
   const [hidden, setHidden] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const datasetsVersion = useDatasetsVersion();
   const zoneNames = useMemo(
     () => [...new Set(zones.map((zone) => String(zone || '').trim()).filter(Boolean))],
     [zones],
@@ -44,23 +49,21 @@ export default function PokemonAreaMap({ zones = [], pokemonId, unknownFallback 
       if (mapNumber >= 1 && mapNumber <= MAPS.length) maps.add(mapNumber);
     });
     return [...maps].sort((a, b) => a - b);
-  }, [zoneNames, unknownFallback, pokemonId]);
+  }, [zoneNames, unknownFallback, pokemonId, datasetsVersion]);
   const activeLocations = useMemo(() => {
     const stored = getDataset('pokemonAreas').mapLocations || {};
     if (unknownFallback) {
-      const area = stored[`pokemon:${pokemonId}:${map}:${style}`]
+      const area = stored[`pokemon:${pokemonId}:${map}:${MAP_STYLE}`]
         || stored[`pokemon:${pokemonId}:${map}:1`]
-        || stored[`pokemon:${pokemonId}:${map}:2`]
-        || stored[`pokemon:${pokemonId}:${map}:3`];
+        || stored[`pokemon:${pokemonId}:${map}:2`];
       if (!area) return [];
       return [{ zone: 'Desconocida', drawnAreas: Array.isArray(area) ? area : [area] }];
     }
     return zoneNames.flatMap((zone) => {
       const normalized = normalizeMapZone(zone);
-      const area = stored[`${normalized}:${map}:${style}`]
+      const area = stored[`${normalized}:${map}:${MAP_STYLE}`]
         || stored[`${normalized}:${map}:1`]
         || stored[`${normalized}:${map}:2`]
-        || stored[`${normalized}:${map}:3`]
         || (map === 1
           ? stored[`${normalized}:1`] || stored[`${normalized}:2`] || stored[`${normalized}:3`]
           : null);
@@ -68,7 +71,7 @@ export default function PokemonAreaMap({ zones = [], pokemonId, unknownFallback 
       const rectangles = Array.isArray(area) ? area : [area];
       return [{ zone, map, x: 0, y: 0, drawnAreas: rectangles }];
     });
-  }, [zoneNames, map, style, unknownFallback, pokemonId]);
+  }, [zoneNames, map, unknownFallback, pokemonId, datasetsVersion]);
   const hasAnyDrawnArea = availableMaps.length > 0 || unknownFallback;
   const activeMarkers = useMemo(() => {
     return activeLocations;
@@ -102,7 +105,7 @@ export default function PokemonAreaMap({ zones = [], pokemonId, unknownFallback 
 
   const mapImage = (
     <>
-      <img src={imageFor(map, style, hidden)} alt={`Vista general del ${MAPS[map - 1].name}, estilo ${style}`}
+      <img src={imageFor(map, hidden)} alt={`Vista general del ${MAPS[map - 1].name}`}
         className="block h-auto w-full" loading="lazy" decoding="async" />
       {activeLocations.length > 0 && (
         <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
@@ -135,11 +138,6 @@ export default function PokemonAreaMap({ zones = [], pokemonId, unknownFallback 
             className="rounded-lg border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-rose-300">
             {MAPS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
-          <label className="sr-only" htmlFor="area-map-style">Estilo del mapa</label>
-          <select id="area-map-style" value={style} onChange={(event) => setStyle(Number(event.target.value))}
-            className="rounded-lg border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-rose-300">
-            {[1, 2, 3].map((value) => <option key={value} value={value}>Estilo {value}</option>)}
-          </select>
         </div>
       </div>
 
@@ -169,7 +167,7 @@ export default function PokemonAreaMap({ zones = [], pokemonId, unknownFallback 
               <X size={21} />
             </button>
             <div className="relative">{mapImage}</div>
-            <p className="px-3 py-2 text-center text-xs text-white/70">{MAPS[map - 1].name} · Estilo {style} · Toca fuera del mapa o pulsa Esc para cerrar</p>
+            <p className="px-3 py-2 text-center text-xs text-white/70">{MAPS[map - 1].name} · Toca fuera del mapa o pulsa Esc para cerrar</p>
           </div>
         </div>,
         document.body,
@@ -177,7 +175,7 @@ export default function PokemonAreaMap({ zones = [], pokemonId, unknownFallback 
 
       {zoneNames.length > 0 ? (
         <div className="mt-3">
-          <p className="text-xs font-semibold text-white/80">Zonas registradas para este Pokémon</p>
+          <p className="text-xs font-semibold text-white/80">{zoneLabel}</p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {zoneNames.map((name) => <li key={name} className="rounded-full border border-rose-300/25 bg-rose-400/10 px-2.5 py-1 text-[11px] text-rose-100">{name}</li>)}
           </ul>

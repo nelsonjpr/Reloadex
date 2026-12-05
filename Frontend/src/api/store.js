@@ -24,6 +24,7 @@ export const DATASET_NAMES = Object.freeze([
   'itemGifts',
   'pokemonAreas',
   'quests',
+  'puzzles',
   'guide',
   'faces',
   'formGroups',
@@ -31,6 +32,26 @@ export const DATASET_NAMES = Object.freeze([
 ]);
 
 const datasets = new Map();
+
+// Versión global de los datasets. Los componentes que leen `getDataset()` en
+// memoria pueden suscribirse para recalcular cuando termina la hidratación
+// inicial o cuando el fondo refresca los datos publicados.
+let datasetsVersion = 0;
+const datasetListeners = new Set();
+
+function bumpDatasetsVersion() {
+  datasetsVersion += 1;
+  datasetListeners.forEach((listener) => listener());
+}
+
+export function getDatasetsVersion() {
+  return datasetsVersion;
+}
+
+export function subscribeDatasets(listener) {
+  datasetListeners.add(listener);
+  return () => datasetListeners.delete(listener);
+}
 
 const GAME_LIFE_FIELDS = ['eggGroups', 'eggSteps', 'growthRate', 'captureRate'];
 
@@ -109,6 +130,7 @@ export function getDataset(name) {
 /** Solo uso interno / recarga selectiva tras una edición del admin. */
 export function hydrateDataset(name, document) {
   datasets.set(name, document);
+  bumpDatasetsVersion();
 }
 
 export function isDatasetLoaded(name) {
@@ -156,6 +178,7 @@ export async function loadDatasets(onProgress, options = {}) {
     })
   );
   for (const [name, document] of entries) datasets.set(name, document);
+  bumpDatasetsVersion();
   return datasets;
 }
 
@@ -191,6 +214,7 @@ export async function loadBundledDatasets(onProgress) {
     await completeDataset(name, bundledDocuments.get(name), bundledDocuments),
   ]));
   for (const [name, document] of entries) datasets.set(name, document);
+  bumpDatasetsVersion();
   return datasets;
 }
 

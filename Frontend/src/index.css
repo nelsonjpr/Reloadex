@@ -641,6 +641,17 @@
     font-size: 0.68rem;
   }
 
+  .rx-footer .rx-credit {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
+  }
+
+  .rx-footer .rx-credit strong {
+    color: var(--crimson);
+    font-weight: 700;
+  }
+
   .rx-footer-actions {
     display: flex;
     align-items: center;
@@ -748,6 +759,41 @@
     margin-top: 2px;
     font-size: 0.68rem;
     color: var(--text-subtle);
+  }
+
+  .rx-credit-card {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: var(--card-radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .rx-credit-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-subtle);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .rx-credit-card p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .rx-credit-card strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .rx-credit-card strong:last-of-type {
+    color: var(--crimson);
   }
 
   .rx-edit-bar {

@@ -33,7 +33,16 @@ const normalizeWild = (entry) => dedupeWildLocations(asArray(entry.wild || entry
     const method = firstText(item, ['method', 'via', 'metodo']);
     const level = firstText(item, ['level', 'nivel', 'levels']);
     if (!zone && !detail && !when && !level) return null;
-    return { zone, detail, when, method: method || detail, level };
+    const rawWeight = item.weight;
+    const weight = rawWeight == null || rawWeight === '' ? null : Number(rawWeight);
+    return {
+      zone,
+      detail,
+      when,
+      method: method || detail,
+      level,
+      weight: Number.isFinite(weight) ? weight : null,
+    };
   })
   .filter(Boolean));
 

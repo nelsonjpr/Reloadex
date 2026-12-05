@@ -70,6 +70,7 @@ DATASET_NAMES: tuple[str, ...] = (
     "itemGifts",
     "pokemonAreas",
     "quests",
+    "puzzles",
     "guide",
     "faces",
     "formGroups",

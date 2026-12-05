@@ -8,6 +8,8 @@ Réplica de **Reloadex** (`D:\Trabajo\Reloadex\`) con arquitectura escalable:
 
 El contenido editable es **solo español** y la fuente de verdad pasa a ser la API + Supabase. Los sprites, sonidos y assets siguen siendo archivos estáticos servidos por el frontend.
 
+> **Créditos:** Pokémon Reloaded es un fangame creado por **F3R**. Reloadex es una herramienta no oficial hecha por la comunidad.
+
 ---
 
 ## 🚀 Setup Rápido
@@ -69,7 +71,7 @@ Al entrar, el panel ofrece **Modo edición**: la aplicación se ve igual que la 
    ```env
    RELOADEX_STORAGE=supabase
    SUPABASE_URL=https://TU-PROYECTO.supabase.co
-   SUPABASE_ANON_KEY=...        # pública; la usa el backend para /auth/login
+   SUPABASE_ANON_KEY=...        # pública; la usa el backend para /auth/login y /auth/refresh
    SUPABASE_SERVICE_ROLE_KEY=... # SOLO backend, nunca VITE_*
    SUPABASE_JWT_SECRET=...      # Project Settings > API > JWT Settings (HS256)
    API_CORS_ORIGINS=https://TU-FRONTEND
@@ -98,7 +100,7 @@ Al entrar, el panel ofrece **Modo edición**: la aplicación se ve igual que la 
 
 ### Conteos esperados tras el seed
 
-Pokémon **1561**, habilidades **314**, movimientos **866**, objetos **821**, misiones **144**, caras **361**, capítulos de guía **77**, documentos **17**. Se comprueban con `GET /api/v1/health`.
+Pokémon **1566**, habilidades **315**, movimientos **866**, objetos **821**, misiones **144**, puzzles **7** (128 preguntas), caras **372**, capítulos de guía **77**, documentos **18**. Se comprueban con `GET /api/v1/health`.
 
 ---
 
@@ -123,7 +125,7 @@ y reconstruye antes de `cap sync`. La API debe estar en HTTPS y añadir el orige
 ### Datos del usuario y uso sin conexión
 
 - **Equipos y favoritos son locales por dispositivo**: en la APK se guardan con `@capacitor/preferences` (SharedPreferences nativo) y sobreviven a actualizaciones de la WebView; en navegador/PWA se usa `localStorage`. Nunca se envían a Supabase ni a Vercel.
-- Los 16 datasets que usa la app se descargan de la API y se guardan en **IndexedDB**. Sin internet se usa esa última copia; el admin sigue editable cuando vuelve la conexión.
+- Los 17 datasets que usa la app se descargan de la API y se guardan en **IndexedDB**. Sin internet se usa esa última copia; el admin sigue editable cuando vuelve la conexión.
 - `npm run build` copia los JSON canónicos de `Backend/data/` a `dist/datasets/` como instantánea de emergencia, así que la APK también puede arrancar **la primera vez sin red**.
 - El panel de administración necesita conexión: inicia sesión contra Supabase y aplica los PATCHes al backend.
 

@@ -4,7 +4,7 @@ import {
   Volume2, Sparkles, ArrowLeft, ChevronDown, BookOpen, Heart,
   BarChart3, Layers, Ruler, Weight, Dna, Egg,
   ShieldCheck, ShieldAlert, FileText, Activity, MapPin, ArrowLeftRight, Info as InfoIcon,
-  Sun, Moon, Clock, Pencil, Footprints, TrendingUp, Target,
+  Sun, Moon, Clock, Pencil, Footprints, TrendingUp, Target, ChevronRight,
 } from 'lucide-react';
 import {
   typeColor, typeName, typeIcon, spriteUrl, spriteFallbacks,
@@ -18,7 +18,11 @@ import EvolutionTree, { normalizeLink } from './EvolutionTree';
 import { safeTop } from '../utils/safeArea';
 import { getFormGroup } from '../utils/formGroups';
 import { getPokemonAreas, getPokemonAreaRaw } from '../data/pokemonAreas';
+import { getLegendaryArea } from '../data/legendaryAreas';
+import { encounterChance, encounterRarity } from '../data/encounterRarity';
+import { getZoneMates, pickBestEncounter } from '../data/zones';
 import { isEditMode } from '../api/auth';
+import { useDatasetsVersion } from '../api/useDatasetsVersion';
 import {
   loadFavorites,
   toggleFavoriteId,
@@ -103,6 +107,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
   const editMode = useMemo(() => isEditMode(), []);
   const [editing, setEditing] = useState(null);
   const [areaVersion, setAreaVersion] = useState(0);
+  const datasetsVersion = useDatasetsVersion();
   const [isShiny, setIsShiny] = useState(false);
   const [showVariants, setShowVariants] = useState(false);
   const [expandedAbility, setExpandedAbility] = useState(null);
@@ -128,11 +133,15 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
 
   const areaInfo = useMemo(
     () => getPokemonAreas(id, pokemon?.baseForm),
-    [id, pokemon?.baseForm, areaVersion],
+    [id, pokemon?.baseForm, areaVersion, datasetsVersion],
   );
   const areaRaw = useMemo(
     () => getPokemonAreaRaw(id, pokemon?.baseForm),
-    [id, pokemon?.baseForm, areaVersion],
+    [id, pokemon?.baseForm, areaVersion, datasetsVersion],
+  );
+  const legendaryInfo = useMemo(
+    () => getLegendaryArea(id),
+    [id, areaVersion, datasetsVersion],
   );
 
   const openEditor = (mode) => setEditing(mode);
@@ -272,6 +281,83 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
 
   const abilities = Array.isArray(pokemon.abilities) ? pokemon.abilities : [];
   const hasBreeding = !!(pokemon.eggGroups?.length || pokemon.eggSteps != null || pokemon.growthRate || pokemon.genderRatio);
+
+  // Comparativa de formas: stats reales de cada variante frente a esta ficha.
+  const statsById = useMemo(
+    () => new Map(pokemonData.map((entry) => [Number(entry.id), entry])),
+    [],
+  );
+  const formDelta = (variant) => {
+    const target = statsById.get(Number(variant.id));
+    if (!target) return null;
+    const targetStats = safeStats(target);
+    const ownStats = safeStats(pokemon);
+    const deltas = STAT_ORDER
+      .map(([key, label]) => ({ label, value: (Number(targetStats[key]) || 0) - (Number(ownStats[key]) || 0) }))
+      .filter((delta) => delta.value !== 0);
+    if (!deltas.length) return { total: 0, deltas, types: [] };
+    const total = deltas.reduce((sum, delta) => sum + delta.value, 0);
+    const targetTypes = Array.isArray(target.types) ? target.types : [];
+    const currentTypes = Array.isArray(pokemon.types) ? pokemon.types : [];
+    return {
+      total,
+      deltas,
+      types: [
+        ...targetTypes.filter((type) => !currentTypes.includes(type)).map((type) => ({ type, added: true })),
+        ...currentTypes.filter((type) => !targetTypes.includes(type)).map((type) => ({ type, added: false })),
+      ],
+    };
+  };
+
+  // Pokémon compatibles de cría: comparten al menos un grupo huevo. Se limita a
+  // las formas base para no repetir el mismo nombre varias veces.
+  const breedingGroups = useMemo(() => {
+    const ownGroups = (pokemon.eggGroups || []).map(eggName).filter(Boolean);
+    if (!ownGroups.length) return [];
+    // El generador marca como 'forme' todos los IDs >= 2001, aunque muchos son
+    // especies nuevas. Cuenta como base la primera entrada de cada nombre sin
+    // baseForm ni etiqueta de forma, igual que en Tops.
+    const nameKey = (entry) => String(entry.name || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+    const firstIdByName = new Map();
+    for (const entry of pokemonData) {
+      const key = nameKey(entry);
+      const previous = firstIdByName.get(key);
+      if (previous == null || entry.id < previous) firstIdByName.set(key, entry.id);
+    }
+    const isBaseSpecies = (entry) => entry.form === 'base' || (
+      entry.form === 'forme'
+      && entry.id < 100000
+      && !entry.baseForm
+      && !entry.formLabel
+      && firstIdByName.get(nameKey(entry)) === entry.id
+    );
+    const groups = ownGroups.map((name) => ({ name, pokemon: [] }));
+    const byName = new Map(groups.map((group) => [group.name, group]));
+    for (const entry of pokemonData) {
+      if (Number(entry.id) === id || !isBaseSpecies(entry)) continue;
+      const entryGroups = (entry.eggGroups || []).map(eggName);
+      for (const name of ownGroups) {
+        if (!entryGroups.includes(name)) continue;
+        const group = byName.get(name);
+        const displayName = entry.displayName || entry.name;
+        if (!group.pokemon.some((mate) => mate.name === displayName)) {
+          group.pokemon.push({
+            id: Number(entry.id),
+            name: displayName,
+            types: Array.isArray(entry.types) ? entry.types : [],
+          });
+        }
+      }
+    }
+    return groups.map((group) => ({
+      ...group,
+      pokemon: group.pokemon.sort((a, b) => a.name.localeCompare(b.name, 'es')),
+    }));
+  }, [id, pokemon.eggGroups, pokemonData]);
 
   return (
     <>
@@ -521,6 +607,15 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                   </p>
                 </Card>
 
+                <ObtainCard
+                  areaInfo={areaInfo}
+                  legendary={legendaryInfo}
+                  prevEvolution={prevEvolution}
+                  primary={primary}
+                  onOpenArea={() => setActiveTab('area')}
+                  onNavigate={navigateTo}
+                />
+
                 {/* Datos físicos */}
                 <Card>
                   <div className="flex items-center justify-between gap-2">
@@ -738,12 +833,13 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                         {allForms.map((variant) => {
                           const active = Number(variant.id) === id;
                           const change = formChangeLabel(variant);
+                          const delta = formDelta(variant);
                           return (
                             <li key={variant.id}>
                               <button
                                 type="button"
                                 onClick={() => navigateTo(variant.id)}
-                                className="premium-card flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition active:scale-[0.99]"
+                                className="premium-card flex w-full flex-wrap items-center gap-3 rounded-2xl border p-2.5 text-left transition active:scale-[0.99]"
                                 style={{
                                   borderColor: active ? `${primary}bb` : 'rgba(255,255,255,0.12)',
                                   background: active ? `${primary}26` : 'rgba(255,255,255,0.04)',
@@ -759,13 +855,36 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                                   {variant.label && variant.label !== variant.name && (
                                     <span className="mt-0.5 block text-[11px] text-white/55">{variant.label}</span>
                                   )}
+                                  {delta && (delta.total !== 0 || delta.types.length > 0) && (
+                                    <span className="mt-1 flex flex-wrap items-center gap-1">
+                                      {delta.total !== 0 && (
+                                        <span
+                                          className="pill bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-bold text-white/70"
+                                          title={delta.deltas.map((stat) => `${stat.label} ${stat.value > 0 ? '+' : ''}${stat.value}`).join(' · ')}
+                                        >
+                                          Stats {delta.total > 0 ? `+${delta.total}` : delta.total}
+                                        </span>
+                                      )}
+                                      {delta.types.map(({ type, added }) => (
+                                        <span
+                                          key={`${added ? 'add' : 'del'}-${type}`}
+                                          className="pill px-1.5 py-0.5 text-[10px] font-bold"
+                                          style={{ background: `${typeColor(type)}22`, color: typeColor(type) }}
+                                        >
+                                          {added ? '+' : '−'} {typeName(type)}
+                                        </span>
+                                      ))}
+                                    </span>
+                                  )}
                                 </span>
                                 {change && (
-                                  <span
-                                    className="pill shrink-0 border px-2 py-1 text-[10px] font-bold normal-case tracking-normal text-white/80"
-                                    style={{ background: `${primary}1f`, borderColor: `${primary}55` }}
-                                  >
-                                    {change}
+                                  <span className="w-full min-w-0 sm:ml-auto sm:w-auto sm:max-w-[45%] sm:shrink-0">
+                                    <span
+                                      className="pill block break-words whitespace-normal px-2 py-1 text-left text-[10px] font-bold normal-case tracking-normal text-white/80 sm:inline-block"
+                                      style={{ background: `${primary}1f`, borderColor: `${primary}55` }}
+                                    >
+                                      {change}
+                                    </span>
                                   </span>
                                 )}
                               </button>
@@ -883,6 +1002,10 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                   </Card>
                 )}
 
+                {breedingGroups.length > 0 && (
+                  <BreedingCompatible groups={breedingGroups} primary={primary} onNavigate={navigateTo} />
+                )}
+
                 {pokemon.captureRate != null || pokemon.baseExperience != null || pokemon.happiness != null ? (
                   <Card>
                     <SectionTitle icon={Activity} color={primary}>Otras estadísticas</SectionTitle>
@@ -946,8 +1069,8 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                 transition={{ duration: 0.18 }}
                 className="mt-4 flex flex-col gap-4 pb-6"
               >
-                <PokemonAreaPanel areaInfo={areaInfo} pokemonId={id} primary={primary}
-                  editMode={editMode} onEditArea={() => openEditor('area')} />
+                <PokemonAreaPanel areaInfo={areaInfo} legendary={legendaryInfo} pokemonId={id} primary={primary}
+                  editMode={editMode} onEditArea={() => openEditor('area')} onNavigate={navigateTo} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -1007,19 +1130,50 @@ function MomentBadge({ when }) {
   );
 }
 
-function PokemonAreaPanel({ areaInfo, pokemonId, primary, editMode, onEditArea }) {
+function PokemonAreaPanel({ areaInfo, legendary, pokemonId, primary, editMode, onEditArea, onNavigate }) {
   const wild = Array.isArray(areaInfo?.wild) ? areaInfo.wild : [];
   const trades = Array.isArray(areaInfo?.trades) ? areaInfo.trades : [];
   const notes = Array.isArray(areaInfo?.notes) ? areaInfo.notes : [];
-  const mapZones = [
-    ...wild.map((loc) => loc.zone),
-    ...trades.map((trade) => trade.place),
-  ];
+  // En legendarios la localización oficial de `legendaries.json` manda: las
+  // notas antiguas de la ficha pueden hablar de otra forma regional.
+  const displayNotes = legendary
+    ? (legendary.location ? [legendary.location] : [])
+    : notes;
+  const mapZones = legendary
+    ? legendary.zones
+    : [
+      ...wild.map((loc) => loc.zone),
+      ...trades.map((trade) => trade.place),
+    ];
+  // Algunas zonas del evento legendario existen en el juego pero todavía no
+  // tienen una marca dibujada en `mapLocations`. Se avisa para no dar a
+  // entender que el lugar es desconocido.
+  const legendaryMapMissing = Boolean(
+    legendary && legendary.kind === 'encounter' && !(legendary.zones || []).length,
+  );
+  const zones = useMemo(
+    () => [...new Set(wild.map((loc) => String(loc.zone || '').trim()).filter(Boolean))],
+    [wild],
+  );
+  const [mateZone, setMateZone] = useState(zones[0] || '');
+  const [showAllMates, setShowAllMates] = useState(false);
+
+  useEffect(() => {
+    setMateZone((current) => (zones.includes(current) ? current : (zones[0] || '')));
+  }, [zones]);
+  useEffect(() => { setShowAllMates(false); }, [mateZone, pokemonId]);
+
+  const mates = useMemo(
+    () => (mateZone ? getZoneMates([mateZone], pokemonId) : []),
+    [mateZone, pokemonId, wild],
+  );
+  const visibleMates = showAllMates ? mates : mates.slice(0, 24);
+
   const pencil = editMode
     ? <EditPencil onClick={onEditArea} label="Editar área" />
     : null;
 
-  if (!wild.length && !trades.length && !notes.length) {
+  if (!wild.length && !trades.length && !displayNotes.length) {
     return (
       <>
         <Card>
@@ -1041,12 +1195,16 @@ function PokemonAreaPanel({ areaInfo, pokemonId, primary, editMode, onEditArea }
       {wild.length > 0 && (
         <Card>
           <div className="flex items-center justify-between gap-2">
-            <SectionTitle icon={MapPin} color={primary}>Dónde capturarlo</SectionTitle>
+            <SectionTitle icon={MapPin} color={primary}>{legendary ? 'Apariciones salvajes' : 'Dónde capturarlo'}</SectionTitle>
             {pencil}
           </div>
           <div className="mt-4 flex flex-col gap-3">
             {wild.map((loc, i) => {
               const title = loc.zone || loc.detail || 'Zona del juego';
+              const rarity = encounterRarity(loc.weight, loc.detail);
+              const chance = encounterChance(loc.weight);
+              // La etiqueta "super raro" ya aparece en el chip de rareza.
+              const detail = String(loc.detail || '').replace(/\s*·\s*super\s*raro/i, '').trim();
               return (
                 <div
                   key={`wild-${i}`}
@@ -1054,14 +1212,27 @@ function PokemonAreaPanel({ areaInfo, pokemonId, primary, editMode, onEditArea }
                   style={{ borderLeft: `3px solid ${primary}` }}
                 >
                   <p className="text-sm font-semibold tracking-[-0.01em] text-white">{title}</p>
-                  {loc.zone && loc.detail && (
-                    <p className="mt-1 text-xs leading-6 text-white/60">{loc.detail}</p>
+                  {loc.zone && detail && (
+                    <p className="mt-1 text-xs leading-6 text-white/60">{detail}</p>
                   )}
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     <MomentBadge when={loc.when} />
                     {loc.level && (
                       <span className="pill bg-black/35 px-2.5 py-1 text-[11px] font-semibold text-white/80 ring-1 ring-white/15">
                         Nv. {loc.level}
+                      </span>
+                    )}
+                    {rarity && (
+                      <span
+                        className="pill border px-2.5 py-1 text-[11px] font-semibold"
+                        style={{
+                          background: `${rarity.color}1f`,
+                          borderColor: `${rarity.color}55`,
+                          color: rarity.color,
+                        }}
+                        title={chance ? `Franja de probabilidad real: ${loc.weight}/1000` : undefined}
+                      >
+                        {rarity.label}{chance ? ` · ≈${chance}` : ''}
                       </span>
                     )}
                   </div>
@@ -1072,9 +1243,109 @@ function PokemonAreaPanel({ areaInfo, pokemonId, primary, editMode, onEditArea }
         </Card>
       )}
 
+      {legendary && (legendary.wandering || legendary.evasive) && (
+        <Card>
+          <div className="flex items-start gap-3">
+            <span
+              className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
+              style={{ background: '#f59e0b1f', color: '#fbbf24' }}
+            >
+              <InfoIcon size={15} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-white">Después del primer encuentro</p>
+              <p className="mt-1 text-xs leading-6 text-white/65">
+                {legendary.wandering && legendary.evasive
+                  ? 'Este legendario se vuelve errante y evasivo: cambiará de zona y será difícil de localizar.'
+                  : legendary.wandering
+                    ? 'Este legendario se vuelve errante: después de la primera aparición cambiará de zona.'
+                    : 'Este legendario se vuelve evasivo: aparecerá en otra zona y será difícil de localizar.'}
+              </p>
+            </div>
+          </div>
+        </Card>
+      )}
+
       {mapZones.some(Boolean)
-        ? <PokemonAreaMap zones={mapZones} pokemonId={pokemonId} />
-        : <PokemonAreaMap zones={[]} pokemonId={pokemonId} unknownFallback />}
+        ? (
+          <PokemonAreaMap
+            zones={mapZones}
+            pokemonId={pokemonId}
+            zoneLabel={legendary
+              ? (legendary.wandering
+                ? 'Zona inicial · después se vuelve errante'
+                : legendary.evasive
+                  ? 'Zona inicial · después se vuelve evasivo'
+                  : 'Zona del legendario')
+              : undefined}
+          />
+        )
+        : (!legendary && <PokemonAreaMap zones={[]} pokemonId={pokemonId} unknownFallback />)}
+
+      {mates.length > 0 && (
+        <Card>
+          <SectionTitle icon={MapPin} color={primary}>También aparecen aquí</SectionTitle>
+          {zones.length > 1 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {zones.map((zone) => {
+                const active = zone === mateZone;
+                return (
+                  <button
+                    key={zone}
+                    type="button"
+                    onClick={() => setMateZone(zone)}
+                    aria-pressed={active}
+                    className="pill min-h-[34px] border px-3 text-[11px] font-semibold transition"
+                    style={{
+                      background: active ? `${primary}33` : 'rgba(255,255,255,0.05)',
+                      borderColor: active ? `${primary}88` : 'rgba(255,255,255,0.12)',
+                      color: active ? '#fff' : 'rgba(255,255,255,0.68)',
+                    }}
+                  >
+                    {zone}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          <p className="mt-3 text-xs leading-5 text-white/50">
+            Pokémon salvajes registrados en <span className="font-semibold text-white/75">{mateZone || 'esta zona'}</span>.
+          </p>
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {visibleMates.map((mate) => (
+              <button
+                key={mate.id}
+                type="button"
+                onClick={() => onNavigate?.(mate.id)}
+                className="premium-card flex min-w-0 flex-col items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] p-2 text-center transition hover:bg-white/[0.08] active:scale-[0.98]"
+                aria-label={`Abrir la ficha de ${mate.displayName}`}
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
+                  <img
+                    src={spriteUrl(mate.id)}
+                    alt=""
+                    loading="lazy"
+                    className="h-11 w-11 object-contain"
+                    onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
+                  />
+                </span>
+                <span className="line-clamp-2 w-full break-words text-[10px] font-semibold leading-tight text-white/80">
+                  {mate.displayName}
+                </span>
+              </button>
+            ))}
+          </div>
+          {mates.length > visibleMates.length && (
+            <button
+              type="button"
+              onClick={() => setShowAllMates(true)}
+              className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 py-2 text-[11px] font-bold text-white/70 transition hover:bg-white/10"
+            >
+              Ver los {mates.length - visibleMates.length} Pokémon restantes
+            </button>
+          )}
+        </Card>
+      )}
 
       {trades.length > 0 && (
         <Card>
@@ -1113,20 +1384,25 @@ function PokemonAreaPanel({ areaInfo, pokemonId, primary, editMode, onEditArea }
         </Card>
       )}
 
-      {notes.length > 0 && (
+      {displayNotes.length > 0 && (
         <Card>
           <div className="flex items-center justify-between gap-2">
-            <SectionTitle icon={InfoIcon} color={primary}>Información de localización</SectionTitle>
+            <SectionTitle icon={InfoIcon} color={primary}>{legendary ? 'Localización' : 'Información de localización'}</SectionTitle>
             {pencil}
           </div>
           <ul className="mt-4 flex flex-col gap-3">
-            {notes.map((note, i) => (
+            {displayNotes.map((note, i) => (
               <li key={`note-${i}`} className="flex gap-2.5 text-[13px] leading-6 text-white/70">
                 <MapPin size={15} className="mt-1 shrink-0" style={{ color: primary }} />
                 <span>{note}</span>
               </li>
             ))}
           </ul>
+          {legendaryMapMissing && (
+            <p className="mt-3 rounded-xl border border-amber-300/20 bg-amber-400/5 px-3 py-2 text-[11px] leading-5 text-amber-100/80">
+              La zona está indicada en el texto, pero aún no tiene una marca dibujada en el mapa.
+            </p>
+          )}
         </Card>
       )}
     </>
@@ -1135,6 +1411,229 @@ function PokemonAreaPanel({ areaInfo, pokemonId, primary, editMode, onEditArea }
 
 function Card({ children, className = '' }) {
   return <div className={`app-card rounded-[20px] p-5 sm:p-6 ${className}`}>{children}</div>;
+}
+
+// Resumen de obtención: evolución previa, captura, intercambio y condiciones.
+// Reutiliza exactamente los mismos datos que la pestaña Área.
+function ObtainCard({ areaInfo, legendary, prevEvolution, primary, onOpenArea, onNavigate }) {
+  const wild = Array.isArray(areaInfo?.wild) ? areaInfo.wild : [];
+  const trades = Array.isArray(areaInfo?.trades) ? areaInfo.trades : [];
+  const notes = Array.isArray(areaInfo?.notes) ? areaInfo.notes : [];
+  const zones = [...new Set(wild.map((loc) => String(loc.zone || '').trim()).filter(Boolean))];
+
+  const rows = [];
+  if (prevEvolution) {
+    rows.push({
+      key: 'evolution',
+      icon: Dna,
+      color: primary,
+      title: `Evoluciona de ${prevEvolution.name}`,
+      detail: prevEvolution.method || 'Forma base de su línea evolutiva',
+      onClick: prevEvolution.id ? () => onNavigate?.(prevEvolution.id) : null,
+    });
+  }
+  // En legendarios la localización del evento va primero: es la zona real que
+  // el jugador necesita, por delante de las apariciones salvajes genéricas.
+  if (legendary) {
+    const status = legendary.wandering && legendary.evasive
+      ? 'Después se vuelve errante y evasivo'
+      : legendary.wandering
+        ? 'Después se vuelve errante'
+        : legendary.evasive
+          ? 'Después se vuelve evasivo'
+          : '';
+    rows.push({
+      key: 'legendary',
+      icon: MapPin,
+      color: legendary.wandering || legendary.evasive ? '#fbbf24' : primary,
+      title: legendary.zones.length === 1
+        ? legendary.zones[0]
+        : legendary.zones.length > 1
+          ? `${legendary.zones.length} zonas del legendario`
+          : 'Localización del legendario',
+      detail: [legendary.location, status].filter(Boolean).join(' · '),
+      onClick: onOpenArea,
+    });
+  }
+  if (wild.length) {
+    const first = pickBestEncounter(wild);
+    const rarity = encounterRarity(first.weight, first.detail);
+    const chance = encounterChance(first.weight);
+    const detail = String(first.detail || '').replace(/\s*·\s*super\s*raro/i, '').trim();
+    rows.push({
+      key: 'wild',
+      icon: MapPin,
+      color: '#4ade80',
+      title: zones.length === 1 ? zones[0] : `Salvaje en ${zones.length} zonas`,
+      detail: [
+        detail,
+        first.when,
+        first.level ? `Nv. ${first.level}` : '',
+        rarity?.label,
+        chance ? `≈${chance}` : '',
+        wild.length > 1 ? `+${wild.length - 1} encuentros` : '',
+      ].filter(Boolean).join(' · '),
+      onClick: onOpenArea,
+    });
+  }
+  if (trades.length) {
+    const trade = trades[0];
+    rows.push({
+      key: 'trade',
+      icon: ArrowLeftRight,
+      color: '#fbbf24',
+      title: trade.place ? `Intercambio en ${trade.place}` : 'Intercambio con un NPC',
+      detail: [trade.npc, trade.wants ? `Pide ${trade.wants}` : '', trade.gives ? `Recibes ${trade.gives}` : '']
+        .filter(Boolean).join(' · '),
+      onClick: onOpenArea,
+    });
+  }
+  if (notes.length && !legendary) {
+    rows.push({
+      key: 'note',
+      icon: InfoIcon,
+      color: primary,
+      title: notes.length > 1 ? `${notes.length} condiciones especiales` : 'Condición especial',
+      detail: notes[0],
+      onClick: onOpenArea,
+    });
+  }
+
+  if (!rows.length) return null;
+
+  return (
+    <Card>
+      <SectionTitle icon={MapPin} color={primary}>Cómo obtenerlo</SectionTitle>
+      <ul className="mt-4 flex flex-col gap-2.5">
+        {rows.map(({ key, icon: Icon, color, title, detail, onClick }) => (
+          <li key={key}>
+            <button
+              type="button"
+              onClick={onClick || undefined}
+              disabled={!onClick}
+              className="premium-card flex w-full items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left transition enabled:hover:bg-white/[0.07] disabled:cursor-default"
+            >
+              <span
+                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
+                style={{ background: `${color}1f`, color }}
+              >
+                <Icon size={15} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-semibold text-white">{title}</span>
+                {detail && (
+                  <span className="mt-0.5 line-clamp-2 block text-[11px] leading-5 text-white/55">
+                    {detail}
+                  </span>
+                )}
+              </span>
+              {onClick && <ChevronRight size={15} className="mt-1 shrink-0 text-white/35" />}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {(wild.length > 0 || trades.length > 0 || legendary) && (
+        <button
+          type="button"
+          onClick={onOpenArea}
+          className="mt-3 w-full rounded-xl border border-white/10 bg-white/5 py-2 text-[11px] font-bold text-white/70 transition hover:bg-white/10"
+        >
+          {legendary
+            ? (legendary.zones.length ? 'Ver mapa y localización' : 'Ver localización y detalles')
+            : 'Ver zonas, horarios y rareza'}
+        </button>
+      )}
+    </Card>
+  );
+}
+
+function BreedingCompatible({ groups, primary, onNavigate }) {
+  const canBreed = groups.filter((group) => group.name !== 'No puede criar');
+  return (
+    <Card>
+      <SectionTitle icon={Egg} color={primary}>Compatible en cría</SectionTitle>
+      {canBreed.length ? (
+        <>
+          <p className="mt-3 text-xs leading-5 text-white/50">
+            Comparte al menos un grupo huevo con estos Pokémon.
+          </p>
+          <div className="mt-4 flex flex-col gap-2.5">
+            {groups.map((group) => (
+              <BreedingGroup key={group.name} group={group} primary={primary} onNavigate={onNavigate} />
+            ))}
+          </div>
+        </>
+      ) : (
+        <p className="mt-3 text-sm leading-6 text-white/60">
+          Este Pokémon pertenece al grupo «No puede criar»: no deja huevos en la guardería.
+        </p>
+      )}
+    </Card>
+  );
+}
+
+function BreedingGroup({ group, primary, onNavigate }) {
+  const [open, setOpen] = useState(false);
+  const [limit, setLimit] = useState(18);
+
+  if (group.name === 'No puede criar') {
+    return (
+      <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[11px] text-white/55">
+        No puede criar en la guardería.
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition hover:bg-white/5"
+      >
+        <Egg size={14} className="shrink-0 text-emerald-300" />
+        <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-white/85">{group.name}</span>
+        <span className="shrink-0 text-[10px] text-white/45">{group.pokemon.length} compatibles</span>
+        <ChevronDown size={14} className={`shrink-0 text-white/45 transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="border-t border-white/10 p-2">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+            {group.pokemon.slice(0, limit).map((mate) => (
+              <button
+                key={mate.id}
+                type="button"
+                onClick={() => onNavigate?.(mate.id)}
+                className="premium-card flex min-w-0 flex-col items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1.5 text-center transition hover:bg-white/[0.08] active:scale-[0.98]"
+                aria-label={`Abrir la ficha de ${mate.name}`}
+              >
+                <img
+                  src={spriteUrl(mate.id)}
+                  alt=""
+                  loading="lazy"
+                  className="h-10 w-10 object-contain"
+                  onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
+                />
+                <span className="line-clamp-2 w-full break-words text-[10px] font-semibold leading-tight text-white/80">
+                  {mate.name}
+                </span>
+              </button>
+            ))}
+          </div>
+          {limit < group.pokemon.length && (
+            <button
+              type="button"
+              onClick={() => setLimit((value) => value + 18)}
+              className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 py-1.5 text-[10px] font-bold text-white/70 transition hover:bg-white/10"
+            >
+              Mostrar más ({group.pokemon.length - limit})
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function SectionTitle({ icon: Icon, children, color = '#7dd3fc' }) {
@@ -1197,7 +1696,7 @@ function VariantCard({ variant, active, color, onClick }) {
       whileHover={{ y: -4, transition: { duration: 0.3, delay: 0 } }}
       whileTap={{ scale: 0.97, transition: { duration: 0.18, delay: 0 } }}
       onClick={onClick}
-      className="premium-card rounded-2xl border p-3 text-left"
+      className="premium-card min-w-0 rounded-2xl border p-3 text-left"
       style={{
         borderColor: active ? color : 'rgba(255,255,255,0.12)',
         background: active ? `${color}26` : 'rgba(255,255,255,0.04)',
@@ -1209,10 +1708,10 @@ function VariantCard({ variant, active, color, onClick }) {
           : `0 20px 40px -18px ${color}66`,
       }}
     >
-      <div className="truncate text-sm font-semibold tracking-[-0.02em] text-white">{variant.name}</div>
-      <div className="mt-1 text-[11px] font-normal tracking-[0.05em] text-white/60">{variant.label || 'Forma'}</div>
+      <div className="break-words text-sm font-semibold leading-tight tracking-[-0.02em] text-white">{variant.name}</div>
+      <div className="mt-1 break-words text-[11px] font-normal leading-snug tracking-[0.05em] text-white/60">{variant.label || 'Forma'}</div>
       {variant.method && variant.method !== variant.label && (
-        <div className="mt-0.5 text-[11px] font-normal text-white/45">{variant.method}</div>
+        <div className="mt-0.5 break-words text-[11px] font-normal leading-snug text-white/45">{variant.method}</div>
       )}
     </motion.button>
   );

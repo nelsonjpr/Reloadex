@@ -153,6 +153,9 @@ const Home = ({ onNavigate, onOpenPalette }) => {
       </main>
 
       <footer className="rx-footer">
+        <p className="rx-credit">
+          Pokémon Reloaded · Creado por <strong>F3R</strong>
+        </p>
         <p>RELOADEX · Versión {displayVersion}</p>
         <div className="rx-footer-actions">
           <UpdateButton onVersion={setDisplayVersion} />

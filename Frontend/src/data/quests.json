@@ -60,7 +60,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence al líder del Gimnasio de Ciudad Spica para obtener la Medalla Pedrusco."
     },
     {
       "id": "Q003",
@@ -113,7 +113,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence al líder del Gimnasio de Ciudad Naos para obtener la Medalla Aguacero."
     },
     {
       "id": "Q006",
@@ -151,7 +151,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence al líder del Gimnasio de Ciudad Sirio para obtener la Medalla Misterio."
     },
     {
       "id": "Q008",
@@ -208,7 +208,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Encuentra los 5 paquetes ocultos repartidos entre la Ruta 11, la Ruta 13 y la Cueva Helada, entrégalos y podrás entrar al Gimnasio Deneb."
     },
     {
       "id": "Q011",
@@ -223,7 +223,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence al líder del Gimnasio de Ciudad Deneb para obtener la Medalla Iceberg."
     },
     {
       "id": "Q012",
@@ -284,7 +284,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Consigue la MT45 en la Tienda Secreta, enseña Daño Secreto a un Pokémon y úsalo para construir una Base Secreta."
     },
     {
       "id": "Q015",
@@ -299,7 +299,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence al líder del Gimnasio de Ciudad Vega para obtener la Medalla Secuoya."
     },
     {
       "id": "Q016",
@@ -364,7 +364,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence al líder del Gimnasio de Ciudad Rigel para obtener la Medalla Llama."
     },
     {
       "id": "Q019",
@@ -414,7 +414,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Explora la Central Eléctrica, la Cueva Caliente y la Cueva Vendaval, encuentra las 3 armas y entra al Gimnasio Polar."
     },
     {
       "id": "Q021",
@@ -429,7 +429,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence al líder del Gimnasio de Ciudad Polar para obtener la Medalla Fábula."
     },
     {
       "id": "Q022",
@@ -490,7 +490,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Visita el Banco Star en Ciudad Antares y crea una cuenta."
     },
     {
       "id": "Q025",
@@ -505,7 +505,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence al líder del Gimnasio de Ciudad Antares para obtener la Medalla Psíquica."
     },
     {
       "id": "Q026",
@@ -548,7 +548,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Llega a Isla Sol, cruza la Calle Victoria, entra a la Liga Pokémon y vence al Alto Mando y al Campeón para ganar la Liga Pokémon Star."
     },
     {
       "id": "Q027",
@@ -591,7 +591,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Encuentra a los 8 líderes de Kanto y vence a cada uno para reunir sus medallas."
     },
     {
       "id": "Q028",
@@ -634,7 +634,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Encuentra a los 8 líderes de Johto y vence a cada uno para reunir sus medallas."
     },
     {
       "id": "Q029",
@@ -677,7 +677,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Encuentra a los 8 líderes de Hoenn y vence a cada uno para reunir sus medallas."
     },
     {
       "id": "Q030",
@@ -720,7 +720,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Encuentra a los 8 líderes de Sinnoh y vence a cada uno para reunir sus medallas."
     },
     {
       "id": "Q031",
@@ -840,7 +840,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Viaja a Isla Sol, entra a la Liga Kanto y vence al Alto Mando y al Campeón."
     },
     {
       "id": "Q035",
@@ -887,7 +887,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Consigue el Ticket Solar en Isla Mercurio y reúne los sellos de las islas Mercurio, Venus, Terra, Marte, Júpiter, Saturno, Urano y Neptuno para poder viajar en barco."
     },
     {
       "id": "Q036",
@@ -922,7 +922,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Viaja a Isla Sol, entra a la Liga Johto y vence al Alto Mando y al Campeón."
     },
     {
       "id": "Q037",
@@ -945,7 +945,7 @@
           "kind": "restriccion"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Pesca un Magikarp, muéstraselo al pescador de Isla Júpiter y cumple sus requisitos: que sea insuperable y presentarlo en primera posición."
     },
     {
       "id": "Q038",
@@ -968,7 +968,7 @@
           "kind": "restriccion"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Pesca un Whiscash, muéstraselo al pescador de Isla Júpiter y cumple sus requisitos: que sea insuperable y presentarlo en primera posición."
     },
     {
       "id": "Q039",
@@ -1003,7 +1003,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Viaja a Isla Sol, entra a la Liga Hoenn y vence al Alto Mando y al Campeón."
     },
     {
       "id": "Q040",
@@ -1022,7 +1022,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Explora el Laboratorio Voltio en Isla Saturno y vence a Lectro para conseguir la última medalla de Sinnoh."
     },
     {
       "id": "Q041",
@@ -1057,7 +1057,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Viaja a Isla Sol, entra a la Liga Sinnoh y vence al Alto Mando y a la Campeona."
     },
     {
       "id": "Q042",
@@ -1088,7 +1088,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Gana dos veces cada una de las ligas (Star, Kanto, Johto, Hoenn y Sinnoh); así Treto te llamará para abrir el Frente de Batalla."
     },
     {
       "id": "Q043",
@@ -1107,7 +1107,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Entra al Bosque Místico y vence a los 7 entrenadores fuertes."
     },
     {
       "id": "Q044",
@@ -1126,7 +1126,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Vence a los 7 entrenadores que han venido desde Sinnoh."
     },
     {
       "id": "Q045",
@@ -1200,7 +1200,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Encuentra a los líderes de Teselia y vence a cada uno para reunir sus medallas."
     },
     {
       "id": "Q047",
@@ -1235,7 +1235,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Viaja a Isla Sol, entra a la Liga Teselia y vence al Alto Mando y a la Campeona."
     },
     {
       "id": "Q048",
@@ -1339,7 +1339,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Encuentra a los líderes de Kalos y vence a cada uno para reunir sus medallas."
     },
     {
       "id": "Q052",
@@ -1382,7 +1382,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Encuentra a los líderes de Alola y vence a cada uno para reunir sus medallas."
     },
     {
       "id": "Q053",
@@ -1417,7 +1417,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Viaja a Isla Sol, entra a la Liga Kalos y vence al Alto Mando y a la Campeona."
     },
     {
       "id": "Q054",
@@ -1452,7 +1452,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Viaja a Isla Sol, entra a la Liga Alola y vence al Alto Mando y al Campeón."
     },
     {
       "id": "Q055",
@@ -2312,7 +2312,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Sube al barco de Puerto Luz, llega a Puerto Jungla y habla con Fer."
     },
     {
       "id": "E020",
@@ -4128,7 +4128,7 @@
           "kind": "restriccion"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Gana las carreras de Pokémon Race en Ciudad Vega en las categorías Amateur, Profesional y Experto con un Pokémon veloz; la guía indica un mínimo de 220 puntos de Velocidad."
     },
     {
       "id": "F002",
@@ -4175,7 +4175,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Participa en Pokémon Flygol en Isla Urano, gana 5 eventos y vence a Pegaso, Alana y Gerania."
     },
     {
       "id": "F003",
@@ -4206,7 +4206,7 @@
           "kind": "restriccion"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Accede al Parque Caloris en Isla Mercurio, participa en el Concurso de Bichos y gánalo sin ser descalificado."
     },
     {
       "id": "F004",
@@ -4249,7 +4249,7 @@
           "kind": "restriccion"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Accede al Dojo Marte en Isla Marte y gana el evento con Hitmonlee, Hitmonchan y Hitmontop sin caer debilitado."
     },
     {
       "id": "F005",
@@ -4296,7 +4296,7 @@
           "kind": "restriccion"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Accede a la Universidad de Isla Júpiter, aprueba el examen de acceso y supera los grados D, C, B, A y S sin copiar."
     },
     {
       "id": "F006",
@@ -4319,7 +4319,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Llega al Frente de Batalla, visita la Cúpula de Eventos y presencia la inauguración del Frente Star."
     },
     {
       "id": "F007",
@@ -4366,7 +4366,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Visita el Frente Norte, Oeste y Este, la Cafetería Primera Línea, la Cueva Retaguardia, el Salón de Récords y las casas de los Maestros Planta, Fuego y Agua."
     },
     {
       "id": "F008",
@@ -4417,7 +4417,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Gana eventos del Palacio, incluidos Palacio 50, Palacio Libre y Palacio 100, y consigue los Símbolos de Plata, Oro y Platino."
     },
     {
       "id": "F009",
@@ -4468,7 +4468,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Gana el Súper Torneo, el Mega Torneo y el Ultra Torneo del Frente, y consigue los Símbolos de Plata, Oro y Platino."
     },
     {
       "id": "F010",
@@ -4519,7 +4519,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Gana la Fábrica Electrón, la Fábrica Neutrón y la Fábrica Protón, y consigue los Símbolos de Plata, Oro y Platino."
     },
     {
       "id": "F011",
@@ -4570,7 +4570,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Supera la Supervivencia Desesperada, la Supervivencia del Miedo y la Supervivencia Angustiosa, y consigue los Símbolos de Plata, Oro y Platino."
     },
     {
       "id": "F012",
@@ -4621,7 +4621,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Gana las Zonas Uno, Tres y Seis de La Zona, y consigue los Símbolos de Plata, Oro y Platino."
     },
     {
       "id": "F013",
@@ -4672,7 +4672,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Gana la Torre Estrato, la Torre Meso y la Torre Exo, y consigue los Símbolos de Plata, Oro y Platino."
     },
     {
       "id": "F014",
@@ -4715,7 +4715,7 @@
           "kind": "opcional"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Gana los eventos del Infierno del Frente y consigue los Símbolos de Plata, Oro y Platino para abrir la Puerta Infernal."
     },
     {
       "id": "F015",
@@ -4734,7 +4734,7 @@
           "kind": "objetivo"
         }
       ],
-      "resolution": "¡Objetivos cumplidos!"
+      "resolution": "Visita la Cafetería Primera Línea y vuelve a vencer a los líderes de Gimnasio."
     }
   ]
 }

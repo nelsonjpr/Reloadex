@@ -1,9 +1,10 @@
 import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowLeft, BookOpen, ChevronDown, Compass, Filter, Flag,
+  ArrowLeft, BookOpen, CheckCircle2, ChevronDown, Compass, Filter, Flag,
   List, Map, Search, Sparkles, Sword, Trophy,
 } from 'lucide-react';
+import { questsByGuideSection } from '../data/quests';
 import { loadData } from '../utils/dataLoader';
 import LoadingSpinner from './LoadingSpinner';
 import { safeBottom, safeTop } from '../utils/safeArea';
@@ -114,7 +115,7 @@ const BlockView = ({ block }) => {
   return <p className="text-sm leading-relaxed text-white/80">{block.text}</p>;
 };
 
-const SectionView = ({ section, chapter, domId }) => {
+const SectionView = ({ section, chapter, domId, quest }) => {
   const kind = sectionKind(section, chapter);
   const meta = KIND[kind] || KIND.inicio;
   const isMilestone = kind === 'medalla' || kind === 'liga' || kind === 'final';
@@ -150,6 +151,17 @@ const SectionView = ({ section, chapter, domId }) => {
         )}
       </div>
       <div className="space-y-3 pl-2">
+        {quest?.resolution && (
+          <div className="flex gap-2 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-2.5 text-xs leading-relaxed text-emerald-50/90">
+            <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-emerald-300" />
+            <span>
+              <span className="font-semibold text-emerald-200">
+                Cómo se resuelve {quest.id} · {quest.title}:
+              </span>{' '}
+              {quest.resolution}
+            </span>
+          </div>
+        )}
         {section.blocks.map((block, i) => <BlockView key={i} block={block} />)}
       </div>
     </section>
@@ -423,6 +435,7 @@ const GuiaView = ({ onBack, target = null }) => {
                           domId={`seccion-${chapter.id}-${section.id}-${i}`}
                           section={section}
                           chapter={chapter}
+                          quest={questsByGuideSection.get(`${chapter.id}/${section.id}`)}
                         />
                       ))}
                     </div>

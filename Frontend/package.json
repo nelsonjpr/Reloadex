@@ -1,21 +1,25 @@
 {
   "name": "reloadex",
   "private": true,
-  "version": "1.2.7",
+  "version": "1.2.8",
   "reloadex": {
     "androidVersionCode": 32,
     "releaseNotes": {
       "es": [
-        "La descarga completa de la APK continúa en segundo plano aunque cierres la ventana de actualización o la app.",
-        "Puedes recuperar el progreso desde cualquier sección y reintentar sin volver a descargar el mismo archivo.",
-        "Se limpian las descargas antiguas después de instalar; Administración muestra la versión instalada en el dispositivo.",
-        "La APK completa se valida por paquete, versión, tamaño y SHA-256 antes de ofrecer la instalación."
+        "Nuevas secciones Zonas y rutas y Puzzles y exámenes, con 7 pruebas y 128 preguntas reales del juego.",
+        "Zonas muestra Pokémon capturables, rareza de encuentro, intercambios y acceso directo a cada ficha.",
+        "Puzzles incluye respuestas, enlaces a la misión o guía relacionada y buscador por pregunta.",
+        "Misiones y legendarios amplían su información: resolución de objetivos, enlaces a cuestionarios y avisos de Pokémon errantes o evasivos.",
+        "La localización de objetos indica las evoluciones que activa cada objeto.",
+        "Administración renueva la sesión de Supabase automáticamente sin volver a iniciar sesión."
       ],
       "en": [
-        "The full APK download continues in the background when you close the update screen or the app.",
-        "Resume progress from any section and retry without downloading the same file again.",
-        "Old downloads are cleaned after installation; Admin shows the version installed on the device.",
-        "The full APK is checked for package, version, size, and SHA-256 before installation."
+        "New Zones & Routes and Puzzles & Exams sections, with 7 tests and 128 real game questions.",
+        "Zones shows catchable Pokémon, encounter rarity, trades, and direct access to each entry.",
+        "Puzzles includes answers, links to the related quest or guide, and search by question.",
+        "Quests and legendaries show more detail: how objectives are solved, puzzle links, and wandering or evasive Pokémon badges.",
+        "Item locations now show which evolutions each item triggers.",
+        "Admin automatically refreshes the Supabase session without signing in again."
       ]
     }
   },
@@ -31,13 +35,14 @@
     "build:objetos": "node scripts/buildObjectLocations.mjs",
     "build:areas": "node scripts/buildPokemonAreas.mjs",
     "build:misiones": "node scripts/buildQuests.mjs",
+    "build:puzzles": "node scripts/buildPuzzles.mjs",
     "build:faces": "node scripts/buildFaces.mjs",
     "sync:sprites": "node scripts/syncReloadedSprites.mjs",
     "icons:hd": "node scripts/fetchHdTypeIcons.mjs",
     "icons:android": "node scripts/regenAndroidIcons.mjs",
-    "build:data": "node scripts/buildAbilities.mjs && node scripts/buildGameBaseStats.mjs && node scripts/syncReloadedSprites.mjs && node scripts/buildReloadexData.mjs && node scripts/buildLearnsets.mjs && node scripts/buildMoveCatalog.mjs && node scripts/buildObjectLocations.mjs && node scripts/buildPokemonAreas.mjs && node scripts/buildQuests.mjs && node scripts/buildFaces.mjs",
+    "build:data": "node scripts/buildAbilities.mjs && node scripts/buildGameBaseStats.mjs && node scripts/syncReloadedSprites.mjs && node scripts/buildReloadexData.mjs && node scripts/buildLearnsets.mjs && node scripts/buildMoveCatalog.mjs && node scripts/buildObjectLocations.mjs && node scripts/buildPokemonAreas.mjs && node scripts/buildQuests.mjs && node scripts/buildPuzzles.mjs && node scripts/buildFaces.mjs",
     "build:guia": "node scripts/buildGuideData.mjs",
-    "build:all": "node scripts/buildAbilities.mjs && node scripts/buildGameBaseStats.mjs && node scripts/syncReloadedSprites.mjs && node scripts/buildReloadexData.mjs && node scripts/buildLearnsets.mjs && node scripts/buildMoveCatalog.mjs && node scripts/buildObjectLocations.mjs && node scripts/buildPokemonAreas.mjs && node scripts/buildQuests.mjs && node scripts/buildFaces.mjs && node scripts/buildGuideData.mjs && node scripts/syncAppMetadata.mjs && node scripts/copyOfflineData.mjs && vite build",
+    "build:all": "node scripts/buildAbilities.mjs && node scripts/buildGameBaseStats.mjs && node scripts/syncReloadedSprites.mjs && node scripts/buildReloadexData.mjs && node scripts/buildLearnsets.mjs && node scripts/buildMoveCatalog.mjs && node scripts/buildObjectLocations.mjs && node scripts/buildPokemonAreas.mjs && node scripts/buildQuests.mjs && node scripts/buildPuzzles.mjs && node scripts/buildFaces.mjs && node scripts/buildGuideData.mjs && node scripts/syncAppMetadata.mjs && node scripts/copyOfflineData.mjs && vite build",
     "apk:prepare": "npm run build && npx cap sync android && node scripts/prepareApkBuild.mjs",
     "apk:debug": "npm run apk:prepare && node scripts/runGradle.mjs assembleDebug --no-daemon",
     "apk:release": "npm run apk:prepare && node scripts/buildAndroidReleaseManifest.mjs && node scripts/runGradle.mjs assembleRelease --no-daemon -x :capacitor-android:extractReleaseAnnotations -x :capacitor-cordova-android-plugins:extractReleaseAnnotations -x :capacitor-preferences:extractReleaseAnnotations -x :capacitor-android:lintVitalAnalyzeRelease -x :capacitor-cordova-android-plugins:lintVitalAnalyzeRelease -x :capacitor-preferences:lintVitalAnalyzeRelease -x :app:lintVitalAnalyzeRelease -x :app:lintVitalReportRelease -x :app:lintVitalRelease && node scripts/finalizeAndroidRelease.mjs",

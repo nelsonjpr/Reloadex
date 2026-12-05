@@ -44,7 +44,7 @@ El frontend llama a la API con `VITE_API_URL=/`, es decir, al mismo dominio. No 
    curl https://TU-DOMINIO.vercel.app/api/health
    ```
 
-   Debe devolver `"storage": "supabase"` y los conteos (pokemon 1561, abilities 314, moves 866, items 821, quests 144, faces 361, guide 77).
+   Debe devolver `"storage": "supabase"` y los conteos (pokemon 1566, abilities 315, moves 866, items 821, quests 144, puzzles 7, faces 372, guide 77).
 
 6. **Admin**: abre la app, pulsa `/` o `Ctrl+K`, escribe `administración`, entra con el usuario de Supabase y edita cualquier campo desde los lápices de la Pokédex.
 

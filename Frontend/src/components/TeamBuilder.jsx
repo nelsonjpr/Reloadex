@@ -184,7 +184,7 @@ const MovePicker = ({ pokemon, selected, onToggle, onClose }) => {
 
       {moves.length === 0 ? (
         <p className="rounded-2xl border border-white/10 bg-white/5 px-4 py-7 text-center text-sm text-white/55">
-          Este Pokémon no tiene aprendizajes registrados.
+          La versión 1.9.3 no registra movimientos para este Pokémon.
         </p>
       ) : filtered.length === 0 ? (
         <p className="rounded-2xl border border-white/10 bg-white/5 px-4 py-7 text-center text-sm text-white/55">
@@ -1022,7 +1022,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
               </div>
               {pendingLearnableCount === 0 ? (
                 <p className="rounded-xl border border-dashed border-white/10 px-3 py-3 text-xs text-white/45">
-                  Este Pokémon no tiene aprendizajes registrados en el juego.
+                  La versión 1.9.3 no registra movimientos para este Pokémon.
                 </p>
               ) : (pending.moves || []).length ? (
                 <div className="grid gap-1.5 sm:grid-cols-2">

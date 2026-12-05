@@ -60,10 +60,17 @@ export function dedupeWildLocations(items) {
   for (const group of groups.values()) {
     const best = Math.max(...group.map((item) => RARITY_RANK(item.detail)));
     const kept = group.filter((item) => RARITY_RANK(item.detail) === best);
+    const weights = kept
+      .map((item) => Number(item.weight))
+      .filter((value) => Number.isFinite(value) && value > 0);
     result.push({
       ...kept[0],
       when: mergeWhens(kept.map((item) => item.when)),
       level: mergeLevels(kept),
+      // La franja puede variar entre día y noche; se conserva la mayor para no
+      // infravalorar la probabilidad real del encuentro. Los encuentros sin
+      // franja (super raro) conservan weight:null y su etiqueta en `detail`.
+      weight: weights.length ? Math.max(...weights) : null,
     });
   }
   return result;

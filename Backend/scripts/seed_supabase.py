@@ -39,6 +39,7 @@ DOCUMENT_DATASETS = (
     "moveCatalog",
     "objectLocations",
     "quests",
+    "puzzles",
     "abilities",
     "formGroups",
     "equippableItems",

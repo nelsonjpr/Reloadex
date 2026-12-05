@@ -1,0 +1,1450 @@
+{
+  "version": 1,
+  "source": "txt_exam.dll de Pokémon Reloaded 1.9.3 y lógica de los scripts ControlUniExam* y DoctorKaerfHabla",
+  "stats": {
+    "puzzles": 7,
+    "questions": 128,
+    "byCategory": {
+      "universidad": 6,
+      "isla-flecha": 1
+    }
+  },
+  "categories": [
+    {
+      "key": "universidad",
+      "label": "Universidad Pokémon"
+    },
+    {
+      "key": "isla-flecha",
+      "label": "Isla Flecha"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "universidad-acceso",
+      "kind": "quiz",
+      "category": "universidad",
+      "title": "Examen de acceso",
+      "location": "Recepción de la Universidad Pokémon de Isla Júpiter · Aula 01",
+      "description": "Prueba de la Universidad Pokémon: 20 preguntas tipo test con una sola respuesta correcta (A–D). Las preguntas tratan sobre la Región Star salvo que se indique lo contrario.",
+      "requirement": "Acertar las 20 preguntas (nota 10) para desbloquear el examen de grado D.",
+      "reward": "Honor Ball",
+      "rules": [
+        "Hay que hablar con la recepcionista de la entrada para apuntarse.",
+        "Es obligatorio guardar la partida antes de empezar el examen.",
+        "No se puede copiar: si el examinador te pilla, te pone un cero.",
+        "Cada acierto suma 0,5; la nota final se calcula sobre 10."
+      ],
+      "questId": "F005",
+      "order": 1,
+      "questions": [
+        {
+          "question": "¿Dónde van los entrenadores a curar sus Pokémon de forma gratuita?",
+          "options": [
+            "A un Centro Pokémon",
+            "A una Tienda Pokémon",
+            "A un veterinario",
+            "A un hospital"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "De los siguientes objetos, selecciona con cuál se pueden atrapar Pokémon:",
+          "options": [
+            "Super Ball",
+            "Ultra Ball",
+            "Turno Ball",
+            "Todas correctas"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué tipo de Pokémon es Snorlax?",
+          "options": [
+            "Siniestro",
+            "Normal",
+            "Lucha",
+            "Agua"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué se debe hacer para participar en la Liga Pokémon?",
+          "options": [
+            "Ser muy poderoso",
+            "Vencer al Alto Mando",
+            "Ganar ocho medallas",
+            "Sobornar al guardia"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿A qué Pokémon evoluciona Eevee?",
+          "options": [
+            "Vaporeon",
+            "Jolteon",
+            "Flareon",
+            "Todos correctos"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Contra qué tipo es efectivo un ataque de tipo Fuego?",
+          "options": [
+            "Agua",
+            "Planta",
+            "Fuego",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Cuántas veces puede evolucionar Meganium?",
+          "options": [
+            "No evoluciona",
+            "1 vez",
+            "2 veces",
+            "3 veces"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿De qué tipo es el ataque Arañazo?",
+          "options": [
+            "Planta",
+            "Bicho",
+            "Normal",
+            "Acero"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿En qué lugar de la Región Star se celebra la Liga Pokémon?",
+          "options": [
+            "Meseta Añil",
+            "Ciudad Antares",
+            "Ciudad Colosalia",
+            "Isla Sol"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Cuántos Pokémon como máximo puede llevar un entrenador?",
+          "options": [
+            "Un entrenador no puede llevar un equipo de Pokémon",
+            "Tres Pokémon",
+            "Seis Pokémon",
+            "No existe límite"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Cuál es el nivel máximo que puede alcanzar un Pokémon?",
+          "options": [
+            "El nivel 99",
+            "El nivel 100",
+            "El nivel 120",
+            "No existe nivel máximo"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Para qué se utiliza el Repelente?",
+          "options": [
+            "Para escapar de los Pokémon salvajes",
+            "Para evitar que aparezcan otros entrenadores",
+            "Para evitar que aparezcan los Pokémon salvajes",
+            "Para engrasar las Pokéball"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Cuál de los siguientes Pokémon se considera Legendario?",
+          "options": [
+            "Ninetales",
+            "Lucario",
+            "Magikarp",
+            "Articuno"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿En qué nivel aparece un Pokémon tras salir de un Huevo?",
+          "options": [
+            "En el nivel 0",
+            "En el nivel 1",
+            "En el nivel 2",
+            "En el nivel 5"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿De qué color es un Pikachu?",
+          "options": [
+            "Azul",
+            "Amarillo",
+            "Rojo",
+            "Verde fosforito"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Señala qué NO puede hacer un entrenador:",
+          "options": [
+            "Rechazar un combate",
+            "Llevar siete Pokémon",
+            "Capturar un Pokémon Salvaje por la fuerza",
+            "Todas están prohibidas"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué ataque puede ser aprendido por medio de una Máquina Oculta (MO)?,",
+          "options": [
+            "Surf",
+            "Lanzallamas",
+            "Trueno",
+            "Salpicadura"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Cuál es la edad máxima permitida para entrenar Pokémon?",
+          "options": [
+            "Catorce años",
+            "Veinte años",
+            "Ochenta años",
+            "No existe límite de edad"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué Pokémon NO es de tipo Agua?",
+          "options": [
+            "Poliwhirl",
+            "Golduck",
+            "Grotle",
+            "Prinplup"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿En qué Isla del Archipiélago Solar se encuentra la Universidad Pokémon?",
+          "options": [
+            "Isla Terra",
+            "Isla Marte",
+            "Isla Júpiter",
+            "Isla Halley"
+          ],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "id": "universidad-d",
+      "kind": "quiz",
+      "category": "universidad",
+      "title": "Examen de grado D",
+      "location": "Recepción de la Universidad Pokémon de Isla Júpiter · Aula 02",
+      "description": "Prueba de la Universidad Pokémon: 20 preguntas tipo test con una sola respuesta correcta (A–D). Las preguntas tratan sobre la Región Star salvo que se indique lo contrario.",
+      "requirement": "Acertar las 20 preguntas (nota 10) para desbloquear el examen de grado C.",
+      "reward": "Max. Revivir",
+      "rules": [
+        "Hay que hablar con la recepcionista de la entrada para apuntarse.",
+        "Es obligatorio guardar la partida antes de empezar el examen.",
+        "No se puede copiar: si el examinador te pilla, te pone un cero.",
+        "Cada acierto suma 0,5; la nota final se calcula sobre 10."
+      ],
+      "questId": "F005",
+      "order": 2,
+      "questions": [
+        {
+          "question": "¿Qué tipo de Pokémon es Nidorino?",
+          "options": [
+            "Tierra",
+            "Veneno",
+            "Veneno y Tierra",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Cuántos objetos puede usar un entrenador durante un combate?",
+          "options": [
+            "Durante un combate está prohibido el uso de objetos",
+            "6 objetos como máximo",
+            "10 objetos como máximo",
+            "Todos los objetos que necesite"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "En un combate Fuego Vs Roca, ¿quién tiene más posibilidades de ganar?",
+          "options": [
+            "El Pokémon de Fuego",
+            "El Pokémon de Roca",
+            "Las mismas posibilidades",
+            "No existe ningún tipo de Pokémon llamado Roca"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Cuántos Pokémon puede capturar un entrenador?",
+          "options": [
+            "No existe límite",
+            "Depende del lugar de almacenamiento",
+            "Sólo seis Pokémon",
+            "Los entrenadores tienen prohibido capturar Pokémon"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿De qué color es un Scyther?",
+          "options": [
+            "Rojo",
+            "Verde",
+            "Amarillo",
+            "Blanco"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Quién pertenece al Alto Mando de la Región Star?",
+          "options": [
+            "Fer",
+            "Karen",
+            "Lance",
+            "Morfeo"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué efecto tiene el ataque Anulación?",
+          "options": [
+            "Impide volver a usar el último ataque",
+            "Impide recuperarse",
+            "Impide huir del combate",
+            "No existe ningún ataque con ese nombre"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Donde se encuentra el laboratorio del Profesor Oak en la Región Star?",
+          "options": [
+            "Ciudad Antares",
+            "Ciudad Vega",
+            "Pueblo Kena",
+            "Pueblo Alba"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿De qué tipo es el ataque Cola Férrea?",
+          "options": [
+            "Normal",
+            "Roca",
+            "Tierra",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Cuál es la población más cercana al Cementerio Can?",
+          "options": [
+            "Ciudad Spica",
+            "Ciudad Polar",
+            "Ciudad Sirio",
+            "Pueblo Regulo"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Cuáles son los Pokémon iniciales en la Región Star?",
+          "options": [
+            "Riolu, Pikachu y Eevee",
+            "Bulbasaur, Charmander y Squirtle",
+            "Tyrogue, Shinx y Munchlax",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Cuántas veces evoluciona un Eevee?",
+          "options": [
+            "7",
+            "11",
+            "1",
+            "0"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Cuál de estos Pokémon es de tipo Tierra?",
+          "options": [
+            "Bulbasaur",
+            "Nincada",
+            "Ninjask",
+            "Stunky"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Poliwhirl evoluciona a...",
+          "options": [
+            "Poliwag con la Piedra Agua",
+            "Poliwrath en el nivel 24",
+            "Politoed con la Roca del Rey",
+            "Ninguna de las anteriores es correcta"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Para qué sirve la Baya Caquic?",
+          "options": [
+            "Cura la confusión",
+            "Recupera 35 PS pero confunde",
+            "Cura todos los problemas de estado",
+            "Recupera 60 PS pero infecta"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Cuál de estos Pokémon NO cambia de tipo con respecto a sus dos evoluciones?",
+          "options": [
+            "Caterpie",
+            "Trapinch",
+            "Dratini",
+            "Gible"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "El ataque Pistola de Agua es más poderoso...",
+          "options": [
+            "Con alto nivel de At. Esp.",
+            "Con el tipo Agua",
+            "Contra un Pokémon con baja Def. Esp.",
+            "Todas correctas"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "Selecciona la respuesta INCORRECTA relacionada con la Master Ball...",
+          "options": [
+            "Siempre atrapa al Pokémon",
+            "No se encuentra en tiendas",
+            "Su color es amarillo y negro",
+            "Se fabrica en Ciudad Antares"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué Pokémon NO aprende Metrónomo por nivel?",
+          "options": [
+            "Skitty",
+            "Togepi",
+            "Clefairy",
+            "Munchlax"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Dónde vive el inspector de motes de Pokémon?",
+          "options": [
+            "Pueblo Valde",
+            "Pueblo Talo",
+            "Ciudad Naos",
+            "Ciudad Sirio"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "id": "universidad-c",
+      "kind": "quiz",
+      "category": "universidad",
+      "title": "Examen de grado C",
+      "location": "Recepción de la Universidad Pokémon de Isla Júpiter · Aula 03",
+      "description": "Prueba de la Universidad Pokémon: 20 preguntas tipo test con una sola respuesta correcta (A–D). Las preguntas tratan sobre la Región Star salvo que se indique lo contrario.",
+      "requirement": "Acertar las 20 preguntas (nota 10) para desbloquear el examen de grado B.",
+      "reward": "Ceniza Sagrada",
+      "rules": [
+        "Hay que hablar con la recepcionista de la entrada para apuntarse.",
+        "Es obligatorio guardar la partida antes de empezar el examen.",
+        "No se puede copiar: si el examinador te pilla, te pone un cero.",
+        "Cada acierto suma 0,5; la nota final se calcula sobre 10."
+      ],
+      "questId": "F005",
+      "order": 3,
+      "questions": [
+        {
+          "question": "¿De qué tipo es el ataque Cortefuria?",
+          "options": [
+            "Planta",
+            "Bicho",
+            "Normal",
+            "Acero"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué pareja de líderes de gimnasio NO proviene de la misma región?",
+          "options": [
+            "Norman y Candela",
+            "Adalia y Willy",
+            "Erika y Morti",
+            "Pegaso y Fredo"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué efecto tiene el ataque Pasión?",
+          "options": [
+            "Mejora el Ataque",
+            "Mejora el Ataque Especial",
+            "Recupera PS",
+            "Recupera PP más rápidamente"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Cuántas especies de Pokémon existen en el Mundo Pokémon?",
+          "options": [
+            "17",
+            "546",
+            "649",
+            "Más de mil"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué ataque es súper efectivo contra un Charizard?",
+          "options": [
+            "Hidrobomba",
+            "Lanza Mugre",
+            "Terremoto",
+            "Avalancha"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué objeto se entrega tras ganar al líder del gimnasio de Ciudad Antares?",
+          "options": [
+            "MT11 Danza Lluvia",
+            "MT29 Psíquico",
+            "MT30 Bola Sombra",
+            "MT37 Pulso Umbrío"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué ataque es poco efectivo contra Gyarados?",
+          "options": [
+            "Golpe Roca",
+            "Vel. Extrema",
+            "Llueve Hojas",
+            "Puño Trueno"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué piedra se utiliza para transformar un Pikachu en un Pikablue?",
+          "options": [
+            "Piedra Día",
+            "Piedra Trueno",
+            "Piedra Agua",
+            "Ninguna de las anteriores"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Cuál de estas parejas de Pokémon NO se consideran enemigos naturales?",
+          "options": [
+            "Pinsir y Heracross",
+            "Lugia y Ho-Oh",
+            "Betearow y Harfetch'd",
+            "Zangoose y Seviper"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Cuáles son los tipos de Parasect?",
+          "options": [
+            "Bicho y Veneno",
+            "Planta y Veneno",
+            "Bicho y Planta",
+            "Ninguno de los anteriores es cierto"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Nombres de Pokémon como Ho-Oh, Eevee y Girafarig pertenecen al grupo de los...",
+          "options": [
+            "Apócrifos",
+            "Antónimos",
+            "Acrónimos",
+            "Palíndromos"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿En qué región se pueden encontrar menos Pokémon Legendarios?",
+          "options": [
+            "Kanto",
+            "Johto",
+            "Hoenn",
+            "Sinnoh"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué efecto tiene la Baya Algama?",
+          "options": [
+            "Recupera 60 PS pero provoca maldición",
+            "Recupera 40 PS pero causa enamoramiento",
+            "Revive a un Pokémon",
+            "Puede aumentar la Defensa en combate"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué sucede con Magikarp cuando sube al nivel 31?",
+          "options": [
+            "Evoluciona a Gyarados",
+            "Aprende el ataque Azote",
+            "A y B son correctas",
+            "A y B son incorrectas"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Cuál de estas parejas de entrenadores y Pokémon es INCORRECTA?",
+          "options": [
+            "Helia y Gengar",
+            "Fer y Wobbuffet",
+            "Mino y Sandshrew",
+            "Bobby y Dewgong"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿En qué región no hay Gimnasio Pokémon de tipo Roca?",
+          "options": [
+            "Kanto",
+            "Johto",
+            "Hoenn",
+            "Sinnoh"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿En qué nivel evoluciona Teddiursa?",
+          "options": [
+            "20",
+            "25",
+            "30",
+            "No evoluciona por nivel"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Selecciona la respuesta correcta relacionada con el clima en la Región Star:",
+          "options": [
+            "Isla Marte - Día soleado",
+            "Pueblo Regulo - Niebla",
+            "Ciudad Deneb - Lluvia",
+            "Ciudad Rigel - Tormenta arena"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "El ataque Mazazo...",
+          "options": [
+            "Es de tipo roca",
+            "Es un ataque físico",
+            "Tiene un poder base de 100",
+            "En las respuestas anteriores hay más de una correcta"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Una Honor Ball...",
+          "options": [
+            "Tiene más ratio de captura que una Poké Ball",
+            "Tiene menos ratio de captura que una Poké Ball",
+            "Tiene el mismo ratio de captura que una Poké Ball",
+            "No tiene ratio de captura"
+          ],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "id": "universidad-b",
+      "kind": "quiz",
+      "category": "universidad",
+      "title": "Examen de grado B",
+      "location": "Recepción de la Universidad Pokémon de Isla Júpiter · Aula 04",
+      "description": "Prueba de la Universidad Pokémon: 20 preguntas tipo test con una sola respuesta correcta (A–D). Las preguntas tratan sobre la Región Star salvo que se indique lo contrario.",
+      "requirement": "Acertar las 20 preguntas (nota 10) para desbloquear el examen de grado A.",
+      "reward": "Flor Glacidea",
+      "rules": [
+        "Hay que hablar con la recepcionista de la entrada para apuntarse.",
+        "Es obligatorio guardar la partida antes de empezar el examen.",
+        "No se puede copiar: si el examinador te pilla, te pone un cero.",
+        "Cada acierto suma 0,5; la nota final se calcula sobre 10."
+      ],
+      "questId": "F005",
+      "order": 4,
+      "questions": [
+        {
+          "question": "Slugma es de tipo...",
+          "options": [
+            "Fuego y Roca",
+            "Fuego y Tierra",
+            "Fuego y Veneno",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Cuál de estos Pokémon NO puede tener crías?",
+          "options": [
+            "Riolu",
+            "Manaphy",
+            "Spiritomb",
+            "Girafarig"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "Vulpix puede aprender por nivel algún ataque de tipo...",
+          "options": [
+            "Lucha",
+            "Tierra",
+            "Psíquico",
+            "Todos los anteriores son falsos"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Sandslash es de la especie Pokémon...",
+          "options": [
+            "Topo",
+            "Perro",
+            "Ratón",
+            "Zorro"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Cuál es el nombre del guardia de la Zona Safari de la región Star?",
+          "options": [
+            "Chiro",
+            "Skuiro",
+            "Cippo",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿En qué región la última evolución de todos los Starters tienen un único tipo?",
+          "options": [
+            "Kanto",
+            "Johto",
+            "Hoenn",
+            "Sinnoh"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué ataque NO puede aprender Leafeon por nivel?",
+          "options": [
+            "Hoja Afilada",
+            "Danza Caos",
+            "Danza Espada",
+            "Placaje"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué Pokémon tiene un ataque Triturar más poderoso en el nivel 100?",
+          "options": [
+            "Arcanine",
+            "Raikou",
+            "Pupitar",
+            "Granbull"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "Teniendo en cuenta los tipos, el ataque Megacuerno es más efectivo contra:",
+          "options": [
+            "Meditite",
+            "Breloom",
+            "Cacturne",
+            "Kadabra"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué Pokémon aprende Malicioso por nivel?",
+          "options": [
+            "Totodile",
+            "Cyndaquil",
+            "Las opciones A y B son correctas",
+            "Las opciones A y B son incorrectas"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿A qué Pokémon se le apaga el fuego mientras duerme?",
+          "options": [
+            "Ponyta",
+            "Chimchar",
+            "Charmeleon",
+            "Magmar"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Cómo se llama el famoso montañero que habita en el Desierto del Gaara?",
+          "options": [
+            "Mohamé",
+            "Hassán",
+            "Málik",
+            "Mustafá"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "Señala la afirmación correcta:",
+          "options": [
+            "Sólo Siniestro y Fantasma es efectivo contra Psíquico",
+            "Existen ataques físicos de tipo Psíquico",
+            "El tipo Psíquico no es efectivo contra Gengar",
+            "El tipo Psíquico nunca puede dañar al tipo Siniestro"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "El ataque Salpicar...",
+          "options": [
+            "Se vuelve más poderoso en circunstancias adversas",
+            "Es un ataque exclusivo de Kyogre",
+            "No tiene ningún efecto sobre el enemigo",
+            "Sus características son similares al ataque Estallido"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "Señala la afirmación correcta:",
+          "options": [
+            "Metagross no puede flotar en el aire",
+            "Metagross tiene cuatro cerebros",
+            "Metagross es más veloz que Magikarp",
+            "Todas son correctas"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué Pokémon aprende Puño Sombra por nivel?",
+          "options": [
+            "Haunter",
+            "Duskull",
+            "Darkrai",
+            "Todos los anteriores"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué tipo de ataque es Agilidad?",
+          "options": [
+            "Volador",
+            "Psíquico",
+            "Normal",
+            "Lucha"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Selecciona el Pokémon más rápido:",
+          "options": [
+            "Mewtwo",
+            "Electrode",
+            "Ninjask",
+            "Deoxys (Forma Normal)"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Selecciona el Pokémon más lento:",
+          "options": [
+            "Bonsly",
+            "Munchlax",
+            "Torkoal",
+            "Slowpoke"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué ataque puede envenenar al enemigo como efecto secundario?",
+          "options": [
+            "Doble ataque",
+            "Puya nociva",
+            "A y B son correctas",
+            "A y B son incorrectas"
+          ],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "id": "universidad-a",
+      "kind": "quiz",
+      "category": "universidad",
+      "title": "Examen de grado A",
+      "location": "Recepción de la Universidad Pokémon de Isla Júpiter · Aula 05",
+      "description": "Prueba de la Universidad Pokémon: 20 preguntas tipo test con una sola respuesta correcta (A–D). Las preguntas tratan sobre la Región Star salvo que se indique lo contrario.",
+      "requirement": "Acertar las 20 preguntas (nota 10) para desbloquear el examen de grado S.",
+      "reward": "MT20",
+      "rules": [
+        "Hay que hablar con la recepcionista de la entrada para apuntarse.",
+        "Es obligatorio guardar la partida antes de empezar el examen.",
+        "No se puede copiar: si el examinador te pilla, te pone un cero.",
+        "Cada acierto suma 0,5; la nota final se calcula sobre 10."
+      ],
+      "questId": "F005",
+      "order": 5,
+      "questions": [
+        {
+          "question": "Señala la afirmación INCORRECTA:",
+          "options": [
+            "Lunatone es más pesado que Solrock",
+            "Lunatone y Solrock comparten hábitat",
+            "Lunatone y Solrock son de la misma especie",
+            "Lunatone y Solrock aprenden los mismos ataques"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué Pokémon es más difícil de atrapar?",
+          "options": [
+            "Chansey",
+            "Snorlax",
+            "Shaymin",
+            "Palkia"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Pertenecen al Grupo Huevo Monstruo:",
+          "options": [
+            "Totodile, Charizard, Ivysaur, Kangaskhan, Steelix",
+            "Loudred, Lickitung, Flaffy, Gabite, Rhydon",
+            "Aggron, Snover, Typhlosion, Marowak, Meganium",
+            "Dragonite, Tyranitar, Rampardos, Torterra, Snorlax"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué Pokémon NO puede aprender Esfuerzo por nivel?",
+          "options": [
+            "Marowak",
+            "Swampert",
+            "Dunsparce",
+            "Noctowl"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué Pokémon da más experiencia al ser derrotado?",
+          "options": [
+            "Wailord",
+            "Blissey",
+            "Lugia",
+            "Salamance"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué ataque NO aprende Ludicolo por nivel?",
+          "options": [
+            "Energibola",
+            "Danza Lluvia",
+            "Don Natural",
+            "Lanzamiento"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Cuál es el peso de un Gastrodon?",
+          "options": [
+            "29.9 Kg",
+            "39.9 Kg",
+            "45.9 Kg",
+            "49.9 Kg"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué Pokémon necesita más puntos de experiencia para alcanzar el nivel 100?",
+          "options": [
+            "Illumise",
+            "Mewtwo",
+            "Cloyster",
+            "Kadabra"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Cuál es la estatura de Armaldo?",
+          "options": [
+            "1.2 m",
+            "1.3 m",
+            "1.4 m",
+            "1.5 m"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué efecto tiene el uso de Maquinación?",
+          "options": [
+            "Aumenta el Ataque Especial",
+            "Aumenta el Ataque",
+            "Reduce al enemigo la Defensa Especial",
+            "Reduce al enemigo la Defensa"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué número es Granbull en la numeración Natural?",
+          "options": [
+            "208",
+            "209",
+            "210",
+            "211"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Se dice que el Pokémon Mesprit es...",
+          "options": [
+            "El ser de la emoción",
+            "El ser de la sabiduría",
+            "El ser de la voluntad",
+            "Ninguno de los anteriores es cierto"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Cuál es la especie de Luvdisc?",
+          "options": [
+            "Corazón",
+            "Amor",
+            "Cita",
+            "Cupido"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué ataque aprende por nivel Gripherial?",
+          "options": [
+            "Llamarada",
+            "Granizo",
+            "Hidrobomba",
+            "No existe ningún Pokémon con ese nombre"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Cuál es el Pokémon más difícil de entrenar de todas las evoluciones de Eevee?",
+          "options": [
+            "Eeveon",
+            "Drakeon",
+            "Rockeon",
+            "Phanteon"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué ataque enseña la MT 58?",
+          "options": [
+            "Puño Trueno",
+            "Puño Fuego",
+            "Puño Hielo",
+            "Puño Drenaje"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "Lopunny puede criar con...",
+          "options": [
+            "Luxray",
+            "Buizel",
+            "Lucario",
+            "Todos los anteriores"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué Pokémon NO conserva ninguno de sus tipos al evolucionar?",
+          "options": [
+            "Trapinch",
+            "Nidoran Macho",
+            "Scyther",
+            "Larvitar"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Spinda pertenece a los grupos huevo de...",
+          "options": [
+            "Humanoide y Tierra",
+            "Monstruo y Tierra",
+            "Sólo Tierra",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "Para que Tyrogue evolucione a Hitmonlee...",
+          "options": [
+            "La Defensa debe ser mayor que el Ataque",
+            "La Defensa debe ser menor que el Ataque",
+            "La Defensa debe ser igual que el Ataque",
+            "No influyen los stats"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "id": "universidad-s",
+      "kind": "quiz",
+      "category": "universidad",
+      "title": "Examen de grado S",
+      "location": "Recepción de la Universidad Pokémon de Isla Júpiter · Aula 06",
+      "description": "Prueba de la Universidad Pokémon: 20 preguntas tipo test con una sola respuesta correcta (A–D). Las preguntas tratan sobre la Región Star salvo que se indique lo contrario.",
+      "requirement": "Acertar las 20 preguntas (nota 10) para completar los exámenes de la universidad.",
+      "reward": "Flauta Azur",
+      "rules": [
+        "Hay que hablar con la recepcionista de la entrada para apuntarse.",
+        "Es obligatorio guardar la partida antes de empezar el examen.",
+        "No se puede copiar: si el examinador te pilla, te pone un cero.",
+        "Cada acierto suma 0,5; la nota final se calcula sobre 10."
+      ],
+      "questId": "F005",
+      "order": 6,
+      "questions": [
+        {
+          "question": "Elige la lista ordenada de más lentos a más veloces:",
+          "options": [
+            "Absol, Magikarp, Drapion, Fearow",
+            "Magikarp, Drapion, Absol, Fearow",
+            "Magikarp, Absol, Drapion, Fearow",
+            "Magikarp, Fearow, Drapion, Absol"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "El ataque Onda Certera usado contra Stunky...",
+          "options": [
+            "Es muy efectivo",
+            "Es poco efectivo",
+            "No es nada efectivo",
+            "Ninguna de las anteriores"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué triángulo de tipos no se corresponde con el juego 'Piedra-Papel-Tijeras'?",
+          "options": [
+            "Siniestro-Lucha-Psíquico",
+            "Lucha-Volador-Hielo",
+            "Roca-Acero-Lucha",
+            "Fuego-Agua-Planta"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué Pokémon es más vulnerable al tipo Planta?",
+          "options": [
+            "Dewgong",
+            "Empoleon",
+            "Gyarados",
+            "Tentacruel"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué Pokémon reduce su altura cuando evoluciona?",
+          "options": [
+            "Wurmple",
+            "Porygon2",
+            "Dragonair",
+            "Todas las respuestas anteriores son ciertas"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué Pokémon es más pesado?",
+          "options": [
+            "Wailord",
+            "Snorlax",
+            "Kyogre",
+            "Rhyperior"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "De los Pokémon siguientes, ¿a cuál podemos evolucionar en un nivel inferior al resto?",
+          "options": [
+            "Slowpoke",
+            "Kabuto",
+            "Grimer",
+            "Quilava"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué ataque tiene mayor potencia?",
+          "options": [
+            "Psíquico",
+            "Tierra Viva",
+            "Zumbido",
+            "Todos tienen la misma potencia"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "Indica el ataque que no puede aprender Rapidash subiendo de nivel.",
+          "options": [
+            "Lanzallamas",
+            "Bote",
+            "Ataque Furia",
+            "Envite Ígneo"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "Selecciona el Pokémon que tiene el tipo normal como tipo secundario.",
+          "options": [
+            "Bibarel",
+            "Girafarig",
+            "Dodrio",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Qué Pokémon dispone de menor nivel de ataque?",
+          "options": [
+            "Machamp",
+            "Flareon",
+            "Gyarados",
+            "Todos los anteriores tienen el mismo nivel de ataque"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "Selecciona el tipo de Pokémon que cumple: 'Sólo opone resistencia a su propio tipo'.",
+          "options": [
+            "Bicho",
+            "Hielo",
+            "Dragón",
+            "Fantasma"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Qué Pokémon podemos considerar Ovíparo?",
+          "options": [
+            "Pidgeotto",
+            "Sunflora",
+            "Arcanine",
+            "Todos los anteriores"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿Cómo evoluciona Mantyke?",
+          "options": [
+            "Subir de nivel con un objeto equipado",
+            "Subir de nivel aprendiendo un ataque",
+            "Subir de nivel únicamente",
+            "Ninguno de los anteriores"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "Cuando Poliwag evoluciona...",
+          "options": [
+            "La espiral de su estómago cambia de sentido",
+            "Conserva la boca",
+            "Conserva la cola",
+            "Todas las afirmaciones anteriores son falsas"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Qué Pokémon es más rápido que su evolución?",
+          "options": [
+            "Electabuzz",
+            "Magmar",
+            "A y B son correctos",
+            "A y B son incorrectos"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué Pokémon no puede aprender Corte usando una Máquina Oculta (MO)?",
+          "options": [
+            "Diglett",
+            "Zangoose",
+            "Pinsir",
+            "Todos pueden aprender Corte"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Cuál es el peso de Larvitar?",
+          "options": [
+            "46 kg",
+            "53 kg",
+            "64 kg",
+            "72 kg"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "Señala la correcta:",
+          "options": [
+            "Los Pokémon Legendarios no pueden ser machos o hembras.",
+            "El Pokémon Legendario más fácil de capturar es Dialga",
+            "Phione es Legendario",
+            "Es imposible atrapar a un Legendario con una Poké Ball"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué Pokémon es más poderoso (mayor valor de suma de sus stats)?",
+          "options": [
+            "Ratatta",
+            "Sentret",
+            "Zigzagoon",
+            "Bidoof"
+          ],
+          "correct": 1
+        }
+      ]
+    },
+    {
+      "id": "isla-flecha-doctor-kaerf",
+      "kind": "quiz",
+      "category": "isla-flecha",
+      "title": "Cuestionario del Doctor Kaerf",
+      "location": "Isla Flecha · Laboratorio Jungla (último sótano)",
+      "description": "El Doctor Kaerf pone a prueba lo que has aprendido sobre el laboratorio y Mewtwo. Las respuestas están repartidas entre los científicos del laboratorio y los diarios que hay por las salas.",
+      "requirement": "Acertar las 8 preguntas. Si fallas una, tendrás que volver a intentarlo.",
+      "reward": "La explicación del origen de Mewtwo y la pista sobre la Partícula Vital.",
+      "questId": "E021",
+      "guide": {
+        "chapterId": "kanto-jungla",
+        "sectionId": "laboratorio-jungla"
+      },
+      "order": 1,
+      "questions": [
+        {
+          "question": "¿Cómo se llama la Isla donde estamos ahora mismo?",
+          "options": [
+            "Hydra",
+            "Flecha",
+            "Ibiza",
+            "Jungla",
+            "No tiene nombre"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "¿Cuál es el origen del Mewtwo que tuvimos en este laboratorio?",
+          "options": [
+            "Hijo de dos Mew",
+            "Hijo de dos Mewtwo",
+            "Hijo de un Mew y un Mewtwo",
+            "Clonado en un laboratorio",
+            "Vino del espacio exterior"
+          ],
+          "correct": 3
+        },
+        {
+          "question": "¿Qué poder posee Mew?",
+          "options": [
+            "Puede viajar en el tiempo",
+            "Puede conceder deseos",
+            "Puede intercambiar las almas",
+            "Puede usar transformación",
+            "Tiene un bolsillo mágico con objetos dentro"
+          ],
+          "correct": 4
+        },
+        {
+          "question": "¿En qué se entretenía Mewtwo para pasar el rato?",
+          "options": [
+            "Hacía malabares con Voltorb",
+            "Resolvía sudokus",
+            "Jugaba al escondite",
+            "Combatía contra Pokémon salvajes",
+            "Estudiaba arquitectura"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Cuál era la obsesión de Mewtwo?",
+          "options": [
+            "Estar guapo",
+            "Combates Pokémon",
+            "Coleccionar sellos",
+            "Destruir cosas",
+            "Encontrar a sus padres"
+          ],
+          "correct": 2
+        },
+        {
+          "question": "Con respecto a nuestro Jefe...",
+          "options": [
+            "Siempre estaba aquí",
+            "No estaba interesado mucho en Mewtwo",
+            "Quería dejar en libertad a Mewtwo",
+            "Era el Dr. Kaerf",
+            "Siempre iba con su Persian"
+          ],
+          "correct": 5
+        },
+        {
+          "question": "¿En qué fecha ocurrió el incidente con Mewtwo de hace tres años?",
+          "options": [
+            "10 de MARZO",
+            "28 de FEBRERO",
+            "14 de FEBRERO",
+            "14 de NOVIEMBRE",
+            "25 de DICIEMBRE"
+          ],
+          "correct": 1
+        },
+        {
+          "question": "¿Por qué Mewtwo quería irse del laboratorio?",
+          "options": [
+            "Se aburría mucho aquí",
+            "Quería conquistar el mundo",
+            "Quería ganar la Liga Pokémon",
+            "Quería encontrar el amor",
+            "Quería conocer a todos los Pokémon"
+          ],
+          "correct": 5
+        }
+      ]
+    }
+  ]
+}

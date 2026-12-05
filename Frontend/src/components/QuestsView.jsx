@@ -1,6 +1,6 @@
 import React, { memo, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeft, BookOpen, ChevronDown, ListChecks, LockKeyhole,
+  ArrowLeft, BookOpen, CheckCircle2, ChevronDown, ListChecks, LockKeyhole,
   Search, ScrollText, Sparkles, Trophy, Users,
 } from 'lucide-react';
 import {
@@ -21,7 +21,14 @@ const KIND_INFO = {
 
 const GROUP_ICONS = { principales: ScrollText, elite: Users, frente: Trophy };
 
-const QuestCard = memo(function QuestCard({ quest, onOpenGuide }) {
+// Algunas misiones se resuelven con un cuestionario que ya está catalogado con
+// sus preguntas y respuestas reales. Se enlaza en vez de repetir el contenido.
+const PUZZLE_CROSSWALK = {
+  F005: { puzzleId: 'universidad-acceso', label: 'Ver respuestas del examen' },
+  E021: { puzzleId: 'isla-flecha-doctor-kaerf', label: 'Ver respuestas del cuestionario' },
+};
+
+const QuestCard = memo(function QuestCard({ quest, onOpenGuide, onOpenPuzzle }) {
   const [open, setOpen] = useState(false);
   const objectives = quest.objectives || [];
   const visible = open ? objectives : objectives.slice(0, PREVIEW_OBJECTIVES);
@@ -92,6 +99,15 @@ const QuestCard = memo(function QuestCard({ quest, onOpenGuide }) {
             </div>
           )}
 
+          {quest.resolution && (
+            <div className="mt-3 rounded-2xl border border-emerald-300/20 bg-emerald-400/[0.07] px-3 py-2.5">
+              <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-300">
+                <CheckCircle2 size={12} /> Cómo se resuelve
+              </p>
+              <p className="mt-1 text-[13px] leading-relaxed text-white/80">{quest.resolution}</p>
+            </div>
+          )}
+
           {quest.guide && (
             <button
               type="button"
@@ -105,17 +121,37 @@ const QuestCard = memo(function QuestCard({ quest, onOpenGuide }) {
               <span className="shrink-0 text-[13px] text-[var(--crimson)]">›</span>
             </button>
           )}
+
+          {PUZZLE_CROSSWALK[quest.id] && typeof onOpenPuzzle === 'function' && (
+            <button
+              type="button"
+              onClick={() => onOpenPuzzle(PUZZLE_CROSSWALK[quest.id].puzzleId)}
+              className="mt-3 flex w-full items-center justify-between gap-2 rounded-2xl border border-indigo-300/20 bg-indigo-400/[0.08] px-3 py-2.5 text-left transition hover:bg-indigo-400/[0.14] active:scale-[0.99]"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <Sparkles size={14} className="shrink-0 text-indigo-300" />
+                <span className="truncate text-[12px] font-semibold text-white/85">
+                  {PUZZLE_CROSSWALK[quest.id].label}
+                </span>
+              </span>
+              <span className="shrink-0 text-[13px] text-indigo-300">›</span>
+            </button>
+          )}
         </div>
       </div>
     </article>
   );
 });
 
-const QuestsView = ({ onBack, onOpenGuide }) => {
-  const [search, setSearch] = useState('');
+const QuestsView = ({ onBack, onOpenGuide, onOpenPuzzle, target = null }) => {
+  const [search, setSearch] = useState(target || '');
   const deferredSearch = useDeferredValue(search);
   const [group, setGroup] = useState('todos');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Al abrir una misión desde un puzzle se filtra por su ID para dejar su ficha
+  // a la vista sin tener que buscarla a mano.
+  useEffect(() => { setSearch(target || ''); }, [target]);
 
   useEffect(() => { setVisibleCount(PAGE_SIZE); }, [deferredSearch, group]);
 
@@ -162,7 +198,7 @@ const QuestsView = ({ onBack, onOpenGuide }) => {
             <div className="min-w-0">
               <h1 className="text-2xl font-semibold tracking-[-0.035em] text-white sm:text-4xl">Misiones</h1>
               <p className="mt-0.5 text-xs font-normal tracking-[0.08em] text-white/50 sm:text-sm">
-                Todas las misiones de Pokémon Reloaded y qué hacer en cada una
+                Todas las misiones de Pokémon Reloaded, sus pasos y cómo se resuelven
               </p>
             </div>
           </div>
@@ -187,7 +223,7 @@ const QuestsView = ({ onBack, onOpenGuide }) => {
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Buscar misión, objetivo o lugar…"
+            placeholder="Buscar misión, objetivo, resolución o lugar…"
             className="h-12 w-full rounded-2xl border border-white/10 bg-[var(--surface)] pl-11 pr-4 text-sm text-white placeholder-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition focus:border-indigo-300/40 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
           />
         </div>
@@ -230,7 +266,12 @@ const QuestsView = ({ onBack, onOpenGuide }) => {
           <>
             <div className="grid grid-cols-1 gap-3 sm:gap-4">
               {visibleQuests.map((quest) => (
-                <QuestCard key={quest.id} quest={quest} onOpenGuide={onOpenGuide} />
+                <QuestCard
+                  key={quest.id}
+                  quest={quest}
+                  onOpenGuide={onOpenGuide}
+                  onOpenPuzzle={onOpenPuzzle}
+                />
               ))}
             </div>
 
