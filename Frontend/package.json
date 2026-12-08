@@ -1,25 +1,23 @@
 {
   "name": "reloadex",
   "private": true,
-  "version": "1.2.8",
+  "version": "1.2.9",
   "reloadex": {
-    "androidVersionCode": 32,
+    "androidVersionCode": 33,
     "releaseNotes": {
       "es": [
-        "Nuevas secciones Zonas y rutas y Puzzles y exámenes, con 7 pruebas y 128 preguntas reales del juego.",
-        "Zonas muestra Pokémon capturables, rareza de encuentro, intercambios y acceso directo a cada ficha.",
-        "Puzzles incluye respuestas, enlaces a la misión o guía relacionada y buscador por pregunta.",
-        "Misiones y legendarios amplían su información: resolución de objetivos, enlaces a cuestionarios y avisos de Pokémon errantes o evasivos.",
-        "La localización de objetos indica las evoluciones que activa cada objeto.",
-        "Administración renueva la sesión de Supabase automáticamente sin volver a iniciar sesión."
+        "La Pokédex ahora mantiene tu posición de scroll al volver desde el detalle de un Pokémon.",
+        "Corregidos los tipos de 53 formas regionales (Alola, Galar, Hisui, Paldea) que estaban incorrectos.",
+        "Corregidos 3 Pokémon que tenían tipo 'unknown' (Mewthree y MissingNo).",
+        "Mejora de experiencia: al navegar entre Pokémon, ya no pierdes tu lugar en la lista.",
+        "Se preservan todos los filtros activos (tipo, generación, búsqueda, ordenamiento) al volver atrás."
       ],
       "en": [
-        "New Zones & Routes and Puzzles & Exams sections, with 7 tests and 128 real game questions.",
-        "Zones shows catchable Pokémon, encounter rarity, trades, and direct access to each entry.",
-        "Puzzles includes answers, links to the related quest or guide, and search by question.",
-        "Quests and legendaries show more detail: how objectives are solved, puzzle links, and wandering or evasive Pokémon badges.",
-        "Item locations now show which evolutions each item triggers.",
-        "Admin automatically refreshes the Supabase session without signing in again."
+        "Pokédex now maintains your scroll position when returning from a Pokémon detail view.",
+        "Fixed types for 53 regional forms (Alola, Galar, Hisui, Paldea) that were incorrect.",
+        "Fixed 3 Pokémon that had 'unknown' type (Mewthree and MissingNo).",
+        "Better experience: when navigating between Pokémon, you no longer lose your place in the list.",
+        "All active filters (type, generation, search, sorting) are preserved when going back."
       ]
     }
   },

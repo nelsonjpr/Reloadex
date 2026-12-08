@@ -64946,9 +64946,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Raichu",
     "types": [
-      "electric"
+      "electric",
+      "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 60,
       "attack": 85,
@@ -64983,7 +64984,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65019,9 +65020,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Sandshrew",
     "types": [
-      "ground"
+      "ice",
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 50,
       "attack": 75,
@@ -65064,7 +65066,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65081,9 +65083,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Sandslash",
     "types": [
-      "ground"
+      "ice",
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 75,
       "attack": 100,
@@ -65124,7 +65127,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65141,9 +65144,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Vulpix",
     "types": [
-      "fire"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 38,
       "attack": 41,
@@ -65192,7 +65195,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65209,9 +65212,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Ninetales",
     "types": [
-      "fire"
+      "ice",
+      "fairy"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 73,
       "attack": 67,
@@ -65258,7 +65262,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65275,9 +65279,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Diglett",
     "types": [
-      "ground"
+      "ground",
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 10,
       "attack": 55,
@@ -65326,7 +65331,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65343,9 +65348,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Dugtrio",
     "types": [
-      "ground"
+      "ground",
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 35,
       "attack": 100,
@@ -65392,7 +65398,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65409,9 +65415,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Meowth",
     "types": [
-      "normal"
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 40,
       "attack": 35,
@@ -65460,7 +65466,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65477,9 +65483,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Persian",
     "types": [
-      "normal"
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 65,
       "attack": 60,
@@ -65526,7 +65532,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65544,9 +65550,9 @@
     "displayName": "Geodude",
     "types": [
       "rock",
-      "ground"
+      "electric"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 40,
       "attack": 80,
@@ -65595,7 +65601,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65613,9 +65619,9 @@
     "displayName": "Graveler",
     "types": [
       "rock",
-      "ground"
+      "electric"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 55,
       "attack": 95,
@@ -65668,7 +65674,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65686,9 +65692,9 @@
     "displayName": "Golem",
     "types": [
       "rock",
-      "ground"
+      "electric"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 80,
       "attack": 120,
@@ -65735,7 +65741,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65752,9 +65758,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Grimer",
     "types": [
-      "poison"
+      "poison",
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 80,
       "attack": 80,
@@ -65803,7 +65810,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65820,9 +65827,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Muk",
     "types": [
-      "poison"
+      "poison",
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 105,
       "attack": 105,
@@ -65869,7 +65877,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65887,9 +65895,9 @@
     "displayName": "Exeggutor",
     "types": [
       "grass",
-      "psychic"
+      "dragon"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 95,
       "attack": 105,
@@ -65930,7 +65938,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -65947,9 +65955,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Marowak",
     "types": [
-      "ground"
+      "fire",
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 60,
       "attack": 80,
@@ -65996,7 +66005,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Alola",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -72470,9 +72479,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Zigzagoon",
     "types": [
+      "dark",
       "normal"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 38,
       "attack": 30,
@@ -72521,7 +72531,7 @@
     "region": "Hoenn",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -72538,9 +72548,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Linoone",
     "types": [
+      "dark",
       "normal"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 78,
       "attack": 70,
@@ -72593,7 +72604,7 @@
     "region": "Hoenn",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -72677,9 +72688,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Meowth",
     "types": [
-      "normal"
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 50,
       "attack": 65,
@@ -72728,7 +72739,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -72811,10 +72822,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Corsola",
     "types": [
-      "water",
-      "rock"
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 60,
       "attack": 55,
@@ -72857,7 +72867,7 @@
     "region": "Johto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -73197,9 +73207,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Ponyta",
     "types": [
-      "fire"
+      "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 50,
       "attack": 85,
@@ -73248,7 +73258,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -73265,9 +73275,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Rapidash",
     "types": [
-      "fire"
+      "psychic",
+      "fairy"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 65,
       "attack": 100,
@@ -73320,7 +73331,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -73337,9 +73348,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Weezing",
     "types": [
-      "poison"
+      "poison",
+      "fairy"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 65,
       "attack": 90,
@@ -73386,7 +73398,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -73403,9 +73415,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Darumaka",
     "types": [
-      "fire"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 70,
       "attack": 90,
@@ -73448,7 +73460,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -73465,9 +73477,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Darmanitan",
     "types": [
-      "fire"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 105,
       "attack": 140,
@@ -73508,7 +73520,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -73525,9 +73537,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Yamask",
     "types": [
+      "ground",
       "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 38,
       "attack": 55,
@@ -73564,7 +73577,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -73637,9 +73650,9 @@
     "displayName": "Stunfisk",
     "types": [
       "ground",
-      "electric"
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 109,
       "attack": 81,
@@ -73670,7 +73683,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -79110,10 +79123,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Articuno",
     "types": [
-      "ice",
+      "psychic",
       "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 90,
       "attack": 85,
@@ -79144,7 +79157,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -79161,10 +79174,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Zapdos",
     "types": [
-      "electric",
+      "fighting",
       "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 90,
       "attack": 125,
@@ -79195,7 +79208,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -79212,10 +79225,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Moltres",
     "types": [
-      "fire",
+      "dark",
       "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 90,
       "attack": 85,
@@ -79246,7 +79259,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -79523,10 +79536,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Slowpoke",
     "types": [
-      "water",
       "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 90,
       "attack": 65,
@@ -79580,7 +79592,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -79597,10 +79609,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Slowbro",
     "types": [
-      "water",
+      "poison",
       "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 95,
       "attack": 100,
@@ -79647,7 +79659,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -79664,10 +79676,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Slowking",
     "types": [
-      "water",
+      "poison",
       "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 95,
       "attack": 65,
@@ -79714,7 +79726,7 @@
     "region": "Johto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Galar",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -80673,10 +80685,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Braviary",
     "types": [
-      "normal",
+      "psychic",
       "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 110,
       "attack": 83,
@@ -80729,7 +80741,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -80746,9 +80758,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Growlithe",
     "types": [
-      "fire"
+      "fire",
+      "rock"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 60,
       "attack": 75,
@@ -80803,7 +80816,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -80820,9 +80833,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arcanine",
     "types": [
-      "fire"
+      "fire",
+      "rock"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 95,
       "attack": 115,
@@ -80875,7 +80889,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -80892,9 +80906,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Zorua",
     "types": [
-      "dark"
+      "normal",
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 35,
       "attack": 60,
@@ -80931,7 +80946,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -80948,9 +80963,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Zoroark",
     "types": [
-      "dark"
+      "normal",
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 55,
       "attack": 100,
@@ -80985,7 +81001,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81069,10 +81085,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Sneasel",
     "types": [
-      "dark",
-      "ice"
+      "fighting",
+      "poison"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 55,
       "attack": 95,
@@ -81127,7 +81143,7 @@
     "region": "Johto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81211,10 +81227,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Qwilfish",
     "types": [
-      "water",
+      "dark",
       "poison"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 65,
       "attack": 95,
@@ -81263,7 +81279,7 @@
     "region": "Johto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81404,9 +81420,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Voltorb",
     "types": [
-      "electric"
+      "electric",
+      "grass"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 40,
       "attack": 30,
@@ -81455,7 +81472,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81472,9 +81489,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Electrode",
     "types": [
-      "electric"
+      "electric",
+      "grass"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 60,
       "attack": 50,
@@ -81521,7 +81539,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81538,9 +81556,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Typhlosion",
     "types": [
-      "fire"
+      "fire",
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 73,
       "attack": 84,
@@ -81587,7 +81606,7 @@
     "region": "Johto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81604,9 +81623,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Samurott",
     "types": [
-      "water"
+      "water",
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 90,
       "attack": 108,
@@ -81653,7 +81673,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81671,9 +81691,9 @@
     "displayName": "Decidueye",
     "types": [
       "grass",
-      "ghost"
+      "fighting"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 88,
       "attack": 112,
@@ -81716,7 +81736,7 @@
     "region": "Alola",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81733,9 +81753,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Lilligant",
     "types": [
-      "grass"
+      "grass",
+      "fighting"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 70,
       "attack": 105,
@@ -81782,7 +81803,7 @@
     "region": "Teselia",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81799,9 +81820,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Avalugg",
     "types": [
-      "ice"
+      "ice",
+      "rock"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 95,
       "attack": 127,
@@ -81848,7 +81870,7 @@
     "region": "Kalos",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81865,9 +81887,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Sliggoo",
     "types": [
+      "steel",
       "dragon"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 58,
       "attack": 75,
@@ -81926,7 +81949,7 @@
     "region": "Kalos",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -81943,9 +81966,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Goodra",
     "types": [
+      "steel",
       "dragon"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 80,
       "attack": 100,
@@ -81998,7 +82022,7 @@
     "region": "Kalos",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Hisui",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -89159,10 +89183,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Wooper",
     "types": [
-      "water",
+      "poison",
       "ground"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 55,
       "attack": 45,
@@ -89211,7 +89235,7 @@
     "region": "Johto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Paldea",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -89228,9 +89252,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Tauros",
     "types": [
-      "normal"
+      "fighting"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 75,
       "attack": 110,
@@ -89273,7 +89297,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Paldea Combate",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -89290,9 +89314,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Tauros",
     "types": [
-      "normal"
+      "fighting",
+      "fire"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 75,
       "attack": 110,
@@ -89335,7 +89360,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Paldea Llama",
     "formName": null,
     "sprite": {
       "normal": true,
@@ -89352,9 +89377,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Tauros",
     "types": [
-      "normal"
+      "fighting",
+      "water"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "manual-regional-form-fix",
     "stats": {
       "hp": 75,
       "attack": 110,
@@ -89397,7 +89423,7 @@
     "region": "Kanto",
     "form": "forme",
     "baseForm": null,
-    "formLabel": null,
+    "formLabel": "Forma Paldea Agua",
     "formName": null,
     "sprite": {
       "normal": true,

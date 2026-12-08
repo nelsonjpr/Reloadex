@@ -86,10 +86,35 @@ const buildSearchIndex = (data) => data.map((p) => {
   };
 });
 
+// Almacenar scroll y estado de Pokédex para restaurar al volver
+const POKEDEX_STATE_KEY = 'reloadex.pokedex.state';
+
+const savePokedexState = (scrollY, state) => {
+  try {
+    sessionStorage.setItem(POKEDEX_STATE_KEY, JSON.stringify({ scrollY, ...state }));
+  } catch { /* noop */ }
+};
+
+const loadPokedexState = () => {
+  try {
+    const saved = sessionStorage.getItem(POKEDEX_STATE_KEY);
+    return saved ? JSON.parse(saved) : null;
+  } catch {
+    return null;
+  }
+};
+
+const clearPokedexState = () => {
+  try {
+    sessionStorage.removeItem(POKEDEX_STATE_KEY);
+  } catch { /* noop */ }
+};
+
 export default function Pokedex({ onBack, onSelect }) {
   const [pokemonData, setPokemonData] = useState([]);
   const SEARCH_INDEX = useMemo(() => buildSearchIndex(pokemonData), [pokemonData]);
   const [loading, setLoading] = useState(true);
+  const shouldRestoreScroll = React.useRef(false);
 
   useEffect(() => {
     loadPokemonIndex().then(data => {
@@ -101,24 +126,34 @@ export default function Pokedex({ onBack, onSelect }) {
     });
   }, []);
 
-  const [searchTerm, setSearchTerm] = useState('');
+  // Intentar restaurar estado guardado al montar
+  const savedState = React.useMemo(() => loadPokedexState(), []);
+  
+  const [searchTerm, setSearchTerm] = useState(savedState?.searchTerm || '');
   // La respuesta del input va primero; el filtrado pesado se aplaza.
   const deferredSearch = useDeferredValue(searchTerm);
-  const [selectedTypes, setSelectedTypes] = useState([]);
-  const [selectedGeneration, setSelectedGeneration] = useState(null);
+  const [selectedTypes, setSelectedTypes] = useState(savedState?.selectedTypes || []);
+  const [selectedGeneration, setSelectedGeneration] = useState(savedState?.selectedGeneration || null);
   const [showTypeFilter, setShowTypeFilter] = useState(false);
   const [showGenFilter, setShowGenFilter] = useState(false);
-  const [sort, setSort] = useState('id-asc');
-  const [formFilter, setFormFilter] = useState('all'); // all | base | mega | forme
-  const [pageSize, setPageSize] = useState(30);
-  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState(savedState?.sort || 'id-asc');
+  const [formFilter, setFormFilter] = useState(savedState?.formFilter || 'all'); // all | base | mega | forme
+  const [pageSize, setPageSize] = useState(savedState?.pageSize || 30);
+  const [page, setPage] = useState(savedState?.page || 1);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [favorites, setFavorites] = useState(loadFavorites);
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(savedState?.favoritesOnly || false);
   const listRef = React.useRef(null);
   const scrollFrame = React.useRef(0);
   const firstPageRender = React.useRef(true);
   const [range, setRange] = useState({ start: 0, end: 24 });
+
+  // Marcar que debemos restaurar scroll después de que se renderice el contenido
+  useEffect(() => {
+    if (savedState?.scrollY != null && !loading) {
+      shouldRestoreScroll.current = true;
+    }
+  }, [savedState, loading]);
 
   const toggleType = (type) => {
     setSelectedTypes((prev) => {
@@ -186,6 +221,18 @@ export default function Pokedex({ onBack, onSelect }) {
   // usa en páginas grandes (120 o «Todos») para no montar 1.561 tarjetas.
   const virtualized = pageItems.length > 60;
 
+  // Restaurar scroll después del render, solo cuando volvemos desde detalle
+  useEffect(() => {
+    if (shouldRestoreScroll.current && savedState?.scrollY != null && !loading && pageItems.length > 0) {
+      // Usar setTimeout para asegurar que el DOM está completamente renderizado
+      const timer = setTimeout(() => {
+        window.scrollTo({ top: savedState.scrollY, behavior: 'instant' });
+        shouldRestoreScroll.current = false;
+      }, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [savedState, loading, pageItems.length]);
+
   // Recalcula qué filas tocan la pantalla. Se llama al hacer scroll, al rotar
   // el móvil y al cambiar de filtro/página; el DOM nunca pasa de ~20 tarjetas.
   const updateRange = React.useCallback(() => {
@@ -241,6 +288,33 @@ export default function Pokedex({ onBack, onSelect }) {
   const toggleFavorite = (id) => {
     toggleFavoriteId(id);
   };
+
+  // Guardar estado actual antes de abrir un Pokémon
+  const handleSelectPokemon = (pokemon) => {
+    const currentState = {
+      scrollY: window.scrollY,
+      searchTerm,
+      selectedTypes,
+      selectedGeneration,
+      sort,
+      formFilter,
+      pageSize,
+      page,
+      favoritesOnly,
+    };
+    savePokedexState(currentState.scrollY, currentState);
+    if (onSelect) onSelect(pokemon);
+  };
+
+  // Limpiar estado guardado cuando se cierra la Pokédex completamente
+  useEffect(() => {
+    return () => {
+      // Solo limpiar si el usuario sale de la Pokédex, no cuando abre un detalle
+      if (!window.location.hash.includes('pokemon')) {
+        clearPokedexState();
+      }
+    };
+  }, []);
 
   if (loading) {
     return <LoadingSpinner message="Cargando Pokédex..." />;
@@ -368,7 +442,7 @@ export default function Pokedex({ onBack, onSelect }) {
                   pokemon={pokemon}
                   isFavorite={favorites.has(Number(pokemon.id))}
                   onToggleFavorite={() => toggleFavorite(Number(pokemon.id))}
-                  onClick={() => onSelect && onSelect(pokemon)}
+                  onClick={() => handleSelectPokemon(pokemon)}
                 />
               </div>
             );
