@@ -603,10 +603,15 @@ for (const id of [...allIds].sort((a, b) => a - b)) {
   // tipos (no están en los textos legibles del juego: se marcan como heredados)
   let types = null;
   let typesSource = 'unknown';
-  const typeEntry = byName || (nameMatchesLegacy ? exReal : null) || baseTypeEntry;
+  // Prioridad por ID exacto: varias formas comparten nombre (Ogerpon, Terapagos,
+  // Orphegasus de Galar...), así que buscar solo por nombre mezclaría sus tipos.
+  const exactTypeEntry = nameMatchesLegacy && exReal
+    && Array.isArray(exReal.types) && exReal.types.length ? exReal : null;
+  const typeEntry = exactTypeEntry || byName || (nameMatchesLegacy ? exReal : null) || baseTypeEntry;
   if (Array.isArray(typeEntry?.types) && typeEntry.types.length) {
     types = typeEntry.types.map((t) => String(t).toLowerCase());
-    typesSource = byName ? 'official-name-matched'
+    typesSource = exactTypeEntry ? (exReal.typesSource || 'official-name-matched')
+      : byName ? 'official-name-matched'
       : (nameMatchesLegacy && exReal ? 'official-base'
         : (baseTypeEntry ? 'inferred-base' : 'unknown'));
   }

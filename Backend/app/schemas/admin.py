@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 TYPE_KEYS = {
     "normal", "fire", "water", "grass", "electric", "ice", "fighting", "poison",
     "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark",
-    "steel", "fairy",
+    "steel", "fairy", "unknown",
 }
 
 

@@ -22,6 +22,8 @@ export const typeColors = {
   poison: '#A040A0',
   fighting: '#C03028',
   flying: '#A890F0',
+  // Tipo 19 del juego (??? / desconocido), exclusivo de Reloaded.
+  unknown: '#68A090',
 };
 
 export const typeTranslations = {
@@ -43,4 +45,5 @@ export const typeTranslations = {
   poison: 'veneno',
   fighting: 'lucha',
   flying: 'volador',
+  unknown: 'desconocido',
 };

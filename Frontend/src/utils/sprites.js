@@ -74,6 +74,7 @@ const TYPE_ICON_FILE = {
   ghost: '16_fantasma',
   dragon: '17_dragon',
   fairy: '18_hada',
+  unknown: '19_desconocido',
 };
 
 export const typeIcon = (type, big = false) => {
@@ -82,8 +83,9 @@ export const typeIcon = (type, big = false) => {
 };
 
 // Iconos vectoriales 512x512 en blanco puro, usados en el filtro de tipos.
+// El tipo ??? no tiene versión HD: se omite y queda solo el texto.
 export const typeIconHd = (type) => (
-  TYPE_ICON_FILE[type] ? `/icons/types/hd/${type}.svg` : null
+  type !== 'unknown' && TYPE_ICON_FILE[type] ? `/icons/types/hd/${type}.svg` : null
 );
 
 export const typeColor = (type) => typeColors[type] || '#777777';
