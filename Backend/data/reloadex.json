@@ -33503,8 +33503,10 @@
     "name": "Terodactyl",
     "nameSource": "reloaded-game-text",
     "displayName": "Terodactyl",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "rock"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 80,
@@ -33654,8 +33656,10 @@
     "name": "Ghost",
     "nameSource": "reloaded-game-text",
     "displayName": "Ghost",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "ghost"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 115,
@@ -33714,8 +33718,11 @@
     "name": "Pryncice",
     "nameSource": "reloaded-game-text",
     "displayName": "Pryncice",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "ice",
+      "psychic"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 85,
       "attack": 50,
@@ -33847,8 +33854,11 @@
     "name": "Latly",
     "nameSource": "reloaded-game-text",
     "displayName": "Latly",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "dragon",
+      "psychic"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 80,
@@ -33906,8 +33916,10 @@
     "name": "Mewthree",
     "nameSource": "reloaded-game-text",
     "displayName": "Mewthree",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "psychic"
+    ],
+    "typesSource": "manual-fix",
     "stats": {
       "hp": 116,
       "attack": 120,
@@ -34068,8 +34080,10 @@
     "name": "Kytto",
     "nameSource": "reloaded-game-text",
     "displayName": "Kytto",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "flying"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 80,
@@ -34120,8 +34134,11 @@
     "name": "Orphegasus",
     "nameSource": "reloaded-game-text",
     "displayName": "Orphegasus",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fire",
+      "flying"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 110,
@@ -34184,8 +34201,10 @@
     "name": "Eeveon",
     "nameSource": "reloaded-game-text",
     "displayName": "Eeveon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "normal"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 70,
@@ -34248,8 +34267,10 @@
     "name": "Phanteon",
     "nameSource": "reloaded-game-text",
     "displayName": "Phanteon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "ghost"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 65,
       "attack": 65,
@@ -34366,8 +34387,10 @@
     "name": "Rockeon",
     "nameSource": "reloaded-game-text",
     "displayName": "Rockeon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "rock"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 75,
@@ -34424,8 +34447,11 @@
     "name": "Rekivolt",
     "nameSource": "reloaded-game-text",
     "displayName": "Rekivolt",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "electric",
+      "rock"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 87,
       "attack": 70,
@@ -34484,8 +34510,10 @@
     "name": "Tursoot",
     "nameSource": "reloaded-game-text",
     "displayName": "Tursoot",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fire"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 55,
       "attack": 60,
@@ -34550,8 +34578,11 @@
     "name": "Torkore",
     "nameSource": "reloaded-game-text",
     "displayName": "Torkore",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fire",
+      "steel"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 105,
@@ -34614,8 +34645,11 @@
     "name": "Scyclaw",
     "nameSource": "reloaded-game-text",
     "displayName": "Scyclaw",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "steel",
+      "poison"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 70,
       "attack": 135,
@@ -34697,8 +34731,11 @@
     "name": "Betearow",
     "nameSource": "reloaded-game-text",
     "displayName": "Betearow",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "dark",
+      "flying"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 125,
@@ -34755,8 +34792,11 @@
     "name": "Harfetch'd",
     "nameSource": "reloaded-game-text",
     "displayName": "Harfetch'd",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "flying"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 115,
@@ -34819,8 +34859,11 @@
     "name": "Chartfortt",
     "nameSource": "reloaded-game-text",
     "displayName": "Chartfortt",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 40,
@@ -34877,8 +34920,11 @@
     "name": "Psicovenom",
     "nameSource": "reloaded-game-text",
     "displayName": "Psicovenom",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "poison",
+      "psychic"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 71,
       "attack": 100,
@@ -34937,8 +34983,11 @@
     "name": "Gripherial",
     "nameSource": "reloaded-game-text",
     "displayName": "Gripherial",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "ice",
+      "fire"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 125,
       "attack": 130,
@@ -58105,8 +58154,10 @@
     "name": "Kangaskid",
     "nameSource": "reloaded-game-text",
     "displayName": "Kangaskid",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "normal"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 55,
       "attack": 45,
@@ -58744,8 +58795,11 @@
     "name": "Dratector",
     "nameSource": "reloaded-game-text",
     "displayName": "Dratector",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "dragon",
+      "fighting"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 110,
@@ -64847,8 +64901,11 @@
     "name": "Missigno",
     "nameSource": "reloaded-game-text",
     "displayName": "Missigno",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "typesSource": "manual-fix",
     "stats": {
       "hp": 178,
       "attack": 136,
@@ -66973,8 +67030,10 @@
     "name": "Iriden",
     "nameSource": "reloaded-game-text",
     "displayName": "Iriden",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 44,
       "attack": 50,
@@ -67033,8 +67092,11 @@
     "name": "Ceriden",
     "nameSource": "reloaded-game-text",
     "displayName": "Ceriden",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "rock"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 62,
       "attack": 90,
@@ -67097,8 +67159,11 @@
     "name": "Galocero",
     "nameSource": "reloaded-game-text",
     "displayName": "Galocero",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "rock"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 112,
@@ -67155,8 +67220,10 @@
     "name": "Mabonny",
     "nameSource": "reloaded-game-text",
     "displayName": "Mabonny",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fire"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 45,
@@ -67215,8 +67282,11 @@
     "name": "Whisbonny",
     "nameSource": "reloaded-game-text",
     "displayName": "Whisbonny",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fire",
+      "fairy"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 58,
       "attack": 52,
@@ -67279,8 +67349,11 @@
     "name": "Oribonny",
     "nameSource": "reloaded-game-text",
     "displayName": "Oribonny",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fire",
+      "fairy"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 98,
       "attack": 54,
@@ -67337,8 +67410,10 @@
     "name": "Ornigrim",
     "nameSource": "reloaded-game-text",
     "displayName": "Ornigrim",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "water"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 46,
       "attack": 60,
@@ -67397,8 +67472,11 @@
     "name": "Labrigrim",
     "nameSource": "reloaded-game-text",
     "displayName": "Labrigrim",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "water",
+      "fighting"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 66,
       "attack": 90,
@@ -67461,8 +67539,11 @@
     "name": "Ornitaro",
     "nameSource": "reloaded-game-text",
     "displayName": "Ornitaro",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "water",
+      "fighting"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 100,
@@ -67961,8 +68042,10 @@
     "name": "Aereon",
     "nameSource": "reloaded-game-text",
     "displayName": "Aereon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "flying"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 105,
@@ -68019,8 +68102,10 @@
     "name": "Lephideon",
     "nameSource": "reloaded-game-text",
     "displayName": "Lephideon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "bug"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 65,
       "attack": 60,
@@ -68137,8 +68222,10 @@
     "name": "Bandeon",
     "nameSource": "reloaded-game-text",
     "displayName": "Bandeon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fighting"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 115,
@@ -68195,8 +68282,10 @@
     "name": "Lireon",
     "nameSource": "reloaded-game-text",
     "displayName": "Lireon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "poison"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 110,
@@ -68253,8 +68342,10 @@
     "name": "Titaneon",
     "nameSource": "reloaded-game-text",
     "displayName": "Titaneon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "steel"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 65,
       "attack": 130,
@@ -68440,8 +68531,11 @@
     "name": "Galocero",
     "nameSource": "reloaded-game-text",
     "displayName": "Galocero",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "rock"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 112,
@@ -68494,8 +68588,11 @@
     "name": "Oribonny",
     "nameSource": "reloaded-game-text",
     "displayName": "Oribonny",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fire",
+      "fairy"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 98,
       "attack": 54,
@@ -68548,8 +68645,11 @@
     "name": "Ornitaro",
     "nameSource": "reloaded-game-text",
     "displayName": "Ornitaro",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "water",
+      "fighting"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 100,
@@ -79781,8 +79881,11 @@
     "name": "Orphegasus",
     "nameSource": "reloaded-game-text",
     "displayName": "Orphegasus",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "psychic",
+      "fairy"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 120,
@@ -80112,8 +80215,10 @@
     "name": "Mewthree",
     "nameSource": "reloaded-game-text",
     "displayName": "Mewthree",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "psychic"
+    ],
+    "typesSource": "manual-fix",
     "stats": {
       "hp": 116,
       "attack": 164,
@@ -82214,8 +82319,11 @@
     "name": "Rey Unown",
     "nameSource": "reloaded-game-text",
     "displayName": "Rey Unown",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "psychic",
+      "ghost"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 96,
       "attack": 72,
@@ -82280,8 +82388,11 @@
     "name": "Silver",
     "nameSource": "reloaded-game-text",
     "displayName": "Silver",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "psychic",
+      "water"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 86,
       "attack": 90,
@@ -88338,8 +88449,11 @@
     "name": "Wo-Chien",
     "nameSource": "reloaded-game-text",
     "displayName": "Wo-Chien",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "dark",
+      "grass"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 85,
       "attack": 85,
@@ -88386,8 +88500,11 @@
     "name": "Chien-Pao",
     "nameSource": "reloaded-game-text",
     "displayName": "Chien-Pao",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "dark",
+      "ice"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 120,
@@ -88434,8 +88551,11 @@
     "name": "Ting-Lu",
     "nameSource": "reloaded-game-text",
     "displayName": "Ting-Lu",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "dark",
+      "ground"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 155,
       "attack": 110,
@@ -88482,8 +88602,11 @@
     "name": "Chi-Yu",
     "nameSource": "reloaded-game-text",
     "displayName": "Chi-Yu",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "dark",
+      "fire"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 55,
       "attack": 80,
@@ -88530,8 +88653,11 @@
     "name": "Bramaluna",
     "nameSource": "reloaded-game-text",
     "displayName": "Bramaluna",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "dragon",
+      "dark"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 105,
       "attack": 139,
@@ -88578,8 +88704,11 @@
     "name": "Ferropaladín",
     "nameSource": "reloaded-game-text",
     "displayName": "Ferropaladín",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fairy",
+      "fighting"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 74,
       "attack": 130,
@@ -88626,8 +88755,11 @@
     "name": "Koraidon",
     "nameSource": "reloaded-game-text",
     "displayName": "Koraidon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fighting",
+      "dragon"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 135,
@@ -88674,8 +88806,11 @@
     "name": "Miraidon",
     "nameSource": "reloaded-game-text",
     "displayName": "Miraidon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "electric",
+      "dragon"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 85,
@@ -89618,8 +89753,11 @@
     "name": "Electrofuria",
     "nameSource": "reloaded-game-text",
     "displayName": "Electrofuria",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "electric",
+      "dragon"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 125,
       "attack": 73,
@@ -89666,8 +89804,11 @@
     "name": "Flamariete",
     "nameSource": "reloaded-game-text",
     "displayName": "Flamariete",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "fire",
+      "dragon"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 105,
       "attack": 115,
@@ -89714,8 +89855,11 @@
     "name": "Ondulagua",
     "nameSource": "reloaded-game-text",
     "displayName": "Ondulagua",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "water",
+      "dragon"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 99,
       "attack": 83,
@@ -89762,8 +89906,11 @@
     "name": "Ferrotesta",
     "nameSource": "reloaded-game-text",
     "displayName": "Ferrotesta",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "steel",
+      "psychic"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 72,
@@ -89810,8 +89957,11 @@
     "name": "Ferromole",
     "nameSource": "reloaded-game-text",
     "displayName": "Ferromole",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "rock",
+      "psychic"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 120,
@@ -89858,8 +90008,11 @@
     "name": "Ferroverdor",
     "nameSource": "reloaded-game-text",
     "displayName": "Ferroverdor",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "psychic"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 130,
@@ -89906,8 +90059,11 @@
     "name": "Archaludon",
     "nameSource": "reloaded-game-text",
     "displayName": "Archaludon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "steel",
+      "dragon"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 105,
@@ -89970,8 +90126,11 @@
     "name": "Dipplin",
     "nameSource": "reloaded-game-text",
     "displayName": "Dipplin",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "dragon"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 80,
@@ -90040,8 +90199,11 @@
     "name": "Hydrapple",
     "nameSource": "reloaded-game-text",
     "displayName": "Hydrapple",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "dragon"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 106,
       "attack": 80,
@@ -90104,8 +90266,11 @@
     "name": "Poltchageist",
     "nameSource": "reloaded-game-text",
     "displayName": "Poltchageist",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "ghost"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 40,
       "attack": 45,
@@ -90164,8 +90329,11 @@
     "name": "Sinistcha",
     "nameSource": "reloaded-game-text",
     "displayName": "Sinistcha",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "ghost"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 71,
       "attack": 60,
@@ -90222,8 +90390,11 @@
     "name": "Okidogi",
     "nameSource": "reloaded-game-text",
     "displayName": "Okidogi",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "poison",
+      "fighting"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 88,
       "attack": 128,
@@ -90276,8 +90447,11 @@
     "name": "Munkidori",
     "nameSource": "reloaded-game-text",
     "displayName": "Munkidori",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "poison",
+      "psychic"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 88,
       "attack": 75,
@@ -90330,8 +90504,11 @@
     "name": "Fezandipiti",
     "nameSource": "reloaded-game-text",
     "displayName": "Fezandipiti",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "poison",
+      "fairy"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 88,
       "attack": 91,
@@ -90384,8 +90561,10 @@
     "name": "Ogerpon",
     "nameSource": "reloaded-game-text",
     "displayName": "Ogerpon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 120,
@@ -90432,8 +90611,11 @@
     "name": "Ogerpon",
     "nameSource": "reloaded-game-text",
     "displayName": "Ogerpon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "water"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 120,
@@ -90480,8 +90662,11 @@
     "name": "Ogerpon",
     "nameSource": "reloaded-game-text",
     "displayName": "Ogerpon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "fire"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 120,
@@ -90528,8 +90713,11 @@
     "name": "Ogerpon",
     "nameSource": "reloaded-game-text",
     "displayName": "Ogerpon",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "grass",
+      "rock"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 80,
       "attack": 120,
@@ -90576,8 +90764,10 @@
     "name": "Terapagos",
     "nameSource": "reloaded-game-text",
     "displayName": "Terapagos",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "normal"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 65,
@@ -90624,8 +90814,10 @@
     "name": "Terapagos",
     "nameSource": "reloaded-game-text",
     "displayName": "Terapagos",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "normal"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 160,
       "attack": 105,
@@ -90672,8 +90864,10 @@
     "name": "Terapagos",
     "nameSource": "reloaded-game-text",
     "displayName": "Terapagos",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "normal"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -90775,8 +90969,11 @@
     "name": "Pecharu",
     "nameSource": "reloaded-game-text",
     "displayName": "Pecharu",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "poison",
+      "ghost"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 88,
       "attack": 88,
@@ -90882,8 +91079,11 @@
     "name": "Cryogelix",
     "nameSource": "reloaded-game-text",
     "displayName": "Cryogelix",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "ice",
+      "ground"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 110,
@@ -95871,8 +96071,11 @@
     "name": "Mega Scyclaw",
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Scyclaw",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "steel",
+      "poison"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 70,
       "attack": 160,
@@ -100539,8 +100742,11 @@
     "name": "Mega Cryogelix",
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Cryogelix",
-    "types": [],
-    "typesSource": "unknown",
+    "types": [
+      "ice",
+      "water"
+    ],
+    "typesSource": "reloaded-wiki",
     "stats": {
       "hp": 90,
       "attack": 140,

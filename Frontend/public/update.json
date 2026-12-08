@@ -4,7 +4,7 @@
   "minAppVersion": "1.0.0",
   "updateType": "live",
   "updateUrl": "https://reloadex-2whk.vercel.app",
-  "releaseDate": "2026-12-05",
+  "releaseDate": "2026-12-08",
   "changelog": {
     "es": [
       "Nuevas secciones Zonas y rutas y Puzzles y exámenes, con 7 pruebas y 128 preguntas reales del juego.",
