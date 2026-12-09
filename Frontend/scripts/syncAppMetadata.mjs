@@ -17,9 +17,12 @@ const legacyBuildNumber = major * 1_000_000 + minor * 1_000 + patch;
 
 const updatePath = path.join(root, 'public', 'update.json');
 const update = JSON.parse(fs.readFileSync(updatePath, 'utf8'));
+const versionChanged = update.version !== version;
 update.version = version;
 update.build = String(legacyBuildNumber);
-update.releaseDate = new Date().toISOString().slice(0, 10);
+if (versionChanged || !update.releaseDate) {
+  update.releaseDate = new Date().toISOString().slice(0, 10);
+}
 update.changelog = { es: notes.es, en: notes.en };
 fs.writeFileSync(updatePath, `${JSON.stringify(update, null, 2)}\n`);
 

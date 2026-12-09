@@ -1,23 +1,21 @@
 {
   "name": "reloadex",
   "private": true,
-  "version": "1.2.9",
+  "version": "1.3.0",
   "reloadex": {
-    "androidVersionCode": 33,
+    "androidVersionCode": 34,
     "releaseNotes": {
       "es": [
-        "La Pokédex ahora mantiene tu posición de scroll al volver desde el detalle de un Pokémon.",
-        "Corregidos los tipos de más de 70 Pokémon y formas especiales (Arceus, Silvally, Rotom, Castform, Oricorio, Alola, Galar, Calyrex y megas).",
-        "Mewthree, Dark Mewthree, MissingNo y Arceus Desconocido usan el tipo 'desconocido' del juego.",
-        "Mejora de experiencia: al navegar entre Pokémon, ya no pierdes tu lugar en la lista.",
-        "Se preservan todos los filtros activos (tipo, generación, búsqueda, ordenamiento) al volver atrás."
+        "Los tipos faltantes ahora se recuperan desde los datos incluidos en la app, sin reemplazar tipos válidos del servidor.",
+        "Al editar estadísticas parcialmente, se conservan las demás estadísticas del Pokémon.",
+        "Corregidos los aprendizajes de DT para reflejar la compatibilidad real del juego.",
+        "Mejoras de estabilidad en la carga de datos y en las actualizaciones."
       ],
       "en": [
-        "Pokédex now maintains your scroll position when returning from a Pokémon detail view.",
-        "Fixed types for more than 70 Pokémon and special forms (Arceus, Silvally, Rotom, Castform, Oricorio, Alola, Galar, Calyrex and megas).",
-        "Mewthree, Dark Mewthree, MissingNo and Unknown Arceus use the game's 'unknown' type.",
-        "Better experience: when navigating between Pokémon, you no longer lose your place in the list.",
-        "All active filters (type, generation, search, sorting) are preserved when going back."
+        "Missing Pokémon types are now recovered from data bundled with the app without replacing valid server types.",
+        "Partially editing stats now preserves the Pokémon's other stats.",
+        "Fixed Technical Disc learnsets to match the game's actual compatibility.",
+        "Improved data loading stability and update reliability."
       ]
     }
   },
@@ -26,6 +24,7 @@
   "scripts": {
     "dev": "node scripts/syncAppMetadata.mjs && node scripts/copyOfflineData.mjs && vite",
     "build": "node scripts/syncAppMetadata.mjs && node scripts/copyOfflineData.mjs && vite build",
+    "test": "node --test",
     "preview": "vite preview --config vite.preview.config.js",
     "build:abilities": "node scripts/buildAbilities.mjs",
     "build:learnsets": "node scripts/buildLearnsets.mjs",

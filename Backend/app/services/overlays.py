@@ -53,7 +53,14 @@ def pokemon_json_override(override: dict[str, Any]) -> dict[str, Any]:
 def apply_to_pokemon_row(row: dict[str, Any], overrides: dict[str, dict[str, Any]]) -> dict[str, Any]:
     override = overrides.get(str(row.get("id")))
     if override:
-        row.update(pokemon_json_override(override))
+        changes = pokemon_json_override(override)
+        if "stats" in changes:
+            current_stats = row.get("stats")
+            row["stats"] = {
+                **(current_stats if isinstance(current_stats, dict) else {}),
+                **changes.pop("stats"),
+            }
+        row.update(changes)
     return row
 
 

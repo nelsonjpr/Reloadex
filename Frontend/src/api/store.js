@@ -9,6 +9,7 @@ import {
   readCachedDataset,
   writeCachedDataset,
 } from './datasetCache';
+import { completeMissingPokemonTypes } from './datasetCompletion';
 
 /** Lista cerrada de datasets que la app necesita para arrancar. */
 export const DATASET_NAMES = Object.freeze([
@@ -55,15 +56,15 @@ export function subscribeDatasets(listener) {
 
 const GAME_LIFE_FIELDS = ['eggGroups', 'eggSteps', 'growthRate', 'captureRate'];
 
-// Estos campos proceden de las tablas del juego y pueden no existir todavía
-// en una copia remota/caché anterior del catálogo. El snapshot incluido en la
-// app los completa sin pisar el resto de los datos editables del servidor.
-async function completeGameLifeStats(name, document, bundledDocuments) {
+// Una copia remota/caché anterior puede no tener stats del juego o tipos.
+// El snapshot incluido en la app completa solo esos campos si faltan.
+async function completePokemonData(name, document, bundledDocuments) {
   if (name !== 'reloadex' || !Array.isArray(document)) return document;
   try {
     const bundled = bundledDocuments?.get(name) || await readBundledDataset(name);
     const byId = new Map(bundled.map((row) => [String(row.id), row]));
-    return document.map((row) => {
+    const withTypes = completeMissingPokemonTypes(document, bundled);
+    return withTypes.map((row) => {
       const source = byId.get(String(row.id));
       if (!source) return row;
       const completed = { ...row };
@@ -111,10 +112,10 @@ async function completeFormGroups(document, bundledDocuments) {
 }
 
 async function completeDataset(name, document, bundledDocuments) {
-  const withGameStats = await completeGameLifeStats(name, document, bundledDocuments);
-  if (name === 'faces') return completeFaces(withGameStats, bundledDocuments);
-  if (name === 'formGroups') return completeFormGroups(withGameStats, bundledDocuments);
-  return withGameStats;
+  const completedPokemon = await completePokemonData(name, document, bundledDocuments);
+  if (name === 'faces') return completeFaces(completedPokemon, bundledDocuments);
+  if (name === 'formGroups') return completeFormGroups(completedPokemon, bundledDocuments);
+  return completedPokemon;
 }
 
 /** Lectura síncrona. Lanza si el dataset aún no se ha cargado. */

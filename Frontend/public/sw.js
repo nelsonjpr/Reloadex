@@ -1,5 +1,5 @@
 /* Reloadex service worker — 100% offline (APK/PWA) */
-const VERSION = 'reloadex-v1.2.9-cache2'; // cambiar cuando cambie la estrategia o el shell
+const VERSION = 'reloadex-v1.3.0-cache2'; // cambiar cuando cambie la estrategia o el shell
 const CACHE_PREFIX = 'reloadex-v';
 // Precarga mínimo: el logo grande y los iconos pesados se descargan bajo
 // demanda (o ya están en el APK), no bloquean el primer render.

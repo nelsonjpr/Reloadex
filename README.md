@@ -18,6 +18,21 @@ El contenido editable es **solo español** y la fuente de verdad pasa a ser la A
 
 **¿Quieres probar sin Supabase primero?** → Salta al apartado "Arrancar en modo local" abajo.
 
+## Validar cambios
+
+Desde la raíz del repositorio, ejecuta las pruebas del backend y el build de producción del frontend:
+
+```bash
+cd Backend
+python -m unittest discover -s tests -v
+cd ..\Frontend
+npm ci
+npm test
+npm run build
+```
+
+GitHub Actions ejecuta estas mismas verificaciones en cada push y pull request.
+
 ---
 
 ## 1) Arrancar en modo local (sin Supabase)
