@@ -26,12 +26,15 @@ const starterSprites = new Map(generations.map((gen) => [
 ]));
 
 const GenerationFilter = ({ selectedGeneration, onSelectGeneration }) => (
-  <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+  <div
+    className="grid min-w-0 gap-3"
+    style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr))' }}
+  >
     <motion.button
       whileTap={{ scale: 0.97 }}
       onClick={() => onSelectGeneration(null)}
       aria-pressed={!selectedGeneration}
-      className={`col-span-2 flex min-h-12 items-center justify-between rounded-2xl border px-4 py-2.5 text-left transition sm:col-span-3 lg:col-span-5 ${!selectedGeneration ? 'border-white/40 bg-white/[0.12] text-white shadow-lg' : 'border-white/10 bg-white/[0.04] text-white/75 hover:bg-white/[0.08]'}`}
+      className={`col-span-full flex min-h-12 items-center justify-between rounded-2xl border px-4 py-2.5 text-left transition ${!selectedGeneration ? 'border-white/40 bg-white/[0.12] text-white shadow-lg' : 'border-white/10 bg-white/[0.04] text-white/75 hover:bg-white/[0.08]'}`}
     >
       <span className="text-sm font-semibold">Todas las generaciones</span>
       <span className="text-[11px] text-white/60">Sin filtro</span>
@@ -46,23 +49,23 @@ const GenerationFilter = ({ selectedGeneration, onSelectGeneration }) => (
           onClick={() => onSelectGeneration(gen.id)}
           aria-pressed={isSelected}
           aria-label={`Filtrar por ${gen.name}, ${gen.region}`}
-          className="relative flex min-h-[124px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-2.5 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="relative flex min-h-[168px] min-w-0 flex-col overflow-hidden rounded-2xl border p-2 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{
             borderColor: isSelected ? `${gen.accent}cc` : 'rgba(255,255,255,0.12)',
             background: isSelected
               ? `linear-gradient(145deg, ${gen.accent}35, rgba(30,20,42,0.96) 78%)`
-              : 'linear-gradient(145deg, rgba(255,255,255,0.08), rgba(26,18,37,0.96) 72%)',
+              : `linear-gradient(145deg, ${gen.accent}18, rgba(26,18,37,0.96) 76%)`,
             boxShadow: isSelected
               ? `0 10px 24px -15px ${gen.accent}cc, inset 0 1px 0 rgba(255,255,255,0.12)`
               : 'inset 0 1px 0 rgba(255,255,255,0.06)',
             outlineColor: gen.accent,
           }}
         >
-          <div className="flex min-w-0 items-start justify-between gap-1">
-            <span className="min-w-0 text-[11px] font-bold leading-tight text-white">{gen.name}</span>
-            <span className="shrink-0 text-[9px] font-medium text-white/60">{gen.region}</span>
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <span className="text-sm font-bold leading-tight text-white">{gen.name}</span>
+            <span className="text-[11px] font-medium text-white/60">{gen.region}</span>
           </div>
-          <div className="flex h-[72px] items-end justify-center gap-0.5" aria-hidden="true">
+          <div className="mt-2 grid min-h-[88px] flex-1 grid-cols-3 items-end gap-0.5" aria-hidden="true">
             {starters.map((pokemon) => (
               <img
                 key={pokemon.id}
@@ -70,7 +73,7 @@ const GenerationFilter = ({ selectedGeneration, onSelectGeneration }) => (
                 alt=""
                 loading="lazy"
                 draggable="false"
-                className="h-[66px] w-[32%] min-w-0 object-contain [image-rendering:pixelated] drop-shadow-[0_3px_4px_rgba(0,0,0,0.42)]"
+                className="h-[88px] w-[88px] max-w-none justify-self-center object-contain [image-rendering:pixelated] drop-shadow-[0_3px_4px_rgba(0,0,0,0.42)]"
               />
             ))}
           </div>

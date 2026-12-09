@@ -18,7 +18,8 @@
  * Honestidad de procedencia (no se inventa nada):
  *   - id / sprite / shiny / cry / baseForm / nombre / descripción / categoría / altura / peso:
  *     verificables en disco (textos del juego descifrados).
- *   - stats: tablas `Stat*Pokemon` del GML incrustado en el EXE.
+ *   - stats: tablas `Stat*Pokemon` del GML incrustado en el EXE; para formas
+ *     nuevas ausentes del GML, solo se usan valores verificados en la wiki.
  *   - types: heredados del dataset anterior; Reloaded no expone esa tabla en archivos legibles.
  *
  * Uso:
@@ -48,6 +49,12 @@ const GAME_BASE_STATS = JSON.parse(fs.readFileSync(path.join(SRC_DATA, 'gameBase
 // El extractor de stats corresponde a 1.9.2.2. Hasta extraer las tablas del
 // EXE 1.9.3, no mostramos stats base como si fueran los valores de estas megas.
 const UNEXTRACTED_193_MEGA_STATS = new Set([100952, 102356, 102398, 102399]);
+const WIKI_STATS_BY_ID = new Map([
+  [100952, { hp: 75, attack: 150, defense: 175, spAttack: 70, spDefense: 120, speed: 40 }],
+  [102356, { hp: 68, attack: 65, defense: 90, spAttack: 135, spDefense: 125, speed: 92 }],
+  [102398, { hp: 68, attack: 65, defense: 90, spAttack: 135, spDefense: 125, speed: 92 }],
+  [102399, { hp: 68, attack: 65, defense: 90, spAttack: 135, spDefense: 125, speed: 92 }],
+]);
 
 const OUT_JSON = path.join(SRC_DATA, 'reloadex.json');
 // Índice para la lista/team/árbol: sin descripciones, habilidades ni metadatos
@@ -677,21 +684,21 @@ for (const id of [...allIds].sort((a, b) => a - b)) {
     typesSource = 'TypeAPokemon.gml+reloaded-wiki';
   }
 
-  // stats: autoridad = tablas del GML del juego, ya calculadas por
-  // buildGameBaseStats.mjs. Las fichas heredadas solo se usan si el juego no
-  // define las seis stats para esa ID (no se inventa ningún valor).
+  // El GML del juego es la autoridad; para estas megas sin tabla GML usamos
+  // únicamente las seis stats publicadas en la wiki del juego.
   const gameStats = GAME_BASE_STATS[String(id)] || GAME_BASE_STATS[id] || null;
-  const statEntry = UNEXTRACTED_193_MEGA_STATS.has(id) ? null
-    : gameStats || (byName?.stats ? byName : null) || (exReal?.stats ? exReal : null)
+  const wikiStats = WIKI_STATS_BY_ID.get(id) || null;
+  const statEntry = gameStats || wikiStats || (UNEXTRACTED_193_MEGA_STATS.has(id) ? null
+    : (byName?.stats ? byName : null) || (exReal?.stats ? exReal : null)
       || (baseTypeEntry?.stats ? baseTypeEntry : null)
-      || (form !== 'base' && baseRealOK?.stats ? baseRealOK : null);
+      || (form !== 'base' && baseRealOK?.stats ? baseRealOK : null));
   const s = statEntry?.stats || statEntry || null;
   const statsObj = s ? {
     hp: num(s.hp, 0), attack: num(s.attack, 0), defense: num(s.defense, 0),
     spAttack: num(s.spAttack ?? s.specialAttack, 0), spDefense: num(s.spDefense ?? s.specialDefense, 0),
     speed: num(s.speed, 0),
   } : null;
-  const statsSource = gameStats ? 'game-gml'
+  const statsSource = gameStats ? 'game-gml' : wikiStats ? 'reloaded-wiki'
     : (UNEXTRACTED_193_MEGA_STATS.has(id) ? 'unavailable-new-game-gml'
       : (statsObj
       ? (byName?.stats ? 'official-name-matched'

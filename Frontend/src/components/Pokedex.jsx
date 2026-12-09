@@ -115,6 +115,7 @@ export default function Pokedex({ onBack, onSelect }) {
   const SEARCH_INDEX = useMemo(() => buildSearchIndex(pokemonData), [pokemonData]);
   const [loading, setLoading] = useState(true);
   const shouldRestoreScroll = React.useRef(false);
+  const preserveStateOnUnmount = React.useRef(false);
 
   useEffect(() => {
     loadPokemonIndex().then(data => {
@@ -171,7 +172,35 @@ export default function Pokedex({ onBack, onSelect }) {
     return () => window.removeEventListener(FAVORITES_EVENT, syncFavorites);
   }, []);
 
-  React.useEffect(() => { setPage(1); }, [deferredSearch, selectedTypes, selectedGeneration, sort, formFilter, pageSize, favoritesOnly]);
+  const previousPageFilters = React.useRef({
+    search: deferredSearch,
+    types: selectedTypes,
+    generation: selectedGeneration,
+    sort,
+    form: formFilter,
+    pageSize,
+    favoritesOnly,
+  });
+  React.useEffect(() => {
+    const previous = previousPageFilters.current;
+    const changed = previous.search !== deferredSearch
+      || previous.types !== selectedTypes
+      || previous.generation !== selectedGeneration
+      || previous.sort !== sort
+      || previous.form !== formFilter
+      || previous.pageSize !== pageSize
+      || previous.favoritesOnly !== favoritesOnly;
+    previousPageFilters.current = {
+      search: deferredSearch,
+      types: selectedTypes,
+      generation: selectedGeneration,
+      sort,
+      form: formFilter,
+      pageSize,
+      favoritesOnly,
+    };
+    if (changed) setPage(1);
+  }, [deferredSearch, selectedTypes, selectedGeneration, sort, formFilter, pageSize, favoritesOnly]);
 
   const filtered = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
@@ -273,13 +302,14 @@ export default function Pokedex({ onBack, onSelect }) {
   // Al cambiar de página se vuelve al principio de la lista: así el control
   // superior es útil y no aparece uno en mitad de un scroll largo.
   React.useEffect(() => {
+    if (loading) return;
     if (firstPageRender.current) {
       firstPageRender.current = false;
       return;
     }
     // Ir al inicio de la página para ver el primer Pokémon
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [safePage]);
+  }, [safePage, loading]);
 
   const activeFilters = selectedTypes.length + (selectedGeneration ? 1 : 0) + (formFilter !== 'all' ? 1 : 0) + (favoritesOnly ? 1 : 0);
   const startIndex = Math.min(range.start, Math.max(0, pageItems.length - 1));
@@ -303,14 +333,16 @@ export default function Pokedex({ onBack, onSelect }) {
       favoritesOnly,
     };
     savePokedexState(currentState.scrollY, currentState);
+    preserveStateOnUnmount.current = Boolean(onSelect);
     if (onSelect) onSelect(pokemon);
   };
 
   // Limpiar estado guardado cuando se cierra la Pokédex completamente
   useEffect(() => {
     return () => {
-      // Solo limpiar si el usuario sale de la Pokédex, no cuando abre un detalle
-      if (!window.location.hash.includes('pokemon')) {
+      // Al abrir una ficha se desmonta la lista, pero su estado debe sobrevivir
+      // para restaurarse al volver.
+      if (!preserveStateOnUnmount.current) {
         clearPokedexState();
       }
     };
@@ -484,7 +516,7 @@ export default function Pokedex({ onBack, onSelect }) {
             </Sheet>
           )}
           {showGenFilter && (
-            <Sheet title="Filtrar por generación" onClose={() => setShowGenFilter(false)}>
+            <Sheet title="Filtrar por generación" onClose={() => setShowGenFilter(false)} wide>
               <GenerationFilter selectedGeneration={selectedGeneration} onSelectGeneration={(g) => { setSelectedGeneration(g); setShowGenFilter(false); }} />
             </Sheet>
           )}

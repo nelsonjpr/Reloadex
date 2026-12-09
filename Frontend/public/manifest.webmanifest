@@ -2,7 +2,7 @@
   "name": "Reloadex · Pokédex de Pokémon Reloaded",
   "short_name": "Reloadex",
   "description": "Pokédex profesional de Pokémon Reloaded. Toda la información del juego: Pokémon, megas, formas, sprites, shiny, gritos, tipos, stats y evoluciones.",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "lang": "es",
   "start_url": "/",
   "scope": "/",

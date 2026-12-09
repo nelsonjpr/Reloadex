@@ -97949,8 +97949,15 @@
       "water"
     ],
     "typesSource": "official-name-matched",
-    "stats": null,
-    "statsSource": "unavailable-new-game-gml",
+    "stats": {
+      "hp": 75,
+      "attack": 150,
+      "defense": 175,
+      "spAttack": 70,
+      "spDefense": 120,
+      "speed": 40
+    },
+    "statsSource": "reloaded-wiki",
     "abilities": [
       {
         "id": 206,
@@ -100493,8 +100500,15 @@
       "water"
     ],
     "typesSource": "official-name-matched",
-    "stats": null,
-    "statsSource": "unavailable-new-game-gml",
+    "stats": {
+      "hp": 68,
+      "attack": 65,
+      "defense": 90,
+      "spAttack": 135,
+      "spDefense": 125,
+      "speed": 92
+    },
+    "statsSource": "reloaded-wiki",
     "abilities": [
       {
         "id": 114,
@@ -100636,8 +100650,15 @@
       "water"
     ],
     "typesSource": "official-name-matched",
-    "stats": null,
-    "statsSource": "unavailable-new-game-gml",
+    "stats": {
+      "hp": 68,
+      "attack": 65,
+      "defense": 90,
+      "spAttack": 135,
+      "spDefense": 125,
+      "speed": 92
+    },
+    "statsSource": "reloaded-wiki",
     "abilities": [
       {
         "id": 114,
@@ -100707,8 +100728,15 @@
       "water"
     ],
     "typesSource": "official-name-matched",
-    "stats": null,
-    "statsSource": "unavailable-new-game-gml",
+    "stats": {
+      "hp": 68,
+      "attack": 65,
+      "defense": 90,
+      "spAttack": 135,
+      "spDefense": 125,
+      "speed": 92
+    },
+    "statsSource": "reloaded-wiki",
     "abilities": [
       {
         "id": 114,

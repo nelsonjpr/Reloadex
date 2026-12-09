@@ -69,8 +69,15 @@ for (const [itemId, name] of Object.entries(raw.items || {})) {
     tutorIndex: null,
   });
 }
-// Prioridad: MO > MT > Tutor > DT. Así «Discos Técnicos» conserva solo los
-// movimientos que no se obtienen también por objeto o tutor.
+// Las máquinas del juego prevalecen sobre los tutores: algunos movimientos
+// aparecen en ambas listas, pero siguen siendo DT si están en Ataque_DT.
+for (const learnset of Object.values(raw.byPokemon || {})) {
+  for (const [moveId] of learnset.dt || []) {
+    if (!sourceByMove.has(moveId)) {
+      sourceByMove.set(moveId, { key: 'DT', label: `DT${moveId}`, itemId: null, tutorIndex: null });
+    }
+  }
+}
 for (const tutor of raw.tutors || []) {
   if (!tutor.moveId || sourceByMove.has(tutor.moveId)) continue;
   sourceByMove.set(tutor.moveId, {
@@ -79,13 +86,6 @@ for (const tutor of raw.tutors || []) {
     itemId: null,
     tutorIndex: tutor.index,
   });
-}
-for (const learnset of Object.values(raw.byPokemon || {})) {
-  for (const [moveId] of learnset.dt || []) {
-    if (!sourceByMove.has(moveId)) {
-      sourceByMove.set(moveId, { key: 'DT', label: `DT${moveId}`, itemId: null, tutorIndex: null });
-    }
-  }
 }
 
 const catalog = raw.moves.map((name, index) => {

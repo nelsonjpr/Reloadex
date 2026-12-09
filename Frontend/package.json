@@ -1,21 +1,23 @@
 {
   "name": "reloadex",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.3.1",
   "reloadex": {
-    "androidVersionCode": 34,
+    "androidVersionCode": 35,
     "releaseNotes": {
       "es": [
-        "Los tipos faltantes ahora se recuperan desde los datos incluidos en la app, sin reemplazar tipos válidos del servidor.",
-        "Al editar estadísticas parcialmente, se conservan las demás estadísticas del Pokémon.",
-        "Corregidos los aprendizajes de DT para reflejar la compatibilidad real del juego.",
-        "Mejoras de estabilidad en la carga de datos y en las actualizaciones."
+        "Corregidas las estadísticas de Mega-Golisopod y las formas Mega de Tatsugiri.",
+        "Revisadas las categorías de los 173 DT: Tambor y Corte no aparecen como DT; Corte Furia, Divide Dolor y Electrotela sí.",
+        "Mejorados el filtro de generaciones y el tamaño de sus sprites en móvil; la Pokédex conserva su posición al volver de una ficha.",
+        "La ventana de actualización permite desplazarse por todas las novedades.",
+        "Los tipos faltantes se recuperan de los datos incluidos y las ediciones parciales de estadísticas conservan los valores restantes."
       ],
       "en": [
-        "Missing Pokémon types are now recovered from data bundled with the app without replacing valid server types.",
-        "Partially editing stats now preserves the Pokémon's other stats.",
-        "Fixed Technical Disc learnsets to match the game's actual compatibility.",
-        "Improved data loading stability and update reliability."
+        "Corrected Mega Golisopod and Mega Tatsugiri form stats.",
+        "Reviewed all 173 Technical Disc categories: Drum and Cut are not discs; Fury Cutter, Pain Split, and Electroweb are.",
+        "Improved the generation filter and sprite size on mobile; the Pokédex now keeps its position when returning from a Pokémon detail.",
+        "The update window now scrolls through all release notes.",
+        "Missing types are recovered from bundled data, and partial stat edits preserve the remaining values."
       ]
     }
   },

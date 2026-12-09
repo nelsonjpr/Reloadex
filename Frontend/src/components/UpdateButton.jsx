@@ -323,7 +323,6 @@ const UpdateButton = ({ onVersion }) => {
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean)
-    .slice(0, 5)
     .join('\n');
 
   let Icon = Check;
@@ -395,14 +394,14 @@ const UpdateButton = ({ onVersion }) => {
             {notes && !isReleaseApkError(result) && !checkError && (
               <div className="mt-4 rounded-2xl bg-[var(--surface-strong)] p-3">
                 <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/40">Cambios</p>
-                <p
+                <div
                   tabIndex={0}
                   role="region"
                   aria-label="Descripción de los cambios"
-                  className="mt-1 max-h-28 overflow-y-auto overscroll-contain pr-2 text-xs leading-relaxed text-white/60 whitespace-pre-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+                  className="mt-1 max-h-36 overflow-y-auto overscroll-contain touch-pan-y pr-2 text-xs leading-relaxed text-white/60 whitespace-pre-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
                 >
                   {notes}
-                </p>
+                </div>
               </div>
             )}
 

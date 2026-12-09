@@ -9,7 +9,10 @@ import {
   readCachedDataset,
   writeCachedDataset,
 } from './datasetCache';
-import { completeMissingPokemonTypes } from './datasetCompletion';
+import {
+  completeCanonicalMoveData as reconcileCanonicalMoveData,
+  completeMissingPokemonTypes,
+} from './datasetCompletion';
 
 /** Lista cerrada de datasets que la app necesita para arrancar. */
 export const DATASET_NAMES = Object.freeze([
@@ -113,6 +116,14 @@ async function completeFormGroups(document, bundledDocuments) {
 
 async function completeDataset(name, document, bundledDocuments) {
   const completedPokemon = await completePokemonData(name, document, bundledDocuments);
+  if (name === 'learnsets' || name === 'moveCatalog') {
+    try {
+      const bundled = bundledDocuments?.get(name) || await readBundledDataset(name);
+      return reconcileCanonicalMoveData(name, completedPokemon, bundled);
+    } catch {
+      return completedPokemon;
+    }
+  }
   if (name === 'faces') return completeFaces(completedPokemon, bundledDocuments);
   if (name === 'formGroups') return completeFormGroups(completedPokemon, bundledDocuments);
   return completedPokemon;
