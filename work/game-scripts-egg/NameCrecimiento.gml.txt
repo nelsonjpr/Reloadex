@@ -1,1 +1,0 @@
-if(argument0=0)return(ex(9868,2170)); if(argument0=1)return(ex(9868,2171)); if(argument0=2)return(ex(9868,2172)); if(argument0=3)return(ex(9868,2173)); if(argument0=4)return(ex(9868,2174)); if(argument0=5)return(ex(9868,2175)); return("-"); 

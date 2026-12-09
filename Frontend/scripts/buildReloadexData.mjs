@@ -358,6 +358,47 @@ const CURATED_GAME_TYPES = new Map([
   ['duneon', { types: ['ground'], source: 'game-dialog-confirmed' }],
 ]);
 
+// Tipos corregidos por ID. El tipo PRIMARIO sale de `TypeAPokemon.gml` (script
+// real del juego, extraído en game-scripts-extra/TypeAPokemon.gml.txt) y los
+// secundarios de las formas, de la wiki oficial de Pokémon Reloaded. Se aplican
+// siempre por ID: buscar por nombre mezclaría las formas con su especie base.
+const CURATED_TYPES_BY_ID = new Map([
+  [498, ['ice', 'ground']], // Onix de Cristal
+  [500, ['unknown']], // Mewthree: el juego sortea el tipo en cada combate
+  [567, ['grass', 'ghost']], [568, ['fire', 'ghost']], [569, ['water', 'ghost']],
+  [570, ['ground', 'ghost']], [571, ['psychic', 'ghost']], // Rotom nuevas formas
+  [701, ['fire']], [702, ['water']], [703, ['grass']], [704, ['electric']],
+  [705, ['rock']], [706, ['fighting']], [707, ['ground']], [708, ['psychic']],
+  [709, ['poison']], [710, ['bug']], [711, ['ice']], [712, ['dark']],
+  [713, ['steel']], [714, ['flying']], [715, ['ghost']], [716, ['dragon']],
+  [717, ['unknown']], [807, ['fairy']], // Arceus (Tabla Prohibida / Tabla Duende)
+  [822, ['rock', 'dragon']], // Dialga Primario
+  [823, ['water']], [824, ['fire']], [825, ['ice']], // Castform
+  [884, ['electric', 'fire']], [885, ['electric', 'water']], [886, ['electric', 'grass']],
+  [888, ['electric', 'ice']], [889, ['electric', 'flying']], // Rotom electrodomésticos
+  [921, ['electric', 'flying']], [922, ['psychic', 'flying']], [923, ['ghost', 'flying']], // Oricorio
+  [998, ['dark', 'normal']], [999, ['dark', 'normal']], // Rattata/Raticate de Alola
+  [1000, ['unknown']], // MissingNo
+  [2016, ['ghost', 'fire']], // Marowak de Alola
+  [2019, ['steel']], [2020, ['water']], [2021, ['bug']], [2022, ['dragon']],
+  [2023, ['electric']], [2024, ['ghost']], [2025, ['fire']], [2026, ['fairy']],
+  [2027, ['ice']], [2028, ['fighting']], [2029, ['grass']], [2030, ['psychic']],
+  [2031, ['rock']], [2032, ['dark']], [2033, ['ground']], [2034, ['poison']],
+  [2035, ['flying']], // Silvally (una entrada por tabla)
+  [2051, ['psychic', 'steel']], [2052, ['psychic', 'ghost']], [2053, ['psychic', 'dragon']], // Necrozma
+  [2126, ['fighting']], // Farfetch'd de Galar
+  [2128, ['ice', 'psychic']], // Mr. Mime de Galar
+  [2227, ['ice', 'fire']], // Darmanitan de Galar (Modo Daruma)
+  [2246, ['ice']], // Snow Snorlax
+  [2247, ['dark', 'fire']], // Black Tyranitar
+  [2248, ['psychic', 'dark']], // Dark Mewtwo
+  [2249, ['unknown']], // Dark Mewthree
+  [2252, ['psychic', 'ice']], [2253, ['psychic', 'ghost']], // Calyrex Jinete Glacial/Espectral
+  [2424, ['steel']], // Sudowoodo Dorado
+  [100398, ['fighting', 'flying']], // Mega Staraptor
+  [102247, ['dark', 'fire']], // Mega Black Tyranitar
+]);
+
 // El backup con línea evolutiva (primeras generaciones) es el único dataset interno
 // que registra METHODS de evolución. Se usa solo como dato heredado, nunca inventado.
 const legacyEvoPath = path.join(SRC_DATA, 'pokemon_backup.js');
@@ -624,6 +665,17 @@ for (const id of [...allIds].sort((a, b) => a - b)) {
   }
   // No se inventa el tipo Normal para las criaturas exclusivas del juego.
   if (!types) types = [];
+
+  // Correcciones por ID: TypeAPokemon.gml es la autoridad del tipo PRIMARIO y
+  // la wiki oficial del juego documenta los secundarios de las formas. Tienen
+  // prioridad sobre la herencia por nombre porque muchas formas (Arceus,
+  // Silvally, Rotom, Castform, regionales) comparten nombre con su especie base
+  // y no deben copiar sus tipos.
+  const curatedById = CURATED_TYPES_BY_ID.get(Number(id));
+  if (curatedById) {
+    types = [...curatedById];
+    typesSource = 'TypeAPokemon.gml+reloaded-wiki';
+  }
 
   // stats: autoridad = tablas del GML del juego, ya calculadas por
   // buildGameBaseStats.mjs. Las fichas heredadas solo se usan si el juego no

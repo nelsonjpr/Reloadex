@@ -33786,10 +33786,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Onix",
     "types": [
-      "rock",
+      "ice",
       "ground"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 85,
@@ -33917,9 +33917,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mewthree",
     "types": [
-      "psychic"
+      "unknown"
     ],
-    "typesSource": "manual-fix",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 116,
       "attack": 120,
@@ -38238,10 +38238,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Rotom",
     "types": [
-      "electric",
+      "grass",
       "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 111,
@@ -38301,10 +38301,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Rotom",
     "types": [
-      "electric",
+      "fire",
       "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 125,
@@ -38364,10 +38364,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Rotom",
     "types": [
-      "electric",
+      "water",
       "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 125,
@@ -38427,10 +38427,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Rotom",
     "types": [
-      "electric",
+      "ground",
       "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 111,
@@ -38490,10 +38490,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Rotom",
     "types": [
-      "electric",
+      "psychic",
       "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 60,
@@ -46711,9 +46711,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "fire"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -46761,9 +46761,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "water"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -46811,9 +46811,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "grass"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -46861,9 +46861,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "electric"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -46911,9 +46911,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "rock"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -46961,9 +46961,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "fighting"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47011,9 +47011,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "ground"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47061,9 +47061,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47111,9 +47111,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "poison"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47161,9 +47161,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "bug"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47211,9 +47211,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47261,9 +47261,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47311,9 +47311,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47361,9 +47361,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47411,9 +47411,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47461,9 +47461,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "dragon"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -47511,9 +47511,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "unknown"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -53225,9 +53225,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Arceus",
     "types": [
-      "normal"
+      "fairy"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 120,
       "attack": 120,
@@ -54160,10 +54160,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Dialga",
     "types": [
-      "steel",
+      "rock",
       "dragon"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 170,
@@ -54215,9 +54215,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Castform",
     "types": [
-      "normal"
+      "water"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 70,
       "attack": 70,
@@ -54265,9 +54265,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Castform",
     "types": [
-      "normal"
+      "fire"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 70,
       "attack": 70,
@@ -54315,9 +54315,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Castform",
     "types": [
-      "normal"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 70,
       "attack": 70,
@@ -57850,9 +57850,9 @@
     "displayName": "Rotom",
     "types": [
       "electric",
-      "ghost"
+      "fire"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 65,
@@ -57901,9 +57901,9 @@
     "displayName": "Rotom",
     "types": [
       "electric",
-      "ghost"
+      "water"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 65,
@@ -57952,9 +57952,9 @@
     "displayName": "Rotom",
     "types": [
       "electric",
-      "ghost"
+      "grass"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 65,
@@ -58054,9 +58054,9 @@
     "displayName": "Rotom",
     "types": [
       "electric",
-      "ghost"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 65,
@@ -58105,9 +58105,9 @@
     "displayName": "Rotom",
     "types": [
       "electric",
-      "ghost"
+      "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 65,
@@ -60167,10 +60167,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Oricorio",
     "types": [
-      "fire",
+      "electric",
       "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 70,
@@ -60218,10 +60218,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Oricorio",
     "types": [
-      "fire",
+      "psychic",
       "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 70,
@@ -60269,10 +60269,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Oricorio",
     "types": [
-      "fire",
+      "ghost",
       "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 70,
@@ -64768,9 +64768,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Rattata",
     "types": [
+      "dark",
       "normal"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 30,
       "attack": 56,
@@ -64836,9 +64837,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Raticate",
     "types": [
+      "dark",
       "normal"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 71,
@@ -64902,10 +64904,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Missigno",
     "types": [
-      "normal",
-      "flying"
+      "unknown"
     ],
-    "typesSource": "manual-fix",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 178,
       "attack": 136,
@@ -65955,10 +65956,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Marowak",
     "types": [
-      "fire",
-      "ghost"
+      "ghost",
+      "fire"
     ],
-    "typesSource": "manual-regional-form-fix",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 60,
       "attack": 80,
@@ -66136,9 +66137,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66186,9 +66187,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "water"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66236,9 +66237,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "bug"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66286,9 +66287,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "dragon"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66336,9 +66337,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "electric"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66386,9 +66387,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66436,9 +66437,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "fire"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66486,9 +66487,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "fairy"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66536,9 +66537,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66586,9 +66587,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "fighting"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66636,9 +66637,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "grass"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66686,9 +66687,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66736,9 +66737,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "rock"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66786,9 +66787,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66836,9 +66837,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "ground"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66886,9 +66887,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "poison"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -66936,9 +66937,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Silvally",
     "types": [
-      "normal"
+      "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 95,
       "attack": 95,
@@ -67898,9 +67899,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Necrozma",
     "types": [
-      "psychic"
+      "psychic",
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 97,
       "attack": 157,
@@ -67952,9 +67954,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Necrozma",
     "types": [
-      "psychic"
+      "psychic",
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 97,
       "attack": 113,
@@ -68002,9 +68005,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Necrozma",
     "types": [
-      "psychic"
+      "psychic",
+      "dragon"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 97,
       "attack": 167,
@@ -72944,10 +72948,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Farfetch'd",
     "types": [
-      "normal",
-      "flying"
+      "fighting"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 52,
       "attack": 95,
@@ -73067,10 +73070,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mr. Mime",
     "types": [
-      "psychic",
-      "fairy"
+      "ice",
+      "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 50,
       "attack": 65,
@@ -78839,9 +78842,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Darmanitan",
     "types": [
+      "ice",
       "fire"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 105,
       "attack": 160,
@@ -79967,9 +79971,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Snorlax",
     "types": [
-      "normal"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 140,
       "attack": 110,
@@ -80052,10 +80056,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Tyranitar",
     "types": [
-      "rock",
-      "dark"
+      "dark",
+      "fire"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 85,
@@ -80140,9 +80144,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mewtwo",
     "types": [
-      "psychic"
+      "psychic",
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 106,
       "attack": 154,
@@ -80228,9 +80233,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mewthree",
     "types": [
-      "psychic"
+      "unknown"
     ],
-    "typesSource": "manual-fix",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 116,
       "attack": 164,
@@ -80383,9 +80388,9 @@
     "displayName": "Calyrex",
     "types": [
       "psychic",
-      "grass"
+      "ice"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 165,
@@ -80434,9 +80439,9 @@
     "displayName": "Calyrex",
     "types": [
       "psychic",
-      "grass"
+      "ghost"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 85,
@@ -91040,9 +91045,9 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Sudowoodo",
     "types": [
-      "rock"
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 70,
       "attack": 100,
@@ -95355,10 +95360,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Staraptor",
     "types": [
-      "normal",
+      "fighting",
       "flying"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 85,
       "attack": 140,
@@ -100190,10 +100195,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Tyranitar",
     "types": [
-      "rock",
-      "dark"
+      "dark",
+      "fire"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 100,
       "attack": 85,

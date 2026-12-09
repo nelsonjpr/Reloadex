@@ -28,6 +28,8 @@ const updateKey = (result) => [
   result?.nativeUpdate ? 'apk' : 'web',
 ].join(':');
 const isReleaseApkError = (result) => ['missing-apk', 'invalid-apk'].includes(result?.reason);
+const isCheckError = (result) => result?.reason === 'error';
+const checkErrorMessage = (result) => `No se pudo comprobar si hay una actualización${result?.error ? ` (${result.error})` : ''}. Comprueba tu conexión y vuelve a intentarlo.`;
 
 // "Actualizar más tarde" vale para toda la sesión de la WebView, aunque la
 // portada se desmonte al navegar a otra vista.
@@ -102,6 +104,13 @@ const UpdateButton = ({ onVersion }) => {
       const downloadIsNewer = Number(savedDownload?.targetVersion) > Number(nativeInfo?.versionCode || 0);
       const hasReadyDownload = savedDownload?.status === 'complete' && downloadIsNewer;
       const resumeDownload = hasActiveDownload && downloadIsNewer;
+      if (isCheckError(result)) {
+        // Un fallo de red/API no significa que la app esté al día.
+        setState('error');
+        setMessage(checkErrorMessage(result));
+        setModal('prompt');
+        return;
+      }
       setState(resumeDownload ? 'downloading' : hasReadyDownload ? 'ready' : result.available ? 'available' : 'uptodate');
       if (openSavedDownload) {
         if (resumeDownload || hasReadyDownload) setModal('progress');
@@ -171,15 +180,24 @@ const UpdateButton = ({ onVersion }) => {
       setModal('prompt');
       return;
     }
+    if (isCheckError(result)) {
+      setState('error');
+      setMessage(checkErrorMessage(result));
+      setModal('prompt');
+      return;
+    }
     setState(result.available ? 'available' : 'uptodate');
     if (result.available) {
       writeDismissed('');
       setModal('prompt');
+    } else {
+      setModal(null);
     }
   };
 
   const dismissPrompt = () => {
-    writeDismissed(updateKey(resultRef.current));
+    // Un error de comprobación no se guarda como "actualización descartada".
+    if (!isCheckError(resultRef.current)) writeDismissed(updateKey(resultRef.current));
     setModal(null);
   };
 
@@ -209,6 +227,10 @@ const UpdateButton = ({ onVersion }) => {
       return;
     }
     if (state === 'uptodate') {
+      await recheck();
+      return;
+    }
+    if (state === 'error' && isCheckError(resultRef.current)) {
       await recheck();
       return;
     }
@@ -307,6 +329,7 @@ const UpdateButton = ({ onVersion }) => {
   let Icon = Check;
   if (state === 'checking' || state === 'working') Icon = RefreshCw;
   else if (state === 'available' || state === 'error') Icon = Download;
+  const checkError = isCheckError(result);
 
   return (
     <>
@@ -347,11 +370,12 @@ const UpdateButton = ({ onVersion }) => {
               </div>
               <div>
                 <h2 className="text-base font-semibold text-white">
-                  {result.reason === 'missing-apk' ? 'Falta la APK del release' : result.reason === 'invalid-apk' ? 'APK incompleta o inconsistente' : 'Actualización disponible'}
+                  {checkError ? 'No se pudo comprobar la actualización' : result.reason === 'missing-apk' ? 'Falta la APK del release' : result.reason === 'invalid-apk' ? 'APK incompleta o inconsistente' : 'Actualización disponible'}
                 </h2>
                 <p className="mt-0.5 text-xs text-white/50">
-                  v{result.versionName || 'nueva'}
-                  {info?.versionName ? ` · instalada v${info.versionName}` : ''}
+                  {checkError
+                    ? (info?.versionName ? `instalada v${info.versionName}` : 'Sin conexión con el servidor de actualizaciones')
+                    : `v${result.versionName || 'nueva'}${info?.versionName ? ` · instalada v${info.versionName}` : ''}`}
                 </p>
               </div>
             </div>
@@ -362,7 +386,13 @@ const UpdateButton = ({ onVersion }) => {
               </p>
             )}
 
-            {notes && !isReleaseApkError(result) && (
+            {checkError && (
+              <p className="mt-4 rounded-2xl border border-amber-300/20 bg-amber-300/[0.07] p-3 text-xs leading-relaxed text-amber-100/90">
+                {message}
+              </p>
+            )}
+
+            {notes && !isReleaseApkError(result) && !checkError && (
               <div className="mt-4 rounded-2xl bg-[var(--surface-strong)] p-3">
                 <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/40">Cambios</p>
                 <p
@@ -382,14 +412,14 @@ const UpdateButton = ({ onVersion }) => {
                 onClick={startUpdate}
                 className="rounded-2xl bg-sky-400 px-4 py-2.5 text-sm font-bold text-[#04101f] transition-colors hover:bg-sky-300"
               >
-                {isReleaseApkError(result) ? 'Volver a comprobar' : 'Actualizar ahora'}
+                {checkError ? 'Volver a comprobar' : isReleaseApkError(result) ? 'Volver a comprobar' : 'Actualizar ahora'}
               </button>
               <button
                 type="button"
                 onClick={dismissPrompt}
                 className="rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/75 transition-colors hover:bg-white/10"
               >
-                {isReleaseApkError(result) ? 'Cerrar' : 'Actualizar más tarde'}
+                {checkError || isReleaseApkError(result) ? 'Cerrar' : 'Actualizar más tarde'}
               </button>
             </div>
           </div>

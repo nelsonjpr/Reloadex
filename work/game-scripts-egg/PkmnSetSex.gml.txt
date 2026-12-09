@@ -1,1 +1,0 @@
-return ex(8970,argument0,ceil(random(100))); 

@@ -7,15 +7,15 @@
     "releaseNotes": {
       "es": [
         "La Pokédex ahora mantiene tu posición de scroll al volver desde el detalle de un Pokémon.",
-        "Corregidos los tipos de 53 formas regionales (Alola, Galar, Hisui, Paldea) que estaban incorrectos.",
-        "Corregidos 3 Pokémon que tenían tipo 'unknown' (Mewthree y MissingNo).",
+        "Corregidos los tipos de más de 70 Pokémon y formas especiales (Arceus, Silvally, Rotom, Castform, Oricorio, Alola, Galar, Calyrex y megas).",
+        "Mewthree, Dark Mewthree, MissingNo y Arceus Desconocido usan el tipo 'desconocido' del juego.",
         "Mejora de experiencia: al navegar entre Pokémon, ya no pierdes tu lugar en la lista.",
         "Se preservan todos los filtros activos (tipo, generación, búsqueda, ordenamiento) al volver atrás."
       ],
       "en": [
         "Pokédex now maintains your scroll position when returning from a Pokémon detail view.",
-        "Fixed types for 53 regional forms (Alola, Galar, Hisui, Paldea) that were incorrect.",
-        "Fixed 3 Pokémon that had 'unknown' type (Mewthree and MissingNo).",
+        "Fixed types for more than 70 Pokémon and special forms (Arceus, Silvally, Rotom, Castform, Oricorio, Alola, Galar, Calyrex and megas).",
+        "Mewthree, Dark Mewthree, MissingNo and Unknown Arceus use the game's 'unknown' type.",
         "Better experience: when navigating between Pokémon, you no longer lose your place in the list.",
         "All active filters (type, generation, search, sorting) are preserved when going back."
       ]

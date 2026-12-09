@@ -1,1 +1,0 @@
-if(instance_exists((17))){if((17).TURNOS=true)exit;} LastObjX=(-1); LastObjY=(-1); objetivo=noone; if(instance_exists((0))){ speed=vel; direction=random(360); ex(9373,direction); ex(9407,mira);} 

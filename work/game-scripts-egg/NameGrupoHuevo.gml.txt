@@ -1,1 +1,0 @@
-if(argument0>=1 && argument0<=16)return(ex(9868,2143+argument0)); return "-"; 

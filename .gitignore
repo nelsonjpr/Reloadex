@@ -35,6 +35,10 @@ Frontend/android/local.properties
 .gradle/
 .idea/
 
+# Artefactos generados / material de trabajo
+/work/
+Frontend/update-manifest.json
+
 # Sistema
 .DS_Store
 Thumbs.db

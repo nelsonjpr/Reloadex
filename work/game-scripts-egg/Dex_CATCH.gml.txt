@@ -1,1 +1,0 @@
-ex(6930,argument0); if(instance_exists((1078)))exit; ex(6916,argument0);ex(6923,argument0); if(argument0>200000)argument0-=200000; if(argument0>100000)argument0-=100000; if(ex(7521,argument0))argument0-=1000; ex(6933,argument0); global.pkdexC[ex(7788,argument0)]=true; 
