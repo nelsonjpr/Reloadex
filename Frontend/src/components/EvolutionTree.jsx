@@ -130,6 +130,12 @@ const displayMethod = (method) => String(method || 'Evolución')
   .replace(/\s+/g, ' ')
   .trim();
 
+const compactMethod = (method) => {
+  const label = displayMethod(method);
+  const level = label.match(/(?:nivel|nv\.?)\s*[:.]?\s*(\d+)/i);
+  return level ? `Nv. ${level[1]}` : label;
+};
+
 function eeveeGroupFor(method) {
   const m = String(method || '').toLowerCase();
   if (/piedra/.test(m)) return { key: 'piedras', title: 'Piedras evolutivas', icon: Gem };
@@ -385,6 +391,18 @@ export default function EvolutionTree({ pokemon, prevEvolution, onNavigate }) {
   const scroller = useRef(null);
   const scrollFrame = useRef(0);
   const memoryKey = `${line.rootId}:${activeId}`;
+  const compactChain = useMemo(() => {
+    const chain = [line.root];
+    let cursor = line.root;
+    while (chain.length < 4) {
+      const children = childMap.get(cursor.id) || [];
+      if (children.length === 0) return chain.length <= 3 ? chain : null;
+      if (children.length !== 1) return null;
+      cursor = children[0];
+      chain.push(cursor);
+    }
+    return chain.length <= 3 ? chain : null;
+  }, [childMap, line.root]);
 
   useEffect(() => {
     const el = scroller.current;
@@ -419,25 +437,73 @@ export default function EvolutionTree({ pokemon, prevEvolution, onNavigate }) {
   }, [memoryKey]);
 
   return (
-    <section className="app-card rounded-[20px] p-5 sm:p-6">
-      <div className="mb-4 flex items-center gap-2.5">
+    <section className="app-card rounded-[20px] p-3.5 sm:p-6">
+      <div className="mb-3 flex items-center gap-2 sm:mb-4 sm:gap-2.5">
         <span
-          className="flex h-9 w-9 items-center justify-center rounded-2xl ring-1 ring-white/10"
+          className="flex h-8 w-8 items-center justify-center rounded-xl ring-1 ring-white/10 sm:h-9 sm:w-9 sm:rounded-2xl"
           style={{ background: `${line.root.color}1f`, color: line.root.color }}
         >
-          <GitBranch size={18} />
+          <GitBranch size={16} />
         </span>
         <h3 className="text-base font-semibold tracking-[-0.03em] text-white">Línea evolutiva</h3>
       </div>
 
       <div
         ref={scroller}
-        className="evolution-grid max-h-[min(60vh,480px)] overflow-auto pb-2"
+        className="evolution-grid max-h-[min(60vh,480px)] overflow-auto pb-1"
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
-        <div className="relative mx-auto flex w-max items-center gap-3 px-1 py-2">
-          <BranchNode node={line.root} childMap={childMap} onNavigate={onNavigate} />
-        </div>
+        {compactChain ? (
+          <div className="mx-auto max-w-[420px] px-1 py-1">
+            <div className="grid items-center gap-x-1" style={{ gridTemplateColumns: compactChain.map((_, index) => index < compactChain.length - 1 ? 'minmax(0, 1fr) 48px' : 'minmax(0, 1fr)').join(' ') }}>
+              {compactChain.map((node, index) => (
+                <React.Fragment key={node.id}>
+                  <div className="flex min-w-0 flex-col items-center text-center" data-active={node.active ? 'true' : 'false'}>
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.94 }}
+                      onClick={() => onNavigate(node.id)}
+                      title={`${node.name} · ${formatId(node.id)}`}
+                      aria-label={`Ver ${node.name}`}
+                      className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--surface-strong)] sm:h-[68px] sm:w-[68px]"
+                      style={{
+                        border: `2px solid ${node.active ? 'var(--crimson)' : node.color}`,
+                        boxShadow: '0 8px 18px -12px rgba(0, 0, 0, 0.6)',
+                      }}
+                    >
+                      <Sprite id={node.id} name={node.name} className="h-full w-full scale-[1.14] transform-gpu" />
+                    </motion.button>
+                    <span className="mt-1.5 w-full truncate text-[10px] font-semibold leading-tight text-white sm:text-xs">{node.name}</span>
+                    <span className="mt-0.5 font-mono text-[8px] font-bold text-white/45">{formatId(node.id)}</span>
+                  </div>
+                  {index < compactChain.length - 1 && (
+                    <span
+                      className="relative flex h-14 min-w-0 items-center justify-center text-white/55 sm:h-[68px]"
+                      title={displayMethod(compactChain[index + 1].method)}
+                      aria-label={`Método de evolución: ${displayMethod(compactChain[index + 1].method)}`}
+                    >
+                      <span
+                        className="absolute left-0 right-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full"
+                        style={{ background: `${compactChain[index + 1].color}99` }}
+                      />
+                      <ChevronRight size={14} className="absolute right-0 top-1/2 z-10 -translate-y-1/2 bg-[var(--surface)]" style={{ color: compactChain[index + 1].color }} />
+                      <span
+                        className="pill relative z-10 max-w-full truncate border px-1 py-0.5 text-[8px] font-bold leading-none text-white/90"
+                        style={{ background: 'var(--surface-strong)', borderColor: `${compactChain[index + 1].color}99` }}
+                      >
+                        {compactMethod(compactChain[index + 1].method)}
+                      </span>
+                    </span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="relative mx-auto flex w-max items-center gap-3 px-1 py-2">
+            <BranchNode node={line.root} childMap={childMap} onNavigate={onNavigate} />
+          </div>
+        )}
       </div>
     </section>
   );

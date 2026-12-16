@@ -23,6 +23,7 @@ const MovesView = lazy(() => import('./components/MovesView'));
 const AbilitiesView = lazy(() => import('./components/AbilitiesView'));
 const LegendariesView = lazy(() => import('./components/LegendariesView'));
 const ObjectLocationsView = lazy(() => import('./components/ObjectLocationsView'));
+const ZygardeCellsView = lazy(() => import('./components/ZygardeCellsView'));
 const QuestsView = lazy(() => import('./components/QuestsView'));
 const GuiaView = lazy(() => import('./components/GuiaView'));
 const TeamBuilder = lazy(() => import('./components/TeamBuilder')
@@ -37,7 +38,7 @@ const PuzzlesView = lazy(() => import('./components/PuzzlesView'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 const AdminView = lazy(() => import('./components/AdminView'));
 
-const VIEWS = ['home', 'more', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'zones', 'legendaries', 'objetos', 'misiones', 'puzzles', 'caras', 'comparador', 'typechart', 'tops', 'admin'];
+const VIEWS = ['home', 'more', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'zones', 'legendaries', 'objetos', 'zygarde', 'misiones', 'puzzles', 'caras', 'comparador', 'typechart', 'tops', 'admin'];
 
 // Paleta de comandos: atajo para abrir cualquier vista escribiendo su nombre.
 const COMMANDS = [
@@ -56,6 +57,7 @@ const COMMANDS = [
     aliases: ['puzzles', 'puzzle', 'examenes', 'exámenes', 'examen', 'universidad', 'respuestas', 'cuestionario'],
   },
   { id: 'objetos', text: 'objetos', label: 'Localización de objetos', description: 'Objetos y sus rutas', aliases: ['objetos', 'items'] },
+  { id: 'zygarde', text: 'células zygarde', label: 'Células de Zygarde', description: 'Ubicaciones de las 166 células', aliases: ['zygarde', 'celulas de zygarde', 'células de zygarde'] },
   {
     id: 'zones', text: 'zonas', label: 'Zonas y rutas',
     description: 'Pokémon capturables por lugar',
@@ -461,7 +463,9 @@ function App() {
   } else if (currentView === 'legendaries') {
     content = <LegendariesView onBack={handleBack} />;
   } else if (currentView === 'objetos') {
-    content = <ObjectLocationsView onBack={handleBack} />;
+    content = <ObjectLocationsView onBack={handleBack} onOpenPokemon={handleEvolutionNavigate} onNavigate={navigate} />;
+  } else if (currentView === 'zygarde') {
+    content = <ZygardeCellsView onBack={handleBack} />;
   } else if (currentView === 'misiones') {
     content = (
       <QuestsView

@@ -62,11 +62,12 @@ const GAME_LIFE_FIELDS = ['eggGroups', 'eggSteps', 'growthRate', 'captureRate'];
 // Una copia remota/caché anterior puede no tener stats del juego o tipos.
 // El snapshot incluido en la app completa solo esos campos si faltan.
 async function completePokemonData(name, document, bundledDocuments) {
-  if (name !== 'reloadex' || !Array.isArray(document)) return document;
+  if (!['reloadex', 'pokemonIndex'].includes(name) || !Array.isArray(document)) return document;
   try {
     const bundled = bundledDocuments?.get(name) || await readBundledDataset(name);
     const byId = new Map(bundled.map((row) => [String(row.id), row]));
     const withTypes = completeMissingPokemonTypes(document, bundled);
+    if (name === 'pokemonIndex') return withTypes;
     return withTypes.map((row) => {
       const source = byId.get(String(row.id));
       if (!source) return row;

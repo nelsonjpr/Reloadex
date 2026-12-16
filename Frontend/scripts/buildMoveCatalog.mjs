@@ -34,12 +34,13 @@ const parseReturns = (src, pattern = /if\(argument0=(\d+)\)return\((\d+)\);?/g) 
 
 // Tipos internos del GML de Reloaded, confirmados contra TypeAPokemon y
 // TheoricTypeAttack. Se usan las claves internas de la app; la UI muestra los
-// nombres españoles exactos. El tipo 19 no es jugable y se omite.
+// nombres españoles exactos. Reloaded usa el tipo 19 (desconocido) para
+// movimientos especiales como Forcejeo, así que se conserva como `unknown`.
 const TYPES = {
   1: 'normal', 2: 'fire', 3: 'water', 4: 'grass', 5: 'electric',
   6: 'rock', 7: 'fighting', 8: 'ground', 9: 'psychic', 10: 'poison',
   11: 'bug', 12: 'ice', 13: 'dark', 14: 'steel', 15: 'flying',
-  16: 'ghost', 17: 'dragon', 18: 'fairy',
+  16: 'ghost', 17: 'dragon', 18: 'fairy', 19: 'unknown',
 };
 
 const raw = JSON.parse(fs.readFileSync(RAW, 'utf8'));

@@ -12,6 +12,7 @@ const MAIN_ITEMS = [
   { id: 'moves', title: 'Movimientos', icon: Zap },
   { id: 'abilities', title: 'Habilidades', icon: Sparkles },
   { id: 'objetos', title: 'Objetos', icon: MapPin },
+  { id: 'zygarde', title: 'Células Zygarde', icon: Map },
   { id: 'team', title: 'Equipo', icon: Users },
   { id: 'comparador', title: 'Comparador', icon: Swords },
 ];

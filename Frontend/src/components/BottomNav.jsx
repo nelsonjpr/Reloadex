@@ -22,6 +22,7 @@ const BottomNav = ({ currentView, onTab }) => {
             className={`rx-nav-item${active ? ' rx-nav-item--active' : ''}`}
             onClick={() => onTab(id)}
             aria-current={active ? 'page' : undefined}
+            aria-label={label}
           >
             <span className="rx-nav-icon"><Icon size={20} strokeWidth={active ? 2.2 : 1.8} /></span>
             <span>{label}</span>

@@ -21,7 +21,10 @@ const read = (name) => fs.readFileSync(path.join(SCRIPTS, `${name}.gml.txt`), 'u
 
 const parseReturns = (src) => {
   const table = {};
-  for (const match of src.matchAll(/if\(argument0=(\d+)\)return\(?(-?\d+)\)?;/g)) {
+  // El GML es inconsistente con el terminador: algunas entradas acaban en `;`
+  // y otras enlazan el siguiente `if` inmediatamente. Admitimos ambos formatos
+  // para no perder costes válidos en mitad de la tabla.
+  for (const match of src.matchAll(/if\(argument0=(\d+)\)return\(?(-?\d+)\)?;?/g)) {
     table[match[1]] = Number(match[2]);
   }
   return table;

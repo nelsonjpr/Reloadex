@@ -1,6 +1,11 @@
 export function completeMissingPokemonTypes(document, bundledDocument) {
   if (!Array.isArray(document) || !Array.isArray(bundledDocument)) return document;
 
+  // Correcciones verificadas localmente para formas personalizadas. La API o
+  // una caché anterior pueden traer tipos no corregidos; para estos IDs exactos
+  // prevalece el snapshot incluido en la app, sin modificar Supabase.
+  const canonicalTypeIds = new Set(['495', '100495', '821']);
+
   const bundledTypesById = new Map(
     bundledDocument
       .filter((pokemon) => pokemon && Array.isArray(pokemon.types) && pokemon.types.length > 0)
@@ -9,10 +14,13 @@ export function completeMissingPokemonTypes(document, bundledDocument) {
 
   return document.map((pokemon) => {
     if (!pokemon || typeof pokemon !== 'object') return pokemon;
+    const canonicalTypes = bundledTypesById.get(String(pokemon.id));
+    if (canonicalTypeIds.has(String(pokemon.id)) && canonicalTypes) {
+      return { ...pokemon, types: [...canonicalTypes] };
+    }
     if (Array.isArray(pokemon.types) && pokemon.types.length > 0) return pokemon;
 
-    const types = bundledTypesById.get(String(pokemon.id));
-    return types ? { ...pokemon, types: [...types] } : pokemon;
+    return canonicalTypes ? { ...pokemon, types: [...canonicalTypes] } : pokemon;
   });
 }
 

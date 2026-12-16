@@ -9,7 +9,10 @@ import { decodeFile } from './decodeReloaded.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SCRIPTS = path.join(HERE, 'game-scripts');
-const GAME_TEXT = 'D:/Juegos/Reloaded/data/text';
+const GAME_TEXT = process.env.RELOADEX_GAME_TEXT
+  || (process.env.RELOADEX_GAME_DATA
+    ? path.join(process.env.RELOADEX_GAME_DATA, 'text')
+    : 'D:/Juegos/Reloaded/data/text');
 const MENU = decodeFile(`${GAME_TEXT}/es/txt_menu.dll`);
 const ITEMS = decodeFile(`${GAME_TEXT}/es/txt_obj.dll`);
 

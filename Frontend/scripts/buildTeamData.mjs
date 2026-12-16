@@ -13,7 +13,7 @@ const all = Array.isArray(source) ? source : (source.pokemon || source.data || [
 
 const pokemon = all.map((p) => {
   const id = Number(p.id);
-  const stats = gameStats[id] || p.stats || {};
+  const stats = p.stats || gameStats[id] || {};
   return {
     id,
     name: String(p.name || ''),
@@ -27,7 +27,7 @@ const pokemon = all.map((p) => {
       spDefense: Number(stats.spDefense) || 0,
       speed: Number(stats.speed) || 0,
     },
-    statsSource: gameStats[id] ? 'game-gml' : 'reloadex-json',
+    statsSource: p.statsSource || (gameStats[id] ? 'game-gml' : 'reloadex-json'),
     abilities: (Array.isArray(p.abilities) ? p.abilities : [])
       .map((a) => ({
         name: String(a?.name || ''),

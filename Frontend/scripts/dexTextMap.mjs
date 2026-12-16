@@ -14,7 +14,10 @@ import { decodeFile } from './decodeReloaded.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SCRIPT_DIR = path.join(HERE, 'game-scripts');
-const TEXT_DIR = 'D:/Juegos/Reloaded/data/text';
+const TEXT_DIR = process.env.RELOADEX_GAME_TEXT
+  || (process.env.RELOADEX_GAME_DATA
+    ? path.join(process.env.RELOADEX_GAME_DATA, 'text')
+    : 'D:/Juegos/Reloaded/data/text');
 
 const readScript = (name) => fs.readFileSync(path.join(SCRIPT_DIR, `${name}.gml.txt`), 'utf8');
 const normalSrc = readScript('GetOrdenDex');

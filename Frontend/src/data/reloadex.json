@@ -1879,7 +1879,8 @@
     "source": "reloaded-game-text",
     "megaEvolutions": [
       100026,
-      150026
+      150026,
+      200026
     ],
     "variants": [
       {
@@ -1898,15 +1899,15 @@
       },
       {
         "id": 150026,
-        "name": "Mega Raichu A",
+        "name": "Mega Raichu X",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       },
       {
         "id": 200026,
-        "name": "Mega Raichu X",
-        "form": "forme",
+        "name": "Mega Raichu Y",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -10666,7 +10667,8 @@
     },
     "source": "reloaded-game-text",
     "megaEvolutions": [
-      100150
+      100150,
+      200150
     ],
     "variants": [
       {
@@ -10686,7 +10688,7 @@
       {
         "id": 200150,
         "name": "Mega Mewtwo Y",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -24661,10 +24663,10 @@
       },
       {
         "id": 100358,
-        "name": "Mega Chimecho",
+        "name": "Mega Chimeco",
         "form": "mega",
         "label": "Mega evolución",
-        "method": null
+        "method": "Mega evolución"
       }
     ]
   },
@@ -24741,7 +24743,8 @@
     },
     "source": "reloaded-game-text",
     "megaEvolutions": [
-      100359
+      100359,
+      200359
     ],
     "variants": [
       {
@@ -24761,7 +24764,7 @@
       {
         "id": 200359,
         "name": "Mega Absol Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -30382,7 +30385,8 @@
     },
     "source": "reloaded-game-text",
     "megaEvolutions": [
-      100445
+      100445,
+      200445
     ],
     "variants": [
       {
@@ -30402,7 +30406,7 @@
       {
         "id": 200445,
         "name": "Mega Garchomp Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -30627,7 +30631,8 @@
     },
     "source": "reloaded-game-text",
     "megaEvolutions": [
-      100448
+      100448,
+      200448
     ],
     "variants": [
       {
@@ -30647,7 +30652,7 @@
       {
         "id": 200448,
         "name": "Mega Lucario Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -33572,7 +33577,8 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Pikablue",
     "types": [
-      "electric"
+      "electric",
+      "dark"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -54106,7 +54112,7 @@
     "displayName": "Lugia",
     "types": [
       "psychic",
-      "flying"
+      "dark"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -65003,12 +65009,12 @@
         "id": 2001,
         "name": "Raichu",
         "form": "forme",
-        "label": "Forma",
-        "method": null
+        "label": "Forma Alola",
+        "method": "Forma Alola"
       },
       {
         "id": 102001,
-        "name": "Mega Raichu Z",
+        "name": "Mega Raichu A",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
@@ -80052,9 +80058,9 @@
   },
   {
     "id": 2247,
-    "name": "Tyranitar",
-    "nameSource": "reloaded-game-text",
-    "displayName": "Tyranitar",
+    "name": "Black Tyranitar",
+    "nameSource": "reloaded-wiki",
+    "displayName": "Black Tyranitar",
     "types": [
       "dark",
       "fire"
@@ -80104,8 +80110,8 @@
     "weight": 131,
     "species": "Coraza Oscura",
     "description": "Los Black Tyranitar antiguamente poblaban las zonas volcánicas de la Región Star, pero en la actualidad es prácticamente imposible de encontrar en estado salvaje. Debido a su gran capacidad destructiva, conviene mantenerlos alejados de la civilización.",
-    "generation": "Gen II",
-    "region": "Johto",
+    "generation": "Gen Star",
+    "region": "Región Star",
     "form": "forme",
     "baseForm": null,
     "formLabel": null,
@@ -80117,21 +80123,21 @@
       "cry": true,
       "cryFile": "2247.mp3"
     },
-    "source": "reloaded-game-text",
+    "source": "merged",
     "megaEvolutions": [
       102247
     ],
     "variants": [
       {
         "id": 2247,
-        "name": "Tyranitar",
+        "name": "Black Tyranitar",
         "form": "forme",
         "label": "Forma",
         "method": null
       },
       {
         "id": 102247,
-        "name": "Mega Tyranitar",
+        "name": "Mega Black Tyranitar",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
@@ -80140,9 +80146,9 @@
   },
   {
     "id": 2248,
-    "name": "Mewtwo",
-    "nameSource": "reloaded-game-text",
-    "displayName": "Mewtwo",
+    "name": "Dark Mewtwo",
+    "nameSource": "reloaded-wiki",
+    "displayName": "Dark Mewtwo",
     "types": [
       "psychic",
       "dark"
@@ -80171,13 +80177,13 @@
         "hidden": true
       }
     ],
-    "abilitiesSource": "game-script-name",
+    "abilitiesSource": "dataset-cache",
     "moves": [],
     "prevEvolution": null,
     "evolutions": [
       {
         "id": 2249,
-        "name": "Mewthree",
+        "name": "Dark Mewthree",
         "method": "Nv: 80 Junto a Partícula Vital"
       }
     ],
@@ -80186,8 +80192,8 @@
     "weight": 122,
     "species": "Diabólico",
     "description": "Se cree que este Pokémon fue creado paralelamente al Mewtwo original. Partiendo del genoma de Mew incompleto, se rellenaron los huecos con el de diferentes Pokémon oscuros y también con los genes de la criatura más cruel de este mundo: El ser humano.",
-    "generation": "Gen I",
-    "region": "Kanto",
+    "generation": "Gen Star",
+    "region": "Región Star",
     "form": "forme",
     "baseForm": null,
     "formLabel": null,
@@ -80199,29 +80205,30 @@
       "cry": true,
       "cryFile": "2248.mp3"
     },
-    "source": "reloaded-game-text",
+    "source": "merged",
     "megaEvolutions": [
-      102248
+      102248,
+      202248
     ],
     "variants": [
       {
         "id": 2248,
-        "name": "Mewtwo",
+        "name": "Dark Mewtwo",
         "form": "forme",
         "label": "Forma",
         "method": null
       },
       {
         "id": 102248,
-        "name": "Mega Mewtwo X",
+        "name": "Mega Dark Mewtwo X",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       },
       {
         "id": 202248,
-        "name": "Mega Mewtwo Y",
-        "form": "forme",
+        "name": "Mega Dark Mewtwo Y",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -80229,9 +80236,9 @@
   },
   {
     "id": 2249,
-    "name": "Mewthree",
-    "nameSource": "reloaded-game-text",
-    "displayName": "Mewthree",
+    "name": "Dark Mewthree",
+    "nameSource": "reloaded-wiki",
+    "displayName": "Dark Mewthree",
     "types": [
       "unknown"
     ],
@@ -80253,11 +80260,11 @@
         "hidden": false
       }
     ],
-    "abilitiesSource": "game-script-name",
+    "abilitiesSource": "dataset-cache",
     "moves": [],
     "prevEvolution": {
       "id": 2248,
-      "name": "Mewtwo",
+      "name": "Dark Mewtwo",
       "method": "Nv: 80 Junto a Partícula Vital"
     },
     "evolutions": [],
@@ -80266,8 +80273,8 @@
     "weight": 222,
     "species": "Quimera Diabólica",
     "description": "Al evolucionar, desarrolló su gen malvado a límites extremos. Se alimenta del dolor y sufrimiento de otros seres vivos; realmente no lo necesita para vivir, lo hace por puro placer. Este Pokémon no fue creado por Arceus, al igual que Mewtwo.",
-    "generation": "Gen V",
-    "region": "Teselia",
+    "generation": "Gen Star",
+    "region": "Región Star",
     "form": "forme",
     "baseForm": null,
     "formLabel": null,
@@ -80279,7 +80286,7 @@
       "cry": true,
       "cryFile": "2249.mp3"
     },
-    "source": "reloaded-game-text"
+    "source": "merged"
   },
   {
     "id": 2250,
@@ -91283,7 +91290,7 @@
     "displayName": "Mega Charizard X",
     "types": [
       "fire",
-      "flying"
+      "dragon"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -91458,7 +91465,7 @@
       "spDefense": 80,
       "speed": 70
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 14,
@@ -91679,7 +91686,7 @@
       "spDefense": 50,
       "speed": 90
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 9,
@@ -91745,9 +91752,10 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Raichu Z",
     "types": [
-      "electric"
+      "electric",
+      "fighting"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 60,
       "attack": 150,
@@ -91810,15 +91818,15 @@
       },
       {
         "id": 150026,
-        "name": "Mega Raichu A",
+        "name": "Mega Raichu X",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       },
       {
         "id": 200026,
-        "name": "Mega Raichu X",
-        "form": "forme",
+        "name": "Mega Raichu Y",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -91912,7 +91920,7 @@
       "spDefense": 40,
       "speed": 90
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 53,
@@ -92066,7 +92074,7 @@
       "spDefense": 85,
       "speed": 55
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 62,
@@ -92372,7 +92380,7 @@
       "spDefense": 50,
       "speed": 75
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 52,
@@ -92587,7 +92595,8 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Pinsir",
     "types": [
-      "bug"
+      "bug",
+      "flying"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -92659,7 +92668,7 @@
     "displayName": "Mega Gyarados",
     "types": [
       "water",
-      "flying"
+      "dark"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -92742,7 +92751,7 @@
       "spDefense": 95,
       "speed": 60
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 11,
@@ -92825,7 +92834,7 @@
       "spDefense": 65,
       "speed": 55
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 50,
@@ -92980,7 +92989,7 @@
       "spDefense": 110,
       "speed": 30
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 17,
@@ -93124,7 +93133,8 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Mewtwo X",
     "types": [
-      "psychic"
+      "psychic",
+      "fighting"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -93190,7 +93200,7 @@
       {
         "id": 200150,
         "name": "Mega Mewtwo Y",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -93344,7 +93354,8 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Ampharos",
     "types": [
-      "electric"
+      "electric",
+      "dragon"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -93847,7 +93858,8 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Sceptile",
     "types": [
-      "grass"
+      "grass",
+      "dragon"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -94278,8 +94290,7 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Aggron",
     "types": [
-      "steel",
-      "rock"
+      "steel"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -94638,7 +94649,7 @@
     "displayName": "Mega Altaria",
     "types": [
       "dragon",
-      "flying"
+      "fairy"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -94776,13 +94787,13 @@
   },
   {
     "id": 100358,
-    "name": "Mega Chimecho",
-    "nameSource": "official-base",
-    "displayName": "Mega Chimecho",
+    "name": "Mega Chimeco",
+    "nameSource": "reloaded-game-text",
+    "displayName": "Mega Chimeco",
     "types": [
       "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 50,
@@ -94826,7 +94837,7 @@
       "cry": true,
       "cryFile": "100358.mp3"
     },
-    "source": "merged",
+    "source": "reloaded-game-text",
     "baseFormName": "Chimecho",
     "variants": [
       {
@@ -94838,10 +94849,10 @@
       },
       {
         "id": 100358,
-        "name": "Mega Chimecho",
+        "name": "Mega Chimeco",
         "form": "mega",
         "label": "Mega evolución",
-        "method": null
+        "method": "Mega evolución"
       }
     ]
   },
@@ -94917,7 +94928,7 @@
       {
         "id": 200359,
         "name": "Mega Absol Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -95432,7 +95443,8 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Lopunny",
     "types": [
-      "normal"
+      "normal",
+      "fighting"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -95570,7 +95582,7 @@
       {
         "id": 200445,
         "name": "Mega Garchomp Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -95649,7 +95661,7 @@
       {
         "id": 200448,
         "name": "Mega Lucario Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -96032,7 +96044,8 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Pikablue",
     "types": [
-      "electric"
+      "electric",
+      "dark"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -96402,7 +96415,7 @@
       "spDefense": 82,
       "speed": 75
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 1,
@@ -96546,7 +96559,8 @@
     "nameSource": "reloaded-game-text",
     "displayName": "Mega Audino",
     "types": [
-      "normal"
+      "normal",
+      "fairy"
     ],
     "typesSource": "official-name-matched",
     "stats": {
@@ -97491,7 +97505,7 @@
       "spDefense": 80,
       "speed": 90
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 14,
@@ -97647,7 +97661,7 @@
       "spDefense": 86,
       "speed": 126
     },
-    "statsSource": "official-name-matched",
+    "statsSource": "reloaded-wiki",
     "abilities": [
       {
         "id": 79,
@@ -97725,12 +97739,12 @@
     "stats": {
       "hp": 74,
       "attack": 48,
-      "defense": 76,
-      "spAttack": 83,
-      "spDefense": 81,
-      "speed": 104
+      "defense": 106,
+      "spAttack": 143,
+      "spDefense": 101,
+      "speed": 124
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-shared-form",
     "abilities": [
       {
         "id": 51,
@@ -97946,9 +97960,9 @@
     "displayName": "Mega Golisopod",
     "types": [
       "bug",
-      "water"
+      "steel"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 75,
       "attack": 150,
@@ -98101,7 +98115,7 @@
       "spDefense": 115,
       "speed": 65
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 222,
@@ -98173,7 +98187,7 @@
       "spDefense": 115,
       "speed": 65
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 222,
@@ -98301,13 +98315,14 @@
   },
   {
     "id": 102001,
-    "name": "Mega Raichu Z",
+    "name": "Mega Raichu A",
     "nameSource": "reloaded-game-text",
-    "displayName": "Mega Raichu Z",
+    "displayName": "Mega Raichu A",
     "types": [
-      "electric"
+      "electric",
+      "psychic"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 60,
       "attack": 65,
@@ -98364,12 +98379,12 @@
         "id": 2001,
         "name": "Raichu",
         "form": "forme",
-        "label": "Forma",
-        "method": null
+        "label": "Forma Alola",
+        "method": "Forma Alola"
       },
       {
         "id": 102001,
-        "name": "Mega Raichu Z",
+        "name": "Mega Raichu A",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
@@ -98464,7 +98479,7 @@
       "spDefense": 65,
       "speed": 34
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 89,
@@ -98535,7 +98550,7 @@
       "spDefense": 70,
       "speed": 85
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 65,
@@ -98612,7 +98627,7 @@
       "spDefense": 75,
       "speed": 119
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 66,
@@ -98689,7 +98704,7 @@
       "spDefense": 65,
       "speed": 120
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 67,
@@ -98767,7 +98782,7 @@
       "spDefense": 85,
       "speed": 67
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 46,
@@ -98851,7 +98866,7 @@
       "spDefense": 120,
       "speed": 90
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 68,
@@ -98935,7 +98950,7 @@
       "spDefense": 68,
       "speed": 74
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 33,
@@ -99019,7 +99034,7 @@
       "spDefense": 90,
       "speed": 30
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 18,
@@ -99103,7 +99118,7 @@
       "spDefense": 80,
       "speed": 30
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 47,
@@ -99186,7 +99201,7 @@
       "spDefense": 70,
       "speed": 71
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 8,
@@ -99270,7 +99285,7 @@
       "spDefense": 70,
       "speed": 75
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 57,
@@ -99354,7 +99369,7 @@
       "spDefense": 90,
       "speed": 65
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 18,
@@ -99438,7 +99453,7 @@
       "spDefense": 103,
       "speed": 29
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 107,
@@ -99522,7 +99537,7 @@
       "spDefense": 75,
       "speed": 60
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 119,
@@ -99605,7 +99620,7 @@
       "spDefense": 121,
       "speed": 64
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 175,
@@ -99753,7 +99768,7 @@
       "spDefense": 69,
       "speed": 30
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 125,
@@ -99831,7 +99846,7 @@
       "spDefense": 50,
       "speed": 85
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 134,
@@ -99915,7 +99930,7 @@
       "spDefense": 95,
       "speed": 130
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 46,
@@ -99987,7 +100002,7 @@
       "spDefense": 60,
       "speed": 97
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 260,
@@ -100059,7 +100074,7 @@
       "spDefense": 60,
       "speed": 97
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 260,
@@ -100130,7 +100145,7 @@
       "spDefense": 85,
       "speed": 70
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 47,
@@ -100198,9 +100213,9 @@
   },
   {
     "id": 102247,
-    "name": "Mega Tyranitar",
+    "name": "Mega Black Tyranitar",
     "nameSource": "reloaded-game-text",
-    "displayName": "Mega Tyranitar",
+    "displayName": "Mega Black Tyranitar",
     "types": [
       "dark",
       "fire"
@@ -100227,7 +100242,7 @@
     "moves": [],
     "prevEvolution": {
       "id": 2247,
-      "name": "Tyranitar",
+      "name": "Black Tyranitar",
       "method": "Tyranitarita"
     },
     "evolutions": [],
@@ -100236,8 +100251,8 @@
     "weight": 255,
     "species": "Coraza Oscura",
     "description": "La tremenda fuerza de la megaevolución ha reventado su espalda como si de un volcan se tratase, su furia ahora es incontenible y ni siquiera su entrenador esta completamente a salvo cerca suyo.",
-    "generation": "Gen II",
-    "region": "Johto",
+    "generation": "Gen Star",
+    "region": "Región Star",
     "form": "mega",
     "baseForm": 2247,
     "formLabel": "Mega evolución",
@@ -100250,18 +100265,18 @@
       "cryFile": "102247.mp3"
     },
     "source": "reloaded-game-text",
-    "baseFormName": "Tyranitar",
+    "baseFormName": "Black Tyranitar",
     "variants": [
       {
         "id": 2247,
-        "name": "Tyranitar",
+        "name": "Black Tyranitar",
         "form": "forme",
         "label": "Forma",
         "method": null
       },
       {
         "id": 102247,
-        "name": "Mega Tyranitar",
+        "name": "Mega Black Tyranitar",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
@@ -100270,13 +100285,14 @@
   },
   {
     "id": 102248,
-    "name": "Mega Mewtwo X",
+    "name": "Mega Dark Mewtwo X",
     "nameSource": "reloaded-game-text",
-    "displayName": "Mega Mewtwo X",
+    "displayName": "Mega Dark Mewtwo X",
     "types": [
-      "psychic"
+      "psychic",
+      "fighting"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 106,
       "attack": 210,
@@ -100298,7 +100314,7 @@
     "moves": [],
     "prevEvolution": {
       "id": 2248,
-      "name": "Mewtwo",
+      "name": "Dark Mewtwo",
       "method": null
     },
     "evolutions": [],
@@ -100307,8 +100323,8 @@
     "weight": 127,
     "species": "Diabólico",
     "description": "Esta forma fue creada para el combate, peleara como sea para alcanzar la victoria.",
-    "generation": "Gen I",
-    "region": "Kanto",
+    "generation": "Gen Star",
+    "region": "Región Star",
     "form": "mega",
     "baseForm": 2248,
     "formLabel": "Mega evolución",
@@ -100321,26 +100337,26 @@
       "cryFile": "102248.mp3"
     },
     "source": "reloaded-game-text",
-    "baseFormName": "Mewtwo",
+    "baseFormName": "Dark Mewtwo",
     "variants": [
       {
         "id": 2248,
-        "name": "Mewtwo",
+        "name": "Dark Mewtwo",
         "form": "forme",
         "label": "Forma",
         "method": null
       },
       {
         "id": 102248,
-        "name": "Mega Mewtwo X",
+        "name": "Mega Dark Mewtwo X",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       },
       {
         "id": 202248,
-        "name": "Mega Mewtwo Y",
-        "form": "forme",
+        "name": "Mega Dark Mewtwo Y",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -100886,7 +100902,7 @@
       "spDefense": 100,
       "speed": 80
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 34,
@@ -100971,7 +100987,7 @@
       "spDefense": 85,
       "speed": 100
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 66,
@@ -101062,7 +101078,7 @@
       "spDefense": 105,
       "speed": 78
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 44,
@@ -101131,9 +101147,9 @@
   },
   {
     "id": 150026,
-    "name": "Mega Raichu A",
+    "name": "Mega Raichu X",
     "nameSource": "reloaded-game-text",
-    "displayName": "Mega Raichu A",
+    "displayName": "Mega Raichu X",
     "types": [
       "electric"
     ],
@@ -101200,15 +101216,15 @@
       },
       {
         "id": 150026,
-        "name": "Mega Raichu A",
+        "name": "Mega Raichu X",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       },
       {
         "id": 200026,
-        "name": "Mega Raichu X",
-        "form": "forme",
+        "name": "Mega Raichu Y",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -101232,7 +101248,7 @@
       "spDefense": 75,
       "speed": 110
     },
-    "statsSource": "game-gml",
+    "statsSource": "game-gml-alias-base",
     "abilities": [
       {
         "id": 26,
@@ -101386,13 +101402,13 @@
   },
   {
     "id": 200026,
-    "name": "Mega Raichu X",
+    "name": "Mega Raichu Y",
     "nameSource": "reloaded-game-text",
-    "displayName": "Mega Raichu X",
+    "displayName": "Mega Raichu Y",
     "types": [
       "electric"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "inferred-base",
     "stats": {
       "hp": 60,
       "attack": 100,
@@ -101412,7 +101428,11 @@
     ],
     "abilitiesSource": "game-script",
     "moves": [],
-    "prevEvolution": null,
+    "prevEvolution": {
+      "id": 26,
+      "name": "Raichu",
+      "method": null
+    },
     "evolutions": [],
     "evolutionKnown": false,
     "height": 1,
@@ -101421,10 +101441,10 @@
     "description": "Emite descargas eléctricas por los pelos en zigzag que le crecen en las sienes tras haber trazado un circuito en forma de Y desde la punta de la cola.",
     "generation": "Gen I",
     "region": "Kanto",
-    "form": "forme",
+    "form": "mega",
     "baseForm": 26,
     "formLabel": "Mega evolución",
-    "formName": null,
+    "formName": "Mega evolución",
     "sprite": {
       "normal": true,
       "shiny": true,
@@ -101433,6 +101453,7 @@
       "cryFile": "200026.mp3"
     },
     "source": "reloaded-game-text",
+    "baseFormName": "Raichu",
     "variants": [
       {
         "id": 26,
@@ -101450,15 +101471,15 @@
       },
       {
         "id": 150026,
-        "name": "Mega Raichu A",
+        "name": "Mega Raichu X",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       },
       {
         "id": 200026,
-        "name": "Mega Raichu X",
-        "form": "forme",
+        "name": "Mega Raichu Y",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -101492,7 +101513,11 @@
     ],
     "abilitiesSource": "game-script",
     "moves": [],
-    "prevEvolution": null,
+    "prevEvolution": {
+      "id": 150,
+      "name": "Mewtwo",
+      "method": null
+    },
     "evolutions": [],
     "evolutionKnown": false,
     "height": 1.5,
@@ -101501,10 +101526,10 @@
     "description": "Aunque su cuerpo se ha encogido, el poder tan extraordinario que atesora le permite reducir a escombros un rascacielos con solo pensarlo, por lo que está en un constante estado de estrés, temeroso de destruirlo todo por error.",
     "generation": "Gen I",
     "region": "Kanto",
-    "form": "forme",
+    "form": "mega",
     "baseForm": 150,
     "formLabel": "Mega evolución",
-    "formName": null,
+    "formName": "Mega evolución",
     "sprite": {
       "normal": true,
       "shiny": true,
@@ -101513,6 +101538,7 @@
       "cryFile": "200150.mp3"
     },
     "source": "reloaded-game-text",
+    "baseFormName": "Mewtwo",
     "variants": [
       {
         "id": 150,
@@ -101531,7 +101557,7 @@
       {
         "id": 200150,
         "name": "Mega Mewtwo Y",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -101578,10 +101604,10 @@
     "description": "Despedaza a los enemigos con el pelaje del dorso, tan puntiagudo como una garra. Tiene la gentileza de hacerlo de un solo golpe para que no sufran.",
     "generation": "Gen III",
     "region": "Hoenn",
-    "form": "forme",
+    "form": "mega",
     "baseForm": 359,
     "formLabel": "Mega evolución",
-    "formName": null,
+    "formName": "Mega evolución",
     "sprite": {
       "normal": true,
       "shiny": true,
@@ -101590,6 +101616,7 @@
       "cryFile": "200359.mp3"
     },
     "source": "reloaded-game-text",
+    "baseFormName": "Absol",
     "variants": [
       {
         "id": 359,
@@ -101608,7 +101635,7 @@
       {
         "id": 200359,
         "name": "Mega Absol Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -101656,10 +101683,10 @@
     "description": "Tras esta nueva megaevolución, vuela a velocidad supersónica y despedaza a los rivales con las ominosas garras de sus alas.",
     "generation": "Gen IV",
     "region": "Sinnoh",
-    "form": "forme",
+    "form": "mega",
     "baseForm": 445,
     "formLabel": "Mega evolución",
-    "formName": null,
+    "formName": "Mega evolución",
     "sprite": {
       "normal": true,
       "shiny": true,
@@ -101668,6 +101695,7 @@
       "cryFile": "200445.mp3"
     },
     "source": "reloaded-game-text",
+    "baseFormName": "Garchomp",
     "variants": [
       {
         "id": 445,
@@ -101686,7 +101714,7 @@
       {
         "id": 200445,
         "name": "Mega Garchomp Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -101734,10 +101762,10 @@
     "description": "El aura con la que envuelve todo su cuerpo le permite esquivar cualquier ataque mientras combate como si estuviera ejecutando una danza.",
     "generation": "Gen IV",
     "region": "Sinnoh",
-    "form": "forme",
+    "form": "mega",
     "baseForm": 448,
     "formLabel": "Mega evolución",
-    "formName": null,
+    "formName": "Mega evolución",
     "sprite": {
       "normal": true,
       "shiny": true,
@@ -101746,6 +101774,7 @@
       "cryFile": "200448.mp3"
     },
     "source": "reloaded-game-text",
+    "baseFormName": "Lucario",
     "variants": [
       {
         "id": 448,
@@ -101764,7 +101793,7 @@
       {
         "id": 200448,
         "name": "Mega Lucario Z",
-        "form": "forme",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }
@@ -101772,13 +101801,14 @@
   },
   {
     "id": 202248,
-    "name": "Mega Mewtwo Y",
+    "name": "Mega Dark Mewtwo Y",
     "nameSource": "reloaded-game-text",
-    "displayName": "Mega Mewtwo Y",
+    "displayName": "Mega Dark Mewtwo Y",
     "types": [
-      "psychic"
+      "psychic",
+      "dark"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+reloaded-wiki",
     "stats": {
       "hp": 106,
       "attack": 170,
@@ -101798,19 +101828,23 @@
     ],
     "abilitiesSource": "game-script",
     "moves": [],
-    "prevEvolution": null,
+    "prevEvolution": {
+      "id": 2248,
+      "name": "Dark Mewtwo",
+      "method": null
+    },
     "evolutions": [],
     "evolutionKnown": false,
     "height": 1.5,
     "weight": 33,
     "species": "Diabólico",
     "description": "Esta forma fue creada para el combate, en su mente solo existe la victoria y hará cualquier cosa para lograrla",
-    "generation": "Gen I",
-    "region": "Kanto",
-    "form": "forme",
+    "generation": "Gen Star",
+    "region": "Región Star",
+    "form": "mega",
     "baseForm": 2248,
     "formLabel": "Mega evolución",
-    "formName": null,
+    "formName": "Mega evolución",
     "sprite": {
       "normal": true,
       "shiny": true,
@@ -101819,25 +101853,26 @@
       "cryFile": "202248.mp3"
     },
     "source": "reloaded-game-text",
+    "baseFormName": "Dark Mewtwo",
     "variants": [
       {
         "id": 2248,
-        "name": "Mewtwo",
+        "name": "Dark Mewtwo",
         "form": "forme",
         "label": "Forma",
         "method": null
       },
       {
         "id": 102248,
-        "name": "Mega Mewtwo X",
+        "name": "Mega Dark Mewtwo X",
         "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       },
       {
         "id": 202248,
-        "name": "Mega Mewtwo Y",
-        "form": "forme",
+        "name": "Mega Dark Mewtwo Y",
+        "form": "mega",
         "label": "Mega evolución",
         "method": "Mega evolución"
       }

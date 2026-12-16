@@ -11,7 +11,7 @@ import { normalizeGeneration } from '../data/pokemon';
 import LoadingSpinner from './LoadingSpinner';
 import {
   spriteUrl, spriteFallbacks, cryUrl, cryFallbacks,
-  typeColor, typeName, typeIcon,
+  typeColor, typeName, typeIcon, formatId,
 } from '../utils/sprites';
 import TypeFilter from './TypeFilter';
 import GenerationFilter, { generations } from './GenerationFilter';
@@ -355,28 +355,28 @@ export default function Pokedex({ onBack, onSelect }) {
   return (
     <div className="min-h-screen app-screen safe-bottom">
       {/* Header sticky: MÁS COMPACTO */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[var(--app-bg)] shadow-[0_16px_36px_-24px_rgba(3,10,26,0.95)]" style={safeTop(12)}>
+      <header className="sticky top-0 z-50 border-b border-adaptive bg-[var(--app-bg)] shadow-[var(--shadow-float)]" style={safeTop(12)}>
         <div className="mx-auto max-w-3xl px-3 pb-2">
           {/* Logo y back más pequeños */}
-          <div className="flex items-center gap-2 mb-2">
+          <div className="mb-2 flex items-center gap-2.5">
             {onBack && (
               <button onClick={onBack} aria-label="Volver"
-                className="h-9 w-9 rounded-xl glass-effect flex items-center justify-center hover:bg-white/10 active:scale-95 transition">
+                className="flex h-11 w-11 items-center justify-center rounded-2xl border border-adaptive bg-adaptive text-adaptive transition active:scale-95">
                 <ChevronLeft size={18} />
               </button>
             )}
             <div className="flex items-center gap-2 flex-1 min-w-0">
-              <img src="/logo-ui.png?v=2" alt="Reloadex" className="h-7 w-7 rounded-lg object-cover ring-1 ring-white/15" />
+              <img src="/logo-ui.png?v=2" alt="Reloadex" className="h-8 w-8 rounded-xl object-cover ring-1 ring-adaptive" />
               <div className="min-w-0">
-                <h1 className="truncate text-base font-semibold tracking-[-0.035em]">Pokédex</h1>
+                <h1 className="truncate text-lg font-semibold tracking-[-0.03em] text-adaptive">Pokédex</h1>
               </div>
             </div>
-            <span className="text-[10px] text-white/50 tabular-nums hidden sm:inline">{filtered.length}</span>
+            <span className="rounded-full border border-adaptive px-2.5 py-1 text-[11px] font-medium tabular-nums text-adaptive-muted">{filtered.length}</span>
           </div>
 
           {/* Buscador más pequeño */}
           <div className="relative mb-2">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" size={16} />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-adaptive-subtle" size={17} />
             <input
               type="search"
               inputMode="search"
@@ -385,44 +385,44 @@ export default function Pokedex({ onBack, onSelect }) {
               placeholder="Nombre o número…"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-10 pl-10 pr-10 rounded-xl bg-[var(--surface)] border border-white/10 text-sm text-white placeholder-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] focus:outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400/40 transition"
+              className="min-h-12 w-full rounded-2xl border border-adaptive bg-adaptive px-11 pr-11 text-sm text-adaptive placeholder:text-adaptive-subtle focus:outline-none focus:ring-2 focus:ring-[var(--crimson)]/50 transition"
             />
             {searchTerm && (
               <button onClick={() => setSearchTerm('')} aria-label="Limpiar búsqueda"
-                className="absolute right-2 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20">
+                className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-adaptive-muted hover:bg-adaptive-2">
                 <X size={14} />
               </button>
             )}
           </div>
 
           {/* Barra de filtros más compacta */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               onClick={() => setFavoritesOnly((v) => !v)}
               aria-pressed={favoritesOnly}
-              className={`shrink-0 h-8 px-2.5 rounded-xl border text-[10px] font-semibold flex items-center gap-1 transition ${favoritesOnly ? 'bg-rose-500/90 border-rose-300/40 text-white shadow-[0_6px_18px_rgba(244,63,94,0.30)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}
+              className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition ${favoritesOnly ? 'border-rose-300/40 bg-rose-500/90 text-white' : 'border-adaptive bg-adaptive text-adaptive-muted hover:bg-adaptive-2'}`}
             >
               <Heart size={12} fill={favoritesOnly ? 'currentColor' : 'none'} />
-              <span className="hidden sm:inline">Favoritos</span>
-              {favorites.size > 0 && <span className="sm:hidden">{favorites.size}</span>}
+              <span>Favoritos</span>
+              {favorites.size > 0 && <span>{favorites.size}</span>}
             </button>
             <button onClick={() => setShowTypeFilter(true)}
-              className={`shrink-0 h-8 px-2.5 rounded-xl border text-[10px] font-semibold flex items-center gap-1 transition ${selectedTypes.length ? 'bg-sky-500/90 border-sky-300/40 text-white shadow-[0_6px_18px_rgba(56,189,248,0.28)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}>
+              className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition ${selectedTypes.length ? 'border-[var(--crimson)]/40 bg-[var(--crimson)] text-white' : 'border-adaptive bg-adaptive text-adaptive-muted hover:bg-adaptive-2'}`}>
               <Filter size={12} /> {selectedTypes.length ? selectedTypes.map(typeName).join('+') : 'Tipo'}
             </button>
             <button onClick={() => setShowGenFilter(true)}
-              className={`shrink-0 h-8 px-2.5 rounded-xl border text-[10px] font-semibold flex items-center gap-1 transition ${selectedGeneration ? 'bg-sky-500/90 border-sky-300/40 text-white shadow-[0_6px_18px_rgba(56,189,248,0.28)]' : 'bg-[var(--surface)] border-white/10 text-white/80 hover:bg-white/10'}`}>
+              className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition ${selectedGeneration ? 'border-[var(--crimson)]/40 bg-[var(--crimson)] text-white' : 'border-adaptive bg-adaptive text-adaptive-muted hover:bg-adaptive-2'}`}>
               Gen {selectedGeneration || 'Todas'}
             </button>
             <select value={formFilter} onChange={(e) => setFormFilter(e.target.value)} aria-label="Forma"
-              className="shrink-0 h-8 px-2 rounded-xl border border-white/10 bg-[var(--surface)] text-[10px] font-semibold text-white [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-sky-400/50">
+              className="min-h-11 shrink-0 rounded-xl border border-adaptive bg-adaptive px-3 text-xs font-semibold text-adaptive focus:outline-none focus:ring-2 focus:ring-[var(--crimson)]/50">
               <option value="all">Todas</option>
               <option value="base">Base</option>
               <option value="mega">Mega</option>
               <option value="forme">Formas</option>
             </select>
             <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Ordenar"
-              className="shrink-0 h-8 px-2 rounded-xl border border-white/10 bg-[var(--surface)] text-[10px] font-semibold text-white [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-sky-400/50">
+              className="min-h-11 shrink-0 rounded-xl border border-adaptive bg-adaptive px-3 text-xs font-semibold text-adaptive focus:outline-none focus:ring-2 focus:ring-[var(--crimson)]/50">
               <option value="id-asc">ID ↑</option>
               <option value="id-desc">ID ↓</option>
               <option value="name-asc">A-Z</option>
@@ -433,14 +433,14 @@ export default function Pokedex({ onBack, onSelect }) {
 
           {activeFilters > 0 && (
             <button onClick={() => { setSelectedTypes([]); setSelectedGeneration(null); setFormFilter('all'); setFavoritesOnly(false); }}
-              className="mt-1.5 text-[10px] text-sky-300 hover:text-sky-200 underline">Limpiar {activeFilters} filtros</button>
+              className="mt-1.5 min-h-10 rounded-lg px-1 text-xs font-semibold text-[var(--crimson)] underline underline-offset-2">Limpiar {activeFilters} filtros</button>
           )}
         </div>
       </header>
 
       {/* Paginación superior MÁS PEQUEÑA */}
       {filtered.length > pageSize && (
-        <div className="mx-auto max-w-3xl px-3 pt-2">
+        <div className="mx-auto max-w-3xl px-3 pt-3">
           <PaginationControls
             safePage={safePage}
             totalPages={totalPages}
@@ -454,7 +454,7 @@ export default function Pokedex({ onBack, onSelect }) {
       )}
 
       {/* Lista: se separa del header sticky para que la primera tarjeta quede visible */}
-      <main className="mx-auto max-w-3xl px-3 pt-3 pb-5">
+      <main className="mx-auto max-w-3xl px-3 pt-4 pb-5">
         <div
           ref={listRef}
           className="relative w-full pt-1"
@@ -528,10 +528,10 @@ export default function Pokedex({ onBack, onSelect }) {
         {showScrollTop && (
           <motion.button initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 right-6 z-[60] h-[52px] w-[52px] rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center active:scale-90 text-white"
+            className="fixed right-4 z-[60] flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--crimson)] text-white active:scale-90"
             style={{
-              bottom: 'calc(max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) + 24px)',
-              boxShadow: '0 14px 34px -12px rgba(56,189,248,0.75), inset 0 1px 0 rgba(255,255,255,0.25)',
+              bottom: 'calc(max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) + 76px)',
+              boxShadow: 'var(--shadow-float)',
             }}
             aria-label="Subir">
             <ChevronUp size={26} />
@@ -585,18 +585,17 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
   const stop = (e) => e.stopPropagation();
 
   return (
-    <div className="premium-card pokemon-card-compact group relative w-full overflow-hidden rounded-[28px] border border-white/[0.16]" style={{ height: 'var(--pokemon-card-height, 124px)' }}>
+    <div className="premium-card pokemon-card-compact group relative w-full overflow-hidden rounded-2xl border border-adaptive" style={{ height: 'var(--pokemon-card-height, 124px)' }}>
       <button
         type="button"
         onClick={onClick}
         aria-label={`Ver ${pokemon.name}`}
-        className="absolute inset-0 z-10 rounded-[28px] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+        className="absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--crimson)]"
       />
 
-      <div className="pointer-events-none relative z-20 flex items-center gap-3 p-3.5 sm:gap-4 sm:p-4">
+      <div className="pointer-events-none relative z-20 flex h-full items-center gap-2.5 p-2.5 sm:gap-3.5 sm:p-3">
         <div className="relative shrink-0">
-          <div className="pokemon-sprite-compact relative flex h-20 w-20 items-center justify-center rounded-full border border-white/15 bg-[var(--surface-strong)] sm:h-[88px] sm:w-[88px]">
-            <div className="absolute inset-[3px] rounded-full border border-white/15" />
+          <div className="pokemon-sprite-compact relative flex h-[68px] w-[68px] items-center justify-center rounded-2xl border border-adaptive bg-adaptive-2 sm:h-[76px] sm:w-[76px]">
             <img
               key={`${pokemon.id}-${shiny}`}
               src={imgSrc}
@@ -609,8 +608,8 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <h2 className="truncate text-lg font-semibold leading-tight tracking-[-0.03em] drop-shadow-sm sm:text-xl" style={{ color: 'var(--text)' }}>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <h2 className="truncate text-base font-semibold leading-tight tracking-[-0.025em] text-adaptive sm:text-lg">
               {pokemon.name}
             </h2>
             {editMode && (
@@ -624,25 +623,26 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
               </span>
             )}
           </div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            <span className="pill border-adaptive bg-transparent px-2 py-0.5 font-mono text-[10px] tabular-nums text-adaptive-subtle">#{formatId(pokemon.id)}</span>
             {(pokemon.types || []).map((t) => (
               <span
                 key={t}
-                className="pill inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-medium uppercase ring-1"
+                className="pill inline-flex shrink-0 items-center gap-0.5 border px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-wide sm:gap-1 sm:px-2 sm:text-[9px]"
                 style={{
-                  backgroundColor: 'var(--surface-2)',
-                  color: 'var(--text)',
-                  borderColor: 'var(--border-strong)'
+                  backgroundColor: `${typeColor(t)}22`,
+                  color: typeColor(t),
+                  borderColor: `${typeColor(t)}66`
                 }}
               >
-                <img src={typeIcon(t)} alt="" aria-hidden="true" loading="lazy" className="h-3.5 w-3.5 object-contain pixelated" />
+                <img src={typeIcon(t)} alt="" aria-hidden="true" loading="lazy" className="h-2.5 w-2.5 object-contain pixelated sm:h-3 sm:w-3" />
                 {typeName(t)}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="pointer-events-auto ml-auto flex shrink-0 items-center gap-1.5">
+        <div className="pointer-events-auto ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1.5">
           <button
             type="button"
             onClick={(e) => { stop(e); setShiny((v) => !v); }}
@@ -655,9 +655,9 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
               color: shiny ? '#0f172a' : 'var(--text)',
               boxShadow: shiny ? '0 0 16px rgba(253,230,138,0.55)' : 'none'
             }}
-            className="flex h-9 w-9 items-center justify-center rounded-full border transition active:scale-90 hover:opacity-80"
+            className="flex h-[34px] w-[34px] items-center justify-center rounded-xl border transition active:scale-90 hover:opacity-80 sm:h-11 sm:w-11"
           >
-            <Sparkles size={16} />
+            <Sparkles size={14} className="sm:hidden" /><Sparkles size={16} className="hidden sm:block" />
           </button>
           <button
             type="button"
@@ -671,9 +671,9 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
               color: isFavorite ? '#ffffff' : 'var(--text)',
               boxShadow: isFavorite ? '0 0 16px rgba(244,63,94,0.5)' : 'none'
             }}
-            className="flex h-9 w-9 items-center justify-center rounded-full border transition active:scale-90 hover:opacity-80"
+            className="flex h-[34px] w-[34px] items-center justify-center rounded-xl border transition active:scale-90 hover:opacity-80 sm:h-11 sm:w-11"
           >
-            <Heart size={16} fill={isFavorite ? 'currentColor' : 'none'} />
+            <Heart size={14} className="sm:hidden" fill={isFavorite ? 'currentColor' : 'none'} /><Heart size={16} className="hidden sm:block" fill={isFavorite ? 'currentColor' : 'none'} />
           </button>
           {hasCry && (
             <button
@@ -687,9 +687,9 @@ const PokemonRow = React.memo(function PokemonRow({ pokemon, isFavorite, onToggl
                 color: 'var(--text)',
                 boxShadow: playing ? '0 0 16px rgba(56,189,248,0.35)' : 'none'
               }}
-              className="flex h-9 w-9 items-center justify-center rounded-full border transition hover:opacity-80 active:scale-90"
+              className="flex h-[34px] w-[34px] items-center justify-center rounded-xl border transition hover:opacity-80 active:scale-90 sm:h-11 sm:w-11"
             >
-              <Volume2 size={16} />
+              <Volume2 size={14} className="sm:hidden" /><Volume2 size={16} className="hidden sm:block" />
             </button>
           )}
         </div>

@@ -4,6 +4,7 @@ import {
   OBJECT_SEARCH_INDEX, normalizeText, objectLocations, objectLocationStats,
 } from '../data/objectLocations';
 import { giftsByItemId } from '../data/itemGifts';
+import { heldPokemonByItemId } from '../data/pokemonHeldItems';
 import { getItemEvolutions } from '../data/itemEvolutions';
 import { spriteUrl } from '../utils/sprites';
 import { safeTop } from '../utils/safeArea';
@@ -23,12 +24,13 @@ const visibleDetail = (detail) => {
 
 // Tarjeta memoizada con estado propio: desplegar una ruta o un regalo no obliga
 // a volver a renderizar las otras tarjetas ya visibles.
-const ObjectCard = memo(function ObjectCard({ item, gifts }) {
+const ObjectCard = memo(function ObjectCard({ item, gifts, heldPokemon, onOpenPokemon }) {
   const locations = item.locations || [];
   const evolutions = getItemEvolutions(item.id);
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [giftsOpen, setGiftsOpen] = useState(false);
   const [evolutionsOpen, setEvolutionsOpen] = useState(false);
+  const [holdersOpen, setHoldersOpen] = useState(false);
   const visibleLocations = locationsOpen ? locations : locations.slice(0, PREVIEW_LOCATIONS);
   const visibleGifts = giftsOpen ? gifts : gifts.slice(0, 1);
   const visibleEvolutions = evolutionsOpen ? evolutions : evolutions.slice(0, PREVIEW_EVOLUTIONS);
@@ -178,18 +180,53 @@ const ObjectCard = memo(function ObjectCard({ item, gifts }) {
               )}
             </div>
           )}
+
+          {heldPokemon.length > 0 && (
+            <div className="mt-3 border-t border-white/[0.07] pt-3">
+              <button
+                type="button"
+                onClick={() => setHoldersOpen((open) => !open)}
+                aria-expanded={holdersOpen}
+                className="flex min-h-10 w-full items-center justify-between gap-3 rounded-xl px-2 text-left transition hover:bg-white/[0.04]"
+              >
+                <span className="text-xs font-semibold text-emerald-200">Lo llevan {heldPokemon.length} Pokémon salvajes</span>
+                <ChevronDown size={15} className={`shrink-0 text-emerald-200/70 transition-transform ${holdersOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {holdersOpen && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {heldPokemon.map((holder) => (
+                    <button
+                      key={`${item.id}-${holder.pokemonId}`}
+                      type="button"
+                      onClick={() => onOpenPokemon?.(holder.pokemonId)}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-white/85 transition hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                    >
+                      <img src={spriteUrl(holder.pokemonId)} alt="" loading="lazy" className="h-7 w-7 object-contain" />
+                      {holder.pokemonName}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <p className="mt-1 px-2 text-[10px] leading-relaxed text-white/40">Dato atribuido a la wiki comunitaria; no se indica una probabilidad fiable.</p>
+            </div>
+          )}
         </div>
       </div>
     </article>
   );
 });
 
-const ObjectLocationsView = ({ onBack }) => {
+const ObjectLocationsView = ({ onBack, onOpenPokemon, onNavigate }) => {
   const [search, setSearch] = useState('');
   // El input responde al instante; el filtrado pesado se aplaza.
   const deferredSearch = useDeferredValue(search);
   const [category, setCategory] = useState('todos');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const searchIndex = useMemo(() => OBJECT_SEARCH_INDEX.map((entry) => ({
+    ...entry,
+    haystack: `${entry.haystack} ${(heldPokemonByItemId.get(Number(entry.item.id)) || []).map((p) => p.pokemonName).join(' ')}`,
+  })), []);
 
   useEffect(() => { setVisibleCount(PAGE_SIZE); }, [deferredSearch, category]);
 
@@ -210,13 +247,13 @@ const ObjectLocationsView = ({ onBack }) => {
   const filtered = useMemo(() => {
     const q = normalizeText(deferredSearch);
     const result = [];
-    for (const entry of OBJECT_SEARCH_INDEX) {
+    for (const entry of searchIndex) {
       if (category !== 'todos' && entry.category !== category) continue;
       if (q && !entry.haystack.includes(q)) continue;
       result.push(entry.item);
     }
     return result;
-  }, [deferredSearch, category]);
+  }, [deferredSearch, category, searchIndex]);
 
   const visibleItems = useMemo(
     () => filtered.slice(0, visibleCount),
@@ -251,6 +288,21 @@ const ObjectLocationsView = ({ onBack }) => {
             </div>
           </div>
         </header>
+
+        <button
+          type="button"
+          onClick={() => onNavigate?.('zygarde')}
+          className="mb-4 flex w-full items-center gap-3 rounded-2xl border border-emerald-300/20 bg-emerald-400/[0.07] p-3 text-left transition hover:bg-emerald-400/[0.12] active:scale-[0.99]"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
+            <Sparkles size={18} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold text-white">Células Zygarde</span>
+            <span className="mt-0.5 block text-xs text-white/55">Ver las 166 ubicaciones de la guía</span>
+          </span>
+          <span className="text-emerald-300" aria-hidden="true">›</span>
+        </button>
 
         <div className="relative mb-4">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50" size={18} />
@@ -303,6 +355,8 @@ const ObjectLocationsView = ({ onBack }) => {
                   key={item.id}
                   item={item}
                   gifts={giftsByItemId.get(item.id) || NO_GIFTS}
+                  heldPokemon={heldPokemonByItemId.get(Number(item.id)) || NO_GIFTS}
+                  onOpenPokemon={onOpenPokemon}
                 />
               ))}
             </div>

@@ -5,6 +5,7 @@ import {
   BarChart3, Layers, Ruler, Weight, Dna, Egg,
   ShieldCheck, ShieldAlert, FileText, Activity, MapPin, ArrowLeftRight, Info as InfoIcon,
   Sun, Moon, Clock, Pencil, Footprints, TrendingUp, Target, ChevronRight,
+  Package,
 } from 'lucide-react';
 import {
   typeColor, typeName, typeIcon, spriteUrl, spriteFallbacks,
@@ -18,6 +19,7 @@ import EvolutionTree, { normalizeLink } from './EvolutionTree';
 import { safeTop } from '../utils/safeArea';
 import { getFormGroup } from '../utils/formGroups';
 import { getPokemonAreas, getPokemonAreaRaw } from '../data/pokemonAreas';
+import { heldItemsByPokemonId } from '../data/pokemonHeldItems';
 import { getLegendaryArea } from '../data/legendaryAreas';
 import { encounterChance, encounterRarity } from '../data/encounterRarity';
 import { getZoneMates, pickBestEncounter } from '../data/zones';
@@ -37,7 +39,6 @@ const PokemonMovesPanel = lazy(() => import('./PokemonMovesPanel'));
 // Reloadex — ficha móvil moderna (datos reales de Pokémon Reloaded)
 // =============================================================
 const MAX_STAT = 255;
-const DARK_BASE = '#172033';
 const STAT_ORDER = [
   ['hp', 'PS'], ['attack', 'Ataque'], ['defense', 'Defensa'],
   ['spAttack', 'At. Esp.'], ['spDefense', 'Def. Esp.'], ['speed', 'Velocidad'],
@@ -219,7 +220,6 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
 
   const primary = hasTypes ? typeColor(types[0]) : '#64748b';
   const secondary = hasTypes && types[1] ? typeColor(types[1]) : primary;
-  const primaryLight = adjustColor(primary, 0.28);
   const primaryDark = adjustColor(secondary, -0.48);
   const stats = safeStats(pokemon);
   const hasStats = !!pokemon.stats && Object.values(pokemon.stats).some((v) => Number(v) > 0);
@@ -368,18 +368,17 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
       className="min-h-screen app-screen safe-bottom"
     >
       <div className="mx-auto max-w-3xl sm:px-4 sm:pt-5">
-        {/* Header con degradado del tipo principal y transición curva */}
+        {/* Cabecera compacta: identidad, tipos y acciones en el primer vistazo. */}
         <motion.section
           initial={{ y: 18, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.35 }}
-          className="relative overflow-hidden"
+          className="relative overflow-hidden border-b border-white/10"
           style={{
-            background: `linear-gradient(155deg, ${primaryLight} 0%, ${primary} 38%, ${secondary} 72%, ${primaryDark} 100%)`,
-            minHeight: 420,
+            background: `radial-gradient(ellipse at 22% 56%, ${primary}38 0%, transparent 48%), linear-gradient(155deg, ${primaryDark} 0%, #17181c 72%)`,
           }}
         >
-          <div className="relative z-10 px-4 pb-20 sm:px-7" style={safeTop(16)}>
+          <div className="relative z-10 px-4 pb-5 sm:px-7 sm:pb-7" style={safeTop(12)}>
             <div className="flex items-center justify-between gap-3">
               <button
                 onClick={onClose}
@@ -393,100 +392,103 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
               >
                 <ArrowLeft size={20} />
               </button>
-              <img
-                src="/logo-ui.png?v=2"
-                alt="Reloadex"
-                className="h-10 w-10 rounded-2xl bg-black/20 object-cover ring-1 ring-white/25"
-              />
+              <span className="pill rounded-full bg-black/25 px-3 py-1.5 font-mono text-xs font-semibold tabular-nums text-white/90 ring-1 ring-white/15">
+                #{formatId(id)}
+              </span>
             </div>
 
-            <div className="mt-1 flex flex-col items-center text-center">
-              <div className="relative flex items-center justify-center">
+            <div className="mt-2 grid grid-cols-[minmax(104px,0.9fr)_minmax(0,1.1fr)] items-center gap-2 sm:mt-3 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-5">
+              <div className="relative flex min-w-0 items-center justify-center">
                 <SpriteImage
                   id={id}
                   shiny={isShiny}
                   name={pokemon.name}
                   shinyFile={pokemon.sprite?.shinyFile}
                   glow={primary}
-                  className="relative h-48 w-48 sm:h-56 sm:w-56"
+                  className="relative h-32 w-32 sm:h-48 sm:w-48"
                 />
                 {isShiny && (
                   <motion.div
                     initial={{ scale: 0, rotate: -90 }}
                     animate={{ scale: 1, rotate: 360 }}
                     transition={{ type: 'spring', stiffness: 160, damping: 12 }}
-                    className="absolute -right-2 top-1"
+                    className="absolute right-0 top-1 sm:right-2"
                   >
-                    <Sparkles className="text-yellow-200 drop-shadow" size={32} />
+                    <Sparkles className="text-yellow-200 drop-shadow" size={26} />
                   </motion.div>
                 )}
               </div>
 
-              <div className="mt-2 flex items-center justify-center gap-2">
-                <h1 className="text-[2rem] font-semibold leading-tight tracking-[-0.04em] text-white text-shadow sm:text-5xl">
-                  {pokemon.name}
-                </h1>
-                {editMode && <EditPencil onClick={() => openEditor('nombre')} label="Editar nombre" />}
-              </div>
+              <div className="flex min-w-0 flex-col items-start text-left">
+                <div className="flex w-full min-w-0 items-center gap-2">
+                  <h1 className="min-w-0 break-words text-[1.55rem] font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
+                    {pokemon.name}
+                  </h1>
+                  {editMode && <EditPencil onClick={() => openEditor('nombre')} label="Editar nombre" />}
+                </div>
 
-              {(pokemon.form === 'mega' || pokemon.form === 'forme') && (
-                <span className="pill mt-1.5 inline-flex items-center gap-2 bg-black/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/90 ring-1 ring-white/20">
-                  {pokemon.formLabel || (pokemon.form === 'mega' ? 'Mega evolución' : 'Forma')}
-                  {basePokemon ? ` · ${basePokemon.name}` : ''}
-                  {editMode && <EditPencil onClick={() => openEditor('forma')} label="Editar etiqueta de forma" />}
-                </span>
-              )}
-
-              <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {hasTypes ? types.map((type) => {
-                  const color = typeColor(type);
-                  return (
-                    <span
-                      key={type}
-                      className="pill inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider ring-1 ring-white/25"
-                      style={{
-                        background: `linear-gradient(135deg, ${adjustColor(color, 0.16)}, ${color})`,
-                        color: readableText(color),
-                        boxShadow: `0 12px 26px -12px ${color}bb, inset 0 1px 0 rgba(255,255,255,0.18)`,
-                      }}
-                    >
-                      <img src={typeIcon(type)} alt="" aria-hidden="true" className="h-4 w-4 object-contain pixelated" />
-                      {typeName(type)}
-                    </span>
-                  );
-                }) : (
-                  <span className="pill bg-black/25 px-4 py-1.5 text-xs font-bold text-white/85 ring-1 ring-white/20">
-                    —
+                {(pokemon.form === 'mega' || pokemon.form === 'forme') && (
+                  <span className="pill mt-1 inline-flex max-w-full items-center gap-2 bg-black/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white/90 ring-1 ring-white/20 sm:text-[11px]">
+                    {pokemon.formLabel || (pokemon.form === 'mega' ? 'Mega evolución' : 'Forma')}
+                    {basePokemon ? ` · ${basePokemon.name}` : ''}
+                    {editMode && <EditPencil onClick={() => openEditor('forma')} label="Editar etiqueta de forma" />}
                   </span>
                 )}
-                {editMode && <EditPencil onClick={() => openEditor('tipos')} label="Editar tipos" />}
+
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  {hasTypes ? types.map((type) => {
+                    const color = typeColor(type);
+                    return (
+                      <span
+                        key={type}
+                        className="pill inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide ring-1 ring-white/25 sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-xs"
+                        style={{
+                          backgroundColor: color,
+                          color: readableText(color),
+                        }}
+                      >
+                        <img src={typeIcon(type)} alt="" aria-hidden="true" className="h-3.5 w-3.5 object-contain pixelated sm:h-4 sm:w-4" />
+                        {typeName(type)}
+                      </span>
+                    );
+                  }) : (
+                    <span className="pill bg-black/25 px-4 py-1.5 text-xs font-bold text-white/85 ring-1 ring-white/20">
+                      —
+                    </span>
+                  )}
+                  {editMode && <EditPencil onClick={() => openEditor('tipos')} label="Editar tipos" />}
+                </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+              <div className="col-span-2 mt-1 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                 {canPlayCry(pokemon) && (
                   <motion.button
                     whileTap={{ scale: 0.95 }}
                     onClick={playSound}
-                    className="pill flex min-h-[46px] items-center gap-2 px-6 text-sm text-white ring-1 ring-white/25"
+                    aria-label={`Reproducir grito de ${pokemon.name}`}
+                    title="Reproducir grito"
+                    className="pill flex min-h-11 items-center justify-center gap-2 px-4 text-xs font-semibold text-white ring-1 ring-white/25"
                     style={{
-                      background: `linear-gradient(135deg, ${adjustColor(primary, 0.2)}, ${adjustColor(primary, -0.22)})`,
-                      boxShadow: `0 10px 24px ${primary}55`,
+                      backgroundColor: `${primary}44`,
                     }}
                   >
-                    <Volume2 size={18} />
+                    <Volume2 size={17} />
                     <span>Grito</span>
                   </motion.button>
                 )}
                 <motion.button
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setIsShiny((v) => !v)}
-                  className="pill flex min-h-[46px] items-center gap-2 px-6 text-sm text-slate-900 ring-1 ring-white/40"
+                  aria-label={isShiny ? 'Mostrar forma normal' : 'Mostrar forma shiny'}
+                  aria-pressed={isShiny}
+                  title={isShiny ? 'Mostrar forma normal' : 'Mostrar forma shiny'}
+                  className="pill flex min-h-11 items-center justify-center gap-2 px-4 text-xs font-semibold text-slate-900 ring-1 ring-white/40"
                   style={{
-                    background: 'linear-gradient(135deg, #fde68a 0%, #f9a8d4 55%, #f472b6 100%)',
-                    boxShadow: '0 10px 24px rgba(244, 114, 182, 0.35)',
+                    backgroundColor: isShiny ? '#f9a8d4' : '#fde68a',
+                    color: '#3b2634',
                   }}
                 >
-                  <Sparkles size={18} />
+                  <Sparkles size={17} />
                   <span>{isShiny ? 'Normal' : 'Shiny'}</span>
                 </motion.button>
                 <motion.button
@@ -495,35 +497,23 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                   aria-label={isFavorite ? `Quitar ${pokemon.name} de favoritos` : `Añadir ${pokemon.name} a favoritos`}
                   aria-pressed={isFavorite}
                   title="Favorito"
-                  className={`pill flex min-h-[46px] items-center gap-2 px-6 text-sm ring-1 ${
+                  className={`pill flex min-h-11 items-center justify-center gap-2 px-4 text-xs font-semibold ring-1 ${
                     isFavorite ? 'text-white ring-rose-200/50' : 'text-white/85 ring-white/25'
                   }`}
                   style={{
-                    background: isFavorite
-                      ? 'linear-gradient(135deg, #fb7185, #e11d48)'
-                      : 'rgba(255,255,255,0.10)',
-                    boxShadow: isFavorite ? '0 10px 24px rgba(244,63,94,0.35)' : 'none',
+                    backgroundColor: isFavorite ? '#e11d48' : 'rgba(255,255,255,0.10)',
                   }}
                 >
-                  <Heart size={18} fill={isFavorite ? 'currentColor' : 'none'} />
-                  <span>Favorito</span>
+                  <Heart size={17} fill={isFavorite ? 'currentColor' : 'none'} />
+                  <span>{isFavorite ? 'Guardado' : 'Favorito'}</span>
                 </motion.button>
               </div>
             </div>
           </div>
-
-          <svg
-            className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-10 h-14 w-full"
-            viewBox="0 0 400 60"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M0,60 L0,28 Q200,-4 400,28 L400,60 Z" fill={DARK_BASE} />
-          </svg>
         </motion.section>
 
         {/* Pestañas: Ficha / Estadísticas / Área. Mismo patrón para cualquier Pokémon. */}
-        <div className="relative z-20 -mt-4 px-4 sm:px-0">
+        <div className="relative z-20 px-4 pt-3 sm:px-0 sm:pt-4">
           <div
             role="tablist"
             aria-label="Información del Pokémon"
@@ -593,7 +583,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.18 }}
-                className="mt-4 flex flex-col gap-4 pb-6"
+                className="mt-3 flex flex-col gap-3 pb-6 sm:mt-4 sm:gap-4"
               >
                 {/* Descripción */}
                 <Card>
@@ -601,7 +591,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                     <SectionTitle icon={FileText} color={primary}>Ficha</SectionTitle>
                     {editMode && <EditPencil onClick={() => openEditor('descripcion')} label="Editar descripción" />}
                   </div>
-                  <p className="mt-4 text-sm leading-7 text-white/75 sm:text-[15px]">
+                  <p className="mt-3 text-sm leading-6 text-white/75 sm:mt-4 sm:leading-7 sm:text-[15px]">
                     <span className="font-mono font-bold tabular-nums text-[#C0C0C0]">{formatId(id)} </span>
                     {pokemon.description || 'Esta ficha no tiene descripción en la Pokédex del juego.'}
                   </p>
@@ -622,7 +612,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
                     <SectionTitle icon={Ruler} color={primary}>Datos físicos</SectionTitle>
                     {editMode && <EditPencil onClick={() => openEditor('fisicos')} label="Editar datos físicos" />}
                   </div>
-                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:gap-2.5 sm:grid-cols-3">
                     <Info icon={Ruler} label="Altura" value={pokemon.height != null ? `${pokemon.height} m` : '—'} color={primary} />
                     <Info icon={Weight} label="Peso" value={pokemon.weight != null ? `${pokemon.weight} kg` : '—'} color={primary} />
                     {pokemon.species && <Info icon={Dna} label="Categoría" value={pokemon.species} color={primary} />}
@@ -823,7 +813,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
 
                   {/* Detalle siempre visible: todas las formas y cómo se obtiene
                       cada una, usando solo el método registrado en el juego. */}
-                  {allForms.length > 0 && (
+                  {showVariants && allForms.length > 0 && (
                     <div className="mt-5 border-t border-white/10 pt-4">
                       <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">
                         <Layers size={14} style={{ color: primary }} />
@@ -1071,6 +1061,7 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
               >
                 <PokemonAreaPanel areaInfo={areaInfo} legendary={legendaryInfo} pokemonId={id} primary={primary}
                   editMode={editMode} onEditArea={() => openEditor('area')} onNavigate={navigateTo} />
+                <PokemonHeldItemsPanel items={heldItemsByPokemonId.get(id) || []} primary={primary} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -1089,6 +1080,38 @@ const PokemonDetail = ({ pokemon: incomingPokemon, onClose, onNavigate, onRegist
     </>
   );
 };
+
+function PokemonHeldItemsPanel({ items, primary }) {
+  if (!items.length) return null;
+  return (
+    <Card>
+      <SectionTitle icon={Package} color={primary}>Objetos que puede llevar</SectionTitle>
+      <p className="mt-2 text-xs leading-5 text-white/55">
+        La wiki comunitaria los registra en encuentros salvajes de esta especie. No publica la probabilidad para la mayoría.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {items.map((row) => (
+          <span
+            key={`${row.itemId}-${row.pokemonId}`}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold text-white/90"
+            style={{ background: `${primary}14`, borderColor: `${primary}45` }}
+          >
+            <Package size={13} style={{ color: primary }} /> {row.itemName}
+          </span>
+        ))}
+      </div>
+      <a
+        href="https://pokemonreloaded.fandom.com/es/wiki/Gu%C3%ADa_de_Objetos_Pok%C3%A9mon_Reloaded"
+        target="_blank"
+        rel="noreferrer"
+        className="mt-2 inline-flex min-h-9 items-center text-xs font-semibold underline underline-offset-4"
+        style={{ color: primary }}
+      >
+        Consultar fuente de la wiki
+      </a>
+    </Card>
+  );
+}
 
 const eggName = (group) => (typeof group === 'object' ? (group.name || '—') : String(group));
 const growthName = (rate) => ({
@@ -1209,7 +1232,6 @@ function PokemonAreaPanel({ areaInfo, legendary, pokemonId, primary, editMode, o
                 <div
                   key={`wild-${i}`}
                   className="rounded-2xl border border-white/10 bg-white/[0.04] p-4"
-                  style={{ borderLeft: `3px solid ${primary}` }}
                 >
                   <p className="text-sm font-semibold tracking-[-0.01em] text-white">{title}</p>
                   {loc.zone && detail && (
@@ -1410,7 +1432,7 @@ function PokemonAreaPanel({ areaInfo, legendary, pokemonId, primary, editMode, o
 }
 
 function Card({ children, className = '' }) {
-  return <div className={`app-card rounded-[20px] p-5 sm:p-6 ${className}`}>{children}</div>;
+  return <div className={`app-card rounded-[20px] p-3.5 sm:p-6 ${className}`}>{children}</div>;
 }
 
 // Resumen de obtención: evolución previa, captura, intercambio y condiciones.
@@ -1659,7 +1681,7 @@ function SectionTitle({ icon: Icon, children, color = '#7dd3fc' }) {
 function Info({ icon: Icon, label, value, color }) {
   return (
     <div
-      className="premium-card rounded-2xl border border-white/10 p-3.5"
+      className="premium-card rounded-2xl border border-white/10 p-2.5 sm:p-3.5"
       style={{
         backgroundColor: 'var(--surface-strong)',
         '--card-shadow': '0 14px 30px -18px rgba(3, 10, 26, 0.85)',

@@ -45,15 +45,44 @@ const CRIES_SOURCE = process.env.RELOADEX_CRIES_DATA
   || path.join(GAME_DATA, 'audio', 'grito');
 const PUBLIC = path.join(PROJECT, 'public');
 const SRC_DATA = path.join(PROJECT, 'src', 'data');
-const GAME_BASE_STATS = JSON.parse(fs.readFileSync(path.join(SRC_DATA, 'gameBaseStats.json'), 'utf8')).stats;
+const GAME_BASE_STATS_FILE = JSON.parse(
+  fs.readFileSync(path.join(SRC_DATA, 'gameBaseStats.json'), 'utf8'),
+);
+const GAME_BASE_STATS = GAME_BASE_STATS_FILE.stats;
+// IDs que los scripts GML resuelven restando 100000/150000/200000: su entrada
+// existe, pero son las stats de la especie base, no una tabla de la mega.
+const GAME_BASE_STATS_FALLBACKS = GAME_BASE_STATS_FILE.fallbacks || {};
 // El extractor de stats corresponde a 1.9.2.2. Hasta extraer las tablas del
 // EXE 1.9.3, no mostramos stats base como si fueran los valores de estas megas.
 const UNEXTRACTED_193_MEGA_STATS = new Set([100952, 102356, 102398, 102399]);
 const WIKI_STATS_BY_ID = new Map([
+  [100857, { hp: 86, attack: 88, defense: 92, spAttack: 129, spDefense: 86, speed: 126 }],
   [100952, { hp: 75, attack: 150, defense: 175, spAttack: 70, spDefense: 120, speed: 40 }],
   [102356, { hp: 68, attack: 65, defense: 90, spAttack: 135, spDefense: 125, speed: 92 }],
   [102398, { hp: 68, attack: 65, defense: 90, spAttack: 135, spDefense: 125, speed: 92 }],
   [102399, { hp: 68, attack: 65, defense: 90, spAttack: 135, spDefense: 125, speed: 92 }],
+]);
+// Megas que en el GML solo tienen tabla bajo otro ID interno. El juego registra
+// Mega Meowstic en 100773; 100879 es el mismo sprite/mega en otro slot de la
+// 1.9.3.2 y no trae tabla propia (su stats caen a la especie base por alias).
+const SHARED_GML_STATS_BY_ID = new Map([
+  [100879, 100773],
+]);
+// Nombres que el txt del juego no desambigua (varias formas comparten la misma
+// línea de especie) o que el emparejamiento automático resuelve mal. Se
+// contrastaron con la wiki del juego y con las stats de cada ID.
+const NAME_OVERRIDES_BY_ID = new Map([
+  [2247, { name: 'Black Tyranitar', source: 'reloaded-wiki' }],
+  [2248, { name: 'Dark Mewtwo', source: 'reloaded-wiki' }],
+  [2249, { name: 'Dark Mewthree', source: 'reloaded-wiki' }],
+  [100026, { name: 'Mega Raichu Z' }],
+  [150026, { name: 'Mega Raichu X' }],
+  [200026, { name: 'Mega Raichu Y' }],
+  [102001, { name: 'Mega Raichu A' }],
+  [100358, { name: 'Mega Chimeco' }], // txt_pkmn.dll (la wiki escribe Chimecho)
+  [102247, { name: 'Mega Black Tyranitar' }],
+  [102248, { name: 'Mega Dark Mewtwo X' }],
+  [202248, { name: 'Mega Dark Mewtwo Y' }],
 ]);
 
 const OUT_JSON = path.join(SRC_DATA, 'reloadex.json');
@@ -152,7 +181,7 @@ const isPlaceholderName = (name, id) => {
 const cleanAbility = (a) => {
   if (!a) return null;
   if (typeof a === 'object') {
-    return { name: String(a.name || '').trim(), hidden: !!a.hidden };
+    return { id: a.id, key: a.key, name: String(a.name || '').trim(), hidden: !!a.hidden };
   }
   let s = String(a).trim();
   let hidden = false;
@@ -403,7 +432,19 @@ const CURATED_TYPES_BY_ID = new Map([
   [2252, ['psychic', 'ice']], [2253, ['psychic', 'ghost']], // Calyrex Jinete Glacial/Espectral
   [2424, ['steel']], // Sudowoodo Dorado
   [100398, ['fighting', 'flying']], // Mega Staraptor
+  [100358, ['psychic']], // Mega Chimeco (TypeAPokemon 100358 = Psíquico)
+  [100952, ['bug', 'steel']], // Mega Golisopod (Golisopodita: Bicho/Acero)
+  [100026, ['electric', 'fighting']], // Mega Raichu Z (wiki)
+  [102001, ['electric', 'psychic']], // Mega Raichu A (wiki; base es Raichu de Alola)
+  [102248, ['psychic', 'fighting']], // Mega Dark Mewtwo X (wiki)
+  [202248, ['psychic', 'dark']], // Mega Dark Mewtwo Y (wiki)
   [102247, ['dark', 'fire']], // Mega Black Tyranitar
+  [495, ['electric', 'dark']], [100495, ['electric', 'dark']], // Pikablue y Mega Pikablue
+  [821, ['psychic', 'dark']], // Lugia Oscuro (Prisma Oscuro)
+  [100006, ['fire', 'dragon']], [100127, ['bug', 'flying']], [100130, ['water', 'dark']],
+  [100150, ['psychic', 'fighting']], [100181, ['electric', 'dragon']], [100254, ['grass', 'dragon']],
+  [100306, ['steel']], [100334, ['dragon', 'fairy']], [100428, ['normal', 'fighting']],
+  [100645, ['normal', 'fairy']], // Megas que cambian uno o ambos tipos
 ]);
 
 // El backup con línea evolutiva (primeras generaciones) es el único dataset interno
@@ -547,6 +588,11 @@ for (const id of baseIds) {
   if (gname) baseNameById.set(id, gname);
   else if (ex && !isPlaceholderName(ex.name, id)) baseNameById.set(id, ex.name);
 }
+// El txt del juego comparte nombre entre especie y forma especial; los enlaces
+// evolutivos deben mostrar el nombre propio (Black Tyranitar, Dark Mewtwo...).
+for (const [id, override] of NAME_OVERRIDES_BY_ID) {
+  if (id < 100000 && baseNameById.has(id)) baseNameById.set(id, override.name);
+}
 
 // ID real en Reloaded para un nombre del juego (útil cuando el ID cambió en el juego).
 const gameIdByName = new Map();
@@ -631,7 +677,24 @@ for (const id of [...allIds].sort((a, b) => a - b)) {
     name = `Mega ${baseNameById.get(baseForm)}`;
     nameSource = 'inferred-mega';
   }
-  if (!formLabel) formLabel = id >= 200000 ? 'Forma' : id >= 100000 ? 'Mega evolución' : null;
+  const nameOverride = NAME_OVERRIDES_BY_ID.get(Number(id));
+  if (nameOverride) {
+    name = nameOverride.name;
+    nameSource = nameOverride.source || 'reloaded-game-text';
+  }
+  // Mega Raichu Y y Mega Dark Mewtwo Y usan el offset +200000 (formas), pero
+  // son megas: el juego los mega-evoluciona con su megapiedra.
+  if (id >= 100000 && /^mega\b/i.test(name || '')) form = 'mega';
+  if (!formLabel) {
+    // Las formas regionales (Alola/Galar/Hisui/Paldea) conservan la etiqueta
+    // que ya traía el dataset; el nombre del juego no la incluye.
+    const priorLabel = ex && !isPlaceholderName(ex.name, id) && typeof ex.formLabel === 'string'
+      ? ex.formLabel : null;
+    formLabel = form === 'mega' ? 'Mega evolución'
+      : id >= 200000 ? 'Forma'
+        : id >= 100000 ? 'Mega evolución'
+          : priorLabel;
+  }
   if (!name) { nameSource = 'unknown'; stats.unknownNames++; }
 
   // dato real: solo si la entrada heredada NO es placeholder
@@ -686,27 +749,33 @@ for (const id of [...allIds].sort((a, b) => a - b)) {
 
   // El GML del juego es la autoridad; para estas megas sin tabla GML usamos
   // únicamente las seis stats publicadas en la wiki del juego.
+  const sharedStatsId = SHARED_GML_STATS_BY_ID.get(id);
+  const sharedStats = sharedStatsId != null ? (GAME_BASE_STATS[String(sharedStatsId)] || null) : null;
   const gameStats = GAME_BASE_STATS[String(id)] || GAME_BASE_STATS[id] || null;
   const wikiStats = WIKI_STATS_BY_ID.get(id) || null;
-  const statEntry = gameStats || wikiStats || (UNEXTRACTED_193_MEGA_STATS.has(id) ? null
-    : (byName?.stats ? byName : null) || (exReal?.stats ? exReal : null)
-      || (baseTypeEntry?.stats ? baseTypeEntry : null)
-      || (form !== 'base' && baseRealOK?.stats ? baseRealOK : null));
+  const statEntry = sharedStats ? { stats: sharedStats }
+    : gameStats || wikiStats || (UNEXTRACTED_193_MEGA_STATS.has(id) ? null
+      : (byName?.stats ? byName : null) || (exReal?.stats ? exReal : null)
+        || (baseTypeEntry?.stats ? baseTypeEntry : null)
+        || (form !== 'base' && baseRealOK?.stats ? baseRealOK : null));
   const s = statEntry?.stats || statEntry || null;
   const statsObj = s ? {
     hp: num(s.hp, 0), attack: num(s.attack, 0), defense: num(s.defense, 0),
     spAttack: num(s.spAttack ?? s.specialAttack, 0), spDefense: num(s.spDefense ?? s.specialDefense, 0),
     speed: num(s.speed, 0),
   } : null;
-  const statsSource = gameStats ? 'game-gml' : wikiStats ? 'reloaded-wiki'
-    : (UNEXTRACTED_193_MEGA_STATS.has(id) ? 'unavailable-new-game-gml'
-      : (statsObj
-      ? (byName?.stats ? 'official-name-matched'
-        : (nameMatchesLegacy && exReal?.stats ? 'official-base'
-          : (exReal?.stats ? 'inferred-slot' : 'inferred-base')))
-      : 'unknown'));
+  const statsSource = sharedStats ? 'game-gml-shared-form'
+    : gameStats ? (id >= 100000 && GAME_BASE_STATS_FALLBACKS[id] ? 'game-gml-alias-base' : 'game-gml')
+      : wikiStats ? 'reloaded-wiki'
+        : (UNEXTRACTED_193_MEGA_STATS.has(id) ? 'unavailable-new-game-gml'
+          : (statsObj
+            ? (byName?.stats ? 'official-name-matched'
+              : (nameMatchesLegacy && exReal?.stats ? 'official-base'
+                : (exReal?.stats ? 'inferred-slot' : 'inferred-base')))
+            : 'unknown'));
 
-  const abilityEntry = byName || (nameMatchesLegacy ? exReal : null) || null;
+  const abilityEntry = byName || (nameMatchesLegacy ? exReal : null)
+    || (NAME_OVERRIDES_BY_ID.has(Number(id)) ? exReal : null) || null;
   const resolvedAbilities = abilitiesForGameId(id, name, baseForm, abilityEntry?.abilities);
   const abilities = resolvedAbilities.abilities;
 

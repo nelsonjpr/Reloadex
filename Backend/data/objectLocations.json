@@ -1,14 +1,15 @@
 {
   "version": 2,
-  "source": "GameMaker gamedata (CreateObjects, NameLugar) + txt_obj.dll + txt_places.dll + guía de megapiedras",
+  "source": "GameMaker gamedata (CreateObjects, NameLugar) + txt_obj.dll + txt_places.dll + guÃ­as verificadas de ubicaciones",
   "stats": {
-    "items": 821,
-    "withRoutes": 500,
+    "items": 831,
+    "withRoutes": 526,
     "placements": 1407,
     "rooms": 423,
     "roomsWithPlace": 421,
     "megaStones": 97,
-    "curatedMegaLocations": 26
+    "curatedMegaLocations": 26,
+    "curatedItemLocations": 74
   },
   "items": [
     {
@@ -51,6 +52,30 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Pueblo Alba",
+          "place": null,
+          "detail": "En el Laboratorio de Oak, te las entrega este al iniciar tu aventura.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 15,
+          "method": "Regalo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "Al subir las escaleras en la zona noroeste de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -721,12 +746,12 @@
     {
       "id": 15,
       "name": "Poción",
-      "category": "Poción",
+      "category": "Objeto",
       "locations": [
         {
           "zone": "Bosque Spica",
           "place": 9,
-          "detail": null,
+          "detail": "En la parte central del bosque.",
           "room": 24,
           "x": 312,
           "y": 440,
@@ -750,7 +775,7 @@
         {
           "zone": "Pueblo Alba",
           "place": 5,
-          "detail": null,
+          "detail": "Abajo del Laboratorio de Oak.",
           "room": 11,
           "x": 152,
           "y": 440,
@@ -770,13 +795,85 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 4",
+          "place": null,
+          "detail": "Bajando las escaleras en la playa.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 5",
+          "place": null,
+          "detail": "En el noroeste de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 6",
+          "place": null,
+          "detail": "Al final de la parte oeste de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Cueva Astilla",
+          "place": null,
+          "detail": "Cerca de la salida al final de la cueva.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Torre Pokémon",
+          "place": null,
+          "detail": "Al oeste de la entrada de la torre.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "Al este de la zona norte.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
     {
       "id": 16,
       "name": "Superpoción",
-      "category": "Poción",
+      "category": "Objeto",
       "locations": [
         {
           "zone": "Bosque Nero",
@@ -861,13 +958,37 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 5",
+          "place": null,
+          "detail": "En el Ã¡rea del Dojo Pokémon.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Torre Pokémon",
+          "place": null,
+          "detail": "En el tercer piso, al sur.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
     {
       "id": 17,
       "name": "Hiperpoción",
-      "category": "Poción",
+      "category": "Objeto",
       "locations": [
         {
           "zone": "Bosque Hechizo",
@@ -970,7 +1091,7 @@
     {
       "id": 18,
       "name": "Poción Máxima",
-      "category": "Poción",
+      "category": "Objeto",
       "locations": [
         {
           "zone": "Costa Cetácea",
@@ -1369,6 +1490,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ciudad Sirio",
+          "place": null,
+          "detail": "A la derecha de la salida a Ruta 12.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -1488,7 +1621,7 @@
         {
           "zone": "Ruta 2",
           "place": 8,
-          "detail": null,
+          "detail": "En la zona sur-oeste de la ruta. En la parte inferior-derecha.",
           "room": 23,
           "x": 56,
           "y": 64,
@@ -1520,6 +1653,78 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "En frente a la entrada de la Facultad de Combate, baja las escaleras.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 4",
+          "place": null,
+          "detail": "Al norte de la zona de playa.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 6",
+          "place": null,
+          "detail": "En la zona este de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Cueva Astilla",
+          "place": null,
+          "detail": "Al inicio de la cueva.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Torre Pokémon",
+          "place": null,
+          "detail": "En el tercer piso.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "Entre las vallas.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -2118,7 +2323,7 @@
         {
           "zone": "Pueblo Valde",
           "place": 2,
-          "detail": null,
+          "detail": "Dando la vuelta por la Ruta 2.",
           "room": 500,
           "x": 456,
           "y": 296,
@@ -2142,7 +2347,7 @@
         {
           "zone": "Ruta 2",
           "place": 8,
-          "detail": null,
+          "detail": "En la zona sur de la ruta.",
           "room": 20,
           "x": 184,
           "y": 432,
@@ -2162,6 +2367,30 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Bosque Spica",
+          "place": null,
+          "detail": "Al inicio del bosque.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "Oculto.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -2343,7 +2572,7 @@
         {
           "zone": "Bosque Spica",
           "place": 9,
-          "detail": null,
+          "detail": "Al sur del bosque.",
           "room": 24,
           "x": 472,
           "y": 384,
@@ -2423,6 +2652,42 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 4",
+          "place": null,
+          "detail": "Bajando unas escaleras en la zona más al norte de la ruta, justo frente a Ciudad Naos. Requiere MO Corte.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 6",
+          "place": null,
+          "detail": "A mitad de camino de la parte oeste de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Torre Pokémon",
+          "place": null,
+          "detail": "Al noreste de la entrada de la torre.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -2530,7 +2795,7 @@
         {
           "zone": "Ruta 2",
           "place": 8,
-          "detail": null,
+          "detail": "En la zona sur-oeste de la ruta. En la parte superior-derecha.",
           "room": 23,
           "x": 536,
           "y": 40,
@@ -2550,6 +2815,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Bosque Spica",
+          "place": null,
+          "detail": "En la parte noroeste del bosque, entre unas flores.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -3841,7 +4118,7 @@
         {
           "zone": "Ruta 4",
           "place": 14,
-          "detail": null,
+          "detail": "En el suelo.",
           "room": 34,
           "x": 776,
           "y": 408,
@@ -3963,7 +4240,7 @@
         {
           "zone": "Cueva Astilla",
           "place": 24,
-          "detail": null,
+          "detail": "Al centro de la cueva.",
           "room": 56,
           "x": 216,
           "y": 248,
@@ -4091,6 +4368,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Bosque Spica",
+          "place": null,
+          "detail": "En la parte central del bosque, en el Ã¡rea más al sur.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -4407,6 +4696,30 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Pozo Talo",
+          "place": null,
+          "detail": "Cruzando los lagos. Necesitas Surf y Corte.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "En la parte inferior del lugar, cerca de la entrada a Ciudad Sirio.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -4486,6 +4799,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 5",
+          "place": null,
+          "detail": "En el noroeste de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -4541,6 +4866,30 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Cueva Astilla",
+          "place": null,
+          "detail": "Al inicio de la cueva.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "En la parte inferior del lugar, cerca de la entrada a Ciudad Sirio.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -4584,6 +4933,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "Subiendo por las escaleras al centro de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -4639,6 +5000,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 4",
+          "place": null,
+          "detail": "Oculto a la derecha de la casa de Bill, entre unas flores. Requiere Gran Ojo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -5160,6 +5533,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ciudad Sirio",
+          "place": null,
+          "detail": "En el suelo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -5857,6 +6242,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 9",
+          "place": null,
+          "detail": "En el suelo. Requiere Golpe Roca.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -6704,6 +7101,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ciudad Spica",
+          "place": null,
+          "detail": "En una casa al norte del Centro Pokémon, te lo entrega un anciano.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -7040,19 +7449,58 @@
       "id": 109,
       "name": "Baya Zreza",
       "category": "Baya",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 5",
+          "place": null,
+          "detail": "Al este de la ruta, entre unas flores.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 110,
       "name": "Baya Atania",
       "category": "Baya",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 8",
+          "place": null,
+          "detail": "Al sur de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 111,
       "name": "Baya Meloc",
       "category": "Baya",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 5",
+          "place": null,
+          "detail": "Al sureste de la ruta, justo antes de la entrada a Ciudad Naos.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 112,
@@ -7076,7 +7524,20 @@
       "id": 115,
       "name": "Baya Aranja",
       "category": "Baya",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 5",
+          "place": null,
+          "detail": "Al este de la ruta, sobre la loma.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 116,
@@ -7094,7 +7555,20 @@
       "id": 118,
       "name": "Baya Zidra",
       "category": "Baya",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 2",
+          "place": null,
+          "detail": "En la zona sur-oeste de la ruta. En la parte inferior-izquierda.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 119,
@@ -7429,7 +7903,20 @@
       "id": 163,
       "name": "Repartir Exp.",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 2",
+          "place": null,
+          "detail": "Te lo entrega un investigador en la zona centro de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 164,
@@ -7668,7 +8155,20 @@
       "id": 176,
       "name": "SmartPhone",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Pueblo Alba",
+          "place": null,
+          "detail": "En tu casa, te lo entrega tu mamá después de recibir tu primer Pokémon.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 177,
@@ -7697,19 +8197,19 @@
     {
       "id": 181,
       "name": "Caña Vieja",
-      "category": "Clave",
+      "category": "Objeto",
       "locations": []
     },
     {
       "id": 182,
       "name": "Caña Buena",
-      "category": "Clave",
+      "category": "Objeto",
       "locations": []
     },
     {
       "id": 183,
       "name": "Súper Caña",
-      "category": "Clave",
+      "category": "Objeto",
       "locations": []
     },
     {
@@ -7740,6 +8240,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Pueblo Alba",
+          "place": null,
+          "detail": "En tu casa, en el piso de abajo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -7747,7 +8259,20 @@
       "id": 187,
       "name": "Flauta Pkmn",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Torre Pokémon",
+          "place": null,
+          "detail": "En la planta baja. Te la entrega una de las recepcionistas tras salvar al Gran Sabio Anciano.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 188,
@@ -7789,7 +8314,20 @@
       "id": 194,
       "name": "MO1 Corte",
       "category": "MO",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Pueblo Talo",
+          "place": null,
+          "detail": "Te lo entrega un chico en una casa luego de derrotar al Team Aqua en el Pozo Talo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 195,
@@ -7833,13 +8371,39 @@
       "id": 197,
       "name": "MO4 Fuerza",
       "category": "MO",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Zona Safari",
+          "place": null,
+          "detail": "Brock está junto a su Onix en el Sector Suroeste; se llega desde el Sector Sureste.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Habla con Brock para recibir la MO4 Fuerza.",
+          "source": "Wiki Pokémon Reloaded: Zona Safari y ParaÃ­so Floral"
+        }
+      ]
     },
     {
       "id": 198,
       "name": "MO5 Destello",
       "category": "MO",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ciudad Sirio",
+          "place": null,
+          "detail": "Te lo entrega el Alcalde dentro de su casa por haber ayudado con los fantasmas.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 199,
@@ -7857,6 +8421,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 4",
+          "place": null,
+          "detail": "Tras completar la adivinanza de Ramonchu al inicio de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -7864,7 +8440,20 @@
       "id": 200,
       "name": "MO7 Buceo",
       "category": "MO",
-      "locations": []
+      "locations": [
+        {
+          "zone": "ParaÃ­so Floral",
+          "place": null,
+          "detail": "Supera el reto de Ramonchu: recoge 20 campanillas en 1 min 50 s.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Recompensa de Ramonchu: MO7 Buceo.",
+          "source": "Wiki Pokémon Reloaded: Zona Safari y ParaÃ­so Floral"
+        }
+      ]
     },
     {
       "id": 201,
@@ -7913,6 +8502,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "En el suelo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -7951,7 +8552,20 @@
       "id": 208,
       "name": "MT8 Cola Férrea",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ciudad Naos",
+          "place": null,
+          "detail": "Te la entrega un viejo en una casa de la ciudad.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 209,
@@ -8243,7 +8857,20 @@
       "id": 235,
       "name": "MT35 Tumbarocas",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ciudad Spica",
+          "place": null,
+          "detail": "Entre unos árboles.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 236,
@@ -8286,7 +8913,20 @@
       "id": 240,
       "name": "MT40 Hidropulso",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ciudad Naos",
+          "place": null,
+          "detail": "Te la entrega el LÃ­der Willy tras vencerlo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 241,
@@ -8866,6 +9506,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ciudad Sirio",
+          "place": null,
+          "detail": "Oculto, en la parte inferior-izquierda del cementerio. Requiere Gran Ojo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -9037,7 +9689,7 @@
         {
           "zone": "Bosque Spica",
           "place": 9,
-          "detail": null,
+          "detail": "En la parte inferior izquierda del lugar.",
           "room": 24,
           "x": 263,
           "y": 922,
@@ -9109,7 +9761,7 @@
         {
           "zone": "Ruta 10",
           "place": 27,
-          "detail": null,
+          "detail": "En la parte inferior-izquierda del lugar.",
           "room": 63,
           "x": 32,
           "y": 376,
@@ -9282,6 +9934,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 6",
+          "place": null,
+          "detail": "En la zona este de la ruta.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -10870,6 +11534,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Cueva Astilla",
+          "place": null,
+          "detail": "Al centro de la cueva, cerca de los policÃ­as, yendo hacia el norte.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -10932,6 +11608,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "En frente a la Facultad de Combate. Requiere Gran Ojo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -11918,6 +12606,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ciudad Naos",
+          "place": null,
+          "detail": "Arriba de las casas a la derecha de la GuarderÃ­a Pokémon.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -12862,6 +13562,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 1",
+          "place": null,
+          "detail": "Dando la vuelta desde Pueblo Valde. Oculto, solo obtenible después de haber completado la misiÃ³n en la Guarida Flare.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -14871,6 +15583,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ciudad Sirio",
+          "place": null,
+          "detail": "En el cementerio. Te la entrega Zarala tras derrotar a todos los bosses de la zona (requiere misiÃ³n de los fantasmas y haber entregado la Carta a su padre).",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -15204,6 +15928,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Bosque Spica",
+          "place": null,
+          "detail": "En la parte este del bosque, al norte de las escaleras.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -15688,6 +16424,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 5",
+          "place": null,
+          "detail": "En el sureste de la ruta, cerca del Pozo Talo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -16365,7 +17113,20 @@
       "id": 568,
       "name": "Superpulsera Z",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "Te lo entrega Selene en la entrada de la Facultad de Combate.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
     },
     {
       "id": 569,
@@ -17249,6 +18010,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "Bajando las escaleras al noreste de la ruta, luego de derrotar al Team Rocket.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     },
@@ -21312,7 +22085,7 @@
           "num": null,
           "qty": 1,
           "method": "Canje por PB",
-          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
+          "source": "DiÃ¡logo del especialista de megapiedras de Reloaded 1.9.3"
         },
         {
           "zone": "Zona Volcánica",
@@ -21778,7 +22551,7 @@
           "num": null,
           "qty": 1,
           "method": "En el suelo",
-          "source": "Ubicación confirmada para Reloaded 1.9.3"
+          "source": "Guía de megapiedras de Pokémon Reloaded"
         }
       ]
     },
@@ -21797,7 +22570,7 @@
           "num": null,
           "qty": 1,
           "method": "En el suelo",
-          "source": "Ubicación confirmada para Reloaded 1.9.3"
+          "source": "Guía de megapiedras de Pokémon Reloaded"
         }
       ]
     },
@@ -21885,7 +22658,209 @@
           "num": null,
           "qty": 1,
           "method": "En el suelo",
-          "source": "Ubicación confirmada para Reloaded 1.9.3"
+          "source": "Guía de megapiedras de Pokémon Reloaded"
+        }
+      ]
+    },
+    {
+      "id": 822,
+      "name": "Pokédex",
+      "category": "Clave",
+      "locations": [
+        {
+          "zone": "Pueblo Alba",
+          "place": null,
+          "detail": "En el Laboratorio de Oak, te la entrega este al iniciar tu aventura.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto recibido",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 823,
+      "name": "DT120 Venganza",
+      "category": "DT",
+      "locations": [
+        {
+          "zone": "Pueblo Valde",
+          "place": null,
+          "detail": "Te la entrega la maestra tras derrotarla en la escuela.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 824,
+      "name": "DT188 Palmeo",
+      "category": "DT",
+      "locations": [
+        {
+          "zone": "Ruta 2",
+          "place": null,
+          "detail": "En la zona sur de la ruta, entre unos árboles.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 825,
+      "name": "Disco Virgen",
+      "category": "Objeto",
+      "locations": [
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "Sobre una mesa en la Facultad de Combate.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 10",
+          "place": null,
+          "detail": "En el suelo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 826,
+      "name": "DT253 Encanto",
+      "category": "DT",
+      "locations": [
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "Se alcanza desde el Bosque Spica.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "En el suelo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 827,
+      "name": "DT215 Persecución",
+      "category": "DT",
+      "locations": [
+        {
+          "zone": "Ruta 4",
+          "place": null,
+          "detail": "En el suelo. Requiere Gran Ojo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 828,
+      "name": "DT430 Bomba fango",
+      "category": "DT",
+      "locations": [
+        {
+          "zone": "Ruta 5",
+          "place": null,
+          "detail": "Oculto, entre unos árboles. Requiere Gran Ojo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 829,
+      "name": "DT750 Pikatormenta",
+      "category": "DT",
+      "locations": [
+        {
+          "zone": "Pozo Talo",
+          "place": null,
+          "detail": "Oculto, en el agua, dando toda la vuelta. A milÃ­metros de donde estaba la Slowbronita.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 830,
+      "name": "DT537 Niebla Clara",
+      "category": "DT",
+      "locations": [
+        {
+          "zone": "Ruta 9",
+          "place": null,
+          "detail": "Dando la vuelta y subiendo desde la Ruta 10. Requiere Gran Ojo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Objeto oculto",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        }
+      ]
+    },
+    {
+      "id": 831,
+      "name": "Bola elemental",
+      "category": "Objeto",
+      "locations": [
+        {
+          "zone": "Torre Pokémon",
+          "place": null,
+          "detail": "En el quinto piso. Te la entrega el Gran Sabio Anciano si tienes a tu Pokémon inicial en su forma base (evoluciones no cuentan).",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
         }
       ]
     }

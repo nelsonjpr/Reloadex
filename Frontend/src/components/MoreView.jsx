@@ -26,7 +26,6 @@ const MoreView = ({ onBack, onNavigate, onOpenPalette }) => (
           <h1 className="rx-title">Más</h1>
           <p className="rx-subtitle">Todas las herramientas de Reloadex</p>
         </div>
-        <ThemeToggle />
       </div>
     </header>
 

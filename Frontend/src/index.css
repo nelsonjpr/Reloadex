@@ -102,7 +102,7 @@
     --nav-bg: rgba(16, 17, 20, 0.93);
     --shadow-card: 0 10px 28px -22px rgba(0, 0, 0, 0.95);
     --shadow-float: 0 18px 42px -20px rgba(0, 0, 0, 0.75);
-    --card-radius: 20px;
+    --card-radius: 16px;
 
     --cyber-gradient: linear-gradient(180deg, var(--surface) 0%, var(--surface-strong) 100%);
     --cyber-border: 1px solid var(--border);
@@ -478,19 +478,25 @@
     width: 100%;
     align-items: center;
     gap: 10px;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 14px;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 16px;
     border: 1px solid var(--border);
     background: var(--surface);
-    color: var(--text-subtle);
-    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
     text-align: left;
     box-shadow: var(--shadow-card);
   }
 
   .rx-search-button:hover {
-    border-color: var(--border-strong);
+    border-color: var(--crimson);
+    color: var(--text);
+  }
+
+  .rx-search-button:active {
+    transform: scale(0.99);
+    background: var(--crimson-soft);
   }
 
   .rx-search-button kbd {
@@ -507,7 +513,7 @@
   .rx-section {
     max-width: 960px;
     margin: 0 auto;
-    padding: 22px 16px 0;
+    padding: 20px 16px 0;
   }
 
   .rx-section-head {
@@ -534,7 +540,7 @@
   .rx-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
 
   @media (min-width: 640px) {
@@ -548,10 +554,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    min-height: 108px;
-    padding: 14px 10px;
-    border-radius: var(--card-radius);
+    gap: 8px;
+    min-height: 104px;
+    padding: 13px 10px;
+    border-radius: 18px;
     border: 1px solid var(--border);
     background: var(--cyber-gradient);
     box-shadow: var(--shadow-card);
@@ -560,8 +566,8 @@
   }
 
   .rx-tile:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-float);
+    border-color: var(--crimson);
+    background: var(--crimson-soft);
   }
 
   .rx-tile:active {
@@ -573,22 +579,22 @@
   .rx-tile-icon {
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 15px;
     background: var(--crimson-soft);
     color: var(--crimson);
   }
 
   .rx-tile-label {
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 600;
     line-height: 1.25;
     color: var(--text);
   }
 
   .rx-tile-hint {
-    font-size: 0.62rem;
+    font-size: 0.68rem;
     font-weight: 400;
     line-height: 1.35;
     color: var(--text-subtle);
@@ -668,8 +674,8 @@
     display: flex;
     align-items: stretch;
     justify-content: space-around;
-    gap: 2px;
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px) + var(--safe-area-inset-bottom, 0px));
+    gap: 4px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px) + var(--safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--border);
     background: var(--nav-bg);
     -webkit-backdrop-filter: blur(18px);
@@ -683,11 +689,11 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
-    min-height: 50px;
+    min-height: 54px;
     max-width: 110px;
     border-radius: 14px;
     color: var(--text-subtle);
-    font-size: 0.62rem;
+    font-size: 0.68rem;
     font-weight: 500;
   }
 
@@ -703,9 +709,9 @@
   .rx-nav-icon {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 26px;
-    border-radius: 10px;
+    width: 38px;
+    height: 30px;
+    border-radius: 12px;
   }
 
   .rx-nav-item--active {
@@ -1026,11 +1032,11 @@ html {
 @media (max-width: 359px) {
   /* Móviles muy pequeños */
   :root {
-    --pokemon-card-height: 100px;
+    --pokemon-card-height: 124px;
   }
   
   .pokemon-card-compact {
-    min-height: 100px !important;
+    min-height: 124px !important;
     padding: 8px !important;
   }
   
@@ -1048,11 +1054,11 @@ html {
 @media (min-width: 360px) and (max-width: 414px) {
   /* Móviles estándar (iPhone SE, Android pequeño) */
   :root {
-    --pokemon-card-height: 110px;
+    --pokemon-card-height: 128px;
   }
   
   .pokemon-card-compact {
-    min-height: 110px !important;
+    min-height: 128px !important;
     padding: 10px !important;
   }
   
@@ -1070,11 +1076,11 @@ html {
 @media (min-width: 415px) {
   /* Móviles grandes y tablets */
   :root {
-    --pokemon-card-height: 120px;
+    --pokemon-card-height: 124px;
   }
   
   .pokemon-card-compact {
-    min-height: 120px !important;
+    min-height: 124px !important;
     padding: 12px !important;
   }
   
