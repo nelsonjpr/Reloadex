@@ -1,15 +1,16 @@
 {
   "version": 2,
-  "source": "GameMaker gamedata (CreateObjects, NameLugar) + txt_obj.dll + txt_places.dll + guÃ­as verificadas de ubicaciones",
+  "source": "GameMaker gamedata (CreateObjects, NameLugar) + txt_obj.dll + txt_places.dll + guías verificadas de ubicaciones",
   "stats": {
     "items": 831,
-    "withRoutes": 526,
+    "withRoutes": 567,
     "placements": 1407,
     "rooms": 423,
     "roomsWithPlace": 421,
     "megaStones": 97,
     "curatedMegaLocations": 26,
-    "curatedItemLocations": 74
+    "curatedItemLocations": 74,
+    "curatedGiftLocations": 66
   },
   "items": [
     {
@@ -234,6 +235,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Q053: Salvajes Llanos:",
+          "place": null,
+          "detail": "Profesor Abedul ? Misiones de las Islas Cometa ? PREMIO: Tras completar esta misión el Profesor Abedul nos entregará 20 Ultra Ball.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -241,7 +254,20 @@
       "id": 4,
       "name": "Master Ball",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Centro de Investigación",
+          "place": null,
+          "detail": "Javi ? Medalla Psíquica ? Tras vencer al infiltrado en combate, Javi nos recompensará con la Master Ball por nuestra ayuda.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 5,
@@ -734,6 +760,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Q056: Salvajes Nebulosa:",
+          "place": null,
+          "detail": "Abedul ? Misiones de las Islas Cometa ? PREMIO: Tras Completar esta misión, el Asistente del Prof. Abedul te entregará 10 unidades de Star Ball.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -746,7 +784,7 @@
     {
       "id": 15,
       "name": "Poción",
-      "category": "Objeto",
+      "category": "Poción",
       "locations": [
         {
           "zone": "Bosque Spica",
@@ -873,7 +911,7 @@
     {
       "id": 16,
       "name": "Superpoción",
-      "category": "Objeto",
+      "category": "Poción",
       "locations": [
         {
           "zone": "Bosque Nero",
@@ -962,7 +1000,7 @@
         {
           "zone": "Ruta 5",
           "place": null,
-          "detail": "En el Ã¡rea del Dojo Pokémon.",
+          "detail": "En el área del Dojo Pokémon.",
           "room": null,
           "x": null,
           "y": null,
@@ -982,13 +1020,25 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Pueblo Régulo",
+          "place": null,
+          "detail": "La Jungla y Cueva Paleo ? Coleccionista Gordon \n Un coleccionista de objetos que nos dará una recompensa si llevamos un Pokémon en la primera posición. La primera vez que lo visites te pedirá que le mues...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
     {
       "id": 17,
       "name": "Hiperpoción",
-      "category": "Objeto",
+      "category": "Poción",
       "locations": [
         {
           "zone": "Bosque Hechizo",
@@ -1091,7 +1141,7 @@
     {
       "id": 18,
       "name": "Poción Máxima",
-      "category": "Objeto",
+      "category": "Poción",
       "locations": [
         {
           "zone": "Costa Cetácea",
@@ -2688,6 +2738,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Torre Pokémon",
+          "place": null,
+          "detail": "La recepcionista de la Torre Pokémon ? Medalla Misterio ? Después de la batalla contra el Equipo Rocket, la recepcionista de la torre Pokémon nos entregará como recompensa la flauta Pokémon, con esta flauta podremos despertar y captura...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -4372,7 +4434,7 @@
         {
           "zone": "Bosque Spica",
           "place": null,
-          "detail": "En la parte central del bosque, en el Ã¡rea más al sur.",
+          "detail": "En la parte central del bosque, en el área más al sur.",
           "room": null,
           "x": null,
           "y": null,
@@ -5404,6 +5466,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Centro de Investigación",
+          "place": null,
+          "detail": "Un investigador ? Medalla Psíquica ? Un investigador nos entregará una Cuchara Torcida y nos hablará sobre los poderes psíquicos de Kadabra.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -5545,6 +5619,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Campo Magnétar",
+          "place": null,
+          "detail": "Medalla Hada ? Tras derrotarlo nos entrega la Medalla Voltaje, la DT571 Carga Parábola y nos dice que la siguiente líder de gimnasio se encuentra en el Bosque Hechizo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -5705,6 +5791,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Playa Vida",
+          "place": null,
+          "detail": "Medalla Muro ? Aquí también nos encontraremos con la Protectora de esta Isla, Llanos. Cada isla tiene un protector. Esta nos da la bienvenida a la isla y nos comenta que ha oído de nosotros y ...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -7113,6 +7211,18 @@
           "qty": 1,
           "method": "Objeto recibido",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ciudad Spica",
+          "place": null,
+          "detail": "Profesor Serbal ? Medalla Pedrusco ? Una vez abandonemos el gimnasio nos dirigiremos hacía el laboratorio del profesor Serbal ubicado en la esquina superior izquierda de la ciudad, donde el profesor Serbal nos reco...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -7791,7 +7901,20 @@
       "id": 153,
       "name": "Ala Arcoíris",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Pueblo Alba",
+          "place": null,
+          "detail": "Johto: Pueblo Alba ? Despertarás en tu casa, al bajar de tu habitación, el Profesor Oak y tu mamá te felicitarán por tu nueva meta alcanzada. Tras un rato de hablar, el Prof. Oak te dará un Ala Arco...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 154,
@@ -7854,7 +7977,20 @@
       "id": 157,
       "name": "Griseosfera",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Reto de Treto",
+          "place": null,
+          "detail": "Teselia: reto de Treto ? Como siempre apareceremos en nuestra casa. El Profesor Serbal nos felicitará por nuestra nueva hazaña y nos hace entrega de la Griseosfera.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 158,
@@ -7885,19 +8021,58 @@
       "id": 160,
       "name": "Esfera Azul",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Guarida Magma",
+          "place": null,
+          "detail": "Medalla Mente ? Una vez que le hayas dado una paliza aparecerá Maximo, actual campeón de la Liga Hoenn; con su Metagross, destruirá la máquina del Juicio Final. Magno, al verse derrotado, te en...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 161,
       "name": "Esfera Roja",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Team Aqua",
+          "place": null,
+          "detail": "Medalla Lluvia ? Además, se retracta de todo lo que hizo (aunque de todas maneras lo llevarán a prisión), no sin antes entregarte la Esfera Roja para atrapar a Kyogre.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 162,
       "name": "Esfera Verde",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Liga Pokémon de Sinnoh",
+          "place": null,
+          "detail": "Sinnoh: inicio ? Luego, como de costumbre, aparecerás en tu cama. Ve abajo y te encontrarás con el Profesor Abedul, quien después de una larga charla te hará entrega de la Esfera Verde, que te p...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 163,
@@ -7922,7 +8097,20 @@
       "id": 164,
       "name": "Mon. Amuleto",
       "category": "Clave",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Lago Senn",
+          "place": null,
+          "detail": null,
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 165,
@@ -8007,13 +8195,63 @@
       "id": 168,
       "name": "Regadera",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Casa",
+          "place": null,
+          "detail": "Tras derrotar a Rosama",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        },
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": null,
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 169,
       "name": "Monedero",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Saloon de Rigel",
+          "place": null,
+          "detail": "Un señor del saloon ? Medalla Llama ? Después del combate, un señor dentro del saloon nos entregará el monedero. Con este objeto se desbloquearán las fichas como objetos ocultos y podremos acceder al Casino Polar de...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        },
+        {
+          "zone": "Lago Senn",
+          "place": null,
+          "detail": null,
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 170,
@@ -8086,7 +8324,32 @@
       "id": 171,
       "name": "Hierba Especial",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ciudad Polar",
+          "place": null,
+          "detail": "Una ciudadana ? Medalla Llama ? En esta ciudad, nos dará la bienvenida Acromo, quien nos pedirá observar la discusión entre N y Ghechis, líderes del Equipo Plasma y del Equipo Neo Plasma, respectivamente. En l...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        },
+        {
+          "zone": "Casa de Pueblo Alba",
+          "place": null,
+          "detail": "Una ciudadana ? Cuando haya Pokémon enfermos en la Ruta 12",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 172,
@@ -8167,6 +8430,18 @@
           "qty": 1,
           "method": "Objeto recibido",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Pueblo Alba",
+          "place": null,
+          "detail": "Madre ? Medalla Pedrusco ? Vuelve a casa para hablar con madre, quien nos entregará el smartphone y nos pedirá llamarla regularmente, finalmente abandona la casa para explorar el pueblo y hablar con todos...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -8197,19 +8472,45 @@
     {
       "id": 181,
       "name": "Caña Vieja",
-      "category": "Objeto",
-      "locations": []
+      "category": "Clave",
+      "locations": [
+        {
+          "zone": "Ruta 4",
+          "place": null,
+          "detail": "Pescador Amateur ? Medalla Aguacero ? Al final de la ruta encontraremos la Casa Pescador Amateur, donde reside el Pescador Amateur, quien nos preguntará si nos gusta pescar Pokémon tipo agua, respondiendo afirmativa...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 182,
       "name": "Caña Buena",
-      "category": "Objeto",
-      "locations": []
+      "category": "Clave",
+      "locations": [
+        {
+          "zone": "Playa Vega",
+          "place": null,
+          "detail": "Pescador profesional ? Medalla Secuoya ? En esta playa encontraremos al pescador profesional, quien nos preguntará si nos gusta el mar, respondiendo afirmativamente nos entregará la caña buena. Después de explorar la p...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 183,
       "name": "Súper Caña",
-      "category": "Objeto",
+      "category": "Clave",
       "locations": []
     },
     {
@@ -8222,7 +8523,20 @@
       "id": 185,
       "name": "xPod Star",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Isla Neptuno",
+          "place": null,
+          "detail": "La recepcionista ? Líder Brega ? Iremos al edificio que se encuentra justo a la izquierda del Centro Pokémon. Si hablamos con la recepcionista de la izquierda nos dará la xPod Star (una radio para escuchar músi...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 186,
@@ -8252,6 +8566,42 @@
           "qty": 1,
           "method": "Objeto recibido",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Pueblo Wezen",
+          "place": null,
+          "detail": "un hombre ? La Jungla y Cueva Paleo ? Al llegar, podrás hablar con un hombre llamado Fonseca, quien te entregará el Mapa de la Jungla.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        },
+        {
+          "zone": "Isla Urano",
+          "place": null,
+          "detail": "Medalla Céfiro ? Resulta que el Pidgeot que te salvó pertenece a Pegaso, primer Líder de gimnasio de Johto; te dirá que te encuentras en la Isla Urano, que forma parte del Archipiélago Solar. El...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        },
+        {
+          "zone": "Arrestado en Comisaría Vega",
+          "place": null,
+          "detail": "Kalos: Pokémon Frontera ? Finalmente, el Comisario te entrega el Mapa de las Islas y te recomienda volar directamente a Isla Halley, donde quizá puedas encontrar alguna pista.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -8271,6 +8621,18 @@
           "qty": 1,
           "method": "Objeto recibido",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Pueblo Valde",
+          "place": null,
+          "detail": "Tras detener a los maleantes",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -8284,7 +8646,20 @@
       "id": 189,
       "name": "Pase Solar",
       "category": "Clave",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Isla Saturno",
+          "place": null,
+          "detail": "Isla Halley ? A continuación, debemos dirigirnos hacia la casa que se encuentra a la derecha del Centro Pokémon y hablar con el capitán que nos dará el ticket para ir a la Isla Halley (sólo n...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 190,
@@ -8308,7 +8683,20 @@
       "id": 193,
       "name": "Mega-Aro",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Trío del lago",
+          "place": null,
+          "detail": "Profesor Oak ? Medalla Psíquica ? Cuando salgamos nos encontraremos al Profesor Oak y nos dará el Mega-Aro.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 194,
@@ -8326,6 +8714,18 @@
           "qty": 1,
           "method": "Objeto recibido",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Pueblo Talo",
+          "place": null,
+          "detail": "Un ciudadano ? Tras liberar a los Slowpoke",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -8382,7 +8782,7 @@
           "num": null,
           "qty": 1,
           "method": "Habla con Brock para recibir la MO4 Fuerza.",
-          "source": "Wiki Pokémon Reloaded: Zona Safari y ParaÃ­so Floral"
+          "source": "Wiki Pok?mon Reloaded: Zona Safari y Para?so Floral / Gu?a de Objetos en la Regi?n Star"
         }
       ]
     },
@@ -8402,6 +8802,18 @@
           "qty": 1,
           "method": "Objeto recibido",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 1",
+          "place": null,
+          "detail": "El Alcalde ? Tras los fantasmas de Sirio",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -8442,7 +8854,7 @@
       "category": "MO",
       "locations": [
         {
-          "zone": "ParaÃ­so Floral",
+          "zone": "Paraíso Floral",
           "place": null,
           "detail": "Supera el reto de Ramonchu: recoge 20 campanillas en 1 min 50 s.",
           "room": null,
@@ -8451,7 +8863,7 @@
           "num": null,
           "qty": 1,
           "method": "Recompensa de Ramonchu: MO7 Buceo.",
-          "source": "Wiki Pokémon Reloaded: Zona Safari y ParaÃ­so Floral"
+          "source": "Wiki Pok?mon Reloaded: Zona Safari y Para?so Floral / Gu?a de Objetos en la Regi?n Star"
         }
       ]
     },
@@ -8546,7 +8958,20 @@
       "id": 207,
       "name": "MT7 Bomba Lodo",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Bosque Sirio",
+          "place": null,
+          "detail": "Sachiko ? Tras derrotarla",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 208,
@@ -8727,7 +9152,20 @@
       "id": 222,
       "name": "MT22 Viento Plata",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Pueblo Valde",
+          "place": null,
+          "detail": null,
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 223,
@@ -8814,7 +9252,20 @@
       "id": 230,
       "name": "MT30 Bola Sombra",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Pueblo Wezen",
+          "place": null,
+          "detail": "Una exorcista ? Te la entrega en una casa del pueblo",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 231,
@@ -8917,7 +9368,7 @@
         {
           "zone": "Ciudad Naos",
           "place": null,
-          "detail": "Te la entrega el LÃ­der Willy tras vencerlo.",
+          "detail": "Te la entrega el Líder Willy tras vencerlo.",
           "room": null,
           "x": null,
           "y": null,
@@ -8989,13 +9440,39 @@
       "id": 244,
       "name": "MT44 Falsotortazo",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Pueblo Procyon",
+          "place": null,
+          "detail": "Una chica ? Habla con ella en el pueblo",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 245,
       "name": "MT45 Daño Secreto",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 13",
+          "place": null,
+          "detail": "Un montañero ? En la primera sección, al norte, antes de entrar al sector Este",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 246,
@@ -9026,25 +9503,77 @@
       "id": 248,
       "name": "MT48 Cascada",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Centro Comercial de Ciudad Polar",
+          "place": null,
+          "detail": "Un trabajador ? Cuarto piso (P4)",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 249,
       "name": "MT49 Ola-Lava",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Zona Volcánica, cerca de Ciudad Rigel",
+          "place": null,
+          "detail": "Una mujer ? Habla con ella en la zona",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 250,
       "name": "MT50 Treparrocas",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Centro Comercial de Ciudad Polar",
+          "place": null,
+          "detail": "Un trabajador ? Habla con él en el centro comercial",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 251,
       "name": "MT51 Metrónomo",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "Skuiro ? Tras ayudarle en la Zona Extravío",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 252,
@@ -9157,7 +9686,20 @@
       "id": 259,
       "name": "MT59 Respiro",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Isla Urano",
+          "place": null,
+          "detail": "Un hombre ? En la casa situada a la izquierda del Centro Pokémon",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 260,
@@ -9182,13 +9724,39 @@
       "id": 261,
       "name": "MT61 Imagen",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Isla Terra",
+          "place": null,
+          "detail": "Una mujer ? Te la entrega en su casa",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 262,
       "name": "MT62 Roca Afilada",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Cueva Paleo",
+          "place": null,
+          "detail": "Roco ? Te la entrega al repoblar la cueva con los 9 Pokémon fósiles",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 263,
@@ -9263,7 +9831,20 @@
       "id": 268,
       "name": "MT68 Contoneo",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Isla Marte",
+          "place": null,
+          "detail": "Un karateka ? En su casa",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 269,
@@ -9307,7 +9888,20 @@
       "id": 271,
       "name": "MT71 Electrocañón",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Saloon Rigel",
+          "place": null,
+          "detail": "Lt. Surge ? Tras derrotar a su Gorochu",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 272,
@@ -9338,7 +9932,20 @@
       "id": 274,
       "name": "MT74 Levitón",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Centro de Investigación y Tecnología",
+          "place": null,
+          "detail": "Acromo ? Sótano 2, tras derrotar a Acromo",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 275,
@@ -11538,7 +12145,7 @@
         {
           "zone": "Cueva Astilla",
           "place": null,
-          "detail": "Al centro de la cueva, cerca de los policÃ­as, yendo hacia el norte.",
+          "detail": "Al centro de la cueva, cerca de los policías, yendo hacia el norte.",
           "room": null,
           "x": null,
           "y": null,
@@ -12610,7 +13217,7 @@
         {
           "zone": "Ciudad Naos",
           "place": null,
-          "detail": "Arriba de las casas a la derecha de la GuarderÃ­a Pokémon.",
+          "detail": "Arriba de las casas a la derecha de la Guardería Pokémon.",
           "room": null,
           "x": null,
           "y": null,
@@ -13313,7 +13920,20 @@
       "id": 407,
       "name": "Espejo Veraz",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Pokémon Frontera",
+          "place": null,
+          "detail": "Kalos: Pokémon Frontera ? Cuando lleguemos a casa y salgamos de nuestro cuarto, como es costumbre, nos estarán esperando la Profesora Encina y nuestra mamá para felicitarnos por convertirnos en Campeones...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 408,
@@ -13338,7 +13958,20 @@
       "id": 409,
       "name": "Mewtwoita Y",
       "category": "Mega",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Durante la historia",
+          "place": null,
+          "detail": "Comisario Amando",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 410,
@@ -13566,7 +14199,7 @@
         {
           "zone": "Ruta 1",
           "place": null,
-          "detail": "Dando la vuelta desde Pueblo Valde. Oculto, solo obtenible después de haber completado la misiÃ³n en la Guarida Flare.",
+          "detail": "Dando la vuelta desde Pueblo Valde. Oculto, solo obtenible después de haber completado la misión en la Guarida Flare.",
           "room": null,
           "x": null,
           "y": null,
@@ -15268,6 +15901,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Q058: Salvajes Supernova:",
+          "place": null,
+          "detail": "Misiones de las Islas Cometa ? PREMIO: Al completar esta misión Aura nos entregará 10 Black Ball y se desbloquearán los datos de los Pokémon Salvajes en toda la isla.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -15275,7 +15920,20 @@
       "id": 484,
       "name": "Cuaderno",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "Teron ? Medalla Pedrusco ? En esta ruta podremos capturar un Pokémon inicial, también nos dará la bienvenida Teron, director de la facultad de combate, quien nos entregará el cuaderno de misiones y nos in...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 485,
@@ -15311,6 +15969,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ciudad Spica",
+          "place": null,
+          "detail": "Profesor Serbal ? Medalla Pedrusco ? Una vez abandonemos el gimnasio nos dirigiremos hacía el laboratorio del profesor Serbal ubicado en la esquina superior izquierda de la ciudad, donde el profesor Serbal nos reco...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -15349,6 +16019,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Playa Naos",
+          "place": null,
+          "detail": "Nereida ? Medalla Aguacero ? Combate contra Wishiwashi Dominante Tras derrotar al poderoso Wishiwashi Dominante, Nereida reconocerá nuestro esfuerzo y nos entregará el Hidrostal Z como recompensa por haber ...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -15501,6 +16183,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 5 (segunda visita)",
+          "place": null,
+          "detail": "Reclutas Skull ? Medalla Aguacero ? Tras derrotar al poderoso Pinsir Dominante, los Reclutas Skull reconocerán nuestro esfuerzo y nos entregarán el  Insectostal Z como recompensa por haber completado la prueba.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -15587,7 +16281,7 @@
         {
           "zone": "Ciudad Sirio",
           "place": null,
-          "detail": "En el cementerio. Te la entrega Zarala tras derrotar a todos los bosses de la zona (requiere misiÃ³n de los fantasmas y haber entregado la Carta a su padre).",
+          "detail": "En el cementerio. Te la entrega Zarala tras derrotar a todos los bosses de la zona (requiere misión de los fantasmas y haber entregado la Carta a su padre).",
           "room": null,
           "x": null,
           "y": null,
@@ -15867,7 +16561,20 @@
       "id": 520,
       "name": "Lunalastal Z",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Liga Pokemon",
+          "place": null,
+          "detail": "Liga Alola ? Cuando lleguemos a casa y salgamos de nuestro cuarto, como es costumbre, nos estará esperando un profesor, en este caso el Profesor Kukui, y nuestra mamá para felicitarnos por s...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 521,
@@ -15940,6 +16647,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Llegada a Paraíso Aether",
+          "place": null,
+          "detail": "Kalos: Pokémon Frontera ? Dos científicos que se encuentran ahí te entregan 20 Ente Ball para que puedas atrapar a esos Ultraentes, y se revelan que en realidad son miembros del Team Skull, que tras dart...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -16021,7 +16740,20 @@
       "id": 531,
       "name": "Arca de Zygarde",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Guarida Flare",
+          "place": null,
+          "detail": "Clem ? Medalla Fábula ? Nuestra misión consistirá en derrotar al Equipo Flare para liberar al Pokémon legendario Zygarde, también desbloquearemos las células de Zygarde y las megapiedra como objetos oc...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 532,
@@ -17002,7 +17734,20 @@
       "id": 562,
       "name": "Flauta solar",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Templo Scolipede (Opcional)",
+          "place": null,
+          "detail": "Un ciudadano ? Quinta Medalla de Kalos ? Al superar el enfrentamiento de manera exitosa, le preguntaremos al espíritu \"¿Quién eres?\", y éste sin decirnos nada nos entrega la Flauta Solar. Luego de eso se queda ahí obse...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 563,
@@ -17125,6 +17870,18 @@
           "qty": 1,
           "method": "Objeto recibido",
           "source": "Wiki Pokémon Reloaded: Guía de Objetos en la Región Star"
+        },
+        {
+          "zone": "Ruta 3",
+          "place": null,
+          "detail": "Teron ? Medalla Pedrusco ? Facultad de Combate\n Una vez ingresemos en la facultad para hablar con Teron este nos recompensará con la entrega de la Superpulsera Z, por último, nos pedirá regresar cuando ob...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -17483,7 +18240,20 @@
       "id": 578,
       "name": "Talismán",
       "category": "Objeto",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Ruinas Andrómeda",
+          "place": null,
+          "detail": "Medalla Psique ? Entonces llega Nébulo y dice que hay que reactivar los dispositivos, para ello nos da el Talismán; con él en nuestra mochila, tan solo debemos pararnos sobre las plataformas de ...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 579,
@@ -18542,7 +19312,20 @@
       "id": 620,
       "name": "MT93 Hierba Lazo",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Medalla Arcoiris",
+          "place": null,
+          "detail": "Dirígete al Bosque Místico, y encontrarás a Erika. Una vez que la derrotes, te entregará la Medalla Arcoiris y MT93 Hierba Lazo",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 621,
@@ -18654,13 +19437,39 @@
       "id": 630,
       "name": "MT103 Beso Drenaje",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Tras pasar la Liga Hoenn 2 veces",
+          "place": null,
+          "detail": "Teselia: reto de Treto ? Tras derrotar a Lady Boss, ella nos entregará la MT103 Beso Drenaje.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 631,
       "name": "MT104 Joya De Luz",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Medalla Roca",
+          "place": null,
+          "detail": "Tras derrotarle nos entregará la Medalla Roca y la MT104 Joya de luz. Después de vencer, Brock te dirá que hay otro Líder de Kanto a bordo.",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 632,
@@ -18672,7 +19481,20 @@
       "id": 633,
       "name": "MT106 Pájaro Osado",
       "category": "MT",
-      "locations": []
+      "locations": [
+        {
+          "zone": "Líder Alana",
+          "place": null,
+          "detail": "Después de haberla derrotado, te dará la Medalla Pluma MT106 Pájaro Osado que misteriosamente es la sexta medalla en la liga de Hoenn. ¿Y la quinta?",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
+        }
+      ]
     },
     {
       "id": 634,
@@ -20937,6 +21759,18 @@
           "qty": 1,
           "method": "En el suelo",
           "source": "CreateObjects"
+        },
+        {
+          "zone": "Ruta 17",
+          "place": null,
+          "detail": "Medalla Secuoya ? En esta ruta podremos cosechar y cultivar baya Zanama, baya Aranja, baya Higog y baya Wiki, también encontraremos la casa de Skuiro, donde Skuiro nos entregará el movimiento met...",
+          "room": null,
+          "x": null,
+          "y": null,
+          "num": null,
+          "qty": 1,
+          "method": "Regalo",
+          "source": "src/data/guide.json ( guía real del juego )"
         }
       ]
     },
@@ -22085,7 +22919,7 @@
           "num": null,
           "qty": 1,
           "method": "Canje por PB",
-          "source": "DiÃ¡logo del especialista de megapiedras de Reloaded 1.9.3"
+          "source": "Diálogo del especialista de megapiedras de Reloaded 1.9.3"
         },
         {
           "zone": "Zona Volcánica",
@@ -22815,7 +23649,7 @@
         {
           "zone": "Pozo Talo",
           "place": null,
-          "detail": "Oculto, en el agua, dando toda la vuelta. A milÃ­metros de donde estaba la Slowbronita.",
+          "detail": "Oculto, en el agua, dando toda la vuelta. A milímetros de donde estaba la Slowbronita.",
           "room": null,
           "x": null,
           "y": null,

@@ -1,4 +1,4 @@
-﻿// Genera la localizaciÃ³n real de objetos desde los scripts GML del juego:
+﻿// Genera la localización real de objetos desde los scripts GML del juego:
 // CreateObjects (objetos en el suelo por sala) y NameLugar (sala -> lugar).
 // Los nombres de objeto y lugar se leen de los DLL cifrados del juego.
 import fs from 'node:fs';
@@ -117,10 +117,10 @@ const categoryOf = (name, id) => {
   if (/^mt\d/.test(n)) return 'MT';
   if (n.includes('piedra')) return 'Piedra';
   if (n.includes('baya')) return 'Baya';
-  if (n.includes('pociÃ³n') || n.includes('pocion')) return 'PociÃ³n';
+  if (n.includes('poción') || n.includes('pocion')) return 'Poción';
   if (MEGA_STONE_IDS.has(id)) return 'Mega';
-  if (/mapa|bici|caÃ±a|varita|linterna|credencial|llave|pase|amulet|hueso|perla|corona|tabla|cetro|arma/i.test(n)) return 'Clave';
-  if (n.includes('muÃ±eco') || n.includes('doll')) return 'Coleccionable';
+  if (/mapa|bici|caña|varita|linterna|credencial|llave|pase|amulet|hueso|perla|corona|tabla|cetro|arma/i.test(n)) return 'Clave';
+  if (n.includes('muñeco') || n.includes('doll')) return 'Coleccionable';
   return 'Objeto';
 };
 
@@ -131,8 +131,8 @@ for (const p of placements) {
   byItem.get(p.id).push({
     zone: place ? placeName(place) : '',
     place: place || null,
-    // Los nÃºmeros de sala son internos del motor; al usuario solo le interesa
-    // la ruta/lugar y el mÃ©todo ("En el suelo").
+    // Los números de sala son internos del motor; al usuario solo le interesa
+    // la ruta/lugar y el método ("En el suelo").
     detail: null,
     room: p.room,
     x: p.x,
@@ -153,8 +153,8 @@ const items = ITEMS.map((name, i) => {
 });
 
 // Las megapiedras casi no aparecen en CreateObjects: se recogen con el Gran
-// Ojo. La guÃ­a aportada se cruza por nombre con txt_obj.dll y se aÃ±ade sin
-// duplicar las rutas que ya hubiera extraÃ­do el GML.
+// Ojo. La guía aportada se cruza por nombre con txt_obj.dll y se añade sin
+// duplicar las rutas que ya hubiera extraído el GML.
 const itemsByName = new Map(items.map((item) => [item.name, item]));
 let curatedMegaLocations = 0;
 for (const [rawName, zone, detail, curatedMethod] of MEGA_STONE_LOCATIONS) {
@@ -179,7 +179,7 @@ for (const [rawName, zone, detail, curatedMethod] of MEGA_STONE_LOCATIONS) {
     qty: 1,
     method: curatedMethod || 'En el suelo',
     source: curatedMethod
-      ? 'DiÃ¡logo del especialista de megapiedras de Reloaded 1.9.3'
+      ? 'Diálogo del especialista de megapiedras de Reloaded 1.9.3'
       : 'Guía de megapiedras de Pokémon Reloaded',
   });
   item.locations.sort((a, b) => a.zone.localeCompare(b.zone, 'es') || a.room - b.room || a.num - b.num);
@@ -188,7 +188,7 @@ for (const [rawName, zone, detail, curatedMethod] of MEGA_STONE_LOCATIONS) {
 
 // Las MO se obtienen como recompensas de NPC y por eso no aparecen como
 // objetos colocados en CreateObjects. Estas dos entradas están verificadas en
-// las pÃ¡ginas de Zona Safari y ParaÃ­so Floral de la wiki de Pokémon Reloaded.
+// las páginas de Zona Safari y Paraíso Floral de la wiki de Pokémon Reloaded.
 const CURATED_ITEM_LOCATIONS = [
   {
     id: 197,
@@ -198,19 +198,19 @@ const CURATED_ITEM_LOCATIONS = [
   },
   {
     id: 200,
-    zone: 'ParaÃ­so Floral',
+    zone: 'Paraíso Floral',
     detail: 'Supera el reto de Ramonchu: recoge 20 campanillas en 1 min 50 s.',
     method: 'Recompensa de Ramonchu: MO7 Buceo.',
   },
 
-  // Región Star (wiki: Guía de Objetos en la Región Star). Se aÃ±aden sin
-  // duplicar zona+mÃ©todo; las filas rojas de la wiki se marcan como recibidas.
+  // Región Star (wiki: Guía de Objetos en la Región Star). Se añaden sin
+  // duplicar zona+método; las filas rojas de la wiki se marcan como recibidas.
   { id: 186, zone: 'Pueblo Alba', detail: 'En tu casa, en el piso de abajo.', method: 'Objeto recibido', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 176, zone: 'Pueblo Alba', detail: 'En tu casa, te lo entrega tu mamá después de recibir tu primer Pokémon.', method: 'Objeto recibido', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { name: 'Pokédex', category: 'Clave', zone: 'Pueblo Alba', detail: 'En el Laboratorio de Oak, te la entrega este al iniciar tu aventura.', method: 'Objeto recibido', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 1, zone: 'Pueblo Alba', detail: 'En el Laboratorio de Oak, te las entrega este al iniciar tu aventura.', method: 'Regalo', qty: 15, source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 15, zone: 'Pueblo Alba', detail: 'Abajo del Laboratorio de Oak.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
-  { id: 419, zone: 'Ruta 1', detail: 'Dando la vuelta desde Pueblo Valde. Oculto, solo obtenible después de haber completado la misiÃ³n en la Guarida Flare.', method: 'Objeto oculto', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
+  { id: 419, zone: 'Ruta 1', detail: 'Dando la vuelta desde Pueblo Valde. Oculto, solo obtenible después de haber completado la misión en la Guarida Flare.', method: 'Objeto oculto', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { name: 'DT120 Venganza', category: 'DT', zone: 'Pueblo Valde', detail: 'Te la entrega la maestra tras derrotarla en la escuela.', method: 'Regalo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 27, zone: 'Pueblo Valde', detail: 'Dando la vuelta por la Ruta 2.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { name: 'DT188 Palmeo', category: 'DT', zone: 'Ruta 2', detail: 'En la zona sur de la ruta, entre unos árboles.', method: 'Objeto oculto', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
@@ -223,7 +223,7 @@ const CURATED_ITEM_LOCATIONS = [
   { id: 31, zone: 'Bosque Spica', detail: 'En la parte noroeste del bosque, entre unas flores.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 522, zone: 'Bosque Spica', detail: 'En la parte este del bosque, al norte de las escaleras.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 15, zone: 'Bosque Spica', detail: 'En la parte central del bosque.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
-  { id: 42, zone: 'Bosque Spica', detail: 'En la parte central del bosque, en el Ã¡rea más al sur.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
+  { id: 42, zone: 'Bosque Spica', detail: 'En la parte central del bosque, en el área más al sur.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 294, zone: 'Bosque Spica', detail: 'En la parte inferior izquierda del lugar.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 30, zone: 'Bosque Spica', detail: 'Al sur del bosque.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 568, zone: 'Ruta 3', detail: 'Te lo entrega Selene en la entrada de la Facultad de Combate.', method: 'Objeto recibido', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
@@ -243,7 +243,7 @@ const CURATED_ITEM_LOCATIONS = [
   { id: 40, zone: 'Ruta 4', detail: 'En el suelo.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 47, zone: 'Ruta 5', detail: 'En el noroeste de la ruta.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 15, zone: 'Ruta 5', detail: 'En el noroeste de la ruta.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
-  { id: 16, zone: 'Ruta 5', detail: 'En el Ã¡rea del Dojo Pokémon.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
+  { id: 16, zone: 'Ruta 5', detail: 'En el área del Dojo Pokémon.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { name: 'DT430 Bomba fango', category: 'DT', zone: 'Ruta 5', detail: 'Oculto, entre unos árboles. Requiere Gran Ojo.', method: 'Objeto oculto', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 539, zone: 'Ruta 5', detail: 'En el sureste de la ruta, cerca del Pozo Talo.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 115, zone: 'Ruta 5', detail: 'Al este de la ruta, sobre la loma.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
@@ -251,10 +251,10 @@ const CURATED_ITEM_LOCATIONS = [
   { id: 111, zone: 'Ruta 5', detail: 'Al sureste de la ruta, justo antes de la entrada a Ciudad Naos.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 194, zone: 'Pueblo Talo', detail: 'Te lo entrega un chico en una casa luego de derrotar al Team Aqua en el Pozo Talo.', method: 'Objeto recibido', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 46, zone: 'Pozo Talo', detail: 'Cruzando los lagos. Necesitas Surf y Corte.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
-  { name: 'DT750 Pikatormenta', category: 'DT', zone: 'Pozo Talo', detail: 'Oculto, en el agua, dando toda la vuelta. A milÃ­metros de donde estaba la Slowbronita.', method: 'Objeto oculto', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
-  { id: 374, zone: 'Ciudad Naos', detail: 'Arriba de las casas a la derecha de la GuarderÃ­a Pokémon.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
+  { name: 'DT750 Pikatormenta', category: 'DT', zone: 'Pozo Talo', detail: 'Oculto, en el agua, dando toda la vuelta. A milímetros de donde estaba la Slowbronita.', method: 'Objeto oculto', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
+  { id: 374, zone: 'Ciudad Naos', detail: 'Arriba de las casas a la derecha de la Guardería Pokémon.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 208, zone: 'Ciudad Naos', detail: 'Te la entrega un viejo en una casa de la ciudad.', method: 'Regalo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
-  { id: 240, zone: 'Ciudad Naos', detail: 'Te la entrega el LÃ­der Willy tras vencerlo.', method: 'Regalo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
+  { id: 240, zone: 'Ciudad Naos', detail: 'Te la entrega el Líder Willy tras vencerlo.', method: 'Regalo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 30, zone: 'Ruta 6', detail: 'A mitad de camino de la parte oeste de la ruta.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 15, zone: 'Ruta 6', detail: 'Al final de la parte oeste de la ruta.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 297, zone: 'Ruta 6', detail: 'En la zona este de la ruta.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
@@ -263,7 +263,7 @@ const CURATED_ITEM_LOCATIONS = [
   { id: 21, zone: 'Cueva Astilla', detail: 'Al inicio de la cueva.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 48, zone: 'Cueva Astilla', detail: 'Al inicio de la cueva.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 42, zone: 'Cueva Astilla', detail: 'Al centro de la cueva.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
-  { id: 346, zone: 'Cueva Astilla', detail: 'Al centro de la cueva, cerca de los policÃ­as, yendo hacia el norte.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
+  { id: 346, zone: 'Cueva Astilla', detail: 'Al centro de la cueva, cerca de los policías, yendo hacia el norte.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 15, zone: 'Cueva Astilla', detail: 'Cerca de la salida al final de la cueva.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 80, zone: 'Ruta 9', detail: 'En el suelo. Requiere Golpe Roca.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { name: 'DT537 Niebla Clara', category: 'DT', zone: 'Ruta 9', detail: 'Dando la vuelta y subiendo desde la Ruta 10. Requiere Gran Ojo.', method: 'Objeto oculto', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
@@ -288,10 +288,10 @@ const CURATED_ITEM_LOCATIONS = [
   { id: 20, zone: 'Ciudad Sirio', detail: 'A la derecha de la salida a Ruta 12.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 61, zone: 'Ciudad Sirio', detail: 'En el suelo.', method: 'En el suelo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
   { id: 287, zone: 'Ciudad Sirio', detail: 'Oculto, en la parte inferior-izquierda del cementerio. Requiere Gran Ojo.', method: 'Objeto oculto', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
-  { id: 503, zone: 'Ciudad Sirio', detail: 'En el cementerio. Te la entrega Zarala tras derrotar a todos los bosses de la zona (requiere misiÃ³n de los fantasmas y haber entregado la Carta a su padre).', method: 'Regalo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
+  { id: 503, zone: 'Ciudad Sirio', detail: 'En el cementerio. Te la entrega Zarala tras derrotar a todos los bosses de la zona (requiere misión de los fantasmas y haber entregado la Carta a su padre).', method: 'Regalo', source: 'Wiki Pokémon Reloaded: Guía de Objetos en la Región Star' },
 ];
 let curatedItemLocations = 0;
-for (const entry of CURATED_ITEM_LOCATIONS) {
+const addCuratedLocation = (entry, sourceFallback) => {
   let item = entry.id != null ? items.find((candidate) => candidate.id === entry.id) : null;
   if (!item && entry.name) {
     item = items.find((candidate) => normalizeZone(candidate.name) === normalizeZone(entry.name));
@@ -302,39 +302,79 @@ for (const entry of CURATED_ITEM_LOCATIONS) {
     items.push(item);
     itemsByName.set(item.name, item);
   }
-  if (!item) continue;
-  const existing = item.locations.find((loc) => normalizeZone(loc.zone) === normalizeZone(entry.zone) && normalizeZone(loc.method) === normalizeZone(entry.method || 'En el suelo') && normalizeZone(loc.detail) === normalizeZone(entry.detail || ''));
+  if (!item) return false;
+  const method = entry.method || 'En el suelo';
+  const zone = String(entry.zone || '').trim();
+  if (!zone) return false;
+  const detail = entry.detail || null;
+  const existing = item.locations.find((loc) => normalizeZone(loc.zone) === normalizeZone(zone) && normalizeZone(loc.method) === normalizeZone(method) && normalizeZone(loc.detail || '') === normalizeZone(detail || ''));
   if (existing) {
-    existing.detail ||= entry.detail || null;
-    existing.method ||= entry.method || null;
+    existing.detail ||= detail;
+    existing.method ||= method;
     if (!existing.qty && entry.qty) existing.qty = entry.qty;
-    continue;
+    if (!existing.source && entry.source) existing.source = entry.source;
+    return false;
   }
   // Avoid duplicate same zone+method; enrich existing detail/qty instead.
-  const sameZone = item.locations.find((loc) => normalizeZone(loc.zone) === normalizeZone(entry.zone) && normalizeZone(loc.method) === normalizeZone(entry.method || 'En el suelo'));
+  const sameZone = item.locations.find((loc) => normalizeZone(loc.zone) === normalizeZone(zone) && normalizeZone(loc.method) === normalizeZone(method));
   if (sameZone) {
-    if (entry.detail && !sameZone.detail) sameZone.detail = entry.detail;
+    if (detail && !sameZone.detail) sameZone.detail = detail;
     if (entry.qty && !sameZone.qty) sameZone.qty = entry.qty;
-    continue;
+    if (!sameZone.source && (entry.source || sourceFallback)) sameZone.source = entry.source || sourceFallback;
+    return false;
   }
   item.locations.push({
-    zone: entry.zone,
+    zone,
     place: null,
-    detail: entry.detail || null,
+    detail,
     room: null,
     x: null,
     y: null,
     num: null,
     qty: entry.qty || 1,
-    method: entry.method || 'En el suelo',
-    source: entry.source || 'Wiki Pokémon Reloaded: Zona Safari y ParaÃ­so Floral',
+    method,
+    source: entry.source || sourceFallback || 'Datos curados',
   });
-  curatedItemLocations += 1;
+  return true;
+};
+
+for (const entry of CURATED_ITEM_LOCATIONS) {
+  if (addCuratedLocation(entry, 'Wiki Pok?mon Reloaded: Zona Safari y Para?so Floral / Gu?a de Objetos en la Regi?n Star')) curatedItemLocations += 1;
+}
+
+// Regalos/entregas reales presentes en la gu?a del juego (itemGifts.json).
+// Se a?aden como ubicaci?n de tipo Regalo cuando falta, sin inventar nada.
+const giftsPath = path.join(ROOT, 'src/data/itemGifts.json');
+let curatedGiftLocations = 0;
+if (fs.existsSync(giftsPath)) {
+  const giftsRaw = JSON.parse(fs.readFileSync(giftsPath, 'utf8'));
+  const gifts = Array.isArray(giftsRaw) ? giftsRaw : (giftsRaw.gifts || []);
+  for (const gift of gifts) {
+    const zone = String(gift.where || '').trim();
+    if (!zone) continue;
+    const when = String(gift.when || '').trim();
+    const who = String(gift.who || '').trim();
+    const quote = String(gift.quote || '').trim();
+    const detailParts = [];
+    if (who && who !== 'Un personaje del juego') detailParts.push(who);
+    if (when && when !== zone) detailParts.push(when);
+    if (quote) detailParts.push(quote.length > 180 ? quote.slice(0, 177) + '...' : quote);
+    const detail = detailParts.join(' ? ') || null;
+    const added = addCuratedLocation({
+      id: Number(gift.itemId),
+      name: gift.itemName,
+      zone,
+      detail,
+      method: 'Regalo',
+      source: giftsRaw.source || 'Gu?a real del juego (itemGifts)',
+    }, giftsRaw.source || 'Gu?a real del juego (itemGifts)');
+    if (added) curatedGiftLocations += 1;
+  }
 }
 
 const output = {
   version: 2,
-  source: 'GameMaker gamedata (CreateObjects, NameLugar) + txt_obj.dll + txt_places.dll + guÃ­as verificadas de ubicaciones',
+  source: 'GameMaker gamedata (CreateObjects, NameLugar) + txt_obj.dll + txt_places.dll + guías verificadas de ubicaciones',
   stats: {
     items: items.length,
     withRoutes: items.filter((item) => item.locations.length).length,
@@ -344,12 +384,13 @@ const output = {
     megaStones: items.filter((item) => item.category === 'Mega').length,
     curatedMegaLocations,
     curatedItemLocations,
+    curatedGiftLocations,
   },
   items,
 };
 
 const outFile = path.join(ROOT, 'src', 'data', 'objectLocations.json');
 fs.writeFileSync(outFile, `${JSON.stringify(output, null, 2)}\n`);
-console.log('[Reloadex] localizaciÃ³n de objetos generada:', outFile);
+console.log('[Reloadex] localización de objetos generada:', outFile);
 console.log(JSON.stringify(output.stats, null, 2));
 

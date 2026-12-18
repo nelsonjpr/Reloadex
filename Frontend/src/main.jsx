@@ -5,6 +5,7 @@ import { syncDataModules } from './api/auth'
 import { startVersionWatcher } from './api/live'
 import { hydrateFavorites } from './utils/favoritesStorage'
 import { hydrateTeams } from './utils/teamStorage'
+import { hydrateCollectedCells } from './utils/zygardeProgressStorage'
 // Solo el subset latin: cubre á/é/í/ó/ú/ñ y evita ~450 KB de devanagari y latin-ext.
 import '@fontsource/poppins/latin-400.css'
 import '@fontsource/poppins/latin-500.css'
@@ -98,6 +99,7 @@ const refreshPublishedDatasets = async () => {
 const boot = Promise.all([
   withBootTimeout(hydrateFavorites(), 1200, null),
   withBootTimeout(hydrateTeams(), 1200, null),
+  withBootTimeout(hydrateCollectedCells(), 1200, null),
   bootDatasets(),
   withBootTimeout(logoReady, 1200, null),
   minVisible,

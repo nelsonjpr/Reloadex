@@ -1,21 +1,19 @@
 {
   "name": "reloadex",
   "private": true,
-  "version": "1.3.2",
+  "version": "1.3.3",
   "reloadex": {
     "androidVersionCode": 36,
     "releaseNotes": {
       "es": [
-        "Añadidas las 166 ubicaciones de las células de Zygarde en una guía consultable.",
-        "Corregidos los tipos de Pikablue, Mega Pikablue y Lugia Oscuro en fichas y tarjetas, incluso con datos antiguos de API o caché.",
-        "Mejoras en la ficha del Pokémon, la línea evolutiva y la navegación móvil.",
-        "Ampliada y corregida la información de objetos, movimientos y ubicaciones."
+        "Accesos con sprites a las fichas desde Habilidades.",
+        "Se conserva el estado de búsqueda, filtros y posición en Habilidades, Movimientos y Objetos al volver.",
+        "Incluye el seguimiento de células de Zygarde y los datos añadidos de ubicaciones y regalos de objetos."
       ],
       "en": [
-        "Added all 166 Zygarde Cell locations in a searchable guide.",
-        "Corrected Pikablue, Mega Pikablue, and Dark Lugia typing on details and cards, including when API or cached data is stale.",
-        "Improved Pokémon details, evolution line, and mobile navigation.",
-        "Expanded and corrected item, move, and location information."
+        "Sprite links open Pokémon details from Abilities.",
+        "Search, filters, and scroll position persist in Abilities, Moves, and Objects when returning.",
+        "Includes Zygarde Cell progress tracking and updated item location and gift data."
       ]
     }
   },

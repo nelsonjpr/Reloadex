@@ -1,4 +1,4 @@
-import React, { memo, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import React, { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ChevronDown, Gift, MapPin, Package, Search, Sparkles, User } from 'lucide-react';
 import {
   OBJECT_SEARCH_INDEX, normalizeText, objectLocations, objectLocationStats,
@@ -216,12 +216,22 @@ const ObjectCard = memo(function ObjectCard({ item, gifts, heldPokemon, onOpenPo
   );
 });
 
-const ObjectLocationsView = ({ onBack, onOpenPokemon, onNavigate }) => {
-  const [search, setSearch] = useState('');
+const ObjectLocationsView = ({ onBack, onOpenPokemon, onNavigate, viewState = {}, onViewStateChange }) => {
+  const [search, setSearch] = useState(viewState.search || '');
   // El input responde al instante; el filtrado pesado se aplaza.
   const deferredSearch = useDeferredValue(search);
-  const [category, setCategory] = useState('todos');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [category, setCategory] = useState(viewState.category || 'todos');
+  const [visibleCount, setVisibleCount] = useState(viewState.visibleCount || PAGE_SIZE);
+  const stateRef = useRef({});
+  stateRef.current = { search, category, visibleCount };
+  useEffect(() => {
+    window.scrollTo(0, Number(viewState.scrollY) || 0);
+    let timer;
+    const saveScroll = () => { window.clearTimeout(timer); timer = window.setTimeout(() => onViewStateChange?.({ ...stateRef.current, scrollY: window.scrollY }), 100); };
+    window.addEventListener('scroll', saveScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', saveScroll); window.clearTimeout(timer); };
+  }, []);
+  useEffect(() => { onViewStateChange?.({ search, category, visibleCount }); }, [search, category, visibleCount, onViewStateChange]);
 
   const searchIndex = useMemo(() => OBJECT_SEARCH_INDEX.map((entry) => ({
     ...entry,
@@ -259,6 +269,10 @@ const ObjectLocationsView = ({ onBack, onOpenPokemon, onNavigate }) => {
     () => filtered.slice(0, visibleCount),
     [filtered, visibleCount],
   );
+  const openPokemon = (pokemon) => {
+    onViewStateChange?.({ ...stateRef.current, scrollY: window.scrollY });
+    onOpenPokemon?.(pokemon);
+  };
 
   const withRoutes = useMemo(
     () => filtered.reduce((total, item) => total + (item.locations?.length ? 1 : 0), 0),
@@ -356,7 +370,7 @@ const ObjectLocationsView = ({ onBack, onOpenPokemon, onNavigate }) => {
                   item={item}
                   gifts={giftsByItemId.get(item.id) || NO_GIFTS}
                   heldPokemon={heldPokemonByItemId.get(Number(item.id)) || NO_GIFTS}
-                  onOpenPokemon={onOpenPokemon}
+                  onOpenPokemon={openPokemon}
                 />
               ))}
             </div>

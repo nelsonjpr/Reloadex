@@ -1,15 +1,32 @@
-﻿import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
+﻿import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ArrowLeft, Search, Sparkles } from 'lucide-react';
 import { abilities, searchAbilities, getPokemonByAbility } from '../data/abilities';
 import { safeTop } from '../utils/safeArea';
+import { spriteUrl } from '../utils/sprites';
 
 const PAGE_SIZE = 60;
 
-const AbilitiesView = ({ onBack }) => {
-  const [expandedAbility, setExpandedAbility] = useState(null);
-  const [searchTerm, setSearchTerm] = useState('');
+const AbilitiesView = ({ onBack, onOpenPokemon, viewState = {}, onViewStateChange }) => {
+  const [expandedAbility, setExpandedAbility] = useState(viewState.expandedAbility ?? null);
+  const [searchTerm, setSearchTerm] = useState(viewState.searchTerm ?? '');
   const deferredSearch = useDeferredValue(searchTerm);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(viewState.visibleCount ?? PAGE_SIZE);
+  const [pokemonCount, setPokemonCount] = useState(12);
+  const stateRef = useRef({});
+  stateRef.current = { expandedAbility, searchTerm, visibleCount };
+
+  useEffect(() => {
+    window.scrollTo(0, Number(viewState.scrollY) || 0);
+    let timer;
+    const saveScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => onViewStateChange?.({ ...stateRef.current, scrollY: window.scrollY }), 100);
+    };
+    window.addEventListener('scroll', saveScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', saveScroll); window.clearTimeout(timer); };
+  }, []);
+
+  useEffect(() => { onViewStateChange?.({ expandedAbility, searchTerm, visibleCount }); }, [expandedAbility, searchTerm, visibleCount, onViewStateChange]);
 
   // La búsqueda se calcula una sola vez por cambio diferido, no en cada frame.
   const filteredAbilities = useMemo(
@@ -25,6 +42,11 @@ const AbilitiesView = ({ onBack }) => {
     () => (expandedAbility == null ? [] : getPokemonByAbility(expandedAbility)),
     [expandedAbility],
   );
+  useEffect(() => { setPokemonCount(12); }, [expandedAbility]);
+  const openPokemon = (pokemon) => {
+    onViewStateChange?.({ ...stateRef.current, scrollY: window.scrollY });
+    onOpenPokemon?.(pokemon);
+  };
 
   return (
     <div className="min-h-screen app-screen safe-bottom">
@@ -111,9 +133,19 @@ const AbilitiesView = ({ onBack }) => {
                       <div className="glass-dark rounded-lg p-3">
                         <div className="text-xs text-white/60 mb-2">Pokémon con esta habilidad:</div>
                         {expandedPokemon.length > 0 ? (
-                          <div className="text-sm text-purple-300">
-                            {expandedPokemon.join(', ')}
-                          </div>
+                          <>
+                            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                              {expandedPokemon.slice(0, pokemonCount).map((pokemon) => (
+                                <button key={`${pokemon.id}-${pokemon.name}`} type="button" onClick={() => openPokemon({ id: pokemon.id, name: pokemon.name })} aria-label={`Abrir ficha de ${pokemon.name}`} className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-2 py-1.5 text-left transition hover:border-purple-400/40 hover:bg-purple-400/10 active:scale-[0.98]">
+                                  <img src={spriteUrl(pokemon.id)} alt="" loading="lazy" className="h-9 w-9 shrink-0 object-contain" />
+                                  <span className="truncate text-xs font-semibold text-white/85">{pokemon.name}</span>
+                                </button>
+                              ))}
+                            </div>
+                            {pokemonCount < expandedPokemon.length && (
+                              <button type="button" onClick={() => setPokemonCount((count) => count + 24)} className="mt-3 w-full rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-purple-200 transition hover:bg-white/5">Ver más Pokémon ({expandedPokemon.length - pokemonCount})</button>
+                            )}
+                          </>
                         ) : (
                           <div className="text-sm text-white/40 italic">
                             Ninguno en la base de datos actual

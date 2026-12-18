@@ -137,8 +137,8 @@ for (const chapter of guide.chapters || []) {
 // cruzados con txt_obj.dll y txt_places.dll. Son la fuente más precisa para
 // "quién / dónde / cuándo"; la guía solo los complementa.
 const NPC_GIFTS = [
-  [194, 'Un personaje del juego', 'Pueblo Valde', 'Tras arreglar el pozo de Pueblo Talo'],
-  [208, 'Un personaje del juego', 'Casa', 'Al comienzo de la aventura'],
+  [194, 'Un ciudadano', 'Pueblo Talo', 'Tras liberar a los Slowpoke'],
+  [208, 'Un anciano', 'Ciudad Naos', 'Habla con él en la ciudad'],
   [187, 'Un personaje del juego', 'Pueblo Valde', 'Tras detener a los maleantes'],
   [198, 'El Alcalde', 'Ruta 1', 'Tras los fantasmas de Sirio'],
   [164, 'Un personaje del juego', 'Lago Senn'],
@@ -146,25 +146,34 @@ const NPC_GIFTS = [
   [222, 'Un personaje del juego', 'Pueblo Valde'],
   [251, 'Skuiro', 'Ruta 3', 'Tras ayudarle en la Zona Extravío'],
   [168, 'Un personaje del juego', 'Ruta 3'],
-  [171, 'Un personaje del juego', 'Casa', 'Cuando haya Pokémon enfermos en la Ruta 12'],
-  [250, 'Un personaje del juego', 'Laboratorio Oak'],
-  [248, 'Un personaje del juego', 'Laboratorio Oak'],
+  [171, 'Una ciudadana', 'Casa de Pueblo Alba', 'Cuando haya Pokémon enfermos en la Ruta 12'],
+  [250, 'Un trabajador', 'Centro Comercial de Ciudad Polar', 'Habla con él en el centro comercial'],
+  [248, 'Un trabajador', 'Centro Comercial de Ciudad Polar', 'Cuarto piso (P4)'],
   [169, 'Un personaje del juego', 'Lago Senn'],
-  [245, 'Un personaje del juego', 'Casa', 'Para crear una base secreta'],
-  [249, 'Un personaje del juego', 'Zona Volcánica', 'Tras recorrer toda la Zona Volcánica'],
-  [230, 'Un personaje del juego', 'Ruta 3'],
-  [244, 'Un personaje del juego', 'Ruta 2'],
-  [259, 'Un personaje del juego', 'Casa'],
-  [207, 'Un personaje del juego', 'Pueblo Valde'],
-  [261, 'Un personaje del juego', 'Ruta 2'],
-  [268, 'Un personaje del juego', 'Laboratorio Oak'],
+  [245, 'Un montañero', 'Ruta 13', 'En la primera sección, al norte, antes de entrar al sector Este'],
+  [249, 'Una mujer', 'Zona Volcánica, cerca de Ciudad Rigel', 'Habla con ella en la zona'],
+  [230, 'Una exorcista', 'Pueblo Wezen', 'Te la entrega en una casa del pueblo'],
+  [244, 'Una chica', 'Pueblo Procyon', 'Habla con ella en el pueblo'],
+  [259, 'Un hombre', 'Isla Urano', 'En la casa situada a la izquierda del Centro Pokémon'],
+  [207, 'Sachiko', 'Bosque Sirio', 'Tras derrotarla'],
+  [261, 'Una mujer', 'Isla Terra', 'Te la entrega en su casa'],
+  [262, 'Roco', 'Cueva Paleo', 'Te la entrega al repoblar la cueva con los 9 Pokémon fósiles'],
+  [268, 'Un karateka', 'Isla Marte', 'En su casa'],
+  [271, 'Lt. Surge', 'Saloon Rigel', 'Tras derrotar a su Gorochu'],
+  [274, 'Acromo', 'Centro de Investigación y Tecnología', 'Sótano 2, tras derrotar a Acromo'],
 ];
+
+const PRECISE_GIFT_IDS = new Set([207, 208, 230, 244, 245, 248, 249, 250, 259, 261, 262, 268, 271, 274]);
 
 for (const [itemId, who, where, when] of NPC_GIFTS) {
   const item = objectData.items.find((candidate) => candidate.id === itemId);
   if (!item) continue;
+  if (PRECISE_GIFT_IDS.has(itemId)) {
+    for (const [giftKey, gift] of gifts) {
+      if (gift.itemId === itemId && /^(un personaje del juego|un personaje)$/i.test(gift.who)) gifts.delete(giftKey);
+    }
+  }
   const key = `${itemId}:${normalize(where)}`;
-  if (gifts.has(key)) continue;
   gifts.set(key, {
     itemId,
     itemName: item.name,
@@ -173,7 +182,9 @@ for (const [itemId, who, where, when] of NPC_GIFTS) {
     when: when || '',
     region: '',
     quote: '',
-    source: 'GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll',
+    source: PRECISE_GIFT_IDS.has(itemId)
+      ? 'Wiki Pokémon Reloaded: guía de MT y MO'
+      : 'GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll',
   });
 }
 

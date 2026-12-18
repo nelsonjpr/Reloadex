@@ -1,4 +1,4 @@
-import React, { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronRight, ArrowLeft, Search, X } from 'lucide-react';
 import {
   moveCategories, moveCategoryNames, movesByCategory, TYPE_ES,
@@ -27,10 +27,20 @@ const MOVE_INDEX = Object.fromEntries(
   ]),
 );
 
-const MovesView = ({ onBack, onOpenMove }) => {
-  const [selectedCategory, setSelectedCategory] = useState('MT');
-  const [query, setQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+const MovesView = ({ onBack, onOpenMove, viewState = {}, onViewStateChange }) => {
+  const [selectedCategory, setSelectedCategory] = useState(viewState.selectedCategory || 'MT');
+  const [query, setQuery] = useState(viewState.query || '');
+  const [visibleCount, setVisibleCount] = useState(viewState.visibleCount || PAGE_SIZE);
+  const stateRef = useRef({});
+  stateRef.current = { selectedCategory, query, visibleCount };
+  useEffect(() => {
+    window.scrollTo(0, Number(viewState.scrollY) || 0);
+    let timer;
+    const saveScroll = () => { window.clearTimeout(timer); timer = window.setTimeout(() => onViewStateChange?.({ ...stateRef.current, scrollY: window.scrollY }), 100); };
+    window.addEventListener('scroll', saveScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', saveScroll); window.clearTimeout(timer); };
+  }, []);
+  useEffect(() => { onViewStateChange?.({ selectedCategory, query, visibleCount }); }, [selectedCategory, query, visibleCount, onViewStateChange]);
   const deferredQuery = useDeferredValue(query);
 
   const currentMoves = useMemo(() => {
@@ -41,6 +51,10 @@ const MovesView = ({ onBack, onOpenMove }) => {
   }, [selectedCategory, deferredQuery]);
 
   const shown = currentMoves.slice(0, visibleCount);
+  const openMove = (move) => {
+    onViewStateChange?.({ ...stateRef.current, scrollY: window.scrollY });
+    onOpenMove(move);
+  };
   const hasQuery = Boolean(query.trim());
 
   const changeCategory = (category) => {
@@ -154,7 +168,7 @@ const MovesView = ({ onBack, onOpenMove }) => {
                     <button
                       key={move.internalId ?? move.id}
                       type="button"
-                      onClick={() => onOpenMove(move)}
+                      onClick={() => openMove(move)}
                       className="glass-effect deferred-card w-full rounded-xl p-4 flex items-center justify-between hover:bg-white/5 active:scale-[0.99] transition-all text-left"
                       style={{ '--deferred-height': '78px' }}
                     >

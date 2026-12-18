@@ -8,7 +8,7 @@
       "itemName": "Ala Arcoíris",
       "who": "Un personaje del juego",
       "where": "Pueblo Alba",
-      "when": "Johto: guardianes y alto mando",
+      "when": "Johto: Pueblo Alba",
       "region": "Johto",
       "quote": "Despertarás en tu casa, al bajar de tu habitación, el Profesor Oak y tu mamá te felicitarán por tu nueva meta alcanzada. Tras un rato de hablar, el Prof. Oak te dará un Ala Arcoíris, la cual establecerá un vinculo contigo y el Pokémon legendario Ho-oh.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -84,11 +84,21 @@
       "source": "Guía de Pokémon Reloaded incluida en la app"
     },
     {
+      "itemId": 823,
+      "itemName": "DT120 Venganza",
+      "who": "Un personaje del juego",
+      "where": "Pueblo Valde",
+      "when": "Medalla Pedrusco",
+      "region": "Star",
+      "quote": "Después del combate, la Profesora María nos entregará como recompensa el DT120 Venganza, además, el estudiante Jaimito estará impresionado por nuestra forma de luchar por lo cual decidirá acompañarnos.",
+      "source": "Guía de Pokémon Reloaded incluida en la app"
+    },
+    {
       "itemId": 522,
       "itemName": "Ente Ball",
       "who": "Un personaje del juego",
       "where": "Llegada a Paraíso Aether",
-      "when": "Kalos: Islas Cometa y Team Flare",
+      "when": "Kalos: Pokémon Frontera",
       "region": "Kalos",
       "quote": "Dos científicos que se encuentran ahí te entregan 20 Ente Ball para que puedas atrapar a esos Ultraentes, y se revelan que en realidad son miembros del Team Skull, que tras darte eso, se van. A partir de ahí tendremos que perseguir a los Nihilegos errantes …",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -98,7 +108,7 @@
       "itemName": "Esfera Azul",
       "who": "Un personaje del juego",
       "where": "Guarida Magma",
-      "when": "Hoenn: Team Magma y Team Aqua",
+      "when": "Medalla Mente",
       "region": "Hoenn",
       "quote": "Una vez que le hayas dado una paliza aparecerá Maximo, actual campeón de la Liga Hoenn; con su Metagross, destruirá la máquina del Juicio Final. Magno, al verse derrotado, te entregará la Esfera Azul con la que luego podrás capturar a Groudon. Entonces Máxi…",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -108,7 +118,7 @@
       "itemName": "Esfera Roja",
       "who": "Un personaje del juego",
       "where": "Team Aqua",
-      "when": "Hoenn: Team Magma y Team Aqua",
+      "when": "Medalla Lluvia",
       "region": "Hoenn",
       "quote": "Además, se retracta de todo lo que hizo (aunque de todas maneras lo llevarán a prisión), no sin antes entregarte la Esfera Roja para atrapar a Kyogre.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -118,7 +128,7 @@
       "itemName": "Esfera Verde",
       "who": "Un personaje del juego",
       "where": "Liga Pokémon de Sinnoh",
-      "when": "Sinnoh: Helio y el Trío del lago",
+      "when": "Sinnoh: inicio",
       "region": "Sinnoh",
       "quote": "Luego, como de costumbre, aparecerás en tu cama. Ve abajo y te encontrarás con el Profesor Abedul, quien después de una larga charla te hará entrega de la Esfera Verde, que te permitirá atrapar a Rayquaza. Además te dirá que deberías comunicarte con el Prof…",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -128,7 +138,7 @@
       "itemName": "Espejo Veraz",
       "who": "Un personaje del juego",
       "where": "Pokémon Frontera",
-      "when": "Kalos: Islas Cometa y Team Flare",
+      "when": "Kalos: Pokémon Frontera",
       "region": "Kalos",
       "quote": "Cuando lleguemos a casa y salgamos de nuestro cuarto, como es costumbre, nos estarán esperando la Profesora Encina y nuestra mamá para felicitarnos por convertirnos en Campeones de la Liga. La Profesora nos entregará, como recompensa, el Espejo Veraz, que p…",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -148,7 +158,7 @@
       "itemName": "Flauta solar",
       "who": "Un ciudadano",
       "where": "Templo Scolipede (Opcional)",
-      "when": "Kalos: Islas Cometa y Team Flare",
+      "when": "Quinta Medalla de Kalos",
       "region": "Kalos",
       "quote": "Al superar el enfrentamiento de manera exitosa, le preguntaremos al espíritu \"¿Quién eres?\", y éste sin decirnos nada nos entrega la Flauta Solar. Luego de eso se queda ahí observándonos pero no podremos interactuar con él, ya podremos irnos.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -158,7 +168,7 @@
       "itemName": "Griseosfera",
       "who": "Un personaje del juego",
       "where": "Reto de Treto",
-      "when": "Teselia: Frente de Batalla y N",
+      "when": "Teselia: reto de Treto",
       "region": "Teselia",
       "quote": "Como siempre apareceremos en nuestra casa. El Profesor Serbal nos felicitará por nuestra nueva hazaña y nos hace entrega de la Griseosfera.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -168,7 +178,7 @@
       "itemName": "Hechizo",
       "who": "Un personaje del juego",
       "where": "Campo Magnétar",
-      "when": "Kalos: Islas Cometa y Team Flare",
+      "when": "Medalla Hada",
       "region": "Kalos",
       "quote": "Tras derrotarlo nos entrega la Medalla Voltaje, la DT571 Carga Parábola y nos dice que la siguiente líder de gimnasio se encuentra en el Bosque Hechizo.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -196,8 +206,8 @@
     {
       "itemId": 171,
       "itemName": "Hierba Especial",
-      "who": "Un personaje del juego",
-      "where": "Casa",
+      "who": "Una ciudadana",
+      "where": "Casa de Pueblo Alba",
       "when": "Cuando haya Pokémon enfermos en la Ruta 12",
       "region": "",
       "quote": "",
@@ -218,7 +228,7 @@
       "itemName": "Lunalastal Z",
       "who": "Un personaje del juego",
       "where": "Liga Pokemon",
-      "when": "Alola: guardianes y Necrozma",
+      "when": "Liga Alola",
       "region": "Alola",
       "quote": "Cuando lleguemos a casa y salgamos de nuestro cuarto, como es costumbre, nos estará esperando un profesor, en este caso el Profesor Kukui, y nuestra mamá para felicitarnos por ser Campeones de la Liga. El Profesor nos entregará como premio el Solaleostal Z …",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -228,7 +238,7 @@
       "itemName": "Mapa",
       "who": "un hombre",
       "where": "Pueblo Wezen",
-      "when": "Kanto: islas y medallas",
+      "when": "La Jungla y Cueva Paleo",
       "region": "Kanto",
       "quote": "Al llegar, podrás hablar con un hombre llamado Fonseca, quien te entregará el Mapa de la Jungla.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -238,7 +248,7 @@
       "itemName": "Mapa",
       "who": "Un personaje del juego",
       "where": "Isla Urano",
-      "when": "Johto: guardianes y alto mando",
+      "when": "Medalla Céfiro",
       "region": "Johto",
       "quote": "Resulta que el Pidgeot que te salvó pertenece a Pegaso, primer Líder de gimnasio de Johto; te dirá que te encuentras en la Isla Urano, que forma parte del Archipiélago Solar. El líder te dará un mapa de la región y un GPS, el cual sirve para poder usar Vuel…",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -248,7 +258,7 @@
       "itemName": "Mapa",
       "who": "Un personaje del juego",
       "where": "Arrestado en Comisaría Vega",
-      "when": "Kalos: Islas Cometa y Team Flare",
+      "when": "Kalos: Pokémon Frontera",
       "region": "Kalos",
       "quote": "Finalmente, el Comisario te entrega el Mapa de las Islas y te recomienda volar directamente a Isla Halley, donde quizá puedas encontrar alguna pista.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -296,9 +306,9 @@
     {
       "itemId": 194,
       "itemName": "MO1 Corte",
-      "who": "Un personaje del juego",
-      "where": "Pueblo Valde",
-      "when": "Tras arreglar el pozo de Pueblo Talo",
+      "who": "Un ciudadano",
+      "where": "Pueblo Talo",
+      "when": "Tras liberar a los Slowpoke",
       "region": "",
       "quote": "",
       "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
@@ -348,7 +358,7 @@
       "itemName": "MT103 Beso Drenaje",
       "who": "Un personaje del juego",
       "where": "Tras pasar la Liga Hoenn 2 veces",
-      "when": "Teselia: Frente de Batalla y N",
+      "when": "Teselia: reto de Treto",
       "region": "Teselia",
       "quote": "Tras derrotar a Lady Boss, ella nos entregará la MT103 Beso Drenaje.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -358,7 +368,7 @@
       "itemName": "MT104 Joya De Luz",
       "who": "Un personaje del juego",
       "where": "Medalla Roca",
-      "when": "Kanto: islas y medallas",
+      "when": "Medalla Roca",
       "region": "Kanto",
       "quote": "Tras derrotarle nos entregará la Medalla Roca y la MT104 Joya de luz. Después de vencer, Brock te dirá que hay otro Líder de Kanto a bordo.",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -368,7 +378,7 @@
       "itemName": "MT106 Pájaro Osado",
       "who": "Un personaje del juego",
       "where": "Líder Alana",
-      "when": "Hoenn: Team Magma y Team Aqua",
+      "when": "Líder Alana",
       "region": "Hoenn",
       "quote": "Después de haberla derrotado, te dará la Medalla Pluma MT106 Pájaro Osado que misteriosamente es la sexta medalla en la liga de Hoenn. ¿Y la quinta?",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -386,22 +396,12 @@
     {
       "itemId": 230,
       "itemName": "MT30 Bola Sombra",
-      "who": "Un personaje del juego",
+      "who": "Una exorcista",
       "where": "Pueblo Wezen",
-      "when": "Kanto: islas y medallas",
-      "region": "Kanto",
-      "quote": "Si hablas con la mujer que se encuentra en una casa al lado izquierdo del Centro Pokémon, está te entregará la MT30 Bola Sombra; mientras que, al lado derecho un hombre estará dispuesto a intercambiar su Snover por un Spinda.",
-      "source": "Guía de Pokémon Reloaded incluida en la app"
-    },
-    {
-      "itemId": 230,
-      "itemName": "MT30 Bola Sombra",
-      "who": "Un personaje del juego",
-      "where": "Ruta 3",
-      "when": "",
+      "when": "Te la entrega en una casa del pueblo",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 240,
@@ -416,52 +416,52 @@
     {
       "itemId": 244,
       "itemName": "MT44 Falsotortazo",
-      "who": "Un personaje del juego",
-      "where": "Ruta 2",
-      "when": "",
+      "who": "Una chica",
+      "where": "Pueblo Procyon",
+      "when": "Habla con ella en el pueblo",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 245,
       "itemName": "MT45 Daño Secreto",
-      "who": "Un personaje del juego",
-      "where": "Casa",
-      "when": "Para crear una base secreta",
+      "who": "Un montañero",
+      "where": "Ruta 13",
+      "when": "En la primera sección, al norte, antes de entrar al sector Este",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 248,
       "itemName": "MT48 Cascada",
-      "who": "Un personaje del juego",
-      "where": "Laboratorio Oak",
-      "when": "",
+      "who": "Un trabajador",
+      "where": "Centro Comercial de Ciudad Polar",
+      "when": "Cuarto piso (P4)",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 249,
       "itemName": "MT49 Ola-Lava",
-      "who": "Un personaje del juego",
-      "where": "Zona Volcánica",
-      "when": "Tras recorrer toda la Zona Volcánica",
+      "who": "Una mujer",
+      "where": "Zona Volcánica, cerca de Ciudad Rigel",
+      "when": "Habla con ella en la zona",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 250,
       "itemName": "MT50 Treparrocas",
-      "who": "Un personaje del juego",
-      "where": "Laboratorio Oak",
-      "when": "",
+      "who": "Un trabajador",
+      "where": "Centro Comercial de Ciudad Polar",
+      "when": "Habla con él en el centro comercial",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 251,
@@ -476,89 +476,89 @@
     {
       "itemId": 259,
       "itemName": "MT59 Respiro",
-      "who": "Un personaje del juego",
-      "where": "Casa",
-      "when": "",
+      "who": "Un hombre",
+      "where": "Isla Urano",
+      "when": "En la casa situada a la izquierda del Centro Pokémon",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 261,
       "itemName": "MT61 Imagen",
-      "who": "Un personaje del juego",
-      "where": "Ruta 2",
-      "when": "",
+      "who": "Una mujer",
+      "where": "Isla Terra",
+      "when": "Te la entrega en su casa",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 262,
       "itemName": "MT62 Roca Afilada",
-      "who": "Un personaje del juego",
-      "where": "Lider Acerón",
-      "when": "Sinnoh: Helio y el Trío del lago",
-      "region": "Sinnoh",
-      "quote": "Al derrotarlo, nos dará la medalla Mina y la MT62 Roca Afilada.",
-      "source": "Guía de Pokémon Reloaded incluida en la app"
+      "who": "Roco",
+      "where": "Cueva Paleo",
+      "when": "Te la entrega al repoblar la cueva con los 9 Pokémon fósiles",
+      "region": "",
+      "quote": "",
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 268,
       "itemName": "MT68 Contoneo",
-      "who": "Un personaje del juego",
-      "where": "Laboratorio Oak",
-      "when": "",
+      "who": "Un karateka",
+      "where": "Isla Marte",
+      "when": "En su casa",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 207,
       "itemName": "MT7 Bomba Lodo",
-      "who": "Un personaje del juego",
-      "where": "Pueblo Valde",
-      "when": "",
+      "who": "Sachiko",
+      "where": "Bosque Sirio",
+      "when": "Tras derrotarla",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 271,
       "itemName": "MT71 Electrocañón",
-      "who": "Un personaje del juego",
-      "where": "Medalla Trueno",
-      "when": "Kanto: islas y medallas",
-      "region": "Kanto",
-      "quote": "Debes dirigirte al Saloon Rigel, en Ciudad Rigel, ahí estará el líder Lt. Surge. Cuando lo derrotes te dará la Medalla Trueno y MT71 Electrocañón.",
-      "source": "Guía de Pokémon Reloaded incluida en la app"
+      "who": "Lt. Surge",
+      "where": "Saloon Rigel",
+      "when": "Tras derrotar a su Gorochu",
+      "region": "",
+      "quote": "",
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 274,
       "itemName": "MT74 Levitón",
-      "who": "Un personaje del juego",
-      "where": "Centro de Investigación",
-      "when": "Medalla Psíquica",
-      "region": "Star",
-      "quote": "Acromo, un científico contratado recientemente, nos desafiará a un combate. Al derrotarlo, nos dará la MT74 Levitón.",
-      "source": "Guía de Pokémon Reloaded incluida en la app"
+      "who": "Acromo",
+      "where": "Centro de Investigación y Tecnología",
+      "when": "Sótano 2, tras derrotar a Acromo",
+      "region": "",
+      "quote": "",
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 208,
       "itemName": "MT8 Cola Férrea",
-      "who": "Un personaje del juego",
-      "where": "Casa",
-      "when": "Al comienzo de la aventura",
+      "who": "Un anciano",
+      "where": "Ciudad Naos",
+      "when": "Habla con él en la ciudad",
       "region": "",
       "quote": "",
-      "source": "GML CreateNPC1/CreateNPC2 + txt_obj.dll + txt_places.dll"
+      "source": "Wiki Pokémon Reloaded: guía de MT y MO"
     },
     {
       "itemId": 620,
       "itemName": "MT93 Hierba Lazo",
       "who": "Un personaje del juego",
       "where": "Medalla Arcoiris",
-      "when": "Kanto: islas y medallas",
+      "when": "Medalla Arcoiris",
       "region": "Kanto",
       "quote": "Dirígete al Bosque Místico, y encontrarás a Erika. Una vez que la derrotes, te entregará la Medalla Arcoiris y MT93 Hierba Lazo",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -578,7 +578,7 @@
       "itemName": "Pase Solar",
       "who": "Un personaje del juego",
       "where": "Isla Saturno",
-      "when": "Sinnoh: Helio y el Trío del lago",
+      "when": "Isla Halley",
       "region": "Sinnoh",
       "quote": "A continuación, debemos dirigirnos hacia la casa que se encuentra a la derecha del Centro Pokémon y hablar con el capitán que nos dará el ticket para ir a la Isla Halley (sólo nos lo dará si hemos sellado en las ochos islas nuestro Pase Solar).",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -598,7 +598,7 @@
       "itemName": "Protector",
       "who": "Un personaje del juego",
       "where": "Playa Vida",
-      "when": "Kalos: Islas Cometa y Team Flare",
+      "when": "Medalla Muro",
       "region": "Kalos",
       "quote": "Aquí también nos encontraremos con la Protectora de esta Isla, Llanos. Cada isla tiene un protector. Esta nos da la bienvenida a la isla y nos comenta que ha oído de nosotros y que deseaba conocernos, también que va a colaborar con nosotros y el Escuadrón É…",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -648,7 +648,7 @@
       "itemName": "Superpoción",
       "who": "Un personaje del juego",
       "where": "Pueblo Régulo",
-      "when": "Kanto: islas y medallas",
+      "when": "La Jungla y Cueva Paleo",
       "region": "Kanto",
       "quote": "Coleccionista Gordon \n Un coleccionista de objetos que nos dará una recompensa si llevamos un Pokémon en la primera posición. La primera vez que lo visites te pedirá que le muestres un Pineco y te dara una Superpoción",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -668,7 +668,7 @@
       "itemName": "Talismán",
       "who": "Un personaje del juego",
       "where": "Ruinas Andrómeda",
-      "when": "Kalos: Islas Cometa y Team Flare",
+      "when": "Medalla Psique",
       "region": "Kalos",
       "quote": "Entonces llega Nébulo y dice que hay que reactivar los dispositivos, para ello nos da el Talismán; con él en nuestra mochila, tan solo debemos pararnos sobre las plataformas de defensa y las reactivaremos. Serán 16 en total, y en paralelo deberemos derrotar…",
       "source": "Guía de Pokémon Reloaded incluida en la app"
@@ -688,7 +688,7 @@
       "itemName": "xPod Star",
       "who": "La recepcionista",
       "where": "Isla Neptuno",
-      "when": "Sinnoh: Helio y el Trío del lago",
+      "when": "Líder Brega",
       "region": "Sinnoh",
       "quote": "Iremos al edificio que se encuentra justo a la izquierda del Centro Pokémon. Si hablamos con la recepcionista de la izquierda nos dará la xPod Star (una radio para escuchar música).",
       "source": "Guía de Pokémon Reloaded incluida en la app"

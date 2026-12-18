@@ -2540,17 +2540,17 @@ export const getAbility = (value) => {
 export const getPokemonByAbility = (value) => {
   const id = abilityId(value);
   if (!id) return [];
-  const names = POKEMON
+  const pokemon = POKEMON
     .filter((p) => Array.isArray(p.abilities) && p.abilities.some((a) => {
       if (typeof a === 'object' && a != null) {
         return (a.id != null ? Number(a.id) : abilityId(a.key || a.name)) === id;
       }
       return abilityId(a) === id;
     }))
-    .map((p) => (/unown/i.test(p.name) ? 'Unown' : p.name))
-    .filter(Boolean);
+    .map((p) => ({ id: Number(p.id), name: /unown/i.test(p.name) ? 'Unown' : p.name }))
+    .filter((p) => Number.isFinite(p.id) && p.name);
   // Las formas alternativas comparten nombre (Unown, Rotom, ...): se muestra una sola vez.
-  return [...new Set(names)];
+  return [...new Map(pokemon.map((p) => [p.name, p])).values()];
 };
 
 export const searchAbilities = (query) => {

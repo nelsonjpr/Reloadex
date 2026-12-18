@@ -115,6 +115,79 @@ async function completeFormGroups(document, bundledDocuments) {
   }
 }
 
+// Las ubicaciones de MO4 Fuerza y MO7 Buceo se añadieron a la guía local,
+// pero una respuesta antigua de la API puede seguir trayendo esos objetos sin
+// ubicaciones. Conservamos cualquier dato remoto y completamos esas dos fichas
+// con la información verificada que viaja en el paquete.
+async function completeHmLocations(document, bundledDocuments) {
+  if (!document || !Array.isArray(document.items)) return document;
+  try {
+    const bundled = bundledDocuments?.get('objectLocations') || await readBundledDataset('objectLocations');
+    if (!Array.isArray(bundled?.items)) return document;
+    const canonicalIds = new Set([197, 200]);
+    const canonicalRows = new Map(
+      bundled.items.filter((item) => canonicalIds.has(Number(item.id))).map((item) => [Number(item.id), item]),
+    );
+    const seen = new Set();
+    const items = document.items.map((item) => {
+      const id = Number(item?.id);
+      if (!canonicalIds.has(id)) return item;
+      seen.add(id);
+      const canonical = canonicalRows.get(id);
+      if (!canonical?.locations?.length) return item;
+      const locations = [...(Array.isArray(item.locations) ? item.locations : [])];
+      const keys = new Set(locations.map((loc) => `${loc.zone}|${loc.detail}|${loc.method}`));
+      for (const location of canonical.locations) {
+        const key = `${location.zone}|${location.detail}|${location.method}`;
+        if (!keys.has(key)) locations.push(location);
+      }
+      return { ...item, name: item.name || canonical.name, category: item.category || canonical.category, locations };
+    });
+    for (const [id, canonical] of canonicalRows) {
+      if (!seen.has(id)) items.push(canonical);
+    }
+    return { ...document, items };
+  } catch {
+    return document;
+  }
+}
+
+// Algunos dispositivos o instalaciones de desarrollo conservan en IndexedDB
+// una respuesta antigua de itemGifts (por ejemplo, "Un personaje del juego · Casa").
+// Para estas ubicaciones verificadas prevalece el registro preciso del snapshot
+// local; así se corrige también una caché vieja aunque la API no esté disponible.
+async function completeItemGiftLocations(document, bundledDocuments) {
+  if (!document || !Array.isArray(document.gifts)) return document;
+  const canonicalIds = new Set([207, 208, 230, 244, 245, 248, 249, 250, 259, 261, 262, 268, 271, 274]);
+  try {
+    const bundled = bundledDocuments?.get('itemGifts') || await readBundledDataset('itemGifts');
+    if (!Array.isArray(bundled?.gifts)) return document;
+    const canonical = bundled.gifts.filter((gift) => canonicalIds.has(Number(gift.itemId)));
+    const keyOf = (gift) => `${Number(gift.itemId)}|${String(gift.where || '').trim().toLocaleLowerCase('es')}`;
+    const canonicalKeys = new Set(canonical.map(keyOf));
+    const gifts = document.gifts.filter((gift) => {
+      const id = Number(gift?.itemId);
+      if (!canonicalIds.has(id)) return true;
+      const generic = /^(un personaje del juego|un personaje)$/i.test(String(gift?.who || '').trim());
+      return !generic && !canonicalKeys.has(keyOf(gift));
+    });
+    const indexes = new Map(gifts.map((gift, index) => [keyOf(gift), index]));
+    for (const gift of canonical) {
+      const key = keyOf(gift);
+      const index = indexes.get(key);
+      if (index === undefined) {
+        indexes.set(key, gifts.length);
+        gifts.push(gift);
+      } else {
+        gifts[index] = { ...gifts[index], ...gift };
+      }
+    }
+    return { ...document, gifts };
+  } catch {
+    return document;
+  }
+}
+
 async function completeDataset(name, document, bundledDocuments) {
   const completedPokemon = await completePokemonData(name, document, bundledDocuments);
   if (name === 'learnsets' || name === 'moveCatalog') {
@@ -127,6 +200,8 @@ async function completeDataset(name, document, bundledDocuments) {
   }
   if (name === 'faces') return completeFaces(completedPokemon, bundledDocuments);
   if (name === 'formGroups') return completeFormGroups(completedPokemon, bundledDocuments);
+  if (name === 'objectLocations') return completeHmLocations(completedPokemon, bundledDocuments);
+  if (name === 'itemGifts') return completeItemGiftLocations(completedPokemon, bundledDocuments);
   return completedPokemon;
 }
 

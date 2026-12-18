@@ -107,7 +107,8 @@ const resolveCommand = (text) => {
   })) || null;
 };
 
-const createEntry = (view, selectedPokemon = null, extra = {}) => ({ view, selectedPokemon, ...extra });
+let navigationEntryId = 0;
+const createEntry = (view, selectedPokemon = null, extra = {}) => ({ id: ++navigationEntryId, view, selectedPokemon, viewState: {}, ...extra });
 
 function Loading() {
   return (
@@ -281,6 +282,13 @@ function App() {
     setEntries((prev) => [...prev, entry]);
   }, []);
 
+  const saveEntryViewState = useCallback((entryId, viewState) => {
+    setEntries((prev) => prev.map((entry) => entry.id === entryId
+      ? { ...entry, viewState: { ...entry.viewState, ...viewState } }
+      : entry));
+  }, []);
+  const onCurrentEntryViewState = useCallback((state) => saveEntryViewState(currentEntry.id, state), [currentEntry.id, saveEntryViewState]);
+
   // Todas las flechas internas y el back del sistema pasan por aquí. En la raíz
   // no se sale de la app: se consume el evento y se permanece en Inicio.
   const handleBack = useCallback(() => {
@@ -414,10 +422,12 @@ function App() {
   }, [pushEntry]);
 
   // Desde la ficha de un movimiento se puede abrir la ficha de un Pokémon.
-  const openPokemonFromMove = async (p) => {
+  const openPokemonFromMove = async (pokemon) => {
+    const id = Number(typeof pokemon === 'object' ? pokemon?.id : pokemon);
+    if (!Number.isFinite(id)) return;
     const { pokemonData: fullData } = await import('./data/pokemon');
-    const full = fullData.find((x) => Number(x.id) === Number(p.id));
-    pushEntry(createEntry('pokedex', full || p));
+    const full = fullData.find((item) => Number(item.id) === id);
+    if (full) pushEntry(createEntry('pokedex', full));
   };
 
   let content;
@@ -453,9 +463,9 @@ function App() {
       />
     );
   } else if (currentView === 'moves') {
-    content = <MovesView onBack={handleBack} onOpenMove={openMove} />;
+    content = <MovesView key={currentEntry.id} onBack={handleBack} onOpenMove={openMove} viewState={currentEntry.viewState} onViewStateChange={onCurrentEntryViewState} />;
   } else if (currentView === 'abilities') {
-    content = <AbilitiesView onBack={handleBack} />;
+    content = <AbilitiesView key={currentEntry.id} onBack={handleBack} onOpenPokemon={openPokemonFromMove} viewState={currentEntry.viewState} onViewStateChange={onCurrentEntryViewState} />;
   } else if (currentView === 'guia') {
     content = <GuiaView onBack={handleBack} target={guideTarget} />;
   } else if (currentView === 'zones') {
@@ -463,7 +473,7 @@ function App() {
   } else if (currentView === 'legendaries') {
     content = <LegendariesView onBack={handleBack} />;
   } else if (currentView === 'objetos') {
-    content = <ObjectLocationsView onBack={handleBack} onOpenPokemon={handleEvolutionNavigate} onNavigate={navigate} />;
+    content = <ObjectLocationsView key={currentEntry.id} onBack={handleBack} onOpenPokemon={openPokemonFromMove} onNavigate={navigate} viewState={currentEntry.viewState} onViewStateChange={onCurrentEntryViewState} />;
   } else if (currentView === 'zygarde') {
     content = <ZygardeCellsView onBack={handleBack} />;
   } else if (currentView === 'misiones') {
