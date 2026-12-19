@@ -3,6 +3,7 @@
 // depende de la red). En navegador/PWA usa localStorage como fallback.
 
 import { getItem, removeItem, setItem } from './deviceStorage';
+import { normalizeTraining } from './pokemonStats';
 
 const TEAMS_KEY = 'reloadex:teams:v1';
 const LEGACY_KEY = 'pokemonTeam';
@@ -44,6 +45,7 @@ export const createSlot = (pokemon, overrides = {}) => (
       ability: overrides.ability || null,
       item: overrides.item || null,
       moves: normalizeMoveIds(overrides.moves),
+      training: normalizeTraining(overrides.training),
     }
     : null
 );
@@ -58,6 +60,7 @@ const normalizeSlot = (slot) => {
     ability: slot.ability || null,
     item: slot.item || null,
     moves: normalizeMoveIds(slot.moves),
+    training: normalizeTraining(slot.training),
   };
 };
 

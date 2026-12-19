@@ -131,6 +131,7 @@ const PokemonMovesPanel = ({ pokemon, onClose, color = '#7dd3fc' }) => {
             })}
           </div>
 
+          {method === 'compat' && <p className="mt-3 text-xs text-white/60">El GML permite este movimiento, pero no figura como disco obtenible en la lista de DT.</p>}
           {entries.length === 0 ? (
             <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-7 text-center text-sm text-white/55">
               No aprende movimientos por este método.

@@ -7,10 +7,10 @@ import { moves } from './moves';
 const raw = getDataset('learnsets');
 const gameCatalog = getDataset('moveCatalog');
 const movePp = getDataset('movePp');
-import { learnsetMethods, moveItemName, tutorName } from './learnsets';
+import { getLearnset, learnsetMethods, moveItemName, tutorName } from './learnsets';
 import { objectLocations } from './objectLocations';
 import { giftsByItemId } from './itemGifts';
-import { getPokemonById } from './pokemonIndex';
+import { getPokemonById, pokemonData } from './pokemonIndex';
 import { typeTranslations } from './typeMeta';
 
 export { learnsetMethods as moveMethods };
@@ -134,7 +134,7 @@ export const getMoveEntry = (moveOrId) => {
   return id ? MOVE_INDEX.get(id) || null : null;
 };
 
-const emptyLearners = () => ({ level: [], tm: [], tutor: [], dt: [], egg: [] });
+const emptyLearners = () => ({ level: [], tm: [], tutor: [], dt: [], egg: [], compat: [] });
 const LEARNERS = new Map();
 
 for (const [pokemonIdRaw, learnset] of Object.entries(raw.byPokemon || {})) {
@@ -166,12 +166,29 @@ for (const [pokemonIdRaw, learnset] of Object.entries(raw.byPokemon || {})) {
   }
 }
 
+// La compatibilidad interna se calcula también para la consulta inversa.
+// Se mantiene separada de los DT que existen en la lista de objetos del juego.
+for (const pokemon of pokemonData) {
+  const compat = getLearnset(pokemon)?.compat || [];
+  for (const [moveId] of compat) {
+    if (!LEARNERS.has(moveId)) LEARNERS.set(moveId, emptyLearners());
+    LEARNERS.get(moveId).compat.push({
+      pokemonId: pokemon.id,
+      name: pokemon.name,
+      sprite: `/sprites/normal/${pokemon.id}.gif`,
+      extra: null,
+      detail: '',
+    });
+  }
+}
+
 for (const groups of LEARNERS.values()) {
   groups.level.sort((a, b) => (a.extra ?? 0) - (b.extra ?? 0) || a.name.localeCompare(b.name, 'es'));
   groups.tm.sort((a, b) => a.detail.localeCompare(b.detail, 'es') || a.name.localeCompare(b.name, 'es'));
   groups.tutor.sort((a, b) => a.detail.localeCompare(b.detail, 'es') || a.name.localeCompare(b.name, 'es'));
   groups.dt.sort((a, b) => a.name.localeCompare(b.name, 'es'));
   groups.egg.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  groups.compat.sort((a, b) => a.name.localeCompare(b.name, 'es'));
 }
 
 export const getMoveLearners = (internalMoveId) =>

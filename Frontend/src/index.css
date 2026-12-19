@@ -1342,3 +1342,11 @@ html {
 [data-theme='light'] .evolution-arrow {
   color: var(--text-subtle);
 }
+.team-analysis { color: var(--text, #f5f5f5); }
+.analysis-section { margin-top: 1rem; }
+.analysis-section h2 { font-size: 1rem; font-weight: 700; margin-bottom: .55rem; }
+.analysis-list { background: var(--surface); border: 1px solid var(--border, #ffffff20); border-radius: 16px; }
+.analysis-row { display: flex; align-items: center; gap: .5rem; padding: .55rem .75rem; font-size: .8rem; }
+.analysis-row + .analysis-row { border-top: 1px solid #ffffff12; }
+.analysis-note { color: var(--text-muted, #aaa); font-size: .75rem; line-height: 1.5; }
+.analysis-more { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .6rem .2rem; font-size: .75rem; color: var(--text-muted, #aaa); }

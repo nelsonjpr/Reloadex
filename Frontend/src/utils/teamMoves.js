@@ -9,7 +9,7 @@ import { MAX_MOVES } from './teamStorage';
 
 export { MAX_MOVES };
 
-const METHOD_KEYS = ['level', 'tm', 'tutor', 'dt', 'egg'];
+const METHOD_KEYS = ['level', 'tm', 'tutor', 'dt', 'egg', 'compat'];
 const METHOD_LABELS = Object.fromEntries(learnsetMethods.map((method) => [method.key, method.short]));
 
 const ENTRY_BY_INTERNAL_ID = new Map();
@@ -46,7 +46,7 @@ export function getLearnableMoves(pokemon) {
       const id = Number(entry?.[0]);
       if (!Number.isInteger(id) || id < 1) continue;
       const extra = Number(entry?.[1]);
-      const detail = key === 'level'
+      const detail = key === 'compat' ? 'Sin disco listado' : key === 'level'
         ? formatLevel(extra)
         : key === 'tm'
           ? moveItemName(extra)

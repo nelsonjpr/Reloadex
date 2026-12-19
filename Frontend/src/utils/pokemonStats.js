@@ -15,8 +15,11 @@ export const STAT_LABELS = {
   speed: 'Velocidad',
 };
 
-const IV = 9;
-const NATURE = 1;
+export const defaultTraining = () => Object.fromEntries(STAT_KEYS.map(key => [key, { iv: 9, ntv: 1 }]));
+export const normalizeTraining = (training) => Object.fromEntries(STAT_KEYS.map(key => {
+  const clamp = (n, min, max, fallback) => Number.isFinite(Number(n)) && n != null ? Math.min(max, Math.max(min, Math.round(Number(n)))) : fallback;
+  return [key, { iv: clamp(training?.[key]?.iv, 0, 9, 9), ntv: clamp(training?.[key]?.ntv, 1, 10, 1) }];
+}));
 
 const clampLevel = (level) => {
   const n = Number(level);
@@ -24,23 +27,24 @@ const clampLevel = (level) => {
   return Math.min(100, Math.max(1, Math.round(n)));
 };
 
-const gameStat = (base, level, isHp) => {
+const gameStat = (base, level, isHp, iv, ntv) => {
   const nv = clampLevel(level);
   if (isHp) {
-    let ps = 10 + (nv / 100) * (2 * base + ((NATURE - 1) * 31) / 9 + (IV * 63) / 9 + 100);
+    let ps = 10 + (nv / 100) * (2 * base + ((ntv - 1) * 31) / 9 + (iv * 63) / 9 + 100);
     if (nv > 100) ps += (nv - 100) * ps * 0.2;
     return Math.floor(ps);
   }
-  const value = (0.9 + ((NATURE - 1 + IV) / 90))
-    * (5 + (nv / 100) * (base * 2 + (IV * 31) / 9 + ((NATURE - 1) * 63) / 9));
+  const value = (0.9 + ((ntv - 1 + iv) / 90))
+    * (5 + (nv / 100) * (base * 2 + (iv * 31) / 9 + ((ntv - 1) * 63) / 9));
   return Math.floor(value);
 };
 
-export const calculateStats = (pokemon, level = 50) => {
+export const calculateStats = (pokemon, level = 50, training = null) => {
+  const profile = normalizeTraining(training);
   const base = pokemon?.stats || {};
   const out = {};
   for (const key of STAT_KEYS) {
-    out[key] = gameStat(Number(base[key]) || 0, level, key === 'hp');
+    out[key] = gameStat(Number(base[key]) || 0, level, key === 'hp', profile[key].iv, profile[key].ntv);
   }
   return out;
 };

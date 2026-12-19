@@ -159,6 +159,21 @@ Los cambios de contenido del admin actualizan `app_meta.content_version`; las ap
 
 ---
 
+### Publicar cada actualización de Android y la web
+
+Cada release debe incluir la APK completa firmada, el ZIP web incremental y `update-manifest.json`. Así los dispositivos con código Android compatible reciben los cambios web y los que tengan un código anterior reciben la APK completa.
+
+1. Incrementa la versión web y su `versionCode` de actualización. Incrementa el código de Android cuando cambie el código nativo y conserva el identificador y certificado de firma.
+2. Define en el manifiesto `nativeVersionCode` como el código Android mínimo compatible con los cambios web. Si cambian plugins, permisos o código nativo necesario, aumenta ese mínimo. Si solo cambia la web, conserva el mínimo anterior.
+3. Genera el build web y la APK de release firmada. Genera el ZIP incremental acumulativo desde la base web incluida en la APK compatible más antigua. Revisa que la generación del manifiesto conserve el mínimo elegido aunque la APK publicada tenga un código mayor.
+4. Incluye `apkAsset` con el nombre exacto de la APK, su tamaño y SHA-256, además del nombre y tamaño del ZIP y los hashes de los archivos web. Comprueba que la APK tenga el código anunciado para el instalador y la misma firma que las instalaciones anteriores.
+5. Crea el tag de la versión y adjunta al release los tres archivos. Verifica desde GitHub que los nombres, tamaños y hashes coincidan antes de publicar. El manifiesto debe llamarse exactamente `update-manifest.json`.
+6. Comprueba la ruta de actualización con un dispositivo de código inferior al mínimo y otro compatible. El primero debe recibir la APK y el segundo el paquete web. Verifica también el despliegue de `main` en Vercel.
+
+El actualizador instalado decide usando el código nativo mínimo del manifiesto. Si una versión antigua no admite este flujo, el usuario necesitará instalar una APK compatible manualmente. La guía antigua de `Frontend/INSTRUCCIONES_RELEASE_v1.2.0.md` corresponde únicamente a aquella versión.
+
+La versión 1.3.4 conserva el código Android 36. Su APK completa incorpora la web 1.3.4 y sirve a instalaciones anteriores al código 36. Las instalaciones con código 36 reciben el paquete web 39. La exportación PNG usa la vista previa y las opciones de compartir o descargar disponibles en el dispositivo.
+
 ## 5) Dónde están los datos
 
 | Antes (repo fuente) | Ahora |

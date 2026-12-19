@@ -58,12 +58,16 @@ function parseSwitchScript(src, key) {
   let m;
   while ((m = re.exec(src))) {
     const body = blockAt(src, m.index + m[0].length - 1);
+    const inverted = /return\(false\);\s*exit;\s*\}\s*default:\s*return\(true\)/.test(body);
     const ids = new Set();
-    // El juego agrupa varios `case` antes de cada {return(true);exit;}.
-    for (const group of body.split('{return(true);exit;}')) {
+    // Bloque normal:   case ... {return(true);exit;}  default: return(false);
+    // Bloque invertido: case ... {return(false);exit;} default: return(true);
+    // En invertidos los case son excluidos, no aprendices.
+    const marker = inverted ? '{return(false);exit;}' : '{return(true);exit;}';
+    for (const group of body.split(marker)) {
       for (const c of group.matchAll(/case (\d+):/g)) ids.add(Number(c[1]));
     }
-    if (ids.size) out.set(Number(m[1]), [...ids].sort((a, b) => a - b));
+    if (ids.size) out.set(Number(m[1]), { ids: [...ids].sort((a, b) => a - b), inverted });
   }
   return out;
 }
@@ -129,6 +133,9 @@ const levelUp = parseLevelUp(levelSrc);
 const tmRaw = parseSwitchScript(tmSrc, 'MK');
 const tutorRaw = parseSwitchScript(tutorSrc, 'MV');
 const dtRaw = parseDt(dtSrc);
+// Compatibilidad interna de Tambor. No implica que exista un objeto DT para enseñarlo.
+const tambor = dtRaw.get(238);
+if (tambor?.inverted) fs.writeFileSync(path.join(PROJECT, 'src/data/tamborCompatibility.json'), JSON.stringify({ moveId: 238, source: 'Ataque_DT GML, AT=238, lista invertida', excluded: tambor.ids }) + '\n');
 const eggRaw = parseEgg(eggSrc);
 
 // Lista real de discos técnicos del juego: solo estos movimientos existen como
@@ -153,7 +160,9 @@ const dtUniverse = [...new Set([...dtRaw.values()].flatMap((block) => block.ids)
 console.log('[learnsets] bloques:', {
   nivel: levelUp.size,
   mt: tmRaw.size,
+  mtInvertidos: [...tmRaw.values()].filter((block) => block.inverted).length,
   tutor: tutorRaw.size,
+  tutorInvertidos: [...tutorRaw.values()].filter((block) => block.inverted).length,
   dt: dtRaw.size,
   dtInvertidos: [...dtRaw.values()].filter((block) => block.inverted).length,
   dtEnLista: dtMoves.length,
@@ -201,16 +210,53 @@ const ensure = (pk) => (byPokemon[pk] ||= { level: [], tm: [], tutor: [], dt: []
 for (const [pk, pairs] of levelUp) {
   for (const [lv, mv] of pairs) if (moves[mv - 1]) ensure(pk).level.push([lv, mv]);
 }
-for (const [itemId, pks] of tmRaw) {
+// Universo de IDs vistos en tablas (para invertir bloques "excluidos").
+// Se usa la uni?n de IDs conocidos por el juego para no regalar movimientos a
+// IDs ausentes de una tabla concreta cuando el bloque es invertido.
+const knownIds = new Set([151, 235, 500]);
+for (const pk of levelUp.keys()) knownIds.add(pk);
+for (const block of tmRaw.values()) for (const pk of block.ids) knownIds.add(pk);
+for (const block of tutorRaw.values()) for (const pk of block.ids) knownIds.add(pk);
+for (const block of dtRaw.values()) for (const pk of block.ids) knownIds.add(pk);
+for (const pk of eggRaw.keys()) knownIds.add(pk);
+const mtUniverse = [...knownIds].sort((a, b) => a - b);
+const tutorUniverse = mtUniverse;
+
+for (const [itemId, block] of tmRaw) {
   const mv = itemToMove.get(itemId);
   if (!mv || !moves[mv - 1]) continue;
-  for (const pk of pks) ensure(pk).tm.push([mv, itemId]);
+  const excluded = new Set(block.ids);
+  const learners = block.inverted ? mtUniverse.filter((pk) => !excluded.has(pk)) : block.ids;
+  for (const pk of learners) ensure(pk).tm.push([mv, itemId]);
 }
-for (const [tutorMove, pks] of tutorRaw) {
+// Regla global del GML MT: Mew (151) y Mewthree (500) aprenden cualquier MT; PK=235 ninguno.
+for (const pk of [151, 500]) {
+  for (const [itemId] of tmRaw) {
+    const mv = itemToMove.get(itemId);
+    if (!mv || !moves[mv - 1]) continue;
+    ensure(pk).tm.push([mv, itemId]);
+  }
+  // limpiar posible 235 si apareciera
+}
+if (byPokemon[235]) byPokemon[235].tm = [];
+
+for (const [tutorMove, block] of tutorRaw) {
   if (!moves[tutorMove - 1]) continue;
   const tIndex = [...tutorToMove.entries()].find(([, mv]) => mv === tutorMove)?.[0] ?? null;
-  for (const pk of pks) ensure(pk).tutor.push([tutorMove, tIndex]);
+  const excluded = new Set(block.ids);
+  const learners = block.inverted ? tutorUniverse.filter((pk) => !excluded.has(pk)) : block.ids;
+  for (const pk of learners) ensure(pk).tutor.push([tutorMove, tIndex]);
 }
+// Regla global del GML Tutor: Mew/Mewthree aprenden todos excepto estos 7 movimientos.
+const TUTOR_MEW_EXCEPT = new Set([196, 195, 172, 437, 547, 548, 549]);
+for (const pk of [151, 500]) {
+  for (const [tutorMove] of tutorRaw) {
+    if (!moves[tutorMove - 1] || TUTOR_MEW_EXCEPT.has(tutorMove)) continue;
+    const tIndex = [...tutorToMove.entries()].find(([, mv]) => mv === tutorMove)?.[0] ?? null;
+    ensure(pk).tutor.push([tutorMove, tIndex]);
+  }
+}
+if (byPokemon[235]) byPokemon[235].tutor = [];
 // DT: los bloques normales listan a los aprendices y los invertidos (return
 // false; else return true) listan a los excluidos. Sin esta distinción se
 // mostraba «Tambor» a los 1045 Pokémon que NO pueden aprenderlo.

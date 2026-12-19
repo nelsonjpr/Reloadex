@@ -1,14 +1,16 @@
-﻿import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import TeamAnalysis from './TeamAnalysis';
 import {
   ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Download, Pencil, Plus,
   Search, Sparkles, Trash2, Upload, Users, X, Zap,
 } from 'lucide-react';
 import { teamPokemon } from '../data/teamData';
-import { allItems } from '../data/allItems';
+import { heldItems } from '../data/heldItems';
 import { learnsetMethods } from '../data/learnsets';
-import { typeColor, typeName, spriteUrl, spriteFallbacks } from '../utils/sprites';
-import { calculateStats, STAT_KEYS, STAT_LABELS, statsTotal } from '../utils/pokemonStats';
+import { typeColor, typeName } from '../utils/sprites';
+import Sprite from './PokemonSprite';
+import { calculateStats, STAT_KEYS, STAT_LABELS, statsTotal, normalizeTraining } from '../utils/pokemonStats';
 import {
   loadTeams, saveTeams, createTeam, createSlot, normalizeState, MAX_MOVES,
 } from '../utils/teamStorage';
@@ -16,39 +18,18 @@ import {
   getLearnableMoves, moveLabel, movePpCost, moveType, sanitizeMoves,
 } from '../utils/teamMoves';
 import { safeBottom, safeTop } from '../utils/safeArea';
+import { createTeamImage, downloadTeamImage, shareTeamImage, isAndroidApp } from '../utils/teamImage';
 
 const PAGE_SIZE = 24;
 const MAX_TEAMS = 12;
 const MOVE_PAGE_SIZE = 80;
+const EQUIPPABLE_ITEMS = heldItems;
 
 const normalize = (value) => String(value || '')
   .toLowerCase()
   .normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '')
   .trim();
-
-const Sprite = ({ pokemon, shiny, className = '' }) => {
-  const [src, setSrc] = useState(() => spriteUrl(pokemon?.id, shiny, pokemon?.shinyFile));
-  useEffect(() => {
-    setSrc(spriteUrl(pokemon?.id, shiny, pokemon?.shinyFile));
-  }, [pokemon?.id, pokemon?.shinyFile, shiny]);
-  const fallbacks = useMemo(
-    () => spriteFallbacks(pokemon?.id, shiny, pokemon?.shinyFile),
-    [pokemon?.id, pokemon?.shinyFile, shiny],
-  );
-  return (
-    <img
-      src={src}
-      alt={pokemon?.name || ''}
-      className={className}
-      loading="lazy"
-      onError={() => setSrc((current) => {
-        const index = fallbacks.indexOf(current);
-        return index >= 0 && index + 1 < fallbacks.length ? fallbacks[index + 1] : current;
-      })}
-    />
-  );
-};
 
 const Modal = ({ children, onClose, layer = 'z-[80]' }) => (
   <motion.div
@@ -277,6 +258,10 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   const deferredItemQuery = useDeferredValue(itemQuery);
   const [typeFilter, setTypeFilter] = useState('todos');
   const [page, setPage] = useState(1);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportMessage, setExportMessage] = useState('');
+  const [imagePreview, setImagePreview] = useState(null);
 
   const activeTeam = store.teams.find((team) => team.id === store.activeId) || store.teams[0];
   const byId = useMemo(() => new Map(teamPokemon.map((p) => [p.id, p])), []);
@@ -288,6 +273,14 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   useEffect(() => {
     if (!onRegisterOverlayBack) return undefined;
     onRegisterOverlayBack(() => {
+      if (imagePreview) {
+        setImagePreview(null);
+        return true;
+      }
+      if (exportOpen) {
+        setExportOpen(false);
+        return true;
+      }
       if (movePickerOpen) {
         setMovePickerOpen(false);
         return true;
@@ -304,7 +297,11 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
       return false;
     });
     return () => onRegisterOverlayBack(null);
-  }, [onRegisterOverlayBack, configSlot, selectorSlot, movePickerOpen]);
+  }, [onRegisterOverlayBack, configSlot, selectorSlot, movePickerOpen, exportOpen, imagePreview]);
+  useEffect(() => {
+    if (!imagePreview) return undefined;
+    return () => URL.revokeObjectURL(imagePreview.url);
+  }, [imagePreview]);
 
   const filtered = useMemo(() => {
     const q = normalize(deferredSearch);
@@ -320,13 +317,13 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
   const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const types = useMemo(() => [...new Set(teamPokemon.flatMap((p) => p.types || []))].sort(), []);
 
-  // Busca en los 821 objetos del juego, no solo en los 76 equipables por regla.
+  // Busca únicamente entre los objetos equipables del catálogo.
   const itemMatches = useMemo(() => {
     const q = normalize(deferredItemQuery);
     const matches = q
-      ? allItems.filter((item) => normalize(item.name).includes(q) || String(item.id) === q)
-      : allItems;
-    return matches.slice(0, 200);
+      ? EQUIPPABLE_ITEMS.filter((item) => normalize(item.name).includes(q) || String(item.id) === q)
+      : EQUIPPABLE_ITEMS;
+    return matches;
   }, [deferredItemQuery]);
 
   const selectItem = (name) => {
@@ -349,8 +346,8 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
     setSelectorSlot(slotIndex);
   };
 
-  const choosePokemon = (pokemon) => {
-    const slot = activeTeam.slots[selectorSlot];
+  const chooseCandidate = (index, pokemon) => {
+    const slot = activeTeam.slots[index];
     const same = slot?.id === pokemon.id;
     setItemQuery(same ? slot.item || '' : '');
     setItemListOpen(false);
@@ -361,10 +358,12 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
       ability: same ? slot.ability : (pokemon.abilities?.[0]?.name || null),
       item: same ? slot.item : null,
       moves: same ? sanitizeMoves(pokemon, slot.moves) : [],
+      training: normalizeTraining(same ? slot.training : null),
     });
-    setConfigSlot(selectorSlot);
+    setConfigSlot(index);
     setSelectorSlot(null);
   };
+  const choosePokemon = (pokemon) => chooseCandidate(selectorSlot, pokemon);
 
   const editSlot = (slotIndex) => {
     const slot = activeTeam.slots[slotIndex];
@@ -379,6 +378,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
       ability: slot.ability || pokemon.abilities?.[0]?.name || null,
       item: slot.item || null,
       moves: sanitizeMoves(pokemon, slot.moves),
+      training: normalizeTraining(slot.training),
     });
     setConfigSlot(slotIndex);
   };
@@ -425,7 +425,8 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
     }));
   };
 
-  const exportTeams = () => {
+  const exportBackup = () => {
+    setExportOpen(false);
     const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -433,6 +434,20 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
     link.download = 'reloadex-equipos.json';
     link.click();
     URL.revokeObjectURL(url);
+  };
+
+  const exportImage = async () => {
+    setExportOpen(false);
+    setExporting(true);
+    setExportMessage('');
+    try {
+      const image = await createTeamImage(activeTeam, byId);
+      setImagePreview({ blob: image, url: URL.createObjectURL(image), name: activeTeam.name });
+    } catch (error) {
+      setExportMessage(error?.message || 'No se pudo exportar la imagen.');
+    } finally {
+      setExporting(false);
+    }
   };
 
   const importTeams = (event) => {
@@ -467,7 +482,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
     activeTeam.slots.filter(Boolean).flatMap((slot) => byId.get(slot.id)?.types || []),
   )], [activeTeam.slots, byId]);
 
-  const pendingStats = pending ? calculateStats(pending.pokemon, pending.level) : null;
+  const pendingStats = pending ? calculateStats(pending.pokemon, pending.level, pending.training) : null;
   const pendingLearnableCount = useMemo(
     () => (pending ? getLearnableMoves(pending.pokemon).length : 0),
     [pending?.pokemon],
@@ -494,14 +509,24 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
                 Tu equipo de Pokémon Reloaded
               </p>
             </div>
-            <button
-              type="button"
-              onClick={exportTeams}
-              aria-label="Exportar equipos"
-              className="flex h-11 w-11 items-center justify-center rounded-2xl glass-effect transition hover:bg-white/10 active:scale-95"
-            >
-              <Download size={18} />
-            </button>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setExportOpen(!exportOpen)}
+                disabled={exporting}
+                aria-label="Exportar equipo"
+                aria-expanded={exportOpen}
+                className="flex h-11 w-11 items-center justify-center rounded-2xl glass-effect transition hover:bg-white/10 active:scale-95 disabled:opacity-50"
+              >
+                <Download size={18} />
+              </button>
+              {exportOpen && (
+                <div className="absolute right-0 top-12 z-40 w-56 rounded-2xl border border-white/15 bg-[var(--surface-strong)] p-1.5 shadow-2xl">
+                  <button type="button" onClick={exportImage} className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-white hover:bg-white/10">Guardar imagen PNG</button>
+                  <button type="button" onClick={exportBackup} className="w-full rounded-xl px-3 py-2.5 text-left text-sm text-white/70 hover:bg-white/10">Copia editable de equipos (JSON)</button>
+                </div>
+              )}
+            </div>
             <label
               aria-label="Importar equipos"
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl glass-effect transition hover:bg-white/10 active:scale-95"
@@ -511,6 +536,12 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
             </label>
           </div>
         </header>
+        {(exporting || exportMessage) && (
+          <div role="status" className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[var(--surface)] px-3 py-2 text-xs text-white/75">
+            {exporting ? 'Preparando imagen…' : exportMessage}
+            {!exporting && <button type="button" aria-label="Cerrar aviso" onClick={() => setExportMessage('')}><X size={14} /></button>}
+          </div>
+        )}
 
         {/* Pestañas de equipos */}
         <div className="mb-5 flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -578,141 +609,33 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
           )}
         </div>
 
-        {/* Slots */}
-        <div className="team-grid-optimized">
-          {activeTeam.slots.map((slot, index) => {
-            const pokemon = slot ? byId.get(slot.id) : null;
-            const stats = slot ? calculateStats(pokemon, slot.level) : null;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(index * 0.03, 0.2) }}
-                className={`relative overflow-hidden rounded-[24px] border p-4 ${
-                  pokemon
-                    ? 'border-white/[0.08] bg-[var(--surface)]'
-                    : 'border-dashed border-white/15 bg-[var(--surface-strong)]'
-                }`}
-              >
-                <p className="absolute right-4 top-3 text-[10px] font-bold tracking-[0.14em] text-white/25">
-                  {index + 1}
-                </p>
-                {pokemon ? (
-                  <>
-                    <div className="flex items-center gap-3">
-                      <Sprite
-                        pokemon={pokemon}
-                        shiny={slot.shiny}
-                        className="h-20 w-20 shrink-0 object-contain"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[15px] font-semibold text-white">{pokemon.name}</p>
-                        <p className="font-mono text-[11px] font-bold text-[#C0C0C0]">
-                          #{String(pokemon.id).padStart(4, '0')}
-                        </p>
-                        <div className="mt-1.5 flex flex-wrap gap-1">
-                          {(pokemon.types || []).map((type) => (
-                            <span
-                              key={type}
-                              className="rounded-md px-1.5 py-0.5 text-[9px] font-bold text-white"
-                              style={{ backgroundColor: typeColor(type) }}
-                            >
-                              {typeName(type)}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <span className="rounded-lg bg-violet-500/20 px-2 py-1 text-[11px] font-bold text-violet-100">
-                        Nv. {slot.level}
-                      </span>
-                    </div>
-                    <div className="mt-3 grid grid-cols-3 gap-1.5 text-[10px] text-white/55">
-                      <span>PS <b className="text-white/85">{stats.hp}</b></span>
-                      <span>At <b className="text-white/85">{stats.attack}</b></span>
-                      <span>De <b className="text-white/85">{stats.defense}</b></span>
-                      <span>AtE <b className="text-white/85">{stats.spAttack}</b></span>
-                      <span>DeE <b className="text-white/85">{stats.spDefense}</b></span>
-                      <span>Ve <b className="text-white/85">{stats.speed}</b></span>
-                    </div>
-                    {(slot.item || slot.ability || slot.shiny) && (
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-white/50">
-                        {slot.item && (
-                          <span className="rounded-md bg-amber-400/15 px-1.5 py-0.5 text-amber-100">
-                            {slot.item}
-                          </span>
-                        )}
-                        {slot.ability && (
-                          <span className="rounded-md bg-sky-400/15 px-1.5 py-0.5 text-sky-100">
-                            {slot.ability}
-                          </span>
-                        )}
-                        {slot.shiny && <Sparkles size={13} className="text-yellow-300" />}
-                      </div>
-                    )}
-                    {slot.moves?.length > 0 && (
-                      <div className="mt-2 flex flex-wrap gap-1">
-                        {slot.moves.map((id) => (
-                          <span
-                            key={id}
-                            className="rounded-md px-1.5 py-0.5 text-[9px] font-bold text-white"
-                            style={{ backgroundColor: typeColor(moveType(id)) }}
-                          >
-                            {moveLabel(id)}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    <div className="mt-3 flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => editSlot(index)}
-                        className="flex-1 rounded-xl bg-white/[0.07] py-2 text-[11px] font-bold text-white/80 transition hover:bg-white/[0.12]"
-                      >
-                        Editar
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => removeSlot(index)}
-                        aria-label="Quitar Pokémon"
-                        className="flex h-8 w-9 items-center justify-center rounded-xl bg-white/[0.05] text-white/45 transition hover:bg-rose-500/20 hover:text-rose-200"
-                      >
-                        <X size={15} />
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => openSelector(index)}
-                    className="flex h-full min-h-[184px] w-full flex-col items-center justify-center gap-2 text-white/40 transition hover:text-violet-200"
-                  >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.06]">
-                      <Plus size={22} />
-                    </span>
-                    <span className="text-xs font-semibold">Elige un Pokémon</span>
-                  </button>
-                )}
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {teamTypes.length > 0 && (
-          <div className="mt-5 flex flex-wrap items-center gap-1.5">
-            <Zap size={13} className="mr-1 text-white/40" />
-            {teamTypes.map((type) => (
-              <span
-                key={type}
-                className="rounded-md px-2 py-0.5 text-[10px] font-bold text-white"
-                style={{ backgroundColor: typeColor(type) }}
-              >
-                {typeName(type)}
-              </span>
-            ))}
-          </div>
-        )}
+        <TeamAnalysis slots={activeTeam.slots} byId={byId} pokemonList={teamPokemon} onEdit={editSlot} onAdd={(index, candidate) => {
+          if (candidate) { chooseCandidate(index, candidate); }
+          else openSelector(index);
+        }} />
       </div>
+
+      <AnimatePresence>
+        {imagePreview && (
+          <Modal onClose={() => setImagePreview(null)}>
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h2 className="text-lg font-semibold text-white">Imagen del equipo</h2>
+              <button type="button" aria-label="Cerrar vista previa" onClick={() => setImagePreview(null)}><X size={20} /></button>
+            </div>
+            <img src={imagePreview.url} alt={`Imagen de ${imagePreview.name}`} className="mx-auto max-h-[60vh] w-auto max-w-full rounded-xl object-contain" />
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button type="button" className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white" onClick={async () => {
+                try {
+                  if (!await shareTeamImage(imagePreview.blob, imagePreview.name)) setExportMessage('Este dispositivo no permite compartir archivos desde la app. Puedes mantener pulsada la imagen para guardarla si tu dispositivo lo permite.');
+                } catch { setExportMessage('No se pudo compartir la imagen.'); }
+              }}>Compartir imagen</button>
+              <button type="button" className="rounded-xl border border-white/15 px-4 py-2 text-sm text-white" onClick={() => downloadTeamImage(imagePreview.blob, imagePreview.name)}>Descargar PNG</button>
+            </div>
+            {isAndroidApp() && <p className="mt-2 text-xs text-white/60">Si el dispositivo lo permite, mantén pulsada la imagen para guardarla.</p>}
+            {exportMessage && <p role="status" className="mt-2 text-xs text-white/70">{exportMessage}</p>}
+          </Modal>
+        )}
+      </AnimatePresence>
 
       {/* Selector de Pokémon */}
       <AnimatePresence>
@@ -939,7 +862,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
               </label>
               <div className="relative block">
                 <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.1em] text-white/50">
-                  Objeto equipado · {allItems.length} objetos
+                  Objeto equipado · {EQUIPPABLE_ITEMS.length} objetos
                 </span>
                 <div className="flex h-11 items-center gap-2 rounded-xl border border-white/10 bg-[var(--surface)] px-3 focus-within:border-violet-300/40">
                   <Search size={15} className="shrink-0 text-white/40" />
@@ -993,7 +916,7 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
                         }`}
                       >
                         <span className="truncate">{item.name}</span>
-                        <span className="shrink-0 text-[10px] text-white/35">#{item.id} · {item.category}</span>
+                        <span className="shrink-0 text-[10px] text-white/35">#{item.id} · {item.heldGroup}</span>
                       </button>
                     ))}
                     {itemMatches.length === 0 && (
@@ -1087,11 +1010,23 @@ export function TeamBuilder({ onBack, onRegisterOverlayBack }) {
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-[10px] text-white/35">
-                Cálculo original de Pokémon Reloaded (IV máximo, naturaleza neutral).
-              </p>
+              <p className="mt-3 text-[10px] text-white/55">Calculado con los valores de entrenamiento y talento natural de cada estadística.</p>
+              <details className="mt-3 rounded-xl border border-white/10 p-3">
+                <summary className="cursor-pointer text-xs font-semibold text-white/85">Entrenamiento y talento natural</summary>
+                <p className="mt-2 text-[11px] text-white/50">En Reloaded, los IV de entrenamiento van de 0 a 9. Los NTV van de 1 a 10 y son propios de cada ejemplar.</p>
+                <div className="mt-3 space-y-2">{STAT_KEYS.map(key => <div key={key} className="grid grid-cols-[1fr_64px_64px] items-center gap-2 text-xs">
+                  <span>{STAT_LABELS[key]}</span>
+                  {['iv','ntv'].map(field => <label key={field} className="flex flex-col text-[10px] text-white/55">{field === 'iv' ? 'IV' : 'NTV'}
+                    <input type="number" min={field === 'iv' ? 0 : 1} max={field === 'iv' ? 9 : 10} value={normalizeTraining(pending.training)[key][field]} onChange={event => {
+                      const value = Number(event.target.value);
+                      setPending(p => { const training = normalizeTraining(p.training); training[key] = { ...training[key], [field]: value }; return { ...p, training: normalizeTraining(training) }; });
+                    }} className="h-9 w-full rounded-lg border border-white/15 bg-[var(--surface)] px-2 text-sm text-white" />
+                  </label>)}
+                </div>)}</div>
+              </details>
             </div>
 
+            {activeTeam.slots[configSlot] && <button type="button" onClick={() => { removeSlot(configSlot); setMovePickerOpen(false); setConfigSlot(null); setPending(null); }} className="mb-3 flex items-center gap-2 text-xs font-semibold text-rose-300"><Trash2 size={15} /> Quitar del equipo</button>}
             <div className="flex gap-3">
               <button
                 type="button"

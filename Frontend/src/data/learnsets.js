@@ -1,6 +1,7 @@
 // Learnsets reales extraídos del gamedata de Pokémon Reloaded.
 // Generado por scripts/buildLearnsets.mjs. Se importa bajo demanda en la ficha.
 import { getDataset } from '../api/store';
+import tamborCompatibility from './tamborCompatibility.json';
 import { getFormGroupBase } from '../utils/formGroups';
 
 const raw = getDataset('learnsets');
@@ -16,6 +17,7 @@ export const learnsetMethods = [
   { key: 'tutor', label: 'Tutores', short: 'Tutor' },
   { key: 'dt', label: 'Discos técnicos', short: 'DT' },
   { key: 'egg', label: 'Movimientos huevo', short: 'Huevo' },
+  { key: 'compat', label: 'Compatibilidad interna sin disco listado', short: 'Compat. GML' },
 ];
 
 // Las formas y megas comparten learnset con su base; el juego usa el ID base en
@@ -49,7 +51,7 @@ export function pokemonLearnsetIds(pokemon) {
 export function getLearnset(pokemon) {
   const ids = pokemonLearnsetIds(pokemon);
   if (!ids.length) return null;
-  const result = { level: [], tm: [], tutor: [], dt: [], egg: [], ids };
+  const result = { level: [], tm: [], tutor: [], dt: [], egg: [], compat: [], ids };
   for (const id of ids) {
     const source = learnsets[id];
     for (const key of ['level', 'tm', 'tutor', 'dt', 'egg']) {
@@ -64,6 +66,12 @@ export function getLearnset(pokemon) {
       seen[key].add(signature);
       return true;
     });
+  }
+  // El GML permite Tambor en su tabla interna. La lista de discos del juego
+  // no contiene un DT de Tambor, por lo que se muestra como compatibilidad.
+  const baseId = ids[ids.length - 1];
+  if (!tamborCompatibility.excluded.includes(baseId) && !['level', 'tm', 'tutor', 'dt', 'egg'].some(key => result[key].some(entry => entry[0] === tamborCompatibility.moveId))) {
+    result.compat.push([tamborCompatibility.moveId]);
   }
   result.level.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
   result.tm.sort((a, b) => a[1] - b[1]);

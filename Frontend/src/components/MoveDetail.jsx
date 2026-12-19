@@ -219,6 +219,12 @@ const MoveDetail = ({ move, onBack, onOpenPokemon }) => {
                 })}
               </div>
 
+              {activeMethod === 'compat' && (
+                <p className="mb-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs leading-relaxed text-white/65">
+                  El juego marca estos Pokémon como compatibles en su tabla interna. No figura un disco técnico para este movimiento en la lista de objetos.
+                </p>
+              )}
+
               <div className="max-h-[520px] space-y-1.5 overflow-y-auto pr-1 scrollbar-thin">
                 {list.slice(0, visibleCount).map((pokemon) => (
                   <button

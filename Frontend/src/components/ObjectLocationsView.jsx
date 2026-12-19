@@ -240,14 +240,29 @@ const ObjectLocationsView = ({ onBack, onOpenPokemon, onNavigate, viewState = {}
 
   useEffect(() => { setVisibleCount(PAGE_SIZE); }, [deferredSearch, category]);
 
+  const isTypeZCrystal = (item) => {
+    const id = Number(item.id);
+    return id >= 488 && id <= 505;
+  };
+  const isSpecialZCrystal = (item) => {
+    const id = Number(item.id);
+    return id === 487 || (id >= 506 && id <= 521);
+  };
+  const isAnyZCrystal = (item) => isTypeZCrystal(item) || isSpecialZCrystal(item);
+
   const categories = useMemo(() => {
     const counts = new Map();
     for (const item of objectLocations) {
       const key = item.category || 'Objeto';
       counts.set(key, (counts.get(key) || 0) + 1);
     }
+    const zType = objectLocations.filter(isTypeZCrystal).length;
+    const zSpecial = objectLocations.filter(isSpecialZCrystal).length;
     return [
       { key: 'todos', label: 'Todos', count: objectLocations.length },
+      { key: 'z-cristales', label: 'Cristales Z', count: zType + zSpecial },
+      { key: 'z-cristales-tipo', label: 'Z de tipo', count: zType },
+      { key: 'z-cristales-especiales', label: 'Z especiales', count: zSpecial },
       ...[...counts.entries()]
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'))
         .map(([key, count]) => ({ key, label: key, count })),
@@ -258,7 +273,10 @@ const ObjectLocationsView = ({ onBack, onOpenPokemon, onNavigate, viewState = {}
     const q = normalizeText(deferredSearch);
     const result = [];
     for (const entry of searchIndex) {
-      if (category !== 'todos' && entry.category !== category) continue;
+      if (category === 'z-cristales' && !isAnyZCrystal(entry.item)) continue;
+      else if (category === 'z-cristales-tipo' && !isTypeZCrystal(entry.item)) continue;
+      else if (category === 'z-cristales-especiales' && !isSpecialZCrystal(entry.item)) continue;
+      else if (!category.startsWith('z-cristales') && category !== 'todos' && entry.category !== category) continue;
       if (q && !entry.haystack.includes(q)) continue;
       result.push(entry.item);
     }
