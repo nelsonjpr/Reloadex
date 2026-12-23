@@ -50,10 +50,17 @@ El frontend llama a la API con `VITE_API_URL=/`, es decir, al mismo dominio. No 
 
 ---
 
+## Caché de datos compartidos
+
+- Los datasets publicados son iguales para todos los usuarios, así que la API publica respuestas cacheables en el CDN de Vercel.
+- La app obtiene primero `content_version` y la incluye como `?v=` en las URLs de los datasets. Esas URLs se pueden guardar en el CDN y en el navegador del teléfono durante mucho tiempo; una publicación genera otra versión y, por tanto, URLs nuevas. No hay que purgar caché manualmente.
+- Las URLs antiguas sin versión conservan una caché de solo 10 segundos. Las rutas del admin, que llevan borradores o datos privados, no se cachean.
+- Esto reduce lecturas y tráfico de respuesta de PostgREST en Supabase. Los cambios de contenido se detectan al volver a la app o, como máximo, en el siguiente chequeo de un minuto.
+
 ## Actualización automática
 
 - **Código**: cada push a `main` dispara un deploy de Vercel ( integración Git). No hay que hacer nada más.
-- **Contenido**: cada edición del admin actualiza `app_meta.content_version`. El frontend consulta `/api/v1/meta/version` cada 15 s y al enfocar la pestaña; si la versión cambia, recarga los datasets y sincroniza los módulos de datos sin recargar la página. Quien edita ve el cambio al instante gracias a `refreshDatasetsAfterEdit`.
+- **Contenido**: cada publicación del admin actualiza `app_meta.content_version`. El frontend consulta `/api/v1/meta/version` cada 60 s y al enfocar la pestaña; si la versión cambia, recarga los datasets versionados y sincroniza los módulos de datos sin recargar la página. Quien edita ve el cambio al instante gracias a `refreshDatasetsAfterEdit`.
 - **Dataset nuevo**: incluye el documento en `Backend/scripts/seed_supabase.py` y `Frontend/src/api/store.js`. Tras desplegar backend/frontend, ejecuta `python scripts/seed_supabase.py` desde `Backend`; el seed añade la fila que falte sin sobrescribir documentos ya editados. `conquestRules` se sirve desde el JSON empaquetado hasta la primera publicación, que crea su fila en Supabase.
 
 ---

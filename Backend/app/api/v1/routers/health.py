@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 
 from app.api.v1.deps import get_storage
 from app.db.storage import StorageError
@@ -52,14 +52,19 @@ def health(storage=Depends(get_storage)) -> dict:
 
 
 @router.get("/meta/version")
-def content_version(storage=Depends(get_storage)) -> dict:
+def content_version(response: Response, storage=Depends(get_storage)) -> dict:
     """Versión del contenido: el frontend la vigila para recargar datasets."""
+    # La respuesta es común a todos los usuarios. Una ventana corta agrupa las
+    # comprobaciones de clientes activos sin retrasar de forma apreciable una
+    # publicación del administrador.
+    response.headers["Cache-Control"] = "public, max-age=0, s-maxage=5"
     return {"version": storage.get_meta("content_version") or "1.0.0"}
 
 
 @router.get("/meta/release")
-def latest_release(storage=Depends(get_storage)) -> dict:
+def latest_release(response: Response, storage=Depends(get_storage)) -> dict:
     """Última versión publicada, con su descripción, para avisar en las apps."""
+    response.headers["Cache-Control"] = "public, max-age=0, s-maxage=30"
     release = storage.get_latest_release() or {}
     return {
         "version": storage.get_meta("app_version") or release.get("version") or "1.0.0",

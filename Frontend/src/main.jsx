@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { loadBundledDatasets, loadDatasets } from './api/store'
+import { fetchContentVersion } from './api/client'
 import { syncDataModules } from './api/auth'
 import { startVersionWatcher } from './api/live'
 import { hydrateFavorites } from './utils/favoritesStorage'
@@ -89,7 +90,11 @@ const bootDatasets = async () => {
 // interfaz sigue usando los snapshots locales y el error solo queda en el log.
 const refreshPublishedDatasets = async () => {
   try {
-    await loadDatasets()
+    // Versionamos la URL de cada dataset. Vercel y el propio teléfono pueden
+    // reutilizar el JSON durante mucho tiempo; al publicar, el cambio de
+    // content_version genera URLs nuevas sin purgas manuales del CDN.
+    const cacheVersion = await fetchContentVersion()
+    await loadDatasets(undefined, { cacheVersion })
     await syncDataModules()
   } catch (error) {
     console.warn('No se pudieron sincronizar los datos con la API; se conserva la copia local:', error)

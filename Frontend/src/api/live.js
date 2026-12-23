@@ -6,7 +6,9 @@ import { fetchContentVersion } from './client';
 import { DATASET_NAMES, refreshDatasets } from './store';
 import { syncDataModules } from './auth';
 
-const CHECK_MS = 15000;
+// La pestaña también comprueba al volver a primer plano, así que un intervalo
+// de un minuto reduce consultas de metadatos sin retrasar el uso normal.
+const CHECK_MS = 60000;
 let lastVersion = null;
 let timer = null;
 let running = false;
@@ -26,7 +28,7 @@ async function checkVersion() {
     if (lastVersion !== null && version !== lastVersion) {
       // El backend ya guardó el cambio: refrescamos y reconstruimos los arrays
       // vivos que usan las vistas, sin recargar la página ni perder la sesión.
-      await refreshDatasets(DATASET_NAMES);
+      await refreshDatasets(DATASET_NAMES, { cacheVersion: version });
       await syncDataModules();
       if (typeof window !== 'undefined') {
         const { fetchLatestRelease } = await import('./client');

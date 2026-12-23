@@ -185,7 +185,7 @@ Si usas dominio propio, añádelo también a `API_CORS_ORIGINS`.
 Hay dos mecanismos distintos, para dos tipos de cambio:
 
 - **Cambios de código** (p. ej. mejoras que te sugiera): cada push a `main` provoca un redeploy de Vercel. Tarda unos minutos y aplica a todos los usuarios.
-- **Cambios de contenido hechos en el admin**: cada `PATCH` actualiza `app_meta.content_version`. Las apps abiertas consultan esa versión cada 15 segundos (y al volver a enfocar la pestaña); si cambia, recargan los datasets y reconstruyen las vistas **sin recargar la página ni cerrar sesión**. Quien guarda ve el cambio al instante; los demás dispositivos lo ven en menos de 15 s.
+- **Cambios de contenido hechos en el admin**: al publicar se actualiza `app_meta.content_version`. Las apps abiertas consultan esa versión cada 60 segundos (y al volver a enfocar la pestaña); si cambia, recargan los datasets versionados y reconstruyen las vistas **sin recargar la página ni cerrar sesión**. Quien guarda ve el cambio al instante; los demás dispositivos lo ven al volver a la app o en el siguiente chequeo.
 
 El service worker (`public/sw.js`) no cachea `/api/v1/*`, así que no puede servir datos viejos.
 

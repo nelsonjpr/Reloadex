@@ -155,7 +155,7 @@ y reconstruye antes de `cap sync`. La API debe estar en HTTPS y añadir el orige
 3. Deploy. Cada push a `main` redespliega automáticamente.
 4. `GET /api/health` debe devolver `"storage": "supabase"` con los conteos.
 
-Los cambios de contenido del admin actualizan `app_meta.content_version`; las apps abiertas lo consultan cada 15 s y recargan los datasets sin recargar la página. Guía completa en [`Docs/DESPLIEGO_VERCEL.md`](./Docs/DESPLIEGO_VERCEL.md).
+Los cambios de contenido publicados por el admin actualizan `app_meta.content_version`; las apps abiertas lo consultan cada 60 s y al volver a primer plano. Los datasets publicados usan URLs versionadas para que Vercel y el dispositivo reutilicen su caché. Guía completa en [`Docs/DESPLIEGO_VERCEL.md`](./Docs/DESPLIEGO_VERCEL.md).
 
 ---
 

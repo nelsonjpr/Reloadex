@@ -61,11 +61,14 @@ export async function apiRequest(path, options = {}) {
 
 /** Descarga un dataset completo (la fuente de verdad pasa a ser la API). */
 export function fetchDataset(name, options = {}) {
-  const { draft = false, headers = {} } = options;
+  const { draft = false, headers = {}, cacheVersion } = options;
   const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timeout = controller ? setTimeout(() => controller.abort(), 8000) : null;
+  const versionQuery = !draft && cacheVersion
+    ? `?v=${encodeURIComponent(cacheVersion)}`
+    : '';
   return apiRequest(
-    `${draft ? '/admin' : ''}/datasets/${encodeURIComponent(name)}`,
+    `${draft ? '/admin' : ''}/datasets/${encodeURIComponent(name)}${versionQuery}`,
     { ...(controller ? { signal: controller.signal } : {}), headers },
   ).finally(() => {
     if (timeout) clearTimeout(timeout);
