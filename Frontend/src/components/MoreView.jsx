@@ -1,10 +1,11 @@
 import React from 'react';
 import {
-  ChevronRight, Crown, GraduationCap, Grid3x3, Map, MapPinned, ScrollText, Smile, Trophy,
+  ChevronRight, Crown, GraduationCap, Grid3x3, Map, MapPinned, ScrollText, ShieldAlert, Smile, Trophy,
 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 const MORE_ITEMS = [
+  { id: 'reglas', title: 'Reglas de Conquistas', description: 'Reglamento del formato', icon: ShieldAlert },
   { id: 'typechart', title: 'Tabla de tipos', description: 'Fortalezas y debilidades', icon: Grid3x3 },
   { id: 'guia', title: 'Guía', description: 'Recorrido por regiones', icon: Map },
   { id: 'zones', title: 'Zonas y rutas', description: 'Pokémon capturables por lugar', icon: MapPinned },
@@ -32,7 +33,7 @@ const MoreView = ({ onBack, onNavigate, onOpenPalette }) => (
     <main className="rx-section">
       <div className="rx-section-head">
         <h2>Herramientas</h2>
-        <span>8 secciones</span>
+        <span>9 secciones</span>
       </div>
       <div className="rx-grid">
         {MORE_ITEMS.map(({ id, title, description, icon: Icon }) => (

@@ -1,0 +1,25 @@
+{
+  "title": "Reglas de Conquistas",
+  "subtitle": "Reglamento del formato Conquistas",
+  "description": "Conjunto de prohibiciones y límites aplicables a los equipos del formato. Las reglas numeradas del 1 al 16 son la referencia oficial para torneos y revisión de equipos.",
+  "notesTitle": "Sobre las reglas provisionales",
+  "notes": "Las reglas 7 (Mew y Mew3) y 8 (Mega Cryogelix) son provisionales y podrán volver a ser legales cuando reciban el balanceo correspondiente. La regla 9 (Gigamax y Teracristalización) también es provisional y se mantendrá hasta que esas mecánicas estén disponibles en la versión oficial del juego.",
+  "rules": [
+    { "id": "sellar", "number": 1, "group": "ban", "scope": "Movimiento", "title": "Sellar", "text": "Está prohibido utilizar el movimiento Sellar." },
+    { "id": "sin-pokemon-repetidos", "number": 2, "group": "limit", "scope": "Equipo", "title": "Sin Pokémon repetidos", "text": "No se pueden repetir Pokémons en el equipo. Si son variantes de un mismo Pokémon, siguen contando como el mismo." },
+    { "id": "plegaria-vital", "number": 3, "group": "ban", "scope": "Movimiento", "title": "Plegaria vital", "text": "Está prohibido utilizar el movimiento Plegaria vital." },
+    { "id": "movimientos-ohko", "number": 4, "group": "ban", "scope": "Movimiento", "title": "Movimientos OHKO", "text": "Están prohibidos los movimientos de KO automático, como Fisura, Frío polar y similares." },
+    { "id": "canto-trampa", "number": 5, "group": "ban", "scope": "Combinación", "title": "Canto mortal + trampa de habilidades", "text": "Está prohibida la combinación de Canto mortal con cualquier Pokémon en el equipo que tenga la habilidad Sombra trampa o Trampa arenas (excepto Mega Gengar)." },
+    { "id": "truco-anulacion", "number": 6, "group": "ban", "scope": "Combinación", "title": "Truco / Trapicheo + anulación", "text": "Está prohibida la combinación de Truco o Trapicheo con cualquier movimiento en el equipo como Tormento, Otra vez, Anulación, etc." },
+    { "id": "mew-mew3", "number": 7, "group": "ban", "scope": "Pokémon", "title": "Mew y Mew3", "text": "Está prohibido Mew y Mew3.", "status": "provisional" },
+    { "id": "mega-cryogelix", "number": 8, "group": "ban", "scope": "Pokémon", "title": "Mega Cryogelix", "text": "Está prohibido Mega Cryogelix.", "status": "provisional" },
+    { "id": "gigamax-tera", "number": 9, "group": "ban", "scope": "Mecánica", "title": "Gigamax y Teracristalización", "text": "Están prohibidas las mecánicas de Gigamax y Teracristalización hasta que salgan en la versión oficial.", "status": "provisional", "qualifier": "Hasta versión oficial" },
+    { "id": "legendarios-600", "number": 10, "group": "ban", "scope": "Equipo", "title": "Legendarios de 600+", "text": "Está prohibido llevar más de un legendario de 600 o más stats base." },
+    { "id": "capa-furtiva", "number": 11, "group": "limit", "scope": "Ítem", "title": "Capa furtiva", "text": "El ítem Capa furtiva está limitado a 1 por equipo." },
+    { "id": "movimientos-suicidas", "number": 12, "group": "limit", "scope": "Movimiento", "title": "Movimientos suicidas", "text": "Los movimientos suicidas, como Explosión o Autodestrucción, están limitados a solo un usuario por equipo." },
+    { "id": "canto-mortal", "number": 13, "group": "limit", "scope": "Movimiento", "title": "Canto mortal", "text": "El movimiento Canto mortal está limitado a solo un usuario por equipo." },
+    { "id": "indefenso", "number": 14, "group": "limit", "scope": "Habilidad", "title": "Indefenso", "text": "Los Pokémons usuarios de la habilidad Indefenso están limitados a solo 1 por equipo." },
+    { "id": "teletransportacion", "number": 15, "group": "limit", "scope": "Movimiento", "title": "Teletransportación", "text": "El movimiento Teletransportación está limitado a solo un usuario por equipo." },
+    { "id": "zygarde-agrupamiento", "number": 16, "group": "ban", "scope": "Pokémon", "title": "Zygarde con Agrupamiento", "text": "Está prohibido Zygarde con la habilidad Agrupamiento." }
+  ]
+}

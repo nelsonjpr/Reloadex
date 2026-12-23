@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Check, LogOut, Pencil, Search, ShieldCheck, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, Check, ListChecks, LogOut, Pencil, Search, ShieldCheck, Trash2, Upload } from 'lucide-react';
 import { safeTop } from '../utils/safeArea';
 import { spriteUrl, typeName } from '../utils/sprites';
 import { typeTranslations } from '../data/typeMeta';
@@ -7,6 +7,7 @@ import { getDataset } from '../api/store';
 import { APP_VERSION } from '../data/appInfo';
 import { getNativeInfo } from '../utils/updater';
 import MapLocationAdmin from './MapLocationAdmin';
+import ConquestRulesAdmin from './ConquestRulesAdmin';
 import {
   adminFetch,
   enterAdminMode,
@@ -119,6 +120,13 @@ const ENTITIES = {
       { key: 'group_label', label: 'Grupo', from: (r) => r.groupLabel },
       { key: 'objectives', label: 'Objetivos (JSON)', type: 'textarea', from: (r) => JSON.stringify(r.objectives || []), to: (v) => JSON.parse(v || '[]') },
     ],
+  },
+  conquests: {
+    label: 'Reglas Conquistas',
+    list: () => [],
+    idOf: (row) => row.id,
+    titleOf: (row) => row.title,
+    fields: [],
   },
 };
 
@@ -261,12 +269,12 @@ export default function AdminView({ onBack, onNavigate }) {
 
   const entity = ENTITIES[entityKey];
   const rows = useMemo(() => {
-    try { return entity.list(); } catch { return []; }
+    try { return entity?.list?.() || []; } catch { return []; }
   }, [entity]);
 
   const results = useMemo(() => {
     const q = normalize(query);
-    if (!q) return rows;
+    if (!q || !entity) return rows;
     return rows.filter((row) => normalize(`${entity.idOf(row)} ${entity.titleOf(row)}`).includes(q));
   }, [rows, query, entity]);
 
@@ -449,6 +457,10 @@ export default function AdminView({ onBack, onNavigate }) {
               onDescription={setDescription} onPublish={publish} onDiscard={discard}
             />
             <MapLocationAdmin onStatus={setStatus} />
+            <button type="button" onClick={() => { setEntityKey('conquests'); setSelected(null); setAdvanced(true); setStatus(''); }}
+              className="pill cyber-panel--interactive flex w-full items-center justify-center gap-2 !py-2 text-sm font-bold text-white">
+              <ListChecks size={16} /> Administrar reglas de Conquistas
+            </button>
             <button type="button" onClick={() => onNavigate?.('pokedex')}
               className="pill cyber-panel--interactive flex w-full items-center justify-center gap-2 !py-2 text-sm font-bold text-white">
               <Pencil size={16} /> Abrir Pokédex y editar
@@ -493,6 +505,7 @@ export default function AdminView({ onBack, onNavigate }) {
               onDescription={setDescription} onPublish={publish} onDiscard={discard}
             />
 
+            {entityKey === 'conquests' ? <ConquestRulesAdmin onStatus={setStatus} /> : <>
             <div className="mb-3 flex items-center gap-2">
               <label className="glass-effect flex min-w-0 flex-1 items-center gap-2 px-3 py-2">
                 <Search size={16} className="shrink-0 text-white/50" aria-hidden="true" />
@@ -546,6 +559,7 @@ export default function AdminView({ onBack, onNavigate }) {
                 </button>
               </form>
             )}
+            </>}
 
             {status && <p className={`mt-4 text-xs ${status.startsWith('Error') ? 'text-red-300' : 'text-emerald-300'}`}>{status}</p>}
           </>

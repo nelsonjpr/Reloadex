@@ -140,7 +140,7 @@ y reconstruye antes de `cap sync`. La API debe estar en HTTPS y añadir el orige
 ### Datos del usuario y uso sin conexión
 
 - **Equipos y favoritos son locales por dispositivo**: en la APK se guardan con `@capacitor/preferences` (SharedPreferences nativo) y sobreviven a actualizaciones de la WebView; en navegador/PWA se usa `localStorage`. Nunca se envían a Supabase ni a Vercel.
-- Los 17 datasets que usa la app se descargan de la API y se guardan en **IndexedDB**. Sin internet se usa esa última copia; el admin sigue editable cuando vuelve la conexión.
+- Los 18 datasets que usa la app se descargan de la API y se guardan en **IndexedDB**. Sin internet se usa esa última copia; el admin sigue editable cuando vuelve la conexión.
 - `npm run build` copia los JSON canónicos de `Backend/data/` a `dist/datasets/` como instantánea de emergencia, así que la APK también puede arrancar **la primera vez sin red**.
 - El panel de administración necesita conexión: inicia sesión contra Supabase y aplica los PATCHes al backend.
 
@@ -172,7 +172,7 @@ Cada release debe incluir la APK completa firmada, el ZIP web incremental y `upd
 
 El actualizador instalado decide usando el código nativo mínimo del manifiesto. Si una versión antigua no admite este flujo, el usuario necesitará instalar una APK compatible manualmente. La guía antigua de `Frontend/INSTRUCCIONES_RELEASE_v1.2.0.md` corresponde únicamente a aquella versión.
 
-La versión 1.3.4 conserva el código Android 36. Su APK completa incorpora la web 1.3.4 y sirve a instalaciones anteriores al código 36. Las instalaciones con código 36 reciben el paquete web 39. La exportación PNG usa la vista previa y las opciones de compartir o descargar disponibles en el dispositivo.
+La versión 1.3.5 conserva el código Android 36 porque sus cambios son web y datos. El paquete web 40 funciona desde ese código; las instalaciones compatibles reciben solo el paquete web y las que necesitan pasar al código 36 reciben la APK completa. El release adjunta siempre la APK completa para instalación manual y compatibilidad con versiones antiguas.
 
 ## 5) Dónde están los datos
 

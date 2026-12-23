@@ -1776,7 +1776,7 @@
       {
         "id": 495,
         "name": "Pikablue",
-        "method": "Piedra Día"
+        "method": "Piedra Noche"
       }
     ],
     "evolutionKnown": true,
@@ -33609,7 +33609,7 @@
     "prevEvolution": {
       "id": 25,
       "name": "Pikachu",
-      "method": "Piedra Día"
+      "method": "Piedra Noche"
     },
     "evolutions": [
       {
@@ -79422,9 +79422,9 @@
     "displayName": "Urshifu",
     "types": [
       "fighting",
-      "dark"
+      "water"
     ],
-    "typesSource": "official-name-matched",
+    "typesSource": "TypeAPokemon.gml+game-evolution-method",
     "stats": {
       "hp": 100,
       "attack": 130,
@@ -97974,9 +97974,9 @@
     "statsSource": "reloaded-wiki",
     "abilities": [
       {
-        "id": 206,
-        "key": "Emergency Exit",
-        "name": "Retirada",
+        "id": 167,
+        "key": "Tough Claws",
+        "name": "Garra Dura",
         "hidden": false
       }
     ],
@@ -99993,16 +99993,9 @@
       "fighting",
       "dark"
     ],
-    "typesSource": "official-name-matched",
-    "stats": {
-      "hp": 100,
-      "attack": 130,
-      "defense": 100,
-      "spAttack": 63,
-      "spDefense": 60,
-      "speed": 97
-    },
-    "statsSource": "game-gml-alias-base",
+    "typesSource": "TypeAPokemon.gml+game-evolution-method",
+    "stats": null,
+    "statsSource": "unavailable-new-game-gml",
     "abilities": [
       {
         "id": 260,
@@ -100063,18 +100056,11 @@
     "displayName": "Mega Urshifu",
     "types": [
       "fighting",
-      "dark"
+      "water"
     ],
-    "typesSource": "official-name-matched",
-    "stats": {
-      "hp": 100,
-      "attack": 130,
-      "defense": 100,
-      "spAttack": 63,
-      "spDefense": 60,
-      "speed": 97
-    },
-    "statsSource": "game-gml-alias-base",
+    "typesSource": "TypeAPokemon.gml+game-evolution-method",
+    "stats": null,
+    "statsSource": "unavailable-new-game-gml",
     "abilities": [
       {
         "id": 260,

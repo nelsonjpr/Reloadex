@@ -334,7 +334,7 @@ for (const { ids, stmts } of complexBlocks) {
 //    textos del juego. Se guarda el método literal del GML.
 const CURATED_GAME_LINKS = [
   [172, 25, 'Nv: 16'],
-  [25, 26, 'Trueno'], [25, 2001, 'Piedra Lunar'], [25, 495, 'Piedra Día'],
+  [25, 26, 'Trueno'], [25, 2001, 'Piedra Lunar'], [25, 495, 'Piedra Noche'],
   [280, 281, 'Nv: 20'], [281, 282, 'Nv: 30'], [281, 475, 'Piedra Alba+(Macho)'],
   [282, 100282, 'Gardevoirita'], [475, 100475, 'Galladita'],
   [129, 130, 'Nv: 20'], [147, 148, 'Nv: 30'], [148, 149, 'Nv: 55'],

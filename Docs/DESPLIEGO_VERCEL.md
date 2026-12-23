@@ -46,14 +46,15 @@ El frontend llama a la API con `VITE_API_URL=/`, es decir, al mismo dominio. No 
 
    Debe devolver `"storage": "supabase"` y los conteos (pokemon 1566, abilities 315, moves 866, items 821, quests 144, puzzles 7, faces 372, guide 77).
 
-6. **Admin**: abre la app, pulsa `/` o `Ctrl+K`, escribe `administración`, entra con el usuario de Supabase y edita cualquier campo desde los lápices de la Pokédex.
+6. **Admin**: abre la app, pulsa `/` o `Ctrl+K`, escribe `administración`, entra con el usuario de Supabase. En el panel avanzado puedes administrar el reglamento de Conquistas; guarda el borrador y pulsa «Publicar cambios» para guardarlo en Supabase y propagarlo a las apps abiertas.
 
 ---
 
 ## Actualización automática
 
 - **Código**: cada push a `main` dispara un deploy de Vercel ( integración Git). No hay que hacer nada más.
-- **Contenido**: cada edición del admin actualiza `app_meta.content_version`. El frontend consulta `/api/v1/meta/version` cada 15 s y al enfocar la pestaña; si la versión cambia, recarga los 16 datasets y sincroniza los módulos de datos sin recargar la página. Quien edita ve el cambio al instante gracias a `refreshDatasetsAfterEdit`.
+- **Contenido**: cada edición del admin actualiza `app_meta.content_version`. El frontend consulta `/api/v1/meta/version` cada 15 s y al enfocar la pestaña; si la versión cambia, recarga los datasets y sincroniza los módulos de datos sin recargar la página. Quien edita ve el cambio al instante gracias a `refreshDatasetsAfterEdit`.
+- **Dataset nuevo**: incluye el documento en `Backend/scripts/seed_supabase.py` y `Frontend/src/api/store.js`. Tras desplegar backend/frontend, ejecuta `python scripts/seed_supabase.py` desde `Backend`; el seed añade la fila que falte sin sobrescribir documentos ya editados. `conquestRules` se sirve desde el JSON empaquetado hasta la primera publicación, que crea su fila en Supabase.
 
 ---
 

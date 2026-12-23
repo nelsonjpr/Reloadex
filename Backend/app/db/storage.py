@@ -78,7 +78,7 @@ DATASET_NAMES: tuple[str, ...] = (
     "provenance",
 )
 
-EDITABLE_DATASETS: frozenset[str] = frozenset({"itemGifts", "guide", "pokemonAreas"})
+EDITABLE_DATASETS: frozenset[str] = frozenset({"itemGifts", "guide", "pokemonAreas", "conquestRules"})
 
 
 class StorageError(RuntimeError):
@@ -292,15 +292,32 @@ class SupabaseStorage:
             "GET", f"/rest/v1/datasets?name=eq.{quote(name)}&select=document"
         ).json()
         if not rows:
+            # Este dataset puede estrenarse antes de ejecutar de nuevo el seed
+            # en el proyecto Supabase existente. El JSON versionado permite que
+            # la pantalla siga disponible hasta que el primer admin lo publique.
+            if name == "conquestRules":
+                path = DATA_DIR / f"{name}.json"
+                if path.exists():
+                    return json.loads(path.read_text(encoding="utf-8"))
             raise KeyError(name)
         return rows[0]["document"]
 
     def set_document(self, name: str, document: Any) -> None:
-        self._request(
+        response = self._request(
             "PATCH",
             f"/rest/v1/datasets?name=eq.{quote(name)}",
             json={"document": document},
-            headers={"Prefer": "return=minimal"},
+            headers={"Prefer": "return=representation"},
+        )
+        if response.json():
+            return
+        # A dataset introduced after the initial seed has no row yet. Create it
+        # on first publish so subsequent reads use Supabase as the source.
+        self._request(
+            "POST",
+            "/rest/v1/datasets",
+            json={"name": name, "document": document, "description": "Editable app dataset", "version": "1.0.0"},
+            headers={"Prefer": "resolution=merge-duplicates,return=minimal"},
         )
 
     def _select_columns(self, table: str) -> str:

@@ -1,22 +1,20 @@
 {
-  "version": "1.3.4",
-  "build": "1003004",
+  "version": "1.3.5",
+  "build": "1003005",
   "minAppVersion": "1.0.0",
   "updateType": "live",
   "updateUrl": "https://reloadex-2whk.vercel.app",
-  "releaseDate": "2026-12-19",
+  "releaseDate": "2026-12-23",
   "changelog": {
     "es": [
-      "Analizador de equipos con debilidades compartidas, cobertura y recomendaciones.",
-      "Configuración de estadísticas IV y NTV y catálogo ampliado de objetos equipables.",
-      "Exportación de equipos como imagen PNG con sprites, objetos y movimientos.",
-      "Mejoras en sprites, movimientos y filtros de cristales Z."
+      "Administración completa de las reglas de Conquistas desde Supabase, con creación, edición y eliminación.",
+      "Correcciones de datos de Pokémon, evoluciones y habilidades de formas especiales.",
+      "Mejoras en el creador y análisis de equipos, movimientos y objetos equipables."
     ],
     "en": [
-      "Team analysis with shared weaknesses, coverage and recommendations.",
-      "IV and NTV configuration and expanded held-item catalog.",
-      "Export teams as PNG images with sprites, items and moves.",
-      "Improved sprites, move information and Z-Crystal filters."
+      "Manage Conquest rules from Supabase: create, edit and remove rules.",
+      "Corrected Pokémon, evolution and special-form ability data.",
+      "Improvements to team builder and analysis, moves and held items."
     ]
   },
   "forceUpdate": false,

@@ -54,7 +54,9 @@ const GAME_BASE_STATS = GAME_BASE_STATS_FILE.stats;
 const GAME_BASE_STATS_FALLBACKS = GAME_BASE_STATS_FILE.fallbacks || {};
 // El extractor de stats corresponde a 1.9.2.2. Hasta extraer las tablas del
 // EXE 1.9.3, no mostramos stats base como si fueran los valores de estas megas.
-const UNEXTRACTED_193_MEGA_STATS = new Set([100952, 102356, 102398, 102399]);
+// 102236/102237 (Mega Urshifu): sin entradas Stat* en GML extraído y sin método/obtención
+// mega en scripts; se evita mostrar stats alias-base como reales.
+const UNEXTRACTED_193_MEGA_STATS = new Set([100952, 102356, 102398, 102399, 102236, 102237]);
 const WIKI_STATS_BY_ID = new Map([
   [100857, { hp: 86, attack: 88, defense: 92, spAttack: 129, spDefense: 86, speed: 126 }],
   [100952, { hp: 75, attack: 150, defense: 175, spAttack: 70, spDefense: 120, speed: 40 }],
@@ -414,6 +416,12 @@ const CURATED_TYPES_BY_ID = new Map([
   [888, ['electric', 'ice']], [889, ['electric', 'flying']], // Rotom electrodomésticos
   [921, ['electric', 'flying']], [922, ['psychic', 'flying']], [923, ['ghost', 'flying']], // Oricorio
   [998, ['dark', 'normal']], [999, ['dark', 'normal']], // Rattata/Raticate de Alola
+  // Urshifu: TypeAPokemon.gml da primario Lucha (7) a 2236/2237 (sin TypeB GML extraído).
+  // Evolución del juego (parseGameEvolutions.mjs): 2237 = "Nv: 36 + Agua Mística" (estilo Fluido) => Agua;
+  // 2236 = "Nv: 36 + Gafas de Sol" (estilo Brusco) => Siniestro. Secundario inferido por esa evidencia.
+  [2237, ['fighting', 'water']],
+  [102236, ['fighting', 'dark']],
+  [102237, ['fighting', 'water']],
   [1000, ['unknown']], // MissingNo
   [2016, ['ghost', 'fire']], // Marowak de Alola
   [2019, ['steel']], [2020, ['water']], [2021, ['bug']], [2022, ['dragon']],

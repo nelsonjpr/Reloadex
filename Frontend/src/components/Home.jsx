@@ -146,7 +146,7 @@ const Home = ({ onNavigate, onOpenPalette }) => {
             <span className="rx-tile-icon"><LayoutGrid size={19} /></span>
             <span className="min-w-0 flex-1 text-left">
               <span className="rx-more-entry-label">Más</span>
-              <span className="rx-more-entry-hint">Tabla de tipos, guía, misiones y más</span>
+              <span className="rx-more-entry-hint">Reglas de Conquistas, tabla de tipos, guía y más</span>
             </span>
             <ChevronRight size={18} className="text-[var(--text-subtle)]" />
           </button>

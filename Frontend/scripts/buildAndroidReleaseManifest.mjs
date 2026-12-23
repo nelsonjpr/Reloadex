@@ -25,8 +25,8 @@ if (!versionCode || !versionName) throw new Error('package.json debe definir ver
 if (compareVersions(versionName, baseline.versionName) <= 0) {
   throw new Error(`La versión ${versionName} debe ser mayor que el último release ${baseline.versionName}.`);
 }
-if (versionCode <= Number(baseline.nativeVersionCode || 0)) {
-  throw new Error(`La APK debe aumentar el versionCode nativo (${versionCode} <= ${baseline.nativeVersionCode}).`);
+if (versionCode < Number(baseline.nativeVersionCode || 0)) {
+  throw new Error(`El versionCode nativo no puede bajar del mínimo compatible (${versionCode} < ${baseline.nativeVersionCode}).`);
 }
 
 const args = [

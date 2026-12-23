@@ -51,10 +51,38 @@ test('Mega Meowstic shares the GML table registered under its other internal ID'
 test('megas without their own GML table report the base-alias source', () => {
   for (const root of [path.join(frontendRoot, 'src', 'data'), backendData]) {
     const records = readDataset(root, 'reloadex');
-    for (const id of [100992, 100993, 102236, 102237]) {
+    for (const id of [100992, 100993]) {
       const record = records.find((pokemon) => pokemon.id === id);
       assert.ok(record, `missing Pokémon record ${id}`);
       assert.equal(record.statsSource, 'game-gml-alias-base');
+    }
+  }
+});
+
+test('Urshifu forms use the types evidenced by game evolution and GML, without invented Mega stats', () => {
+  const expectedTypes = new Map([
+    [2236, ['fighting', 'dark']],
+    [2237, ['fighting', 'water']],
+    [102236, ['fighting', 'dark']],
+    [102237, ['fighting', 'water']],
+  ]);
+  for (const root of [path.join(frontendRoot, 'src', 'data'), backendData]) {
+    const records = readDataset(root, 'reloadex');
+    const index = readDataset(root, 'pokemonIndex');
+    for (const [id, types] of expectedTypes) {
+      const record = records.find((pokemon) => pokemon.id === id);
+      const indexed = index.find((pokemon) => pokemon.id === id);
+      assert.ok(record, `missing Pokémon record ${id}`);
+      assert.ok(indexed, `missing index record ${id}`);
+      assert.deepEqual(record.types, types);
+      assert.deepEqual(indexed.types, types);
+    }
+    for (const id of [102236, 102237]) {
+      const record = records.find((pokemon) => pokemon.id === id);
+      const indexed = index.find((pokemon) => pokemon.id === id);
+      assert.equal(record.stats, null);
+      assert.equal(record.statsSource, 'unavailable-new-game-gml');
+      assert.equal(indexed.stats, null);
     }
   }
 });

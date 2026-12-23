@@ -35,10 +35,11 @@ const TypeChartView = lazy(() => import('./components/TypeChartView'));
 const TopsView = lazy(() => import('./components/TopsView'));
 const ZonesView = lazy(() => import('./components/ZonesView'));
 const PuzzlesView = lazy(() => import('./components/PuzzlesView'));
+const ConquestRulesView = lazy(() => import('./components/ConquestRulesView'));
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 const AdminView = lazy(() => import('./components/AdminView'));
 
-const VIEWS = ['home', 'more', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'zones', 'legendaries', 'objetos', 'zygarde', 'misiones', 'puzzles', 'caras', 'comparador', 'typechart', 'tops', 'admin'];
+const VIEWS = ['home', 'more', 'pokedex', 'team', 'moves', 'abilities', 'guia', 'zones', 'legendaries', 'objetos', 'zygarde', 'misiones', 'puzzles', 'reglas', 'caras', 'comparador', 'typechart', 'tops', 'admin'];
 
 // Paleta de comandos: atajo para abrir cualquier vista escribiendo su nombre.
 const COMMANDS = [
@@ -55,6 +56,11 @@ const COMMANDS = [
     id: 'puzzles', text: 'puzzles', label: 'Puzzles y exámenes',
     description: 'Preguntas y respuestas reales del juego',
     aliases: ['puzzles', 'puzzle', 'examenes', 'exámenes', 'examen', 'universidad', 'respuestas', 'cuestionario'],
+  },
+  {
+    id: 'reglas', text: 'reglas de conquistas', label: 'Reglas de Conquistas',
+    description: 'Reglamento y normas del formato Conquistas',
+    aliases: ['reglas', 'reglas de conquistas', 'conquistas', 'normas', 'reglamento', 'rules'],
   },
   { id: 'objetos', text: 'objetos', label: 'Localización de objetos', description: 'Objetos y sus rutas', aliases: ['objetos', 'items'] },
   { id: 'zygarde', text: 'células zygarde', label: 'Células de Zygarde', description: 'Ubicaciones de las 166 células', aliases: ['zygarde', 'celulas de zygarde', 'células de zygarde'] },
@@ -494,6 +500,8 @@ function App() {
         target={puzzleTarget}
       />
     );
+  } else if (currentView === 'reglas') {
+    content = <ConquestRulesView onBack={handleBack} />;
   } else if (currentView === 'caras') {
     content = <CarasView onBack={handleBack} />;
   } else if (currentView === 'comparador') {

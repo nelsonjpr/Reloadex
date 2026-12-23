@@ -219,6 +219,8 @@ const CURATED_ASSIGNMENTS = {
   2420: [['Tera Shell', false]],
   2421: [['Teraform Zero', false]],
   100993: [['Soul-Heart', false]],
+  // Mega-Golisopod usa Garra Dura, no la habilidad Retirada de Golisopod.
+  100952: [['Tough Claws', false]],
   102237: [['Unseen Fist', false]],
   // Añadida oficialmente en 1.9.3 para Mega-Lucario Z.
   200448: [['Aura Guard', false]],

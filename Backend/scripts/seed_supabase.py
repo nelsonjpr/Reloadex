@@ -43,6 +43,7 @@ DOCUMENT_DATASETS = (
     "abilities",
     "formGroups",
     "equippableItems",
+    "conquestRules",
 )
 
 BATCH_SIZE = 250

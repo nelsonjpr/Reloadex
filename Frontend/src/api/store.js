@@ -33,6 +33,7 @@ export const DATASET_NAMES = Object.freeze([
   'faces',
   'formGroups',
   'equippableItems',
+  'conquestRules',
 ]);
 
 const datasets = new Map();
@@ -190,7 +191,19 @@ async function completeItemGiftLocations(document, bundledDocuments) {
 
 async function completeDataset(name, document, bundledDocuments) {
   const completedPokemon = await completePokemonData(name, document, bundledDocuments);
-  if (name === 'learnsets' || name === 'moveCatalog') {
+  // Los learnsets se extraen de los GML del juego y no se editan desde el
+  // administrador. Una respuesta remota o una IndexedDB antigua podía ocultar
+  // compatibilidades presentes en el snapshot actual (por ejemplo, Charizard
+  // aprende Día soleado por MT10). En este dataset el paquete versionado es la
+  // fuente canónica; así el contenido no depende de una copia vieja en Supabase.
+  if (name === 'learnsets') {
+    try {
+      return bundledDocuments?.get(name) || await readBundledDataset(name);
+    } catch {
+      return completedPokemon;
+    }
+  }
+  if (name === 'moveCatalog') {
     try {
       const bundled = bundledDocuments?.get(name) || await readBundledDataset(name);
       return reconcileCanonicalMoveData(name, completedPokemon, bundled);
